@@ -1,84 +1,64 @@
-'use client'
-import React, { useState, useRef, useEffect } from 'react'
+import React from 'react'
+import SmartLink from '@/components/ui/SmartLink'
 import { FaPlus, FaMinus } from 'react-icons/fa'
+import { domainDonationTaxFaq, hostingBacklogFaq } from '@/data/faqs'
 
 /* ---------------------------------------------------
    Reusable AccordionItem Component (Styled)
+
+   Native <details>/<summary> (Modern Web Guidance: ui-components/accordion).
+   Items sharing a `name` form an exclusive group: opening one closes the
+   others, which the browser does without script (browsers that predate
+   <details name> simply allow several open at once). `defaultOpen` renders
+   the item open on first paint. No client JavaScript is needed.
 --------------------------------------------------- */
 interface AccordionItemProps {
   title: string
-  isOpen: boolean
-  onToggle: () => void
+  name?: string
+  defaultOpen?: boolean
   children: React.ReactNode
   small?: boolean // ✅ for bottom style
 }
 
 const AccordionItem: React.FC<AccordionItemProps> = ({
   title,
-  isOpen,
-  onToggle,
+  name,
+  defaultOpen = false,
   children,
   small = false,
 }) => {
-  const [height, setHeight] = useState('0px')
-  const contentRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (contentRef.current) {
-      setHeight(isOpen ? `${contentRef.current.scrollHeight}px` : '0px')
-    }
-  }, [isOpen])
-
   return (
-    <div className="mb-4 border-2 border-[#0567B1] rounded-[10px] overflow-hidden transition-all duration-300">
-      {/* Header */}
-      <button
-        onClick={onToggle}
-        className={`w-full px-4 py-3 flex items-center justify-between text-left transition-all duration-300 cursor-pointer ${
-          isOpen ? 'bg-white/90' : 'bg-none'
-        }`}
-        aria-expanded={isOpen}
-      >
+    <details
+      name={name}
+      open={defaultOpen}
+      className="faq-details group mb-4 border-2 border-[#0567B1] rounded-[10px] overflow-hidden"
+    >
+      <summary className="w-full px-4 py-3 flex items-center justify-between text-left transition-all duration-300 cursor-pointer list-none [&::-webkit-details-marker]:hidden group-open:bg-white/90">
         <span
-          className={`flex-1 pr-3 font-[700] leading-[26px] transition-all duration-300 ease-in-out ${
-            small
-              ? `text-[18px] text-center ${isOpen ? 'text-[#0567B1]' : 'text-black'}`
-              : isOpen
-                ? 'text-[22px] text-[#0567B1]'
-                : 'text-[18px] text-black'
+          className={`flex-1 pr-3 font-[700] leading-[26px] transition-all duration-300 ease-in-out text-black group-open:text-[#0567B1] ${
+            small ? 'text-[18px] text-center' : 'text-[18px] group-open:text-[22px]'
           }`}
-          id="cantata-font"
+          data-font="cantata-font"
         >
           {title}
         </span>
 
-        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center">
-          {isOpen ? (
-            <FaMinus className="w-5 h-5 text-white bg-[#1c6e92] p-1 rounded-full transition-transform duration-300" />
-          ) : (
-            <FaPlus className="w-5 h-5 text-white bg-[#1c6e92] p-1 rounded-full transition-transform duration-300" />
-          )}
+        {/* Decorative icon; the open state is announced from <details> itself */}
+        <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center" aria-hidden="true">
+          <FaPlus className="group-open:hidden w-5 h-5 text-white bg-[#1c6e92] p-1 rounded-full" />
+          <FaMinus className="hidden group-open:block w-5 h-5 text-white bg-[#1c6e92] p-1 rounded-full" />
         </span>
-      </button>
+      </summary>
 
-      {/* Content */}
       <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out ${
-          isOpen ? 'bg-white/90' : 'bg-white'
+        className={`px-4 pb-4 pt-2 font-[500] bg-white/90 ${
+          small ? 'text-[16px] leading-[26px]' : 'text-[18px] leading-[29px]'
         }`}
-        style={{ maxHeight: height }}
+        data-font="raleway-font"
       >
-        <div
-          ref={contentRef}
-          className={`px-4 pb-4 pt-2 font-[500] transition-colors duration-300 ${
-            small ? 'text-[16px] leading-[26px]' : 'text-[18px] leading-[29px]'
-          }`}
-          id="raleway-font"
-        >
-          {children}
-        </div>
+        {children}
       </div>
-    </div>
+    </details>
   )
 }
 
@@ -86,25 +66,13 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
    Main Layout: Left, Right & Bottom Accordions
 --------------------------------------------------- */
 const AccordionLayout = () => {
-  const [openLeft, setOpenLeft] = useState<string | null>('left1')
-  const [openRight, setOpenRight] = useState<string | null>('right1')
-  const [bottomOpen, setBottomOpen] = useState(false)
-
-  const toggleLeft = (id: string) => {
-    setOpenLeft(openLeft === id ? null : id)
-  }
-
-  const toggleRight = (id: string) => {
-    setOpenRight(openRight === id ? null : id)
-  }
-
   return (
     <div className="py-[40px] flex flex-col items-center gap-6 px-[0px]">
       <div className="w-[90%] md:w-[80%] mx-auto max-w-[1080px]">
         <div className="py-[24px]">
           <h1
             className="mt-[2px] mb-[12px] pb-[10px] text-[31px] font-[700] leading-[31px] text-[#0567B1] text-center"
-            id="cantata-font"
+            data-font="cantata-font"
           >
             FAQS
           </h1>
@@ -117,26 +85,27 @@ const AccordionLayout = () => {
             <div>
               <AccordionItem
                 title="How can you afford to give away free domain names?"
-                isOpen={openLeft === 'left1'}
-                onToggle={() => toggleLeft('left1')}
+                name="hosting-faq-left"
+                defaultOpen
               >
                 As a 501(c)3 charity ourselves we seek individual, business, and grant sources of
-                funding. At current, free for charity has not received a grant specifically for
+                funding. At current, Free For Charity has not received a grant specifically for
                 domain names or hosting but uses individual and business contributions to fund this
                 program.
               </AccordionItem>
 
-              <AccordionItem
-                title="Are you really a Charity?"
-                isOpen={openLeft === 'left2'}
-                onToggle={() => toggleLeft('left2')}
-              >
+              <AccordionItem title="Are you really a Charity?" name="hosting-faq-left">
                 Yes, We have had IRS designation since 2014 and have been building our systems and
                 testing or support for several years. While charities for charities are rare they do
                 exist and in fact fill an important need in reducing overhead expenses for other
-                nonprofits. Our IRS designation number (EIN) is 46-2471893. You can see our
-                guidestar profile{' '}
-                <a href="https://www.guidestar.org/profile/46-2471893" className="text-[#0567B1]">
+                nonprofits. Our IRS designation number (EIN) is 46-2471893. You can see our Candid
+                (GuideStar) profile{' '}
+                <a
+                  href="https://app.candid.org/profile/9326392/free-for-charity-46-2471893"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0567B1]"
+                >
                   here.
                 </a>{' '}
                 We are proud to also recommend other charities for charities that inspired us to{' '}
@@ -150,35 +119,32 @@ const AccordionLayout = () => {
             <div>
               <AccordionItem
                 title="Where do you get your domain name packages?"
-                isOpen={openRight === 'right1'}
-                onToggle={() => toggleRight('right1')}
+                name="hosting-faq-right"
+                defaultOpen
               >
-                We are a registered reseller of eNom domain names. eNom has graciously provided us
-                with a Platinum account to support other non profits providing the lowest cost
-                domain names for a charity of our size. As we get more and more charities into the
-                domain system we expect the costs to freeforcharity.org to drop even further.
+                Domains are registered and managed directly at Cloudflare Registrar by Free For
+                Charity. Cloudflare offers domains at wholesale, at-cost pricing with no markup,
+                which lets us provide free .org names to the charities we serve. Managing everything
+                in one Cloudflare account also gives us DNS, CDN, and SSL security for every charity
+                domain out of the box.
               </AccordionItem>
 
-              <AccordionItem
-                title="Why do I not see hosting as an option?"
-                isOpen={openRight === 'right2'}
-                onToggle={() => toggleRight('right2')}
-              >
-                We have a large backlog for new sites and support. We try to process at least 1 new
-                charity into the full hosting system per week.
+              <AccordionItem title={hostingBacklogFaq.question} name="hosting-faq-right">
+                {hostingBacklogFaq.backlog}
                 <br />
-                Ways to get in faster:
+                {hostingBacklogFaq.waysHeading}
                 <ul className="list-disc list-inside mt-1">
-                  <li>
-                    If you already have your 501(c)3 get your free domain from us{' '}
-                    <a href="/domains/" className="text-[#0567B1]">
-                      (https://freeforcharity.org/domains)
-                    </a>
-                  </li>
-                  <li>
-                    If you can provide your own qualified WordPress webmaster you may be moved up in
-                    the list.
-                  </li>
+                  {hostingBacklogFaq.ways.map((way) => (
+                    <li key={way.before}>
+                      {way.before}
+                      {way.link && (
+                        <SmartLink href={way.link.href} className="text-[#0567B1]">
+                          {way.link.label}
+                        </SmartLink>
+                      )}
+                      {way.after}
+                    </li>
+                  ))}
                 </ul>
               </AccordionItem>
             </div>
@@ -186,18 +152,8 @@ const AccordionLayout = () => {
 
           {/* Bottom Independent Accordion */}
           <div className="w-full max-w-md mx-auto">
-            <AccordionItem
-              title="If I am an individual or business and donate money for a domain package to Free for Charity is this tax-deductible?"
-              isOpen={bottomOpen}
-              onToggle={() => setBottomOpen(!bottomOpen)}
-              small
-            >
-              While any official tax guidance should come from your accountant or other tax advisor
-              Free For Charity is a registered 501(c)(3) organization and donations are
-              tax-deductible. Our IRS designation number (EIN) is 46-2471893. Upon checkout you will
-              receive a receipt to provide to your accountant. Specifically, if you represent a
-              business you can elect to deduct this as an expense versus as a donation depending on
-              the guidance of your tax advisor.
+            <AccordionItem title={domainDonationTaxFaq.question} small>
+              {domainDonationTaxFaq.answer}
             </AccordionItem>
           </div>
         </div>

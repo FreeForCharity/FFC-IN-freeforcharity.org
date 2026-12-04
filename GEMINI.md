@@ -12,14 +12,15 @@ See **AGENTS.md** for the complete project reference. This file gives you the pr
 
 ## Quick Context
 
-| What      | Detail                                             |
-| --------- | -------------------------------------------------- |
-| Framework | Next.js with App Router (see package.json)         |
-| Language  | TypeScript (strict)                                |
-| Styling   | Tailwind CSS v4 (CSS-based config, no config file) |
-| Output    | Static export (`output: 'export'`)                 |
-| Hosting   | GitHub Pages (custom domain freeforcharity.org)    |
-| Tests     | Playwright (E2E)                                   |
+| What      | Detail                                                       |
+| --------- | ------------------------------------------------------------ |
+| Framework | Next.js 16 (App Router) — `next ^16.2.9`, React `19.2.7`     |
+| Runtime   | Node 24.x                                                    |
+| Language  | TypeScript (strict)                                          |
+| Styling   | Tailwind CSS v4 (CSS-based config, no config file)           |
+| Output    | Static export (`output: 'export'`)                           |
+| Hosting   | InterServer cPanel (apex freeforcharity.org, served at root) |
+| Tests     | Playwright (E2E)                                             |
 
 The site is **fully static**. No server-side rendering, no API routes, no middleware. Every page must be renderable at build time.
 
@@ -28,15 +29,16 @@ The site is **fully static**. No server-side rendering, no API routes, no middle
 ## Commands You Will Use
 
 ```bash
-npm install          # Install dependencies (~17s)
-npm run dev          # Start local dev server (~1s startup, Turbopack)
-npm run lint         # Run ESLint checks
-npm run build        # Build static export (~30s)
-npm run test         # Run Playwright E2E tests
-npm run preview      # Serve built output locally
+pnpm install          # Install dependencies (~17s)
+pnpm run dev          # Start local dev server (~1s startup, Turbopack)
+pnpm run lint         # Run ESLint checks
+pnpm run build        # Build static export (~30s)
+pnpm test             # Run Jest unit tests
+pnpm run test:e2e     # Run Playwright E2E tests
+pnpm run preview      # Serve built output locally
 ```
 
-**Important:** `npm run build` can take 30+ seconds. Do not interrupt it.
+**Important:** `pnpm run build` can take 30+ seconds. Do not interrupt it.
 
 ---
 
@@ -44,7 +46,7 @@ npm run preview      # Serve built output locally
 
 ```
 src/
-  app/            --> Pages and routes (App Router, ~29 routes)
+  app/            --> Pages and routes (App Router, ~35 routes)
   components/     --> Reusable UI components (footer/, header/, home-page/, ui/)
   data/           --> Content modules (.ts loaders) and JSON data files (team/, faqs/, testimonials/)
   lib/            --> Utilities (including assetPath helper)
@@ -79,7 +81,7 @@ tests/            --> Playwright E2E tests
    import { assetPath } from '@/lib/assetPath'
    ;<img src={assetPath('/Images/volunteers.jpg')} alt="Volunteers" />
    ```
-4. Run the pre-commit checklist: `npm run lint && npm run build && npm run test`
+4. Run the pre-commit checklist: `pnpm run lint && pnpm run build && pnpm test && pnpm run test:e2e`
 
 ### Updating Site Content
 
@@ -87,29 +89,29 @@ Most text content lives in `src/data/` as `.ts` modules or `.json` files in subd
 
 1. Find the relevant file in `src/data/`
 2. Edit the text values (keep the data structure intact)
-3. Run `npm run build` to verify nothing breaks
+3. Run `pnpm run build` to verify nothing breaks
 
 ### Fixing Lint Errors
 
-1. Run `npm run lint` to see the errors
+1. Run `pnpm run lint` to see the errors
 2. Most common fixes:
    - Missing `alt` attributes on images
    - Unused imports (remove them)
    - `any` types (add proper TypeScript types)
-3. Re-run `npm run lint` to confirm all errors are resolved
+3. Re-run `pnpm run lint` to confirm all errors are resolved
 
 ### Creating a Pull Request
 
 1. Create a branch: `git checkout -b fix/descriptive-name`
 2. Make your changes and commit using Conventional Commits: `git commit -m "fix: resolve broken link on about page"`
 3. Push and open a PR that references the issue: `Fixes #42`
-4. All CI checks must pass before merging
+4. All CI checks must pass before merging. Once merged to `main`, CI (`ci.yml`) runs and, on green, `deploy-cpanel.yml` auto-deploys to production.
 
 ---
 
 ## Asset Path Helper
 
-The site deploys to `https://freeforcharity.org` (custom domain) and `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/` (subpath fallback). The `assetPath()` function from `src/lib/assetPath.ts` handles this automatically.
+Production is `https://freeforcharity.org` (InterServer cPanel, served from root, no basePath). The GitHub Pages staging/preview surface at `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/` serves from a subpath (`/FFC-IN-freeforcharity.org`). The `assetPath()` function from `src/lib/assetPath.ts` handles both automatically.
 
 ```tsx
 // Always use assetPath() for images and static assets
@@ -117,7 +119,7 @@ import { assetPath } from '@/lib/assetPath'
 ;<img src={assetPath('/Images/logo.png')} alt="Logo" />
 ```
 
-Never hardcode absolute paths to assets. They will break on one of the two deployment targets.
+Never hardcode absolute paths to assets. They will break on the subpath preview surface.
 
 ---
 
@@ -150,7 +152,7 @@ Google Fonts require network access. On restricted networks, the site falls back
 
 If you changed text in `src/data/`, some text-matching tests may need updating. Check the test failure output and update expected values to match your changes.
 
-### `npm run build` hangs or times out
+### `pnpm run build` hangs or times out
 
 The build genuinely takes 30+ seconds. Do not kill it. If it exceeds 2 minutes, check for infinite loops in your code or recursive component rendering.
 

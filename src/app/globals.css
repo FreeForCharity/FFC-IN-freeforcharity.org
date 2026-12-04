@@ -1,14 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,300..800;1,300..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&display=swap');
-@import url('https://fonts.cdnfonts.com/css/segoe-ui-4?styles=18006,18005,18004,18003');
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fauna+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cantata+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -24,9 +13,13 @@
   --ffc-radius-xl: 20px;
 }
 
-html,
-body {
-  scroll-behavior: smooth !important;
+/* Smooth scrolling for in-page links, only for visitors who have not asked
+   for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    scroll-behavior: smooth !important;
+  }
 }
 
 @theme inline {
@@ -40,54 +33,63 @@ body {
   --radius-xl: var(--ffc-radius-xl);
   --container: var(--ffc-container);
 
-  /* Fonts (provided via next/font and CSS variables on <body>) */
-  --font-serif-display: var(--font-faustina);
-  --font-serif: var(--font-fauna-one);
+  /* Fonts (provided via next/font; variable classes applied on <html>).
+     Only --font-sans has consumers (the font-sans utility); the old
+     serif-display/serif/alt aliases were dead and have been removed. */
   --font-sans: var(--font-lato);
-  --font-alt: var(--font-inter);
 }
 
+/* All web fonts are self-hosted via next/font (see src/app/layout.tsx): the
+   --font-* variables resolve to build-time-downloaded, same-origin font
+   files with size-adjusted local fallbacks. No requests ever go to
+   fonts.googleapis.com / fonts.gstatic.com. */
 body {
-  /* font-family: "Open Sans", sans-serif !important; */
-  font-family: 'Faustina', serif !important;
+  font-family: var(--font-faustina), serif !important;
   background: var(--color-paper);
   color: var(--color-ink);
 }
 #header {
-  font-family: 'Open Sans', sans-serif !important;
+  font-family: var(--font-open-sans), sans-serif !important;
 }
-#aria-font {
-  font-family: 'Open Sans', sans-serif !important;
+[data-font='aria-font'] {
+  font-family: var(--font-open-sans), sans-serif !important;
 }
-#lato-font {
-  font-family: 'Lato', sans-serif !important;
+[data-font='lato-font'] {
+  font-family: var(--font-lato), sans-serif !important;
 }
-#montserrat-font {
-  font-family: 'Montserrat', sans-serif !important;
+[data-font='montserrat-font'] {
+  font-family: var(--font-montserrat), sans-serif !important;
 }
-#abeezee {
-  font-family: 'ABeeZee', sans-serif !important;
+[data-font='abeezee'] {
+  font-family: var(--font-abeezee), sans-serif !important;
 }
-#segoe-font {
-  font-family: 'Segoe UI', sans-serif !important;
+[data-font='segoe-font'] {
+  /* System font — no webfont download needed for a UI font every OS ships. */
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif !important;
 }
-#cinzel {
-  font-family: 'Cinzel', sans-serif !important;
+[data-font='cinzel'] {
+  font-family: var(--font-cinzel), serif !important;
 }
-#fauna-font {
-  font-family: 'Fauna One', sans-serif !important;
+[data-font='fauna-font'] {
+  font-family: var(--font-fauna-one), serif !important;
 }
-#cantata-font {
-  font-family: 'Cantata One', sans-serif !important;
+[data-font='cantata-font'] {
+  font-family: var(--font-cantata-one), serif !important;
 }
-#raleway-font {
-  font-family: 'Raleway', sans-serif !important;
+[data-font='raleway-font'] {
+  font-family: var(--font-raleway), sans-serif !important;
 }
-#courier-font {
-  font-family: 'Courier Prime', sans-serif !important;
+[data-font='courier-font'] {
+  /* Courier Prime was dropped from the webfont set: it appeared exactly once
+     (service-delivery hero) and the system Courier stack reads the same. */
+  font-family: 'Courier New', Courier, monospace !important;
 }
-#faustina-font {
-  font-family: 'Faustina', sans-serif !important;
+[data-font='faustina-font'] {
+  font-family: var(--font-faustina), serif !important;
 }
 
 @keyframes fadeTop {
@@ -135,6 +137,59 @@ body {
   animation: fadeRight 1s cubic-bezier(0.77, 0, 0.175, 1) 1;
 }
 
+/* Mobile menu entrance (replaces framer-motion). Skipped for visitors who
+   ask for reduced motion. */
+@keyframes menuExpand {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-menuExpand {
+    animation: menuExpand 0.25s ease-out;
+  }
+}
+
+/* Scroll reveal (see src/components/ui/Reveal.tsx, replaces framer-motion's
+   whileInView). Content is only hidden once script has marked it, and the
+   component never marks it under reduced motion. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: scale(0.8);
+}
+@keyframes revealIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='shown'] {
+    animation: revealIn 0.6s ease-out both;
+  }
+}
+/* Never print content that is waiting to be revealed as blank. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
 /* Utilities aligned to Figma */
 .ffc-container {
   max-width: var(--container);
@@ -157,4 +212,38 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Native modal dialogs (Modern Web Guidance: ui-components/dialog and
+   prevent-page-scroll-under-modal-dialog). Both rules are needed: without
+   them, scrolling over the backdrop or inside the dialog scrolls the page
+   behind it. Do not lock scrolling with overflow:hidden on html/body. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0.5);
+}
+
+/* FAQ accordions on native <details> (Modern Web Guidance:
+   ui-components/accordion, css/animate-to-intrinsic-sizes). The slide is a
+   progressive enhancement: browsers without interpolate-size open and close
+   instantly, which is still fully usable. Closed content stays findable by
+   the browser's find-in-page. */
+.faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.faq-details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details::details-content {
+    transition:
+      block-size 0.8s ease-in-out,
+      content-visibility 0.8s ease-in-out allow-discrete;
+  }
 }

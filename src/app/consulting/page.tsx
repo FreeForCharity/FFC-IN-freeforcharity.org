@@ -1,15 +1,16 @@
+import { pageMetadata } from '@/lib/page-metadata'
+import Link from 'next/link'
 import React from 'react'
-import type { Metadata } from 'next'
 import HeroSection from '@/components/ui/HeroSection'
+import AdminGuideLink from '@/components/ui/AdminGuideLink'
+import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Consulting',
   description:
     'Free nonprofit consulting services from Free For Charity. Get expert help with charity operations, technology, and strategy at no cost.',
-  alternates: {
-    canonical: '/consulting/',
-  },
-}
+  canonical: '/consulting/',
+})
 
 const ConsultingPage = () => {
   return (
@@ -20,6 +21,13 @@ const ConsultingPage = () => {
         heroImg="/Images/donation.webp"
       />
 
+      <div className="w-[90%] max-w-[720px] mx-auto mt-[32px]">
+        <AdminGuideLink
+          href={ffcAdminUrl(adminLinks.consulting.newModel)}
+          description="Browse the partner tools and step-by-step guides FFC uses with charities on the FFC Admin portal."
+        />
+      </div>
+
       {/* Main Content */}
       <section className="py-[60px] bg-[#fcfcfc]">
         <div className="w-[90%] md:w-[80%] max-w-[900px] mx-auto text-center">
@@ -29,7 +37,7 @@ const ConsultingPage = () => {
 
           <p
             className="text-[18px] md:text-[20px] font-[500] leading-[28px] md:leading-[30px] text-[#333] mb-8"
-            id="lato-font"
+            data-font="lato-font"
           >
             Have questions about consultation services? Want to know more about nonprofits? Looking
             to chat? Give a real person a call for free:
@@ -50,16 +58,19 @@ const ConsultingPage = () => {
           <h2 className="text-[28px] md:text-[36px] font-[700] text-white leading-[40px] mb-4">
             Ready to Get Started?
           </h2>
-          <p className="text-[18px] text-white font-[500] leading-[28px] mb-6" id="lato-font">
+          <p
+            className="text-[18px] text-white font-[500] leading-[28px] mb-6"
+            data-font="lato-font"
+          >
             Reach out today and let us help your nonprofit succeed.
           </p>
-          <a
+          <Link
             href="/contact-us/"
             className="inline-block px-[30px] py-[10px] text-white border border-[#b35000] rounded-[10px] text-[18px] bg-[#b35000] font-[600] shadow-md hover:shadow-[0px_12px_18px_-6px_#b35000] transition-all duration-300"
-            id="montserrat-font"
+            data-font="montserrat-font"
           >
             Contact Us
-          </a>
+          </Link>
         </div>
       </section>
     </div>

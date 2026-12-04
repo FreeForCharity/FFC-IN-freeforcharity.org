@@ -1,8 +1,18 @@
 # Staging Verification Checklist
 
-Use this checklist to verify the staged Next.js site before swapping
-the cPanel document root from `public_html` (WordPress) to
-`public_html_next` (the new build).
+> **✅ Cutover complete.** No document-root swap happened. The apex
+> `freeforcharity.org` cutover mirrored the Next.js static export
+> straight into `~/public_html` (the live apex docroot), excluding WHMCS
+> at `~/public_html/hub` and the other cPanel keepers. Production now
+> deploys via `.github/workflows/deploy-cpanel.yml` (mirror-in-place into
+> `~/public_html`); rollback is `docs/ROLLBACK.md`. This checklist is
+> retained as a historical record and remains a valid template for
+> verifying a STAGING deploy before promotion. References to
+> `public_html_next` below describe the SEPARATE staging docroot/account,
+> not production.
+
+Use this checklist to verify a staged Next.js build (on the STAGING
+surface) before promoting it to production.
 
 The cutover target is **InterServer cPanel**, not GitHub Pages — the
 apex domain stays on the existing origin so that WHMCS at `/hub/`
@@ -24,22 +34,22 @@ CI-based checks in this table run automatically on every push to `main`; rows
 marked `manual` must be run by hand. Confirm all checks are green or completed
 before proceeding to the manual checks below.
 
-| Check             | Workflow                      | What It Verifies                                                                                                                             |
-| ----------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Format            | `ci.yml`                      | Prettier formatting                                                                                                                          |
-| Lint              | `ci.yml`                      | ESLint — no errors                                                                                                                           |
-| Unit tests        | `ci.yml`                      | Jest (metadata, sitemap, data files, assetPath)                                                                                              |
-| Build             | `ci.yml`                      | `next build` — static export succeeds                                                                                                        |
-| Internal links    | `ci.yml`                      | Playwright: no broken internal links (`post-deploy-smoke.spec.ts`)                                                                           |
-| External links    | `lychee.yml`                  | Scheduled Lychee link checker against deployed site                                                                                          |
-| Accessibility     | `ci.yml`                      | axe-core via Playwright (`tests/accessibility.spec.ts`) — WCAG 2.1 AA                                                                        |
-| E2E tests         | `ci.yml`                      | Playwright: navigation, images, cookie consent, copyright, contact page, footer, team, mobile nav, dropdowns, external links                 |
-| Lighthouse        | `lighthouse.yml`              | Performance / a11y / SEO / best practices thresholds on multiple URLs                                                                        |
-| CodeQL            | `codeql.yml`                  | Static analysis for JS/TS and Actions                                                                                                        |
-| Linkinator        | manual                        | Optional: run `npm run check-links` on `./out` for additional coverage                                                                       |
-| Visual regression | manual                        | Run `npm run visual-regression` to compare each non-homepage page against the live WordPress origin (see `docs/visual-regression/README.md`) |
-| Deploy            | `deploy-cpanel.yml`           | Manual-trigger FTPS upload of `out/` to `~/public_html_next/` on InterServer cPanel (production)                                             |
-| Staging preview   | `deploy-gh-pages-staging.yml` | Manual-trigger GitHub Pages preview build (optional; useful for `npm run visual-regression`)                                                 |
+| Check             | Workflow                      | What It Verifies                                                                                                                                             |
+| ----------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Format            | `ci.yml`                      | Prettier formatting                                                                                                                                          |
+| Lint              | `ci.yml`                      | ESLint — no errors                                                                                                                                           |
+| Unit tests        | `ci.yml`                      | Jest (metadata, sitemap, data files, assetPath)                                                                                                              |
+| Build             | `ci.yml`                      | `next build` — static export succeeds                                                                                                                        |
+| Internal links    | `ci.yml`                      | Playwright: no broken internal links (`post-deploy-smoke.spec.ts`)                                                                                           |
+| External links    | `lychee.yml`                  | Scheduled Lychee link checker against deployed site                                                                                                          |
+| Accessibility     | `ci.yml`                      | axe-core via Playwright (`tests/accessibility.spec.ts`) — WCAG 2.1 AA                                                                                        |
+| E2E tests         | `ci.yml`                      | Playwright: navigation, images, cookie consent, copyright, contact page, footer, team, mobile nav, dropdowns, external links                                 |
+| Lighthouse        | `lighthouse.yml`              | Performance / a11y / SEO / best practices thresholds on multiple URLs                                                                                        |
+| CodeQL            | `codeql.yml`                  | Static analysis for JS/TS and Actions                                                                                                                        |
+| Linkinator        | manual                        | Optional: run `pnpm run check-links` on `./out` for additional coverage                                                                                      |
+| Visual regression | manual                        | Run `pnpm run visual-regression` to compare each non-homepage page against the live WordPress origin (see `docs/visual-regression/README.md`)                |
+| Deploy            | `deploy-cpanel.yml`           | Manual-trigger FTPS mirror of `out/` into `~/public_html` on InterServer cPanel (production, mirror-in-place — excludes `hub/` and the other cPanel keepers) |
+| Staging preview   | `deploy-gh-pages-staging.yml` | Manual-trigger GitHub Pages preview build (optional; useful for `pnpm run visual-regression`)                                                                |
 
 ---
 
@@ -57,8 +67,9 @@ Section 2c "Navigation and Footer" and the `/hub/` check below MUST be done on t
 
 ### 2a. Critical Pages
 
-- [ ] **Homepage** `/` — hero loads, Zeffy endowment-fund iframe renders in
-      the `#donate` section, team section visible
+- [ ] **Homepage** `/` — hero loads, team section visible; scroll down to
+      the `#donate` section and confirm the Zeffy endowment-fund iframe
+      mounts (scroll-primed — not present until you approach it)
 - [ ] **About Us** `/about-us` — team member cards and photos appear
 - [ ] **Donate** `/donate` — PayPal "Donate Today" button (hosted button
       `9ZKQ23YC3G2J2`) appears in the Measurable Impact section
@@ -109,7 +120,7 @@ root via a symlink `hub -> ../public_html/hub`. Verify before flipping:
 - [ ] No visible broken image icons anywhere on critical pages
 - [ ] Run post-deploy smoke test:
   ```bash
-  npx playwright test tests/post-deploy-smoke.spec.ts --project=chromium
+  pnpm exec playwright test tests/post-deploy-smoke.spec.ts --project=chromium
   ```
 
 ---
@@ -147,7 +158,7 @@ document.querySelector('link[rel="canonical"]').href
 ```
 
 - [ ] Homepage title: `Free For Charity | Reduce Costs, Increase Impact`
-- [ ] Each page has a unique `<title>` tag (use `npm run build` output to verify)
+- [ ] Each page has a unique `<title>` tag (use `pnpm run build` output to verify)
 - [ ] Canonical URLs point to `https://www.freeforcharity.org/[path]`
 - [ ] On staging: `robots.txt` accessible at `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/robots.txt`; on production: `https://www.freeforcharity.org/robots.txt` — both allow Googlebot
 - [ ] `.htaccess` is in place at `~/public_html_next/.htaccess` after first cPanel deploy (check via cPanel File Manager → "Show Hidden Files")
@@ -179,7 +190,7 @@ All items below must be confirmed before flipping the document root:
 - [ ] Symlink `~/public_html_next/hub -> ~/public_html/hub` is in place
 - [ ] All critical pages load correctly in incognito on the cPanel preview (sections 2a + 2d above)
 - [ ] Images all load (section 3 above)
-- [ ] Visual regression run (`npm run visual-regression`) reviewed — no
+- [ ] Visual regression run (`pnpm run visual-regression`) reviewed — no
       missing content on non-homepage pages (see
       [`docs/visual-regression/`](visual-regression/))
 - [ ] (Optional) Cloudflare Bulk Redirects rule staged but **not** enabled
@@ -200,7 +211,7 @@ After the document-root swap, monitor:
 - [ ] `https://freeforcharity.org/hub/` renders the WHMCS storefront — **critical billing check**
 - [ ] `https://freeforcharity.org/hub/globaladmin` reaches WHMCS admin
 - [ ] Homepage loads without any `404` or `5xx` errors
-- [ ] Donation buttons on `/donate` and the Zeffy iframe on `/free-for-charity-endowment-fund` still work
+- [ ] Donation buttons on `/donate` still work; on `/free-for-charity-endowment-fund`, scroll to the donation section and confirm the Zeffy iframes mount (scroll-primed)
 - [ ] Sample WP→Next redirects fire (see `docs/CUTOVER-REDIRECTS.md`)
 - [ ] WHMCS PHP error logs in cPanel show no new errors related to path changes
 - [ ] If problems are detected, on-call manually creates an `incident` issue and begins rollback as needed

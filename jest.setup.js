@@ -1,6 +1,23 @@
 import '@testing-library/jest-dom'
 import 'jest-axe/extend-expect'
 
+// jsdom does not implement IntersectionObserver or ResizeObserver, which
+// several components (scroll-triggered fade animations, responsive widgets)
+// instantiate inside useEffect. Without these stubs, rendering such a
+// component throws and the whole test suite for that page fails. The stubs
+// are inert no-ops — they never fire, so animated elements simply stay in
+// their initial state, which is fine for render/accessibility assertions.
+class MockObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return []
+  }
+}
+global.IntersectionObserver = global.IntersectionObserver || MockObserver
+global.ResizeObserver = global.ResizeObserver || MockObserver
+
 // Suppress Next.js Link component act() warnings
 const originalError = console.error.bind(console)
 console.error = (...args) => {
@@ -9,4 +26,46 @@ console.error = (...args) => {
     return
   }
   originalError(...args)
+}
+
+// jsdom does not implement the native <dialog> methods. Provide a minimal
+// stand-in so components that open dialogs with showModal() (see
+// CookieConsent) can be unit tested. It toggles the
+// `open` attribute, keeps returnValue, and fires `close` like a browser does.
+// Focus, inertness and Escape handling are covered by the Playwright suite.
+if (typeof window !== 'undefined' && window.HTMLDialogElement) {
+  const proto = window.HTMLDialogElement.prototype
+  if (typeof proto.showModal !== 'function') {
+    proto.show = function show() {
+      this.setAttribute('open', '')
+    }
+    proto.showModal = function showModal() {
+      this.setAttribute('open', '')
+    }
+    proto.close = function close(returnValue) {
+      if (!this.hasAttribute('open')) return
+      if (returnValue !== undefined) this.returnValue = String(returnValue)
+      this.removeAttribute('open')
+      this.dispatchEvent(new window.Event('close'))
+    }
+  }
+  if (!('returnValue' in proto)) {
+    Object.defineProperty(proto, 'returnValue', {
+      configurable: true,
+      get() {
+        return this._returnValue ?? ''
+      },
+      set(value) {
+        this._returnValue = String(value)
+      },
+    })
+  }
+  if (!('open' in proto)) {
+    Object.defineProperty(proto, 'open', {
+      configurable: true,
+      get() {
+        return this.hasAttribute('open')
+      },
+    })
+  }
 }

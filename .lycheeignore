@@ -18,13 +18,29 @@ http://localhost:4173/*
 https://localhost:4173
 https://localhost:4173/*
 
-# LinkedIn blocks bots with HTTP 999 — not a real broken link
+# LinkedIn blocks bots with HTTP 999 — not a real broken link. The
+# nonprofit.linkedin.com subdomain (LinkedIn for Nonprofits resource hub,
+# linked from the tools-for-success page) bot-blocks the same way; the deep
+# resource-hub URL is verified 200 in a browser/curl.
 https://www.linkedin.com/**
 https://linkedin.com/**
+https://nonprofit.linkedin.com/**
 
 # Facebook/Meta rate-limits crawlers
 https://www.facebook.com/**
 https://facebook.com/**
+
+# bringingpeople2people.org (charities-we-support) 301-redirects to the org's
+# Facebook page, so lychee follows it to facebook.com's login wall and reports
+# a 400 on the origin URL. Same bot-block class as facebook.com above (already
+# pinned); the redirect is the org's chosen web presence and works in browsers.
+https://bringingpeople2people.org/
+https://bringingpeople2people.org/**
+
+# W3C WAI resources (WCAG quickref, linked from /accessibility-statement/) return
+# 403 to automated clients from CI IPs — even with a browser UA — while serving
+# 200 in real browsers. Canonical, stable docs; pin the WAI subtree.
+https://www.w3.org/WAI/**
 
 # Twitter/X blocks crawlers
 https://twitter.com/**
@@ -53,26 +69,22 @@ https://sdgs.un.org/goals/**
 # Internal GitHub Actions badge URLs — always valid when the workflow exists
 https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/actions/**
 
-# Pre-cutover: the apex domain still points at WordPress, so any link in
-# the Next.js source pointing at https://freeforcharity.org/* would hit
-# WP and report misleading 200s/404s. Skip until cutover lands.
-#
-# POST-CUTOVER ACTION: once the document-root swap is complete and the
-# 48-hour soak has passed, narrow these to only the paths we don't own:
-#     https://freeforcharity.org/hub/**          (WHMCS, third-party)
-#     https://www.freeforcharity.org/hub/**      (WHMCS, third-party)
-#     https://freeforcharity.org/cdn-cgi/**      (Cloudflare-managed)
-#     https://www.freeforcharity.org/cdn-cgi/**  (Cloudflare-managed)
-# That lets lychee validate every /about-us, /donate, /volunteer, etc.
-# against the live new site, catching broken internal links the next
-# time someone touches a navigation component.
+# Post-cutover the apex serves the Next.js static site from cPanel, but it
+# sits behind Cloudflare / cPanel edge security that intermittently returns
+# 415/403 to lychee's automated requests from GitHub Actions IPs — even
+# though the pages serve 200 in browsers and via curl. Validating internal
+# links against production therefore produces flaky false failures, so the
+# whole apex is excluded here. Internal route/link correctness is covered
+# instead by tests/navigation.spec.ts + tests/trailing-slash.spec.ts
+# (Playwright) and the post-deploy smoke suite (scripts/smoke-test.mjs),
+# which hits every sitemap URL and the WP→Next redirects. /hub (WHMCS) and
+# /cdn-cgi (Cloudflare) are third-party regardless.
 https://freeforcharity.org/**
 https://www.freeforcharity.org/**
 
 # Sites that block CI crawlers or are intentionally placeholder / flaky
 https://my.interserver.net/**
 https://www.interserver.net/**
-https://support.cloudflare.com/**
 https://www.webhostingtalk.com/**
 https://www.g2.com/**
 https://usertraining.lastpass.com/**
@@ -82,9 +94,6 @@ https://www.upwork.com/**
 https://www.clarity.ms/tag/**
 https://www.youtube.com/watch?v=example-*
 https://neilpatel.com/blog/microsoft-clarity/**
-https://www.nuance.com/dragon.html
-https://www.avepoint.com/blog/office-365/microsoft-365-nonprofits/**
-https://www.nexcess.net/blog/whmcs-best-practices/**
 https://www.youtube.com/watch?v=example-lastpass-101
 https://www.youtube.com/watch\?v=example-lastpass-101
 https://www.cloudflare.com/learning/**
@@ -95,14 +104,54 @@ https://www.cloudflare.com/learning/**
 https://americanlegionpost64.org/**
 https://americanlegionpost64.org/
 
+# AppSumo intermittently returns 404 to CI crawlers on the deep
+# /courses-learning/ path (verified 200 in a browser and 308->200 via curl);
+# same bot-blocking pattern as upwork/fiverr. Linked from tools-for-success.
+https://appsumo.com/**
+
 # Fiverr blocks CI crawlers (returns 403)
 https://www.fiverr.com/**
 https://fiverr.com/**
 http://fiverr.com/**
 http://www.fiverr.com/**
 
-# GuideStar/Candid returns 403 to bots — visible profile URL still reachable in browser
+# GuideStar/Candid returns 403 to bots — pages still reachable in a browser.
+# app.candid.org (the profile app, now behind Cloudflare) and learning.candid.org
+# (help.candid.org's 301 target) do the same.
+#
+# Quirk worth knowing before assuming a guidestar.org URL is dead: their
+# Cloudflare rule keys on the exact path, so the SAME profile answers 403
+# ("Just a moment...") without a trailing slash and 200 with one —
+#   /profile/46-2471893   -> 403 challenge
+#   /profile/46-2471893/  -> 200, full profile page
+# A genuinely unknown id (/profile/0000000000) 302s to /Error/HttpError404
+# instead, so a 403 here means the route is live, not retired.
 https://www.guidestar.org/**
+https://help.candid.org/**
+https://app.candid.org/**
+https://learning.candid.org/**
+
+# Zeffy donation-form/thermometer embeds return 403 to CI crawlers — the
+# embeds render fine in browsers (used on the endowment fund + homepage).
+https://www.zeffy.com/**
+https://zeffy.com/**
+
+# Idealist volunteer postings (linked from /volunteer). The deep
+# /volunteer-opportunity/ URLs rate-limit/redirect CI crawlers even though
+# they return 200 in browsers and via curl; pin the host to avoid flaky
+# failures on the role "Apply on Idealist" links.
+https://www.idealist.org/**
+https://idealist.org/**
+
+# Microsoft Tech Community intermittently 403s CI crawlers (same bot-block as
+# privacy.microsoft.com / microsoft.com/nonprofits, already pinned). Real URL.
+https://techcommunity.microsoft.com/**
+
+# WHMCS Community forum sits behind Cloudflare bot protection that 403s
+# GitHub Actions runner IPs while staying reachable in browsers (verified
+# 200 with a normal UA). Linked from the web-developer training guide.
+https://whmcs.community/
+https://whmcs.community/**
 
 # Microsoft privacy statement 403s on bots; the canonical /en-us/ variant is what users get redirected to
 https://privacy.microsoft.com/privacystatement
@@ -133,3 +182,19 @@ https://embed\.tawk\.to/\$
 # (UnknownIssuer). Fine in browsers; sibling usertraining.lastpass.com is
 # already pinned above for the same reason.
 https://support.lastpass.com/**
+
+
+# Sentry ingest DSN (client identifier in instrumentation-client.ts) -
+# not a browsable URL, envelope endpoint rejects GET
+ingest\.us\.sentry\.io
+
+# nccs.urban.org (Urban Institute's National Center for Charitable Statistics,
+# linked from the charity validation guide) returns 403 Forbidden to lychee's
+# runner. Bot-block, not a dead link: the IRS Activity Codes page is live and
+# indexed under its current title (checked via search 2026-09-28).
+https://nccs\.urban\.org/
+
+# Google Maps links in the site footer (office address and map pin) return
+# 403 to lychee from GitHub Actions IPs while serving 200 in browsers.
+# Bot-block, not a dead link.
+https://www\.google\.com/maps/

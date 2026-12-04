@@ -1,0 +1,74 @@
+{
+  "_comment": "Text-derived metrics system (Gap B). Per CALENDAR YEAR, from the human-in-the-loop Google Voice classification (personal account; see FFC-Cloudflare-Automation docs/runbooks/google-voice-metrics.md). 2023-2025 are a FULL CENSUS: every thread was individually classified by party (volunteer/newCharity/existingCharity/noise), and every charity-org thread (newCharity + existingCharity) was individually assigned one product category — no sampling, no ratio extrapolation, no template-shaping. Totals are exact (pagination exhausted). Net-new reach-outs are DISTINCT first-contact senders deduped ACROSS all three years by first-appearance year (a contact first seen in 2023 is not recounted in 2024/2025), giving the velocity. 'charityThreads' = newCharity + existingCharity; volunteer threads are counted separately in byParty. 2026 is YTD pending the same census pass.",
+  "version": "2026-07-01",
+  "categories": ["website", "domain", "m365", "onboarding", "migration", "maintenance", "general"],
+  "parties": ["volunteer", "newCharity", "existingCharity", "noise"],
+  "years": {
+    "2023": {
+      "coverage": "full (threads span Jan-Dec 2023)",
+      "status": "classified",
+      "totalThreads": 1999,
+      "charityThreads": 159,
+      "byParty": { "volunteer": 121, "newCharity": 88, "existingCharity": 71, "noise": 1719 },
+      "netNewReachouts": { "volunteer": 19, "newCharity": 21 },
+      "activeContacts": { "volunteer": 24, "charityOrgs": 24 },
+      "charityThreadsByCategory": {
+        "website": 16,
+        "domain": 13,
+        "m365": 15,
+        "onboarding": 9,
+        "migration": 2,
+        "maintenance": 2,
+        "general": 102
+      },
+      "confidence": "Full census: all 1999 threads individually classified by party from subject + snippet (~20 ambiguous threads deep-read to resolve); every charity thread individually categorized (no extrapolation). ~86% is noise (personal/family + day-job). Net-new reach-outs are distinct first-contact senders deduped across 2023-2025 by first appearance (19 volunteer, 21 newCharity)."
+    },
+    "2024": {
+      "coverage": "full",
+      "status": "classified",
+      "totalThreads": 1874,
+      "charityThreads": 132,
+      "byParty": { "volunteer": 126, "newCharity": 40, "existingCharity": 92, "noise": 1616 },
+      "netNewReachouts": { "volunteer": 5, "newCharity": 5 },
+      "activeContacts": { "volunteer": 20, "charityOrgs": 32 },
+      "charityThreadsByCategory": {
+        "website": 28,
+        "domain": 17,
+        "m365": 15,
+        "onboarding": 10,
+        "migration": 5,
+        "maintenance": 18,
+        "general": 39
+      },
+      "confidence": "Full census: all 1874 threads individually classified by party (53 ambiguous threads deep-read); every charity thread individually categorized (no extrapolation). ~86% is noise (personal/family + day-job). Net-new reach-outs deduped across 2023-2025 (5 volunteer, 5 newCharity) — small because most 2024 charity contacts first appeared in 2023."
+    },
+    "2025": {
+      "coverage": "full",
+      "status": "classified",
+      "totalThreads": 2078,
+      "charityThreads": 410,
+      "byParty": { "volunteer": 205, "newCharity": 225, "existingCharity": 185, "noise": 1463 },
+      "netNewReachouts": { "volunteer": 21, "newCharity": 16 },
+      "activeContacts": { "volunteer": 41, "charityOrgs": 61 },
+      "charityThreadsByCategory": {
+        "website": 110,
+        "domain": 31,
+        "m365": 17,
+        "onboarding": 37,
+        "migration": 6,
+        "maintenance": 5,
+        "general": 204
+      },
+      "confidence": "Full census: all 2078 threads individually classified by party (60 ambiguous threads deep-read), replacing the earlier sample-calibrated figures; every charity thread individually categorized (no extrapolation). ~70% is noise. Net-new reach-outs deduped across 2023-2025 (21 volunteer, 16 newCharity)."
+    },
+    "2026": {
+      "coverage": "YTD",
+      "status": "pending-classification",
+      "totalThreads": null,
+      "charityThreads": null,
+      "byParty": null,
+      "netNewReachouts": null,
+      "charityThreadsByCategory": null
+    }
+  }
+}

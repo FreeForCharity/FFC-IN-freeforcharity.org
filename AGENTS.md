@@ -8,28 +8,30 @@
 
 ## Tech Stack
 
-| Layer     | Technology                                                  |
-| --------- | ----------------------------------------------------------- |
-| Framework | Next.js with App Router (see package.json for version)      |
-| Language  | TypeScript (strict mode)                                    |
-| Styling   | Tailwind CSS v4 (CSS-based config, no tailwind.config file) |
-| Export    | Static (`output: 'export'` in next.config.ts)               |
-| Hosting   | GitHub Pages (custom domain freeforcharity.org)             |
-| CI/CD     | GitHub Actions                                              |
-| Testing   | Playwright (E2E)                                            |
+| Layer     | Technology                                                       |
+| --------- | ---------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router) — `next ^16.2.9`, React `19.2.7`         |
+| Runtime   | Node 24.x                                                        |
+| Language  | TypeScript (strict mode)                                         |
+| Styling   | Tailwind CSS v4 (CSS-based config, no tailwind.config file)      |
+| Export    | Static (`output: 'export'` in next.config.ts)                    |
+| Hosting   | InterServer cPanel (apex freeforcharity.org, served from root)   |
+| CI/CD     | GitHub Actions (`ci.yml` build+test, `deploy-cpanel.yml` deploy) |
+| Testing   | Playwright (E2E)                                                 |
 
 ---
 
 ## Core Commands
 
-| Command           | What It Does               | Typical Duration |
-| ----------------- | -------------------------- | ---------------- |
-| `npm install`     | Install dependencies       | ~17s             |
-| `npm run dev`     | Start dev server (Turbo)   | ~1s startup      |
-| `npm run lint`    | Run ESLint                 | ~2s              |
-| `npm run build`   | Production static build    | ~30s             |
-| `npm run test`    | Run Playwright E2E tests   | ~15s             |
-| `npm run preview` | Serve built output locally | immediate        |
+| Command             | What It Does               | Typical Duration |
+| ------------------- | -------------------------- | ---------------- |
+| `pnpm install`      | Install dependencies       | ~17s             |
+| `pnpm run dev`      | Start dev server (Turbo)   | ~1s startup      |
+| `pnpm run lint`     | Run ESLint                 | ~2s              |
+| `pnpm run build`    | Production static build    | ~30s             |
+| `pnpm test`         | Run Jest unit tests        | ~10s             |
+| `pnpm run test:e2e` | Run Playwright E2E tests   | ~15s             |
+| `pnpm run preview`  | Serve built output locally | immediate        |
 
 **NEVER CANCEL long-running commands.** Builds and E2E tests take time. Set your timeout to 180+ seconds and let them finish.
 
@@ -43,11 +45,13 @@ All changes follow this process:
 2. **Branch** -- Create a feature branch from `main`
 3. **Develop** -- Make changes, commit frequently
 4. **Pre-commit checklist** (run in this order):
-   1. `npm run lint` -- Catch code quality issues
-   2. `npm run build` -- Verify the static export succeeds
-   3. `npm run test` -- Run Playwright E2E tests
+   1. `pnpm run lint` -- Catch code quality issues
+   2. `pnpm run build` -- Verify the static export succeeds
+   3. `pnpm test` -- Run Jest unit tests
+   4. `pnpm run test:e2e` -- Run Playwright E2E tests
 5. **PR** -- Open a Pull Request, link to the issue with `Fixes #NNN`
 6. **Merge** -- Merge via PR review (no direct commits to `main`)
+7. **Deploy** -- Every merge to `main` runs CI (`.github/workflows/ci.yml`). On green, `.github/workflows/deploy-cpanel.yml` auto-deploys to production by `lftp`-mirroring `out/` into `~/public_html` (the live apex docroot) over FTPS, excluding WHMCS at `~/public_html/hub` and cPanel keepers.
 
 ---
 
@@ -61,7 +65,7 @@ src/
     globals.css         # Global styles (Tailwind v4 imports)
     sitemap.ts          # Dynamic sitemap generator
     robots.ts           # Robots.txt generator
-    [route]/page.tsx    # ~29 additional routes
+    [route]/page.tsx    # ~35 routes total
   components/           # Reusable UI components
     footer/             # Mandatory 3-column footer (FFC standard)
     header/             # Navigation header
@@ -72,7 +76,7 @@ src/
       Endowment-Features/
       Our-Programs/
       Volunteer-with-Us/
-      Results-2023/
+      Results/
       VoicesofGratitude/
       TheFreeForCharityTeam/
       FrequentlyAskedQuestions/
@@ -106,11 +110,11 @@ Component files use PascalCase: `HeroSection.tsx`, `DonateButton.tsx`.
 
 ---
 
-## GitHub Pages & Asset Paths
+## Deployment Targets & Asset Paths
 
-This site deploys to `https://freeforcharity.org` (custom domain) via GitHub Pages.
+**Production** is `https://freeforcharity.org` (apex), served from **InterServer cPanel** out of `~/public_html` at the site root. Production serves from root, so `NEXT_PUBLIC_BASE_PATH=''` (no subpath) and the `basePath`/`assetPrefix` in `next.config.ts` remain empty. WHMCS lives at `~/public_html/hub` and is excluded from deploys. Auto-deploy happens on every merge to `main` after CI passes (`deploy-cpanel.yml`).
 
-The `basePath` and `assetPrefix` in `next.config.ts` are controlled by `NEXT_PUBLIC_BASE_PATH` for subpath fallback support. For custom domain deployment, these remain empty.
+**Staging / preview** uses GitHub Pages as a manual preview via `.github/workflows/deploy-gh-pages-staging.yml`, served at the subpath `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/`. There the `basePath`/`assetPrefix` are set to `/FFC-IN-freeforcharity.org` (via `NEXT_PUBLIC_BASE_PATH`) and the `assetPath()` helper (`src/lib/assetPath.ts`) resolves correctly. A cPanel staging target also exists via `deploy-cpanel-staging.yml`. Always use `assetPath()` for images and assets so they work on both root (production) and subpath (preview) surfaces.
 
 ---
 
@@ -160,6 +164,31 @@ Every FFC-supported site MUST have a Team section with:
 - Uses `TeamMemberCard` reusable component
 
 ---
+
+## Modern Web Guidance (UI code)
+
+Before writing or changing HTML, CSS or browser JavaScript (components and pages under `src/`),
+consult Google's [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance): a
+maintained, eval-tested set of current web platform best practices. It does not apply to scripts,
+tests, CI or config.
+
+- **Baseline target:** This project's Baseline target is Baseline Widely available. Use a newer
+  feature only with a fallback that keeps today's behaviour in browsers without it, unless the guide
+  calls it progressive enhancement (for example `overscroll-behavior` on a modal dialog, or the
+  `::details-content` open animation). Then follow the guide and say so in the PR.
+- **Look up the guide first** (version pinned; bump it only in a reviewed PR). If a retrieved guide
+  prints a command with `@latest`, run it with `@1.0.0` instead:
+
+  ```bash
+  DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.0 search "modal dialog"
+  DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.0 retrieve "<id from search>"
+  ```
+
+- **Prefer the platform to custom code:** native `<dialog>` with `showModal()` for modals,
+  `<details>`/`<summary>` for accordions and FAQs, the Popover API for menus and popups (Baseline Newly
+  available, so only with a fallback), CSS scroll snap for carousels.
+- **Name the guide you followed in the PR description**, and keep the existing Playwright, axe and
+  Lighthouse checks green. The guidance informs the code; those checks remain the gate.
 
 ## Security
 

@@ -26,34 +26,50 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: 'pnpm'
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
-        with:
-          static_site_generator: next
+        # `static_site_generator: next` is deliberately NOT set. It only understands
+        # next.config.js/.mjs; this repo uses next.config.ts, so the action logged
+        # "Using default blank configuration" and WROTE ITS OWN next.config.js with
+        # only {output, basePath, images.unoptimized}. Next prefers .js over .ts, so
+        # staging built with this repo's real config discarded — including
+        # `trailingSlash: true` AND the entire withSentryConfig wrapper, meaning
+        # staging had no Sentry instrumentation at all despite the config asking for it.
+        #
+        # Proven inside this repo. Same source, two pipelines:
+        #   staging (configure-pages)  /privacy-policy/ 404, /privacy-policy.html 200
+        #   production (cPanel mirror) /privacy-policy/ 200
+        # Only the pipeline that ran this action lost the setting. Reproduced
+        # independently on Footer_Only_Template. See FFC-Cloudflare-Automation#880.
+        #
+        # Safe to remove: basePath is set explicitly via NEXT_PUBLIC_BASE_PATH below.
 
       - name: Restore Next.js cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             .next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{
             hashFiles('**.[jt]s', '**.[jt]sx') }}
           restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build with Next.js
-        run: npm run build
+        run: pnpm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /FFC-IN-freeforcharity.org
 
@@ -61,6 +77,10 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
+          # Without this, upload-pages-artifact drops dot-entries such as
+          # .well-known/, so /.well-known/security.txt would silently never
+          # reach the staging site. Refs #788.
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages

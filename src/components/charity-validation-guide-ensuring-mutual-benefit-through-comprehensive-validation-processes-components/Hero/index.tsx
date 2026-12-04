@@ -4,7 +4,7 @@ import React from 'react'
 
 export default function CharityValidationGuide() {
   return (
-    <div className="pt-40 pb-12 bg-white min-h-screen" id="aria-font">
+    <div className="pt-40 pb-12 bg-white min-h-screen" data-font="aria-font">
       <div className="w-[90%] mx-auto md:max-w-[80%]">
         <h1 className="text-[30px] font-[500] text-[#333] mb-[30px] leading-[30px]">
           Charity Validation Guide: Ensuring Mutual Benefit Through Comprehensive Validation
@@ -53,7 +53,8 @@ export default function CharityValidationGuide() {
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                TechSoup Validation for Legal Entity Confirmation (Approves both 501c3 and Global)
+                TechSoup Validation for Legal Entity Confirmation (Accepts 501(c)(3) and
+                pre-501(c)(3) organizations, US only)
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>
@@ -77,15 +78,14 @@ export default function CharityValidationGuide() {
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                VolunteerMatch Engagement for Validation (Only approves 501c3)
+                Idealist (formerly VolunteerMatch) Engagement for Validation (Only approves 501c3)
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>
                   <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Involving VolunteerMatch in the validation process shows our organization’s
-                  dedication to community engagement and active volunteerism. This partnership
-                  broadens our scope beyond financial and legal metrics to include on-ground
-                  impacts.{' '}
+                  Involving Idealist in the validation process shows our organization’s dedication
+                  to community engagement and active volunteerism. This partnership broadens our
+                  scope beyond financial and legal metrics to include on-ground impacts.{' '}
                   <p className="font-[700] underline">
                     It also confirms they can source technical volunteers to help using FEC
                     services.
@@ -93,16 +93,17 @@ export default function CharityValidationGuide() {
                 </li>
                 <li>
                   <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  For charities, being validated through VolunteerMatch can enhance their reputation
-                  as active community participants. It can lead to an increase in volunteer
-                  engagement and a stronger connection with local communities.
+                  For charities, being validated through Idealist can enhance their reputation as
+                  active community participants. It can lead to an increase in volunteer engagement
+                  and a stronger connection with local communities.
                 </li>
               </ol>
             </li>
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                Verified Nonprofit Facebook Page (Approves both 501c3 and Global)
+                Verified Nonprofit Facebook Page (Accepts 501(c)(3) and pre-501(c)(3) organizations,
+                US only)
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>
@@ -128,7 +129,8 @@ export default function CharityValidationGuide() {
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                Email Services Hosted by Microsoft (Approves both 501c3 and Global)
+                Email Services Hosted by Microsoft (US 501(c)(3) organizations; pre-501(c)(3) groups
+                once the IRS approves their 501(c)(3))
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>
@@ -154,8 +156,8 @@ export default function CharityValidationGuide() {
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                Use of WHMCS System and PayPal for Further Validation (Approves both 501c3 and
-                Global)
+                Use of WHMCS System and PayPal for Further Validation (Accepts 501(c)(3) and
+                pre-501(c)(3) organizations, US only)
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>

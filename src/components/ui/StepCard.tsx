@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
 
 interface Step {
@@ -56,21 +57,35 @@ const StepCard: React.FC<{ step: Step }> = ({ step }) => {
           </div>
         </div>
 
-        <h4 className="text-[31px] font-bold leading-[31px] pb-[10px]" id="cantata-font">
+        <h3 className="text-[31px] font-bold leading-[31px] pb-[10px]" data-font="cantata-font">
           {step.title}
-        </h4>
+        </h3>
 
-        <p className="text-[25px] font-bold leading-[33px] pb-[1em]" id="raleway-font">
+        <p className="text-[25px] font-bold leading-[33px] pb-[1em]" data-font="raleway-font">
           {step.description}
         </p>
 
-        <a
-          href={step.linkUrl}
-          className="text-[30px] font-bold text-white leading-[33px]"
-          id="raleway-font"
-        >
-          {step.linkText}
-        </a>
+        {step.linkUrl.startsWith('/') ? (
+          // Root-relative URLs (starting with "/", including "/path#hash") go
+          // through next/link so the basePath is applied on subpath (GitHub
+          // Pages preview) deploys. External URLs (http…) and bare "#hash"
+          // links fall through to a plain <a>.
+          <Link
+            href={step.linkUrl}
+            className="text-[30px] font-bold text-white leading-[33px]"
+            data-font="raleway-font"
+          >
+            {step.linkText}
+          </Link>
+        ) : (
+          <a
+            href={step.linkUrl}
+            className="text-[30px] font-bold text-white leading-[33px]"
+            data-font="raleway-font"
+          >
+            {step.linkText}
+          </a>
+        )}
       </div>
     </div>
   )

@@ -7,7 +7,7 @@ const index = () => {
         role="note"
         aria-label="Notice from the founder"
         className="w-[90%] md:w-[80%] mx-auto bg-[#fff8e6] border-l-4 border-[#f0a500] rounded-r-md px-[24px] py-[20px] text-[16px] md:text-[18px] leading-[28px] text-[#333]"
-        id="fauna-font"
+        data-font="fauna-font"
       >
         <strong>The endowment is real — the page is still being polished.</strong> We&rsquo;re
         actively building out this page with more detail. If you&rsquo;d like to talk to someone

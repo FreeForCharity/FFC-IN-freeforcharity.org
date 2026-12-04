@@ -3,17 +3,8 @@
 import React from 'react'
 import Image from 'next/image'
 import { IoIosArrowForward } from 'react-icons/io'
-import { motion, Variants } from 'framer-motion'
+import Reveal from '@/components/ui/Reveal'
 import { assetPath } from '@/lib/assetPath'
-
-const cardVariants: Variants = {
-  offscreen: { opacity: 0, scale: 0.8 },
-  onscreen: {
-    opacity: 1,
-    scale: 1,
-    transition: { type: 'spring', bounce: 0.3, duration: 1 }, // slower duration
-  },
-}
 
 const EducationalSitesSection = () => {
   const cards = [
@@ -40,7 +31,7 @@ const EducationalSitesSection = () => {
         {/* Heading */}
         <h2
           className="text-[40px] font-[700] text-white text-center leading-[44px] mb-4 [font-variant:small-caps] tracking-[1px]"
-          id="lato-font"
+          data-font="lato-font"
         >
           Educational Sites for
           <span className="text-[#b35000]"> Everyone</span>
@@ -51,14 +42,7 @@ const EducationalSitesSection = () => {
         {/* Cards Container */}
         <div className="flex flex-col md:flex-row gap-12 w-full justify-center">
           {cards.map((card, idx) => (
-            <motion.div
-              key={idx}
-              className="w-full md:w-[46%] flex flex-col items-center text-center"
-              initial="offscreen"
-              whileInView="onscreen"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={cardVariants}
-            >
+            <Reveal key={idx} className="w-full md:w-[46%] flex flex-col items-center text-center">
               {/* Icon */}
               <div className="relative w-full h-[180px] mb-6">
                 <Image src={card.image} alt="Automation" fill className="object-contain" />
@@ -68,7 +52,7 @@ const EducationalSitesSection = () => {
               <div className="flex-1">
                 <h3
                   className="text-[24px] font-[700] text-white leading-[31px] pb-[10px]"
-                  id="faustina-font"
+                  data-font="faustina-font"
                 >
                   {card.title}
                 </h3>
@@ -87,7 +71,7 @@ const EducationalSitesSection = () => {
                     shadow-md leading-[31px] font-[600]
                     hover:shadow-[0px_12px_18px_-6px_#b35000]
                   "
-                  id="montserrat-font"
+                  data-font="montserrat-font"
                 >
                   <span className="transition-all duration-300 group-hover:translate-x-1">
                     Check Here!
@@ -102,7 +86,7 @@ const EducationalSitesSection = () => {
                   />
                 </a>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

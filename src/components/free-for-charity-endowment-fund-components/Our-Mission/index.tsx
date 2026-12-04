@@ -8,7 +8,7 @@ const Index = () => {
       <section className="py-[54px] w-[90%] md:w-[80%] mx-auto">
         <h2
           className="pt-[27px] mb-[10px] text-[32px] sm:text-[40px] md:text-[50px] text-[#111111] text-center font-[500] leading-[42px] sm:leading-[50px] md:leading-[60px] pb-[37px]"
-          id="cinzel"
+          data-font="cinzel"
         >
           What Your Gift Funds
         </h2>
@@ -18,7 +18,7 @@ const Index = () => {
           <div className="w-full md:w-[47.25%] md:mr-[60px]">
             <p
               className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px] text-center md:text-left"
-              id="fauna-font"
+              data-font="fauna-font"
             >
               Free For Charity gives U.S. 501(c)(3) nonprofits the digital basics they
               shouldn&rsquo;t have to pay for: a real domain name, a Microsoft&nbsp;365 email setup,

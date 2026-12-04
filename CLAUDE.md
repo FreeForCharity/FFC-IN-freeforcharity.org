@@ -22,11 +22,11 @@ You have full terminal access via the Bash tool. Use it for all CLI operations.
 
 **Set timeout to 180+ seconds** for these commands:
 
-| Command         | Why                                                |
-| --------------- | -------------------------------------------------- |
-| `npm run build` | Static export can take 30-60s; do not cancel early |
-| `npm run test`  | Playwright launches browsers; needs time           |
-| `npm install`   | Network-dependent; can be slow on first run        |
+| Command             | Why                                                |
+| ------------------- | -------------------------------------------------- |
+| `pnpm run build`    | Static export can take 30-60s; do not cancel early |
+| `pnpm run test:e2e` | Playwright launches browsers; needs time           |
+| `pnpm install`      | Network-dependent; can be slow on first run        |
 
 **NEVER CANCEL a running build, test, or install command.** Let it finish. If it fails, read the error output.
 
@@ -37,9 +37,10 @@ You have full terminal access via the Bash tool. Use it for all CLI operations.
 Run these in order before committing:
 
 ```bash
-npm run lint      # Check for lint errors
-npm run build     # Verify static export
-npm run test      # Run Playwright tests
+pnpm run lint      # Check for lint errors
+pnpm run build     # Verify static export
+pnpm test          # Run Jest unit tests
+pnpm run test:e2e  # Run Playwright E2E tests
 ```
 
 If any step fails, fix the issue and re-run from that step forward.
@@ -50,12 +51,12 @@ If any step fails, fix the issue and re-run from that step forward.
 
 You may have access to these MCP servers. Use them when available:
 
-| Server             | What It Provides                                         |
-| ------------------ | -------------------------------------------------------- |
-| **Playwright MCP** | Browser automation, screenshots, accessibility snapshots |
-| **GitHub MCP**     | Issue/PR management, repository operations               |
-| **Cloudflare MCP** | DNS records, Pages deployments, Workers                  |
-| **Sentry MCP**     | Error tracking, performance monitoring                   |
+| Server             | What It Provides                                                                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Playwright MCP** | Browser automation, screenshots, accessibility snapshots                                                                                            |
+| **GitHub MCP**     | Issue/PR management, repository operations                                                                                                          |
+| **Cloudflare MCP** | DNS records, Pages deployments, Workers                                                                                                             |
+| **Sentry MCP**     | Error tracking, performance monitoring — PILOT: this site is the only FFC property running Sentry; it has not graduated to the wider FFC tech stack |
 
 Check your available tools at the start of each session. If an MCP server is available, prefer it over CLI alternatives for that domain.
 
@@ -87,10 +88,10 @@ Invoke these when the task matches their purpose. If no matching agent exists, p
 
 ## Project-Specific Notes
 
-- This is a **multi-page site** (not single-page like the template). ~29 routes under `src/app/`.
+- This is a **multi-page site** (not single-page like the template). ~35 routes under `src/app/`.
 - The homepage uses the **Figma redesign layout**, not the template order.
 - **Footer and Team sections are mandatory FFC-wide standards.** See AGENTS.md for requirements.
 - All content is **hardcoded in components** — there is no CMS.
 - Content data lives in `src/data/` (team members, FAQs, testimonials as JSON).
-- Currently on Next.js 15.5.7 — upgrade to Next.js 16 is planned.
+- On Next.js 16 (App Router) with React 19.
 - Tailwind CSS v4 with CSS-based config (no tailwind.config file).

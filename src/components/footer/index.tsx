@@ -4,10 +4,11 @@ import React from 'react'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
 import { hubUrl } from '@/lib/config'
+import ZeffyPopupButton from '@/components/ui/ZeffyPopupButton'
+import { freeDomainCampaign } from '@/data/donation-campaigns'
 
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
-import { assetPath } from '@/lib/assetPath'
 
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
@@ -30,31 +31,36 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 py-12 px-4 md:px-6 lg:px-8">
         {/* Column 1: Endorsements */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h3 className="text-[28px] text-white">Endorsements</h3>
+          <h2 className="text-[28px] text-white">Endorsements</h2>
 
           <div className="space-y-4">
+            {/* Candid's official seal embed: served from their widget host keyed to the
+                profile, so the seal year/level updates automatically on each publish. */}
             <a
-              href="https://www.guidestar.org/profile/46-2471893"
+              aria-label="Free For Charity Candid Seal of Transparency"
+              href="https://app.candid.org/profile/9326392/free-for-charity-46-2471893/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed"
               target="_blank"
               rel="noopener noreferrer"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- external dynamic Candid badge; not a local optimizable asset */}
               <img
-                src={assetPath('/Svgs/footerImage.svg')}
-                alt="GuideStar Platinum Seal of Transparency"
-                aria-label="GuideStar Platinum Seal of Transparency"
+                src="https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg"
+                alt="Candid Seal of Transparency"
+                width={108}
+                height={108}
               />
             </a>
             <Link
-              href="https://www.guidestar.org/profile/shared/bbbe173a-87b9-4af9-a8a2-cae255a95742"
+              href="https://app.candid.org/profile/9326392/free-for-charity/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed&isActive=true"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative my-4 flex w-full max-w-[230px] items-center justify-between
                 border-2 border-[#5BA3D9] bg-black px-5 py-2.5 text-[#5BA3D9]
                 transition-all duration-300 hover:border-transparent"
-              id="aria-font"
+              data-font="aria-font"
             >
               <span className="text-[17px] font-medium leading-tight sm:text-[18px] md:text-[20px] transition-transform duration-300 group-hover:-translate-x-1">
-                Direct GuideStar Profile Link
+                Direct Candid Profile Link
               </span>
 
               <ArrowRight
@@ -66,14 +72,24 @@ const Footer: React.FC = () => {
             <p>
               <span className="font-[500] text-[22px]">Free For Charity EIN: 46-2471893</span>
             </p>
+
+            <p>
+              <Link
+                href="/charity-profiles/"
+                className="text-[#5BA3D9] underline text-[18px]"
+                data-font="lato-font"
+              >
+                Our charity profiles on other sites
+              </Link>
+            </p>
           </div>
         </div>
 
         {/* Column 2: Quick Links */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h3 className="text-[28px] text-white">Quick Links</h3>
+          <h2 className="text-[28px] text-white">Quick Links</h2>
 
-          <ul className="space-y-2 text-sm" id="lato-font">
+          <ul className="space-y-2 text-sm" data-font="lato-font">
             {[
               { name: 'Home', href: '/' },
               { name: 'About Us', href: '/about-us' },
@@ -108,9 +124,31 @@ const Footer: React.FC = () => {
             })}
           </ul>
 
+          {/* Fail-safe (mirrors /donate): only render when the campaign's Zeffy
+              link is verified, so the footer never ships a broken donate entry
+              point. Opens a Zeffy modal (embed script is global, in layout.tsx);
+              degrades to the hosted form in a new tab without JS. */}
+          {freeDomainCampaign?.confirmed ? (
+            <div className="space-y-2 pt-2">
+              <h3 className="text-[22px] text-white" data-font="lato-font">
+                Fund Free Domains for Charities
+              </h3>
+              <p className="text-[15px] font-[500] text-gray-300" data-font="lato-font">
+                Give a nonprofit a free .org domain &amp; DNS. 100% of your gift reaches the mission
+                (Zeffy charges 0% fees).
+              </p>
+              <ZeffyPopupButton
+                formLink={freeDomainCampaign.zeffyFormLink}
+                label="Donate Free Domains"
+                variant="primary"
+                className="w-full max-w-[260px]"
+              />
+            </div>
+          ) : null}
+
           <div className="space-y-3">
-            <h4 className="text-[28px] text-white">Free For Charity Policy</h4>
-            <ul className="space-y-1 text-sm" id="lato-font">
+            <h3 className="text-[28px] text-white">Free For Charity Policy</h3>
+            <ul className="space-y-1 text-sm" data-font="lato-font">
               {[
                 {
                   name: 'Donation Policy',
@@ -140,6 +178,14 @@ const Footer: React.FC = () => {
                   name: 'Free For Charity Security Acknowledgement',
                   href: '/security-acknowledgements',
                 },
+                {
+                  name: 'Free For Charity Accessibility Statement',
+                  href: '/accessibility-statement',
+                },
+                {
+                  name: 'Publicity & Story Consent Policy',
+                  href: '/publicity-consent-policy',
+                },
               ].map((link) => (
                 <li key={link.name}>
                   <Link
@@ -150,13 +196,27 @@ const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                {/* Persistent consent re-entry point (withdrawing consent must
+                    stay as easy as giving it): reopens the preferences modal
+                    the cookie-consent banner registers on window. This is the
+                    "cookie settings link in our footer" the privacy policy
+                    describes. */}
+                <button
+                  type="button"
+                  onClick={() => window.openCookiePreferences?.()}
+                  className="hover:text-[#b35000] hover:tracking-widest transition-all text-[16px] font-[500]"
+                >
+                  Cookie Preferences
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Column 3: Contact Us */}
         <div className="space-y-6 px-4 sm:px-0">
-          <h3 className="text-[28px] text-white">Contact Us</h3>
+          <h2 className="text-[28px] text-white">Contact Us</h2>
 
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
@@ -166,7 +226,7 @@ const Footer: React.FC = () => {
                 <a
                   href="mailto:clarkemoyer@freeforcharity.org"
                   className="font-[500] text-[15px] hover:text-cyan-400 transition-colors break-all"
-                  id="aria-font"
+                  data-font="aria-font"
                 >
                   clarkemoyer@freeforcharity.org
                 </a>
@@ -180,7 +240,7 @@ const Footer: React.FC = () => {
                 <a
                   href="tel:+15202228104"
                   className="font-[500] text-[16px] hover:text-cyan-400 transition-colors"
-                  id="aria-font"
+                  data-font="aria-font"
                 >
                   (520) 222-8104
                 </a>
@@ -197,7 +257,7 @@ const Footer: React.FC = () => {
               <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-[500] text-[22px]">Main Address</p>
-                <p className="font-[500] text-[16px]" id="aria-font">
+                <p className="font-[500] text-[16px]" data-font="aria-font">
                   4030 Wake Forrest Road
                   <br />
                   Suite 349 Raleigh North
@@ -217,7 +277,7 @@ const Footer: React.FC = () => {
               <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-[500] text-[22px]">PA Office Address</p>
-                <p className="font-[500] text-[16px]" id="aria-font">
+                <p className="font-[500] text-[16px]" data-font="aria-font">
                   301 Science Park Road Suite
                   <br />
                   119 State College PA 16803
@@ -246,7 +306,7 @@ const Footer: React.FC = () => {
       {/* Bottom Bar */}
       <div
         className="mt-12 py-6 px-4 border-t border-gray-800 text-center text-[18px] font-[500] w-full"
-        id="aria-font"
+        data-font="aria-font"
       >
         <p>
           © {currentYear} All Rights Are Reserved by Free For Charity a US 501c3 Non Profit | A

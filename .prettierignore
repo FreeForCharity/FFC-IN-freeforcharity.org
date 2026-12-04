@@ -1,6 +1,6 @@
 # Dependencies
 node_modules
-package-lock.json
+pnpm-lock.yaml
 
 # Build output
 .next
@@ -34,3 +34,8 @@ playwright-report
 # The hand-written README stays prettier-managed.
 docs/performance-baseline/*.json
 .playwright-mcp/
+
+# Machine-generated Candid paste sheet (scripts/candid-update.mjs writes it
+# byte-exact and verifies staleness with --check; prettier rewrapping would
+# break that byte comparison).
+docs/candid-update.md

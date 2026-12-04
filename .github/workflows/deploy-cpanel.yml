@@ -1,29 +1,74 @@
 name: Deploy to InterServer cPanel (production)
 
-# Builds the static export and SFTP-uploads it to ~/public_html_next/
-# on the InterServer cPanel host, alongside (not over) the WHMCS
-# instance at ~/public_html/hub/.
+# Builds the Next.js static export and mirrors it into ~/public_html/ — the
+# LIVE apex docroot — on the InterServer cPanel host. The apex cutover
+# (cpanel-apex-cutover.yml) mirrored the static site straight into
+# ~/public_html (the docroot was NOT swapped to a sibling dir), and WHMCS
+# lives at ~/public_html/hub as a real directory, so this deploy targets
+# ~/public_html and excludes the same proven /hub-safe keeper set (hub,
+# cgi-bin, .well-known, the parked-domain docroot, PHP configs, dotfiles).
 #
-# Manual-trigger only until the operator is comfortable with the
-# deploy + swap workflow. Once stable, change the `on:` block to also
-# fire on push to main.
+# Credential model: GH OIDC -> Azure -> Key Vault (kv-ffc-admin-prod-cbm) ->
+# MAIN cPanel FTP creds -> lftp mirror over FTPS (AUTH TLS) -> ~/public_html.
+# It reuses the existing `cpanel-staging` GitHub Environment (same Azure
+# federated credential + WR_ALL_* env secrets proven by
+# deploy-cpanel-staging.yml), so NO new environment, federated credential, or
+# secret is required. There are no raw FTP_* repository secrets (the old
+# SamKirkland/FTP-Deploy-Action model was retired in favour of KV-OIDC, so no
+# plaintext FTP password ever lives in GitHub).
 #
-# Required GitHub repository secrets (Settings → Secrets and variables
-# → Actions):
-#   FTP_SERVER     e.g. freeforcharity.org or ftp.freeforcharity.org
-#   FTP_USERNAME   cPanel username (NOT root)
-#   FTP_PASSWORD   cPanel FTP password
-#   FTP_PORT       optional, defaults to 21 for FTPS
+# Why the MAIN account: it is homed at the account root, so it can write
+# ~/public_html. Re-verify any account with the reusable "Verify cPanel FTP
+# credential (read-only)" workflow.
 #
-# The action used (SamKirkland/FTP-Deploy-Action) defaults to FTPS
-# (encrypted FTP over TLS) which is what InterServer cPanel provides.
+# The workflow auto-deploys on every merge to main (via workflow_run, after
+# "CI - Build and Test" passes) and runs the live-apex smoke suite afterward.
+# Manual workflow_dispatch is retained for forced/ad-hoc deploys, where the
+# run_smoke/delete_remote inputs still apply.
+#
+# === Prerequisites -- all already in place (no admin setup remaining) ===
+#   * GitHub Environment `cpanel-staging` with WR_ALL_FFC_AZURE_KV_CLIENT_ID
+#     + WR_ALL_FFC_AZURE_TENANT_ID and the federated credential for subject
+#     repo:FreeForCharity/FFC-IN-freeforcharity.org:environment:cpanel-staging
+#     (already used by deploy-cpanel-staging.yml).
+#   * Key Vault `kv-ffc-admin-prod-cbm` already holds:
+#        wr-all-cbm-cpanel-ffc-interserver-ftp-host       (shared)
+#        wr-all-cbm-cpanel-ffc-interserver-ftp-port       (shared)
+#        wr-all-cbm-cpanel-ffc-interserver-ftp-user       (MAIN cPanel account)
+#        wr-all-cbm-cpanel-ffc-interserver-ftp-password   (MAIN cPanel account)
 
 on:
+  # Seamless production deploy: fire automatically once CI passes on main.
+  # workflow_run (not push) so the deploy waits for "CI - Build and Test" to
+  # finish on the merge commit instead of racing it. The job-level `if`
+  # guard below requires that CI run to have succeeded.
+  workflow_run:
+    workflows: ['CI - Build and Test']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      delete_remote:
+        description: 'Remove remote files in public_html not in the local build (lftp --delete). True = clean mirror; False = additive upload.'
+        required: false
+        default: true
+        type: boolean
+      run_smoke:
+        description: 'Run the full live-apex smoke suite against production after upload.'
+        required: false
+        default: false
+        type: boolean
+      public_url_base:
+        description: 'Base URL for the post-cutover smoke suite (only used when run_smoke=true).'
+        required: false
+        default: 'https://freeforcharity.org'
+        type: string
 
 permissions:
+  id-token: write # required for OIDC to Azure
   contents: read
-  actions: read
+  actions: read # required for the CI-green gate (gh run list)
+  issues: write # required to open a high-priority incident issue on failure
 
 concurrency:
   group: deploy-cpanel
@@ -31,12 +76,43 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build and SFTP upload
+    name: Build + deploy to ~/public_html/ (live apex)
     runs-on: ubuntu-latest
+    environment: cpanel-staging
+    # Auto-trigger: only deploy when the CI run that fired this succeeded
+    # AND was triggered by a push to main (an actual merge) — not a manual
+    # workflow_dispatch re-run of CI, which shouldn't ship to production.
+    # Manual dispatch of THIS deploy workflow is always allowed (operator intent).
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          # On workflow_run, build the exact commit CI validated rather than
+          # the moving branch tip. Falls back to github.sha on manual dispatch.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # Out-of-order protection: the deploy concurrency group serializes runs
+      # but does NOT order them by merge time, and CI runs for two merges can
+      # finish out of order. Without this, an older commit whose CI finished
+      # late could mirror over a newer deploy and regress production. If this
+      # commit is no longer main's tip, skip the live upload/smoke (the build
+      # still runs harmlessly; the newer commit's deploy is authoritative).
+      - name: Check this commit is still main's tip
+        id: freshness
+        env:
+          REF: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          TIP=$(git rev-parse origin/main)
+          if [ "$REF" != "$TIP" ]; then
+            echo "::warning::Commit $REF is superseded by $TIP on main — skipping this stale deploy."
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+          fi
 
       # Safety gate: refuse to deploy if the CI workflow (lint, jest,
       # build, Playwright) on this exact commit isn't green. The deploy
@@ -46,11 +122,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          REF: ${{ github.sha }}
+          REF: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -e
+          # Reference CI by filename (rename-proof) rather than display name.
+          # NOTE: the on.workflow_run.workflows trigger above must use the
+          # display name "CI - Build and Test" (GitHub requires the name
+          # there) — keep both in sync with .github/workflows/ci.yml.
           rows=$(gh run list \
-            --workflow="CI - Build and Test" \
+            --workflow="ci.yml" \
             --commit="$REF" \
             --limit 5 \
             --json status,conclusion,databaseId,createdAt)
@@ -65,7 +145,7 @@ jobs:
             echo "::error::    gh workflow run 'CI - Build and Test' --ref $REF"
             exit 1
           fi
-          # Pick the most recent run that actually decided an outcome —
+          # Pick the most recent run that actually decided an outcome --
           # skip cancelled/skipped runs (operator cancel, concurrency
           # group cancel, never-started skip) and fall through to an
           # earlier run that ran the full suite. Without this, a manual
@@ -81,25 +161,29 @@ jobs:
             exit 1
           fi
           if [ "$conclusion" != "success" ]; then
-            echo "::error::CI workflow on $REF concluded with '$conclusion' (run $run_id) — refuse to deploy."
+            echo "::error::CI workflow on $REF concluded with '$conclusion' (run $run_id) -- refuse to deploy."
             exit 1
           fi
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
-      - name: Build with Next.js (production basePath — root)
-        run: npm run build
+      - name: Build with Next.js (production basePath -- root)
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        run: pnpm run build
         env:
-          # Apex domain, no subpath
+          # Apex domain, no subpath -- same as deploy-cpanel-staging.yml.
           NEXT_PUBLIC_BASE_PATH: ''
-          # Analytics IDs are read at build time by cookie-consent.tsx —
+          # Analytics IDs are read at build time by cookie-consent.tsx --
           # baking them into the static export. If a secret is unset the
           # corresponding script never fires (no placeholder fallbacks),
           # which is the desired behaviour. See .env.example for full
@@ -109,67 +193,582 @@ jobs:
           NEXT_PUBLIC_META_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_META_PIXEL_ID }}
           NEXT_PUBLIC_GTM_CONTAINER_ID: ${{ secrets.NEXT_PUBLIC_GTM_CONTAINER_ID }}
           NEXT_PUBLIC_TAWK_TO_PROPERTY: ${{ secrets.NEXT_PUBLIC_TAWK_TO_PROPERTY }}
-          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
-          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ secrets.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
 
       - name: Verify build output
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
         run: |
           test -f out/index.html
+          # Hard-fail without .htaccess: Apache needs it to route clean URLs
+          # to *.html, and deploy-cpanel-staging.yml asserts the same. Without
+          # it the upload would "succeed" but the site would be broken.
           test -f out/.htaccess
-          echo "out/ ready, $(find out -type f | wc -l) files"
+          # Floor on file count: the mirror does a --delete against the LIVE
+          # docroot, so a truncated/partial build must NOT proceed (it would
+          # wipe the live site). A healthy export is ~hundreds of files.
+          # Trim whitespace: `wc -l` can pad with leading spaces on some
+          # platforms, which would break the numeric `-lt` test below.
+          count=$(find out -type f | wc -l | tr -d '[:space:]')
+          if [ "$count" -lt 50 ]; then
+            echo "::error::out/ has only $count files — suspiciously small build, refusing to deploy."
+            exit 1
+          fi
+          echo "out/ ready, $count files"
 
-      - name: Validate required secrets are configured
-        run: |
-          missing=0
-          if [ -z "${{ secrets.FTP_SERVER }}" ];   then echo "::error::FTP_SERVER not set";   missing=1; fi
-          if [ -z "${{ secrets.FTP_USERNAME }}" ]; then echo "::error::FTP_USERNAME not set"; missing=1; fi
-          if [ -z "${{ secrets.FTP_PASSWORD }}" ]; then echo "::error::FTP_PASSWORD not set"; missing=1; fi
-          if [ "$missing" = "1" ]; then exit 1; fi
-
-      - name: SFTP upload to ~/public_html_next/
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Azure login (OIDC)
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        uses: azure/login@v3
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT || '21' }}
-          protocol: ftps
-          local-dir: ./out/
-          server-dir: ./public_html_next/
-          # Preserve the WHMCS billing instance — never touch /hub.
-          # The exclude patterns apply BOTH to uploads and to remote
-          # deletions, so anything matched here stays untouched on the
-          # cPanel host even if it doesn't exist locally.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.DS_Store
-            **/node_modules/**
-            hub/**
-            cgi-bin/**
-            .htpasswd
-            error_log
-            .well-known/**
+          client-id: ${{ secrets.WR_ALL_FFC_AZURE_KV_CLIENT_ID }}
+          tenant-id: ${{ secrets.WR_ALL_FFC_AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
 
-      - name: Post-deploy smoke check (home reachable)
+      - name: Fetch production FTP creds from Key Vault
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        shell: pwsh
         env:
-          DEPLOY_URL: https://freeforcharity.org/
+          # Hardcoded: this workflow targets exactly one vault. Not taking a
+          # workflow_dispatch input for it narrows attack surface -- nobody
+          # can re-point a dispatch at an unrelated KV name.
+          KV_NAME: kv-ffc-admin-prod-cbm
+          # KV secret name for the Cloudflare API token used by the post-deploy
+          # edge-cache purge. Fetched defensively below — if the secret is
+          # absent (or this name is wrong), the purge step logs a warning and
+          # skips; it NEVER fails the deploy. Correct this one value if the
+          # token lives under a different name.
+          CF_KV_SECRET_NAME: wr-all-cbm-cloudflare-ffc-api-token
         run: |
-          # Quick reachability before the full smoke suite — bust Cloudflare
-          # cache so we observe the freshly-deployed origin.
-          curl --fail --show-error --silent --location \
-            --max-time 20 \
-            -H "Cache-Control: no-cache" \
-            -o /dev/null \
-            -w "Home: %{http_code} on %{url_effective} in %{time_total}s\n" \
-            "$DEPLOY_URL"
+          $ErrorActionPreference = 'Stop'
+          . ./.github/scripts/Get-KvSecret.ps1
 
-      # Full smoke suite: every sitemap URL returns 200, every WP→Next
-      # 301 from docs/cutover-redirects.csv fires to the right target,
-      # /hub/ serves a WHMCS-marker body (not a stale index.html), an
-      # unknown URL returns 404, and key assets (sitemap.xml, robots.txt,
-      # favicon) are reachable. Fails the deploy job on any non-OK.
-      - name: Full smoke suite
+          $vault = $env:KV_NAME.Trim()
+
+          $ftpHost = Get-KvSecret -VaultName $vault -Name 'wr-all-cbm-cpanel-ffc-interserver-ftp-host'
+          $ftpPort = Get-KvSecret -VaultName $vault -Name 'wr-all-cbm-cpanel-ffc-interserver-ftp-port'
+          $ftpUser = Get-KvSecret -VaultName $vault -Name 'wr-all-cbm-cpanel-ffc-interserver-ftp-user'
+          $ftpPw   = Get-KvSecret -VaultName $vault -Name 'wr-all-cbm-cpanel-ffc-interserver-ftp-password'
+          # Mask everything that could fingerprint or authenticate. ftp-port
+          # is left unmasked because it is a low-entropy small integer.
+          Write-Host "::add-mask::$ftpHost"
+          Write-Host "::add-mask::$ftpUser"
+          Write-Host "::add-mask::$ftpPw"
+
+          "CPANEL_FTP_HOST=$ftpHost"     | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "CPANEL_FTP_PORT=$ftpPort"     | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "CPANEL_FTP_USER=$ftpUser"     | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "CPANEL_FTP_PASSWORD=$ftpPw"   | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          # APIM gateway subscription key — used by the post-mirror parity check
+          # (Fileman/list_files via the APIM gateway). Same secret the snapshot
+          # and deploy-verify workflows use. DEFENSIVE: if it can't be read the
+          # parity check skips (it is defense-in-depth, not the live backstop) —
+          # never fail the deploy on a control-plane credential hiccup.
+          try {
+            $apimKey = Get-KvSecret -VaultName $vault -Name 'read-all-ffc-apim-gateway-subscription-key'
+            Write-Host "::add-mask::$apimKey"
+            "APIM_KEY=$apimKey" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          } catch {
+            Write-Host "::warning::APIM gateway key unavailable — post-mirror parity check will be skipped. $($_.Exception.Message)"
+            "APIM_KEY=" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            # Get-KvSecret's `az` call left $LASTEXITCODE=1 before throwing;
+            # clear it or GitHub's pwsh wrapper exits the step non-zero even
+            # though we deliberately handled this as non-fatal.
+            $global:LASTEXITCODE = 0
+          }
+
+          # Cloudflare token — DEFENSIVE: a missing/renamed secret must not fail
+          # the deploy. On any error, leave CF_API_TOKEN empty so the purge step
+          # cleanly skips with a warning.
+          try {
+            $cfToken = Get-KvSecret -VaultName $vault -Name $env:CF_KV_SECRET_NAME.Trim()
+            Write-Host "::add-mask::$cfToken"
+            "CF_API_TOKEN=$cfToken" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            Write-Host "Cloudflare token loaded from KV ($($env:CF_KV_SECRET_NAME))."
+          } catch {
+            Write-Host "::warning::Cloudflare token '$($env:CF_KV_SECRET_NAME)' not found in $vault — post-deploy edge purge will be skipped. $($_.Exception.Message)"
+            "CF_API_TOKEN=" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            # Clear the failed `az` exit code so this handled-as-non-fatal miss
+            # doesn't make GitHub's pwsh wrapper fail the whole step.
+            $global:LASTEXITCODE = 0
+          }
+          # Final guard: a caught optional-secret miss above must never leave a
+          # non-zero exit code for the step. (Required FTP creds throw uncaught
+          # and abort earlier, so reaching here means they loaded fine.)
+          exit 0
+
+      - name: Upload out/ to ~/public_html/ (live apex docroot)
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
         env:
-          BASE_URL: https://freeforcharity.org
-        run: npm run smoke-test
+          DELETE_REMOTE: ${{ inputs.delete_remote }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+
+          # On auto-deploy (workflow_run) there is no dispatch input, so
+          # DELETE_REMOTE arrives empty -> default to a clean mirror.
+          if [ -z "${DELETE_REMOTE:-}" ]; then DELETE_REMOTE=true; fi
+          DELETE_FLAG=""
+          if [ "$DELETE_REMOTE" = "true" ]; then
+            DELETE_FLAG="--delete"
+          fi
+
+          # WHMCS GUARD 1 (pre-mirror): the live WHMCS billing portal lives at
+          # ~/public_html/hub. It is excluded from the mirror below, but if the
+          # Next.js build ever emitted its own out/hub entry, the upload would
+          # push it INTO the live portal directory. Refuse to deploy if out/
+          # contains any 'hub' entry — the build must never own that path.
+          if [ -e out/hub ]; then
+            echo "::error::out/ contains a 'hub' entry — refusing to deploy (would risk the live WHMCS at ~/public_html/hub)."
+            exit 1
+          fi
+
+          # SECURITY.TXT GUARD (pre-mirror): the mirror below excludes
+          # '.well-known/' (cPanel system dir — see the exclude list), so
+          # out/.well-known/security.txt does NOT ship to production. The root
+          # copy out/security.txt is the one that lands. Refuse to deploy if it
+          # is missing, otherwise RFC 9116 discovery silently regresses to 404.
+          if [ ! -f out/security.txt ]; then
+            echo "::error::out/security.txt is missing — refusing to deploy (RFC 9116 discovery would 404 on the live apex)."
+            exit 1
+          fi
+          # Keep the two copies from drifting apart (payload below the comments).
+          # Check the .well-known copy exists BEFORE diffing. Process substitution
+          # on a missing file yields an empty stream, so the diff reports
+          # "payloads differ" — true in a sense, but it points at drift when the
+          # real fault is a missing file. Different fault, different fix.
+          if [ ! -f out/.well-known/security.txt ]; then
+            echo "::error::out/.well-known/security.txt is missing — the export did not produce it, so the root copy cannot be verified against it."
+            exit 1
+          fi
+
+          if ! diff <(grep -v '^#' out/.well-known/security.txt) \
+                    <(grep -v '^#' out/security.txt) > /dev/null; then
+            echo "::error::security.txt payloads differ between out/.well-known/ and out/ — refusing to deploy."
+            exit 1
+          fi
+          echo "security.txt guard passed (root copy present, payloads match)."
+
+          # ~/public_html IS the live apex docroot. The apex cutover
+          # (cpanel-apex-cutover.yml) mirrored the static export straight into
+          # ~/public_html — the docroot was NOT swapped to a sibling dir — so
+          # this deploy must target ~/public_html too. (Deploying to
+          # ~/public_html_next/ would write to a dead parking dir and never
+          # reach the live site.)
+          #
+          # The exclude list is the EXACT proven /hub-safe keeper set from
+          # cpanel-apex-cutover.yml. A --delete mirror removes everything in
+          # ~/public_html that isn't in out/, so every keeper MUST be excluded:
+          #   hub, hub/                WHMCS — a REAL directory at ~/public_html/hub
+          #   cgi-bin/, .well-known/   cPanel/system dirs
+          #   wh1319644.ispot.cc/      a parked-domain docroot
+          #   .user.ini, php.ini       PHP configs that /hub INHERITS (it has none)
+          #   .cache/ .tmb/ + dotfiles cPanel/system state
+          # Missing any one would wipe WHMCS, the parked domain, or /hub's PHP
+          # env on the next deploy. .htaccess is NOT excluded — the Next.js
+          # out/.htaccess must deploy or routing/redirects break.
+          #
+          # Creds piped via heredoc stdin (not `lftp -c`) so the password never
+          # lands in the process argv (/proc-readable). FTPS forced (ssl-force),
+          # so the password is never sent in the clear; verify-certificate no
+          # accepts cPanel's self-signed cert (channel still encrypted).
+          lftp <<LFTP_SCRIPT 2>&1 | tail -200
+            set ftp:ssl-allow yes
+            set ftp:ssl-force yes
+            set ftp:ssl-protect-data yes
+            set ssl:verify-certificate no
+            set net:max-retries 3
+            set net:reconnect-interval-base 5
+            set net:timeout 60
+            open -p "$CPANEL_FTP_PORT" -u "$CPANEL_FTP_USER","$CPANEL_FTP_PASSWORD" "ftp://$CPANEL_FTP_HOST"
+            mirror --reverse $DELETE_FLAG --parallel=4 --verbose=1 \
+              --exclude-glob 'hub' \
+              --exclude-glob 'hub/' \
+              --exclude-glob 'cgi-bin/' \
+              --exclude-glob '.well-known/' \
+              --exclude-glob 'wh1319644.ispot.cc/' \
+              --exclude-glob '.cache/' \
+              --exclude-glob '.tmb/' \
+              --exclude-glob '.ftpquota' \
+              --exclude-glob '.htpasswd' \
+              --exclude-glob 'error_log' \
+              --exclude-glob '.user.ini' \
+              --exclude-glob 'php.ini' \
+              --exclude-glob '.s3backupstatus' \
+              --exclude-glob '.synthquota' \
+              --exclude-glob '.ht_wsr.txt' \
+              ./out/ ./public_html/
+            bye
+          LFTP_SCRIPT
+          echo "Upload to ~/public_html/ (live docroot) complete."
+
+      # WHMCS GUARD 2 (post-mirror): confirm the live billing portal still
+      # serves after the deploy. The mirror EXCLUDES ~/public_html/hub, so the
+      # real failure mode this guards against is the rare case where the
+      # --delete mirror nonetheless removed the hub dir — in which Apache would
+      # fall through to the Next.js static index/404 at /hub/.
+      #
+      # Failure semantics are deliberately asymmetric to avoid false incidents:
+      #   * PASS  — any probe returns a WHMCS marker (2xx/3xx; a redirect to
+      #             clientarea is fine).
+      #   * FAIL  — /hub serves the Next.js static site (positive WIPE evidence:
+      #             a `/_next/static/` ref or the custom-404 heading that WHMCS
+      #             pages never contain) and never a WHMCS marker.
+      #   * WARN  — neither (transient non-200 / Cloudflare bot-challenge of the
+      #             CI runner IP / app warm-up). /hub is a dynamic PHP app behind
+      #             Cloudflare and intermittently challenges runner IPs, so an
+      #             inconclusive probe is NOT evidence of damage — do not red a
+      #             healthy deploy. The scheduled prod smoke is the backstop.
+      - name: Verify WHMCS /hub survived the deploy
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        env:
+          BASE_URL: ${{ inputs.public_url_base || 'https://freeforcharity.org' }}
+        run: |
+          set -uo pipefail   # NOT -e: exits are explicit (warn vs fail)
+          HUB_URL="${BASE_URL%/}/hub/"
+          marker_seen=""; wipe_seen=""; last_code=""
+          for attempt in 1 2 3 4 5 6; do
+            # One request, body+code from the same response (trailing code line).
+            resp="$(curl --silent --show-error --location --max-time 25 \
+              -H "Cache-Control: no-cache" -w $'\n%{http_code}' "$HUB_URL" || printf '\n000')"
+            code="${resp##*$'\n'}"; body="${resp%$'\n'*}"; last_code="$code"
+            # PASS requires a 2xx/3xx status AND a WHMCS marker — so a 4xx/5xx
+            # error page that merely happens to contain a marker string can't
+            # mask a real outage. (curl follows redirects, so a 3xx to
+            # clientarea resolves to its 2xx final code here.)
+            case "$code" in
+              2??|3??)
+                if printf '%s' "$body" | grep -Eqi 'whmcs|clientarea|cart\.php'; then
+                  echo "WHMCS /hub healthy: HTTP $code with WHMCS marker (attempt $attempt)."
+                  marker_seen="yes"; break
+                fi ;;
+            esac
+            # Static-site signatures that a WHMCS page would NEVER contain →
+            # the hub dir was wiped and Apache fell through to the export.
+            if printf '%s' "$body" | grep -Eqi '/_next/static/|we couldn.t find that page'; then
+              wipe_seen="yes"
+              echo "WHMCS /hub check attempt $attempt: HTTP $code served the Next.js static site (wipe signature)."
+            else
+              echo "WHMCS /hub check attempt $attempt: HTTP $code, no WHMCS marker yet — retrying."
+            fi
+            [ "$attempt" -lt 6 ] && sleep 15
+          done
+          if [ -n "$marker_seen" ]; then
+            :  # healthy
+          elif [ -n "$wipe_seen" ]; then
+            echo "::error::WHMCS /hub appears WIPED — /hub/ is serving the Next.js static site, not WHMCS. The mirror may have removed ~/public_html/hub. Follow docs/ROLLBACK.md and restore /hub."
+            exit 1
+          else
+            echo "::warning::Could not confirm WHMCS /hub from CI (last HTTP ${last_code}; likely a transient Cloudflare bot-challenge of the runner IP). NOT failing the deploy — the mirror excludes /hub and there is no wipe evidence. Verify manually if concerned: curl -sSL ${HUB_URL} | grep -i whmcs"
+          fi
+
+      # Post-mirror parity check (defense-in-depth). lftp's exit code can mask
+      # non-fatal per-file errors (and the `| tail -200` pipe hides it), so a
+      # partial/truncated mirror could slip past as "success". List the live
+      # docroot via the APIM Fileman/list_files UAPI and assert every top-level
+      # entry the build produced actually landed, plus the key files. A
+      # confirmed mismatch fails the job (→ incident alert). If the API itself
+      # is unreachable we WARN and skip — APIM flakiness must not fail a healthy
+      # deploy (the smoke suite is the live backstop).
+      - name: Verify mirror landed (parity check vs out/)
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        env:
+          APIM_BASE: ${{ secrets.APIM_GATEWAY_URL }}
+        run: |
+          # NOT `set -e`: every control-plane error here (unreachable APIM,
+          # non-JSON/empty response, jq parse miss) must WARN-and-skip, never
+          # fail an otherwise-healthy deploy. The ONLY hard failure is an
+          # explicit `exit 1` on a confirmed partial mirror below. (Relying on
+          # `set -e` being suppressed inside `if` conditions for the jq
+          # pipelines is too subtle for a production deploy path.)
+          set -uo pipefail
+          base="${APIM_BASE:-https://apim-ffc-gateway-prod.azure-api.net}"
+          if [ -z "${APIM_KEY:-}" ]; then
+            echo "::warning::APIM key unavailable — skipping post-mirror parity check (smoke suite still verifies the live site)."
+            exit 0
+          fi
+          api(){ curl -sS --max-time 45 -H "Ocp-Apim-Subscription-Key: ${APIM_KEY}" -H 'Accept: application/json' "$@"; }
+          listing=$(api --get --data-urlencode "dir=public_html" --data-urlencode "show_hidden=1" \
+                      "${base}/cpanel/execute/Fileman/list_files" || true)
+          # Defensive parse: `|| true` so a non-JSON/empty body can't abort the step.
+          status=$(printf '%s' "$listing" | jq -r '.status // empty' 2>/dev/null || true)
+          if [ "$status" != "1" ]; then
+            echo "::warning::Could not list public_html via APIM — skipping parity check (not failing a healthy deploy on a control-plane hiccup)."
+            exit 0
+          fi
+          printf '%s' "$listing" | jq -r '.data[]?.file' 2>/dev/null | LC_ALL=C sort > remote_entries.txt || true
+          # Empty/odd listing despite status=1 — can't verify, so skip rather
+          # than let comm report every local entry as "missing" (false failure).
+          if [ ! -s remote_entries.txt ]; then
+            echo "::warning::APIM returned an empty file listing for public_html — skipping parity check (the smoke suite is the live backstop)."
+            exit 0
+          fi
+          # Top-level entries the build produced (these MUST all be present remotely).
+          find out -maxdepth 1 -mindepth 1 -printf '%f\n' | LC_ALL=C sort > local_entries.txt
+          missing=$(comm -23 local_entries.txt remote_entries.txt || true)
+          if [ -n "$missing" ]; then
+            echo "::error::Mirror parity FAILED — these top-level entries from out/ are missing in public_html (partial mirror?):"
+            printf '%s\n' "$missing" | sed 's/^/  - /'
+            exit 1
+          fi
+          # Key files must exist regardless.
+          for must in index.html 404.html .htaccess _next; do
+            if ! grep -qxF "$must" remote_entries.txt; then
+              echo "::error::Mirror parity FAILED — required entry '$must' is absent from public_html."
+              exit 1
+            fi
+          done
+          echo "Parity OK: all $(grep -c . local_entries.txt) build entries present in public_html, key files verified."
+
+      - name: Deploy summary
+        if: ${{ steps.freshness.outputs.superseded != 'true' }}
+        env:
+          DELETE_REMOTE: ${{ inputs.delete_remote }}
+        run: |
+          if [ -z "${DELETE_REMOTE:-}" ]; then DELETE_REMOTE=true; fi
+          {
+            echo "## Production deploy to ~/public_html/ (live apex docroot)"
+            echo ""
+            echo "- **Trigger:** ${{ github.event_name }}"
+            echo "- **Files uploaded:** $(find out -type f | wc -l)"
+            echo "- **Clean mirror (--delete):** ${DELETE_REMOTE}"
+            echo ""
+            echo "~/public_html is the live apex docroot, so this upload is"
+            echo "live as soon as the Cloudflare cache refreshes. The smoke"
+            echo "step verifies the live apex."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Post-cutover only. Full smoke suite: every sitemap URL returns 200,
+      # every WP->Next 301 from docs/cutover-redirects.csv fires to the right
+      # target, /hub/ serves a WHMCS-marker body, an unknown URL returns 404,
+      # and key assets (sitemap.xml, robots.txt, favicon) are reachable.
+      - name: Full smoke suite (post-cutover)
+        # Always verify on auto-deploy; on manual dispatch honor the input.
+        # Skipped when this commit was superseded (no upload happened).
+        if: ${{ steps.freshness.outputs.superseded != 'true' && (github.event_name == 'workflow_run' || inputs.run_smoke) }}
+        env:
+          BASE_URL: ${{ inputs.public_url_base || 'https://freeforcharity.org' }}
+        run: |
+          set -uo pipefail
+          URL="${BASE_URL%/}/"
+          # Reachability probe WITHOUT `curl --fail`. Cloudflare intermittently
+          # bot-challenges the GitHub-runner IP (seen as HTTP 415/403 on the apex
+          # AND /hub, while real users get 200). With `--fail` that challenge
+          # aborted the whole job and false-failed an otherwise-healthy deploy —
+          # the upload + parity check had already succeeded. Gate on the status
+          # after 3 retries:
+          #   * 2xx/3xx     -> apex reachable: run the full smoke suite (a real
+          #                    content/redirect/asset regression still fails it).
+          #   * 403/415/429 -> bot-challenge / WAF / rate-limit codes hitting the
+          #                    runner IP: WARN and skip the smoke suite (a
+          #                    challenged runner can't smoke-test), do NOT fail —
+          #                    the upload + parity check already verified the mirror.
+          #   * anything else (4xx/5xx/network 000) -> the apex itself looks
+          #                    unhealthy, not a known challenge code: FAIL so a
+          #                    genuinely broken deploy still opens an incident.
+          code=""
+          for attempt in 1 2 3; do
+            code=$(curl --show-error --silent --location --max-time 20 \
+              -H "Cache-Control: no-cache" \
+              -o /dev/null -w "%{http_code}" "$URL" || echo "000")
+            echo "Reachability attempt ${attempt}: HTTP ${code} on ${URL}"
+            case "$code" in 2??|3??) break ;; esac
+            [ "$attempt" -lt 3 ] && sleep 10
+          done
+          case "$code" in
+            2??|3??)
+              pnpm run smoke-test
+              ;;
+            403|415|429)
+              echo "::warning::Post-deploy reachability probe got HTTP ${code} from the runner — a Cloudflare bot-challenge / WAF block of the GitHub-runner IP (real users are typically unaffected). Skipping the smoke suite (it can't run from behind a challenge); the upload + parity check already verified the mirror. Verify manually if unsure: curl -sSIL ${URL}"
+              ;;
+            *)
+              echo "::error::Post-deploy reachability probe got HTTP ${code} on ${URL} after 3 attempts — not a recognized bot-challenge code, so the apex looks unhealthy. Failing the deploy."
+              exit 1
+              ;;
+          esac
+
+      # Purge the Cloudflare edge cache after a verified-good deploy so visitors
+      # see the new build immediately instead of waiting out the edge TTL. The
+      # deploy/smoke steps send `Cache-Control: no-cache` (a request directive
+      # Cloudflare can ignore for cached HTML), so without this purge the origin
+      # is fresh but the edge can serve stale pages.
+      #
+      # NON-FATAL by design: the site is already live and healthy at the origin,
+      # so a purge hiccup (or an absent token) must NEVER mark the deploy failed.
+      # Only runs after the upload + smoke succeeded and this commit wasn't
+      # superseded. The zone id is resolved at runtime from the token, so no
+      # zone-id secret is stored.
+      - name: Purge Cloudflare cache (non-fatal)
+        if: ${{ steps.freshness.outputs.superseded != 'true' && (github.event_name == 'workflow_run' || inputs.run_smoke) }}
+        env:
+          ZONE_NAME: freeforcharity.org
+        run: |
+          set -uo pipefail   # NOT -e: this step must never fail the deploy
+          note() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          echo "### Cloudflare edge purge" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "${CF_API_TOKEN:-}" ]; then
+            note ":warning: Skipped — no Cloudflare API token in Key Vault (set the secret or fix CF_KV_SECRET_NAME). Origin is live; edge cache will refresh on its own TTL."
+            exit 0
+          fi
+          cf() { curl -sS --max-time 30 -H "Authorization: Bearer ${CF_API_TOKEN}" -H 'Content-Type: application/json' "$@"; }
+          zresp=$(cf --get --data-urlencode "name=${ZONE_NAME}" "https://api.cloudflare.com/client/v4/zones" || true)
+          zid=$(printf '%s' "$zresp" | jq -r '.result[0].id // empty' 2>/dev/null)
+          if [ -z "$zid" ]; then
+            note ":warning: Could not resolve Cloudflare zone for ${ZONE_NAME} (token scope/zone?). Skipping purge; origin is live."
+            exit 0
+          fi
+          presp=$(cf -X POST "https://api.cloudflare.com/client/v4/zones/${zid}/purge_cache" --data '{"purge_everything":true}' || true)
+          if [ "$(printf '%s' "$presp" | jq -r '.success // false' 2>/dev/null)" = "true" ]; then
+            note ":white_check_mark: Purged Cloudflare cache for ${ZONE_NAME}."
+          else
+            errs=$(printf '%s' "$presp" | jq -rc '.errors // empty' 2>/dev/null)
+            note ":warning: Cloudflare purge did not confirm success (${errs:-no detail}). Origin is live; edge will refresh on TTL."
+          fi
+          exit 0
+
+      # High-priority alert: if ANY step above failed (build, credential
+      # fetch, lftp upload, or the post-deploy smoke), open/append an incident
+      # issue. The live apex serves from the dir this workflow deploys to, so
+      # a failure can mean the site is broken or only partially deployed.
+      # A superseded run skips its steps (success), so it never lands here.
+      # These should be RARE: lint/jest/build/Playwright gate every commit in
+      # CI before it can deploy, so an issue here is something the gates can't
+      # see — cPanel/Cloudflare drift, an FTP/credential fault, or a live
+      # third-party widget regression.
+      # Gated on `superseded != 'true'` so a stale/superseded run that fails
+      # in a non-gated early step (CI lookup, pnpm install --frozen-lockfile) can't open a false
+      # production incident — no upload happened on a superseded run. If the
+      # freshness step itself failed/skipped, `superseded` is empty (!= 'true'),
+      # so a genuine early failure still alerts.
+      - name: Open high-priority issue on deploy/smoke failure
+        if: ${{ failure() && steps.freshness.outputs.superseded != 'true' }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            const sha = (context.payload.workflow_run && context.payload.workflow_run.head_sha) || context.sha
+            const shortSha = sha.slice(0, 8)
+            const date = new Date().toISOString().slice(0, 10)
+            const trigger = context.eventName
+            // Ensure the labels exist first. Creating an issue with a missing
+            // label (and the dedupe query below) would otherwise misbehave, so
+            // upsert them (422 = already exists). Same pattern as
+            // deploy-gh-pages-staging.yml.
+            const labelsNeeded = [
+              { name: 'deploy-failure', color: 'b60205', description: 'A production deploy or post-deploy smoke run failed' },
+              { name: 'incident', color: 'd93f0b', description: 'Production incident requiring immediate attention' },
+              { name: 'production-health', color: 'fbca04', description: 'Production health / smoke monitoring' },
+            ]
+            for (const label of labelsNeeded) {
+              try {
+                await github.rest.issues.createLabel({ owner: context.repo.owner, repo: context.repo.repo, ...label })
+              } catch (e) {
+                if (e.status !== 422) throw e // 422 = label already exists
+              }
+            }
+            // Dedupe: append to an open deploy-failure issue so a flapping
+            // deploy doesn't spam the tracker.
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: 'deploy-failure',
+              state: 'open',
+            })
+            // listForRepo returns PRs too (they're issues to the API); only
+            // reuse a real issue, never a PR that happens to carry the label.
+            const openIssue = existing.data.find((i) => !i.pull_request)
+            if (openIssue) {
+              const issue = openIssue
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `Deploy/smoke failed again on ${date} for \`${shortSha}\` (${trigger}): ${runUrl}`,
+              })
+              console.log(`Appended to open deploy-failure issue #${issue.number}`)
+              return
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🚨 HIGH: production deploy/smoke FAILED — ${shortSha} (${date})`,
+              body: [
+                '## Production deploy or post-deploy smoke failed',
+                '',
+                '**This is a high-priority incident.** The live apex serves from the',
+                'directory this workflow deploys to, so a failure here may mean the',
+                'site is broken or a deploy landed only partially.',
+                '',
+                `- **Workflow run:** ${runUrl}`,
+                `- **Commit:** \`${shortSha}\``,
+                `- **Trigger:** ${trigger}`,
+                '',
+                'Open the run above and read which step failed:',
+                '- **Build / Verify** — a build regression slipped past CI (rare).',
+                '- **Azure login / Key Vault** — OIDC or credential issue.',
+                '- **Upload (lftp)** — FTP/network failure; the live site may be',
+                '  partially mirrored. Re-running the deploy re-mirrors cleanly.',
+                '- **Smoke suite** — the site deployed but a live check failed (broken',
+                '  URL, missing asset, /hub down, PayPal/Zeffy regression, redirect',
+                '  drift). Reproduce: `BASE_URL=https://freeforcharity.org pnpm run smoke-test`.',
+                '',
+                '## Next steps',
+                '1. Read the failed step\'s logs in the run above.',
+                '2. If the live site is broken, follow `docs/ROLLBACK.md`.',
+                '3. Fix the root cause, then re-run the deploy (or merge a fix — main',
+                '   auto-deploys).',
+                '4. Close this issue once production is verified green.',
+                '',
+                'These should be rare — every commit passes lint/jest/build/Playwright',
+                'in CI before it can deploy. An issue here is something those gates',
+                'cannot catch.',
+                '',
+                '_Opened automatically by `.github/workflows/deploy-cpanel.yml`._',
+              ].join('\n'),
+              labels: ['deploy-failure', 'incident', 'production-health'],
+            })
+            console.log('Created high-priority deploy-failure issue')
+
+      # Lifecycle close: when a deploy + smoke fully succeed, auto-close any open
+      # deploy-failure incident so the tracker reflects that production
+      # recovered. This is the other half of the alert loop — without it an
+      # incident lingers open after the next green deploy (which is why #267 had
+      # to be closed by hand). Only on a real, non-superseded success.
+      - name: Close open deploy-failure incident on success
+        if: ${{ success() && steps.freshness.outputs.superseded != 'true' && (github.event_name == 'workflow_run' || inputs.run_smoke) }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const runUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
+            const sha = (context.payload.workflow_run && context.payload.workflow_run.head_sha) || context.sha
+            const shortSha = sha.slice(0, 8)
+            const date = new Date().toISOString().slice(0, 10)
+            // Same PR-filtered dedupe predicate as the open path: only act on
+            // real issues, never a PR that happens to carry the label.
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: 'deploy-failure',
+              state: 'open',
+            })
+            const openIssues = existing.data.filter((i) => !i.pull_request)
+            if (openIssues.length === 0) {
+              console.log('No open deploy-failure incident to close.')
+              return
+            }
+            for (const issue of openIssues) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `✅ Production recovered — deploy + smoke passed on ${date} for \`${shortSha}\`: ${runUrl}\n\nAuto-closing this incident.`,
+              })
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'completed',
+              })
+              console.log(`Closed deploy-failure issue #${issue.number}`)
+            }
