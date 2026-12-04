@@ -1,15 +1,15 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Donation Policy',
   description:
     'Free For Charity donation policy outlining guidelines for acceptance, management, and acknowledgment of tax-deductible donations.',
-  alternates: { canonical: '/donation-policy/' },
-}
+  canonical: '/donation-policy/',
+})
 
 export default function DonationPolicy() {
   return (
-    <main className="ffc-container py-16">
+    <div className="ffc-container py-16">
       <div className="max-w-4xl mx-auto">
         <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-8">
           Donation Policy
@@ -80,6 +80,6 @@ export default function DonationPolicy() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import React from 'react'
-// import HomePage from './Home/page'
 import FigmaHomePage from '@/app/home-page'
 
 export const metadata: Metadata = {
@@ -10,13 +9,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-const page = () => {
+const index = () => {
   return (
     <div>
-      {/* <HomePage /> */}
       <FigmaHomePage />
     </div>
   )
 }
 
-export default page
+export default index

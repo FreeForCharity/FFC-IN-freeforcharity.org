@@ -1,0 +1,123 @@
+name: 'cPanel Softaculous backups -> OneDrive'
+
+# Softaculous already creates app-aware, RESTORABLE backups on the server
+# (WHMCS daily ~00:50, WordPress weekly) under ~/softaculous_backups, but the
+# host only keeps ~7 days. This job pulls each new archive over FTPS and
+# uploads it to the matching OneDrive folder, then prunes OneDrive to:
+#   keep ALL backups <= 90 days, then one-per-month up to 1 year, delete older.
+#
+# Unlike a full-account tarball, these can actually be restored (Softaculous
+# -> Restore rebuilds files + DB), with the SQL inside each archive. WHMCS is
+# the priority and is captured daily.
+#
+# Auth — two GitHub-OIDC identities, no stored user credentials, no refresh token:
+#   FTP creds:  AZURE_DEPLOY_CLIENT_ID (Key Vault reader) reads
+#               wr-all-cbm-cpanel-ffc-interserver-ftp-{host,user,password,port}.
+#   OneDrive:   AZURE_ONEDRIVE_CLIENT_ID (dedicated backup app, app-only) mints a
+#               Microsoft Graph token via `az account get-access-token`. It holds
+#               ONLY Graph Files.ReadWrite.All (application, admin-consented) and no
+#               Azure subscription — isolating the broad OneDrive grant to one
+#               single-purpose identity.
+#   Dest:       variable ONEDRIVE_DRIVE_BASE, pinned to the backup drive
+#               (e.g. /drives/<drive-id>). App-only tokens have no /me.
+#
+# App-only auth has no refresh token and no interactive MFA, so a Conditional
+# Access sign-in-frequency policy can no longer break the daily run. Setup runbook:
+# docs/onedrive-backup-app-only-auth.md.
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # daily 06:00 UTC, after Softaculous' 00:50 WHMCS run
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List actions without uploading/deleting'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: cpanel-softaculous-backup
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 'Pull Softaculous backups and sync to OneDrive'
+    runs-on: ubuntu-latest
+    environment: cpanel-apim-deploy
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 'Azure login (OIDC) — Key Vault reader'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_DEPLOY_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: 'Load cPanel FTPS creds from Key Vault'
+        env:
+          KV: kv-ffc-admin-prod-cbm
+        run: |
+          set -euo pipefail
+          kv() { az keyvault secret show --vault-name "$KV" --name "$1" --query value -o tsv; }
+
+          # --- cPanel FTPS creds (read under the Key Vault reader identity) ---
+          # Connect by HOSTNAME (derived from the ...-server URL), not the raw
+          # IP, so the FTPS certificate's hostname can be verified (the script
+          # verifies against the system CA store by default). cPanel AutoSSL
+          # normally provisions a valid cert for the server hostname. If the
+          # host presents a self-signed cert, pin it with FTPS_CACERT or, as a
+          # logged last resort, set FTPS_INSECURE=1 in the run step below.
+          ftp_host=$(kv wr-all-cbm-cpanel-ffc-interserver-server | sed -E 's#^https?://##; s#[:/].*$##')
+          {
+            echo "FTP_HOST=$ftp_host"
+            echo "FTP_USER=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-user)"
+            echo "FTP_PORT=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-port)"
+          } >> "$GITHUB_ENV"
+          fp=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-password)
+          echo "::add-mask::$fp"
+          echo "FTP_PASS=$fp" >> "$GITHUB_ENV"
+
+      # Switch to the dedicated OneDrive backup identity (app-only). It holds ONLY
+      # Microsoft Graph Files.ReadWrite.All — no Azure subscription, no Key Vault,
+      # no other tenant access — so the broad OneDrive grant is isolated here.
+      - name: 'Azure login (OIDC) — OneDrive backup app'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_ONEDRIVE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: 'Mint app-only Microsoft Graph token'
+        env:
+          # Drive target for app-only Graph (no /me). Pinned to the exact backup
+          # drive, e.g. "/drives/<drive-id>". Set as repo/environment variable.
+          DRIVE_BASE: ${{ vars.ONEDRIVE_DRIVE_BASE }}
+        run: |
+          set -euo pipefail
+          # App-only token from the dedicated backup identity. No refresh token,
+          # no device-code re-auth, nothing a Conditional Access sign-in-frequency
+          # policy can invalidate.
+          if [ -z "${DRIVE_BASE:-}" ]; then
+            echo "::error::Set the ONEDRIVE_DRIVE_BASE variable (e.g. /drives/<drive-id> or /users/<upn>/drive) — app-only tokens have no /me."
+            exit 1
+          fi
+          echo "DRIVE_BASE=$DRIVE_BASE" >> "$GITHUB_ENV"
+          graph_token=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          if [ -z "$graph_token" ]; then
+            echo "::error::Failed to mint a Graph app token. Confirm AZURE_ONEDRIVE_CLIENT_ID has Graph Files.ReadWrite.All (application) with admin consent."
+            exit 1
+          fi
+          echo "::add-mask::$graph_token"
+          echo "GRAPH_TOKEN=$graph_token" >> "$GITHUB_ENV"
+
+      - name: 'Sync Softaculous backups to OneDrive'
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+        run: python3 scripts/onedrive_backup_sync.py

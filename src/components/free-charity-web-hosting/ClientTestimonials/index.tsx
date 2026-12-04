@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { testimonials } from '@/data/testimonials'
 import { assetPath } from '@/lib/assetPath'
@@ -10,35 +10,37 @@ export default function TestimonialSlider() {
   const [isHovered, setIsHovered] = useState(false)
   const [transitioning, setTransitioning] = useState(false)
 
-  useEffect(() => {
-    if (!isHovered) {
-      const interval = setInterval(() => handleNext(), 5000)
-      return () => clearInterval(interval)
-    }
-  }, [isHovered])
-
-  const handlePrev = () => {
-    startTransition((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-  }
-
-  const handleNext = () => {
-    startTransition((prev) => (prev + 1) % testimonials.length)
-  }
-
-  const startTransition = (getNextIndex: (prev: number) => number) => {
+  const startTransition = useCallback((getNextIndex: (prev: number) => number) => {
     setTransitioning(true)
     setTimeout(() => {
       setCurrentIndex(getNextIndex)
       setTimeout(() => setTransitioning(false), 300)
     }, 300)
-  }
+  }, [])
+
+  const handleNext = useCallback(
+    () => startTransition((prev) => (prev + 1) % testimonials.length),
+    [startTransition]
+  )
+
+  const handlePrev = useCallback(
+    () => startTransition((prev) => (prev - 1 + testimonials.length) % testimonials.length),
+    [startTransition]
+  )
+
+  useEffect(() => {
+    if (!isHovered) {
+      const interval = setInterval(handleNext, 5000)
+      return () => clearInterval(interval)
+    }
+  }, [isHovered, handleNext])
 
   return (
     <div className="py-16 bg-white">
       <div className="w-[90%] md:w-[85%] max-w-[1300px] mx-auto text-center">
         <h1
           className="mt-[2px] mb-[42px] pb-[10px] text-[31px] font-[700] leading-[31px] text-[#0567B1] text-center"
-          id="cantata-font"
+          data-font="cantata-font"
         >
           Client Testimonials
         </h1>
@@ -80,21 +82,21 @@ export default function TestimonialSlider() {
                 >
                   <p
                     className="text-[16px] leading-[25px] sm:text-[17px] sm:leading-[27px] font-[400] w-full"
-                    id="raleway-font"
+                    data-font="raleway-font"
                   >
                     {testimonial.quote}
                   </p>
 
                   <div className="mt-5">
-                    <h4
+                    <h2
                       className="text-[22px] leading-[22px] font-[500] pb-[10px]"
-                      id="raleway-font"
+                      data-font="raleway-font"
                     >
                       {testimonial.author}
-                    </h4>
+                    </h2>
                     <p
                       className="text-[14px] font-[500] leading-[14px] text-[#fff]"
-                      id="raleway-font"
+                      data-font="raleway-font"
                     >
                       {testimonial.role}
                     </p>
@@ -108,12 +110,18 @@ export default function TestimonialSlider() {
               {testimonials.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => startTransition(() => idx)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    idx === currentIndex ? 'bg-white' : 'bg-white/40'
-                  }`}
+                  className="w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300"
                   aria-label={`Go to slide ${idx + 1}`}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      idx === currentIndex ? 'bg-white' : 'bg-white/40'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

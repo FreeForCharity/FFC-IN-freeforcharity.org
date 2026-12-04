@@ -1,24 +1,24 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import React from 'react'
 import HeroSection from '@/components/ui/HeroSection'
 import Content from '@/components/about-us-components/content'
 import CardSection from '@/components/about-us-components/Card-section'
 import ParaText from '@/components/about-us-components/ParaText'
+import CallToAction from '@/components/about-us-components/CallToAction'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'About Us',
   description:
     "Learn about Free For Charity's mission to reduce costs and increase revenues for nonprofits by connecting students, professionals, and businesses with charities in need.",
-  alternates: { canonical: '/about-us/' },
-}
-import CallToAction from '@/components/about-us-components/CallToAction'
+  canonical: '/about-us/',
+})
 
 const index = () => {
   return (
     <div className="w-full">
       <HeroSection
         heading="About Free For Charity"
-        paragraph="Free for Charity has a simple mission with broad implications."
+        paragraph="Free For Charity has a simple mission with broad implications."
         heroImg="/Images/donation.webp"
         fontSize={35}
         lineHeight={50}

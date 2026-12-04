@@ -6,7 +6,7 @@ import { assetPath } from '@/lib/assetPath'
 
 interface HeroSectionProps {
   heading: string
-  paragraph: string
+  paragraph: React.ReactNode
   heroImg: string
   fontSize?: number
   lineHeight?: number
@@ -36,7 +36,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             </h1>
             <p
               className="font-[500] w-full mt-[11px]"
-              id="lato-font"
+              data-font="lato-font"
               style={{
                 fontSize: fontSize ? `${fontSize}px` : '22px',
                 lineHeight: lineHeight ? `${lineHeight}px` : '31px',

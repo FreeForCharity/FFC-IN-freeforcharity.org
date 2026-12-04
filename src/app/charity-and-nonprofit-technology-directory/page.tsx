@@ -1,24 +1,25 @@
+import { pageMetadata } from '@/lib/page-metadata'
+import Link from 'next/link'
 import React from 'react'
-import type { Metadata } from 'next'
 import HeroSection from '@/components/ui/HeroSection'
+import AdminGuideLink from '@/components/ui/AdminGuideLink'
+import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Charity and Nonprofit Technology Directory',
   description:
-    'Explore free and open source technology tools for nonprofit organizations. Find solutions for web hosting, office automation, CRM, and more.',
-  alternates: {
-    canonical: '/charity-and-nonprofit-technology-directory/',
-  },
-}
+    'Explore free and open source technology tools for nonprofit organizations. Find solutions for static-site web hosting, AI-assisted development, office automation, CRM, and more.',
+  canonical: '/charity-and-nonprofit-technology-directory/',
+})
 
 const categories = [
   {
     name: 'Charity Websites',
     items: [
-      'WordPress Web Hosting',
-      'WordPress Themes',
-      'WordPress Plugins',
-      'WordPress Management',
+      'GitHub Pages Static Site Hosting',
+      'AI-Assisted Site Development (Claude, GitHub Copilot)',
+      'Next.js / React / Tailwind CSS',
+      'Legacy: WordPress Hosting, Themes & Plugins',
     ],
   },
   {
@@ -44,6 +45,13 @@ const TechDirectoryPage = () => {
         heroImg="/Images/donation.webp"
       />
 
+      <div className="w-[90%] max-w-[720px] mx-auto mt-[32px]">
+        <AdminGuideLink
+          href={ffcAdminUrl(adminLinks.consulting.newModel)}
+          description="See the curated guides and partner tools FFC recommends on the FFC Admin portal."
+        />
+      </div>
+
       {/* Intro */}
       <section className="py-[60px] bg-[#fcfcfc]">
         <div className="w-[90%] md:w-[80%] max-w-[900px] mx-auto">
@@ -51,7 +59,7 @@ const TechDirectoryPage = () => {
             Charity Nonprofit Tech Directory
           </h2>
 
-          <div className="space-y-6 mb-12" id="lato-font">
+          <div className="space-y-6 mb-12" data-font="lato-font">
             <p className="text-[18px] font-[500] leading-[28px] text-[#333]">
               The Nonprofit technology directory will focus on the startup charity and will have a
               heavy preference for items that are open source or free. At the end of the day however
@@ -84,7 +92,7 @@ const TechDirectoryPage = () => {
                     <li
                       key={item}
                       className="text-[16px] font-[500] text-[#333] pl-4 border-l-2 border-[#b35000]"
-                      id="lato-font"
+                      data-font="lato-font"
                     >
                       {item}
                     </li>
@@ -102,7 +110,10 @@ const TechDirectoryPage = () => {
           <h2 className="text-[28px] md:text-[36px] font-[700] text-white leading-[40px] mb-4">
             Have Questions?
           </h2>
-          <p className="text-[18px] text-white font-[500] leading-[28px] mb-4" id="lato-font">
+          <p
+            className="text-[18px] text-white font-[500] leading-[28px] mb-4"
+            data-font="lato-font"
+          >
             Have questions about consultation or hosting? Want to know more about nonprofits? Give a
             real person a call:
           </p>
@@ -114,13 +125,13 @@ const TechDirectoryPage = () => {
               </a>
             </p>
           </div>
-          <a
+          <Link
             href="/contact-us/"
             className="inline-block px-[30px] py-[10px] text-white border border-[#b35000] rounded-[10px] text-[18px] bg-[#b35000] font-[600] shadow-md hover:shadow-[0px_12px_18px_-6px_#b35000] transition-all duration-300"
-            id="montserrat-font"
+            data-font="montserrat-font"
           >
             Contact Us
-          </a>
+          </Link>
         </div>
       </section>
     </div>

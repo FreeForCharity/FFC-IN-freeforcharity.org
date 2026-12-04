@@ -1,14 +1,9 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import React from 'react'
 import HeroSection from '@/components/ui/HeroSection'
 import CardSection from '@/components/free-for-charitys-tools-for-success-components/Card-section'
-
-export const metadata: Metadata = {
-  title: 'Tools for Success',
-  description:
-    'Free productivity, educational, and business tools curated by Free For Charity to help nonprofits and volunteers succeed.',
-  alternates: { canonical: '/free-for-charitys-tools-for-success/' },
-}
+import AdminGuideLink from '@/components/ui/AdminGuideLink'
+import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import RescueTime from '@/components/free-for-charitys-tools-for-success-components/Rescue-Time'
 import TwoCards from '@/components/free-for-charitys-tools-for-success-components/Two-Cards'
 import EducationalSites from '@/components/free-for-charitys-tools-for-success-components/Educational-Sites'
@@ -17,6 +12,13 @@ import TwoFlexCards from '@/components/free-for-charitys-tools-for-success-compo
 import SixGridCards from '@/components/free-for-charitys-tools-for-success-components/Six-Grid-Cards'
 import ToolsForBusinesses from '@/components/free-for-charitys-tools-for-success-components/Tools-For-Businesses'
 import FiveCardsGridSection from '@/components/free-for-charitys-tools-for-success-components/Five-Cards-Grid-Section'
+
+export const metadata = pageMetadata({
+  title: 'Tools for Success',
+  description:
+    'Free productivity, educational, and business tools curated by Free For Charity to help nonprofits and volunteers succeed.',
+  canonical: '/free-for-charitys-tools-for-success/',
+})
 
 const index = () => {
   return (
@@ -29,6 +31,12 @@ const index = () => {
         lineHeight={40}
         imageContainerWidth="w-[55%]"
       />
+      <div className="w-[90%] max-w-[720px] mx-auto mt-[32px]">
+        <AdminGuideLink
+          href={ffcAdminUrl(adminLinks['tools-for-success'].newModel)}
+          description="Find the full set of FFC guides and recommended tools on the FFC Admin portal."
+        />
+      </div>
       <CardSection />
       <RescueTime />
       <TwoCards />

@@ -1,5 +1,7 @@
 import React from 'react'
-import Transparentbtn from '@/components/ui/Transparentbtn'
+import Link from 'next/link'
+import ZeffyPopupButton from '@/components/ui/ZeffyPopupButton'
+import { generalCampaign } from '@/data/donation-campaigns'
 
 const Index = () => {
   return (
@@ -15,26 +17,29 @@ const Index = () => {
             </h1>
             <p
               className="text-[18px] font-[500] leading-[27px] mb-[5.82%] mt-[20px]"
-              id="lato-font"
+              data-font="lato-font"
             >
               Every organizations success ultimately falls down to how much support the organization
-              received for its causes. Here at Free for Charity it is our mission to provide world
+              received for its causes. Here at Free For Charity it is our mission to provide world
               class services to other nonprofits throughout the United States.
             </p>
             <h1 className="text-[28px] font-[700] leading-[31px] text-[#b35000]">
               We cannot do the work we do without your support.
             </h1>
-            <p className="text-[18px] font-[500] leading-[27px] pb-[1em] mt-[20px]" id="lato-font">
+            <p
+              className="text-[18px] font-[500] leading-[27px] pb-[1em] mt-[20px]"
+              data-font="lato-font"
+            >
               From the day to day costs of running servers, websites, and paying for software to
-              support our training programs; Free for Charity can always put to good use your
+              support our training programs; Free For Charity can always put to good use your
               donation. Consider your options to donate today.
             </p>
-            <p className="text-[18px] font-[500] leading-[27px] mb-[5.82%]" id="lato-font">
-              In addition to financial support, Free for Charity also needs community support
+            <p className="text-[18px] font-[500] leading-[27px] mb-[5.82%]" data-font="lato-font">
+              In addition to financial support, Free For Charity also needs community support
               through{' '}
-              <a href="/volunteer/" className="text-[#0567B1]">
+              <Link href="/volunteer/" className="text-[#0567B1]">
                 skilled volunteers
-              </a>{' '}
+              </Link>{' '}
               and gifts in kind (such as services or products sold by your business). Take a look at
               the volunteer opportunities today.
             </p>
@@ -46,23 +51,41 @@ const Index = () => {
           <div className="bg-[#2D7F87] flex flex-col justify-center items-center text-center py-[20px] md:py-[40px] md:px-[60px] px-[30px] w-full h-full">
             <h1
               className="text-[26px] font-[500] leading-[26px] text-white pb-[10px]"
-              id="aria-font"
+              data-font="aria-font"
             >
               Thank you for supporting our mission to help charities in need!
             </h1>
-            <p className="text-[14px] font-[500] leading-[24px] text-white pb-[1em]" id="aria-font">
-              Click the button below to make a donation at PayPal and support Free For Charity. Your
-              contribution will make a meaningful impact in helping us provide world-class training
-              programs and support charities throughout the United States. From covering the costs
-              of running servers and websites to supporting our training programs, every donation
-              counts. Help us continue our mission by donating today.
+            <p
+              className="text-[14px] font-[500] leading-[24px] text-white pb-[1em]"
+              data-font="aria-font"
+            >
+              Click the button below to donate securely through Zeffy. Zeffy charges nonprofits 0%
+              platform fees, so 100% of your gift supports Free For Charity—helping us provide
+              world-class training programs and free technology to charities throughout the United
+              States. From covering the costs of running servers and websites to supporting our
+              training programs, every donation counts. Help us continue our mission by donating
+              today.
             </p>
 
-            <Transparentbtn
-              text="Donate Today"
-              href="https://www.paypal.com/donate/?hosted_button_id=9ZKQ23YC3G2J2"
-              color="#fff"
-            />
+            {/* Fail-safe: only show the general-fund button once its Zeffy link
+                is verified, so we never ship a broken donate link. Until then
+                the verified campaigns below (Choose a Campaign) carry the CTAs. */}
+            {generalCampaign.confirmed ? (
+              <ZeffyPopupButton
+                formLink={generalCampaign.zeffyFormLink}
+                label="Donate Today"
+                variant="secondary"
+                className="bg-white"
+              />
+            ) : (
+              <a
+                href="#choose-a-campaign"
+                className="inline-block cursor-pointer rounded-[10px] text-center font-[600] text-[16px] px-[24px] py-[14px] bg-white text-[#2D7F87]"
+                data-font="lato-font"
+              >
+                See donation campaigns
+              </a>
+            )}
           </div>
         </div>
       </div>

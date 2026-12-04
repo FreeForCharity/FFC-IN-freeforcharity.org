@@ -1,33 +1,36 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import React from 'react'
 import HeroSection from '@/components/ui/HeroSection'
-import ReadyToGetStarted from '@/components/help-for-charities-components/Ready-to-Get-Started-Now'
-import CharityNonprofitDirectorFaq from '@/components/help-for-charities-components/Charity-Nonprofit-Director-Faq'
-import CallSection from '@/components/help-for-charities-components/call-section'
-
-export const metadata: Metadata = {
-  title: 'Pre-501(c)(3) Onboarding Guide',
-  description:
-    'Onboarding guide for charities pending 501(c)(3) status. Access free tools and services from Free For Charity while your application is in progress.',
-  alternates: { canonical: '/pre501c3/' },
-}
+import TrackPage from '@/components/application-guide/TrackPage'
 import Faqs from '@/components/pre501c3-components/Faqs'
-import Charity from '@/components/pre501c3-components/charity'
 
+export const metadata = pageMetadata({
+  title: 'Pre-501(c)(3) Application',
+  description:
+    'Apply to Free For Charity before your 501(c)(3) is approved: who qualifies, what you commit to, how it works, and every application field explained, with one Apply button.',
+  canonical: '/pre501c3/',
+})
+
+/** The single page for the pre-501(c)(3) application (WHMCS pid 16). */
 const index = () => {
   return (
     <div className="w-full">
       <HeroSection
-        heading="Pre-501(c)3 Onboarding Guide"
-        paragraph="If you are representing a charity or you currently work for a charity and want to improve your own skills start here to get help for your organization. You get instant access to many of our free tools and products right away!"
+        heading="Pre-501(c)(3) Application"
+        paragraph="Even while your 501(c)(3) is pending, apply for a free, professionally built website (a fast, secure GitHub Pages site built with AI) and a free .org domain once your site is approved. Charity email comes after the IRS approves your 501(c)(3); until then, use a free yourcharityname@gmail.com or @outlook.com address."
         heroImg="/Images/volunteer.webp"
       />
-      <Charity />
-      <Faqs />
-      <ReadyToGetStarted />
-      <CharityNonprofitDirectorFaq />
-      <ReadyToGetStarted />
-      <CallSection />
+      <TrackPage
+        track="pre501c3"
+        afterApply={
+          <div className="mt-[24px]">
+            <h3 className="mb-[10px] text-[21px] font-[700] text-[#111]" data-font="lato-font">
+              What pre-501(c)(3) groups can get from us
+            </h3>
+            <Faqs />
+          </div>
+        }
+      />
     </div>
   )
 }
