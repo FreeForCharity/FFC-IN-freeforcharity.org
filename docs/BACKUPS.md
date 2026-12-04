@@ -80,24 +80,27 @@ Softaculous (cPanel server, scheduled)
 - **Server-side retention:** ~7 days (WHMCS) / ~5 weeks (WordPress) — rotated by
   Softaculous; this is why the off-server copy must run regularly.
 
-## Identity, secrets & auth (all in Azure Key Vault `kv-ffc-admin-prod-cbm`)
+## Identity, secrets & auth (secrets in Azure Key Vault `kv-ffc-admin-prod-cbm`)
 
 - **Runner identity:** the workflow runs in the **`cpanel-apim-deploy`**
-  environment and authenticates to Azure via **OIDC as `ffc-admin-kv-writer`**
-  (Key Vault **Secrets Officer** — reads the secrets below _and_ writes the
-  rotated OneDrive token). The OIDC inputs `AZURE_DEPLOY_CLIENT_ID`,
-  `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` are configured as secrets on
-  the **`cpanel-apim-deploy` GitHub Environment** (consumed via the `secrets`
-  context in the workflow).
+  environment and signs in to Azure with **two GitHub OIDC identities**. No user
+  credentials or refresh tokens are stored.
+  - **Key Vault reader** (`AZURE_DEPLOY_CLIENT_ID`, with `AZURE_TENANT_ID` and
+    `AZURE_SUBSCRIPTION_ID`) reads the cPanel FTPS secrets below.
+  - **OneDrive backup app** (`AZURE_ONEDRIVE_CLIENT_ID`, app-only) mints a
+    short-lived Microsoft Graph token with `az account get-access-token`. It
+    holds only Graph `Files.ReadWrite.All` (application, admin-consented) and no
+    Azure subscription, so the broad OneDrive grant is isolated to one
+    single-purpose identity.
 - **cPanel FTPS:** `wr-all-cbm-cpanel-ffc-interserver-ftp-{user,password,port}`;
   the host is the **hostname** parsed from the
   `wr-all-cbm-cpanel-ffc-interserver-server` secret (so the FTPS certificate is
   **verified** by default — the host presents a valid AutoSSL cert).
-- **OneDrive:** a dedicated app **`ffc-onedrive-backup`** with **delegated**
-  `Files.ReadWrite.All` (scoped to clarkemoyer's OneDrive — _not_ tenant-wide).
-  Its refresh token is `wr-all-ffc-onedrive-backup-refresh-token` (+
-  `read-all-ffc-onedrive-backup-client-id`, `…-tenant-id`). The workflow mints a
-  short-lived Graph token each run and **persists the rotated refresh token**.
+- **OneDrive destination:** the repo/environment variable
+  **`ONEDRIVE_DRIVE_BASE`**, pinned to the backup drive (e.g.
+  `/drives/<drive-id>`). App-only tokens have no `/me`, so the run fails fast if
+  it is unset. Setup runbook:
+  [`docs/onedrive-backup-app-only-auth.md`](onedrive-backup-app-only-auth.md).
 
 ## Running it manually
 
@@ -129,10 +132,15 @@ Restores are deliberately manual (rare, and a few clicks):
 
 ## Operations & maintenance
 
-- **OneDrive token refresh.** The delegated refresh token rotates on every run,
-  so the daily cadence keeps it alive. If the job is paused > ~90 days the token
-  can expire; re-auth with a device-code sign-in for the `ffc-onedrive-backup`
-  app and update `wr-all-ffc-onedrive-backup-refresh-token` in Key Vault.
+- **OneDrive auth.** App-only auth has no refresh token and no interactive
+  MFA, so a pause in the schedule or a Conditional Access sign-in-frequency
+  policy cannot break it. If the Graph token step fails, confirm the OneDrive
+  backup app still has `Files.ReadWrite.All` (application) with admin consent.
+- **Freshness monitor.** `cpanel-backup-freshness.yml` runs daily at 08:00 UTC,
+  about two hours after the sync. It reads only the sync's Actions run history
+  and fails if there is no successful sync within 30 hours (by default) or the
+  latest sync failed. The sync itself also logs a per-folder freshness warning
+  if Softaculous stops producing new archives.
 - **FTPS certificate.** Verified against the system CA store by default. If the
   host ever presents an unverifiable cert, pin it via the `FTPS_CACERT` env (PEM
   path or contents); `FTPS_INSECURE=1` is an explicit, logged last resort.
