@@ -251,7 +251,6 @@ const Footer: React.FC = () => {
               href="https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open main address in Google Maps"
               className="flex items-start gap-3 hover:opacity-80 transition-opacity"
             >
               <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
@@ -264,6 +263,7 @@ const Footer: React.FC = () => {
                   <br />
                   Carolina 27609
                 </p>
+                <span className="sr-only">(opens in Google Maps)</span>
               </div>
             </a>
 
@@ -271,7 +271,6 @@ const Footer: React.FC = () => {
               href="https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open PA office address in Google Maps"
               className="flex items-start gap-3 hover:opacity-80 transition-opacity"
             >
               <MapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
@@ -282,6 +281,7 @@ const Footer: React.FC = () => {
                   <br />
                   119 State College PA 16803
                 </p>
+                <span className="sr-only">(opens in Google Maps)</span>
               </div>
             </a>
 
