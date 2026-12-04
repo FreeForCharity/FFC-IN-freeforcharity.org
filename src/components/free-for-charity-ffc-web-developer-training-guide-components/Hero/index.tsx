@@ -4,14 +4,18 @@ import { hubUrl } from '@/lib/config'
 const Index = () => {
   const sections = [
     {
+      id: 'section-current-model',
+      label: 'The Current FFC Model: GitHub Pages Static Sites (AI-Built)',
+    },
+    {
       id: 'section1',
       label: 'FFC Hub by WHMCS (Domain Orders, Client Data, Support Tickets)',
     },
     { id: 'section2', label: 'Cloudflare (DNS Management & Email Connection)' },
-    { id: 'section3', label: 'Microsoft 365 (Email Hosting)' },
-    { id: 'section4', label: 'InterServer Web Hosting (with DirectAdmin)' },
-    { id: 'section5', label: 'DIVI (WordPress Theme)' },
-    { id: 'section6', label: 'WPMUdev (WordPress Plugins)' },
+    { id: 'section3', label: 'Microsoft 365 or Google Workspace (Email Hosting)' },
+    { id: 'section4', label: 'InterServer Web Hosting with DirectAdmin (Legacy)' },
+    { id: 'section5', label: 'DIVI WordPress Theme (Legacy)' },
+    { id: 'section6', label: 'WPMUdev WordPress Plugins (Legacy)' },
     { id: 'section7', label: 'Microsoft Clarity (Analytics)' },
     { id: 'section8', label: 'Tawk.to Live Chat (Support)' },
     { id: 'section9', label: 'Azure AI Language (Custom Question Answering)' },
@@ -49,6 +53,201 @@ const Index = () => {
             ))}
           </ol>
         </div>
+
+        {/* Current FFC Model: GitHub Pages static sites */}
+        <section id="section-current-model" className="mb-6">
+          <h2 className="text-[30px] md:text-[36px] font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
+            The Current FFC Model: GitHub Pages Static Sites
+          </h2>
+
+          <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">
+            FFC now builds every new charity website as a fast, secure{' '}
+            <span className="font-[600] text-[#1c2a38]">static site hosted on GitHub Pages</span>.
+            Sites are developed with AI development agents (Claude and GitHub Copilot), built as a
+            Next.js static export from one of two FFC templates, and deployed automatically through
+            GitHub Actions, with domains managed in Cloudflare. This is the workflow you should
+            follow for all new charity sites. The InterServer / DirectAdmin / WordPress workflow in
+            the later sections is retained only as a legacy reference for sites that have not yet
+            migrated.
+          </p>
+
+          <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-10 mb-4">
+            The gated journey you are building inside
+          </h3>
+
+          <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">
+            Every charity site you build sits inside FFC&rsquo;s gated onboarding journey. The
+            website comes <span className="font-[600] text-[#1c2a38]">before</span> the domain and
+            email — money is only spent once the site is proven. As the volunteer developer, your
+            work follows this order:
+          </p>
+
+          <ol className="list-decimal pl-[2rem] pt-[0.75rem] pb-[23px] space-y-[0.75rem]">
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Charity approved:</span> the charity
+              completes onboarding and FFC validates the organization (IRS status, Candid profile).
+              Nothing is built before this approval.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Website content:</span> the
+              charity&rsquo;s onboarding application already includes the site content (template
+              choice, tagline, descriptions, programs, the officers shown on the site) and the
+              maintainer&rsquo;s GitHub username, so the build starts right after approval. There is
+              no separate website order.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Build from one of two templates:</span>{' '}
+              start from the{' '}
+              <a
+                href="https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0066B8] underline"
+              >
+                Single Page Site Template
+              </a>{' '}
+              for a charity without a site, or the{' '}
+              <a
+                href="https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0066B8] underline"
+              >
+                Footer-Only Template
+              </a>{' '}
+              to add the FFC footer and compliance layer to a site the charity already has. Both
+              must meet the same standard.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Validate on GitHub Pages:</span> the site
+              goes live on its free GitHub Pages address and is validated end to end — including the
+              FFC footer standard (generated from the charity&rsquo;s validated application data)
+              and a Lighthouse accessibility pass. Work through the{' '}
+              <a
+                href="https://ffcadmin.org/guides/adopt-ffc-footer-on-existing-site/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0066B8] underline"
+              >
+                adoption checklist on FFC Admin
+              </a>{' '}
+              before calling a site done.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Domain via WHMCS:</span> only after the
+              site is validated live does the charity order their free .org domain through the FFC
+              Hub — the order form requires the live GitHub Pages URL (that is the funding gate).
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Email last:</span> Microsoft 365 or Google
+              Workspace nonprofit email is set up after the domain — both programs require a live
+              website before approving a nonprofit.
+            </li>
+          </ol>
+
+          <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-10 mb-4">
+            How each charity site is structured
+          </h3>
+
+          <ul className="pl-[1.5rem] p-[0_0_23px_1em] list-disc">
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Repository per charity:</span> Each site
+              lives in its own GitHub repository, named{' '}
+              <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em]">
+                {'FFC-EX-<domain>'}
+              </code>{' '}
+              (for example{' '}
+              <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em]">
+                FFC-EX-examplecharity.org
+              </code>
+              ). All content and configuration are version-controlled in that repo.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">One of two templates:</span> New sites
+              start from the{' '}
+              <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em]">
+                FFC-IN-FFC_Single_Page_Template
+              </code>{' '}
+              repository; charities that already have a designed site get the FFC footer and
+              compliance layer from{' '}
+              <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em]">
+                FFC-IN-Footer_Only_Template
+              </code>
+              . Both converge at the same validation standard.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Framework:</span> Sites are built with{' '}
+              Next.js (configured for static export) plus React and Tailwind CSS, producing plain
+              static HTML, CSS, and JavaScript with no server to maintain.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">AI-assisted development:</span> Pages and
+              components are authored with AI development agents —{' '}
+              <span className="font-[600] text-[#1c2a38]">Claude</span> and{' '}
+              <span className="font-[600] text-[#1c2a38]">GitHub Copilot</span> — which deliver
+              professional sites faster and keep quality consistent across every charity.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">Build &amp; deploy:</span>{' '}
+              <span className="font-[600] text-[#1c2a38]">GitHub Actions</span> runs automated
+              checks and builds the static export, then deploys it to GitHub Pages with automatic
+              HTTPS on every push to the main branch.
+            </li>
+            <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
+              <span className="font-[600] text-[#1c2a38]">DNS &amp; domains:</span> Cloudflare
+              manages DNS for each charity domain and points it at the GitHub Pages site, while
+              Microsoft 365 or Google Workspace provides email hosting.
+            </li>
+          </ul>
+
+          <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-[3rem] mb-4">
+            Learning Resources
+          </h3>
+
+          <ul className="p-[0_0_23px_1.5rem] list-disc">
+            <li className="underline pl-[0.5rem] mb-[0.75rem] text-[14px] text-[#0066B8] leading-[26px]">
+              <a
+                href="https://ffcadmin.org/guides/build-charity-site-from-template/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                FFC Admin Guide: Build a Charity Site from the Template
+              </a>
+            </li>
+            <li className="underline pl-[0.5rem] mb-[0.75rem] text-[14px] text-[#0066B8] leading-[26px]">
+              <a
+                href="https://ffcadmin.org/guides/adopt-ffc-footer-on-existing-site/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                FFC Admin Guide: Adopt the FFC Footer on an Existing Site (adoption checklist)
+              </a>
+            </li>
+            <li className="underline pl-[0.5rem] mb-[0.75rem] text-[14px] text-[#0066B8] leading-[26px]">
+              <a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">
+                GitHub Pages Documentation
+              </a>
+            </li>
+            <li className="underline pl-[0.5rem] mb-[0.75rem] text-[14px] text-[#0066B8] leading-[26px]">
+              <a
+                href="https://docs.github.com/en/actions"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Actions Documentation
+              </a>
+            </li>
+            <li className="underline pl-[0.5rem] mb-[0.75rem] text-[14px] text-[#0066B8] leading-[26px]">
+              <a
+                href="https://nextjs.org/docs/app/building-your-application/deploying/static-exports"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Next.js Static Exports Guide
+              </a>
+            </li>
+          </ul>
+        </section>
 
         {/* 1. FFC Hub by WHMCS */}
         <section id="section1" className="mb-6">
@@ -117,11 +316,13 @@ const Index = () => {
 
             <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Domain Purchase & Configuration:</span>{' '}
-              Guide the charity through purchasing a{' '}
+              After the charity&apos;s website is live and validated on its GitHub Pages address,
+              guide them through ordering their{' '}
               <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em]">
                 .org
               </code>{' '}
-              domain via WHMCS and confirm coupon codes from onboarding emails.
+              domain via WHMCS (the order form requires the live GitHub Pages URL) and confirm the
+              coupon code from their onboarding emails.
             </li>
           </ul>
 
@@ -490,13 +691,16 @@ const Index = () => {
         <section id="section3" className="mb-6">
           <ol className="list-decimal list-inside" start={3}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              Microsoft 365 (Email Hosting)
+              Microsoft 365 or Google Workspace (Email Hosting)
             </li>
           </ol>
 
           <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">
             Microsoft 365 provides the email hosting solution for charity accounts, ensuring
-            seamless communication and collaboration.
+            seamless communication and collaboration. Email is the final stage of the gated journey:
+            both Microsoft and Google require a live website before approving a nonprofit for free
+            email, which is why the site is built and validated first and the domain connected
+            before you start this section.
           </p>
 
           <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-10 mb-4">
@@ -619,11 +823,22 @@ const Index = () => {
           </ul>
         </section>
 
-        {/* 4. InterServer */}
+        {/* Legacy WordPress workflow marker (sections 4-6) */}
+        <h2 className="text-[24px] md:text-[30px] font-[700] text-[#005AA0] mt-16 mb-4 pb-3 border-b border-[#e1e5eb]">
+          Legacy WordPress Workflow
+        </h2>
+        <p className="text-[14px] font-[500] leading-[25px] text-[#333d47] italic mb-6">
+          Sections 4-6 below (InterServer + DirectAdmin, DIVI, and WPMUdev) describe the retired
+          WordPress-based build process. They are retained for reference only, for charities still
+          on the legacy stack. New charity sites use the GitHub Pages static-site model described at
+          the top of this guide.
+        </p>
+
+        {/* 4. InterServer (Legacy) */}
         <section id="section4" className="mb-6">
           <ol className="list-decimal list-inside" start={4}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              InterServer Web Hosting (with DirectAdmin)
+              InterServer Web Hosting with DirectAdmin (Legacy)
             </li>
           </ol>
 
@@ -715,7 +930,7 @@ const Index = () => {
         <section id="section5" className="mb-6">
           <ol className="list-decimal list-inside" start={5}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              DIVI (WordPress Theme)
+              DIVI WordPress Theme (Legacy)
             </li>
           </ol>
 
@@ -826,7 +1041,7 @@ const Index = () => {
         <section id="section6" className="mb-6">
           <ol className="list-decimal list-inside" start={6}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              WPMUdev (WordPress Plugins)
+              WPMUdev WordPress Plugins (Legacy)
             </li>
           </ol>
 
@@ -1162,8 +1377,9 @@ const Index = () => {
 
           <ul className="mt-[20px] pl-[1.5rem] p-[0_0_23px_1em] list-disc">
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
-              You will be able to efficiently set up new charity accounts, configure domain
-              management, secure email hosting, and create a robust web presence using the tools FFC
+              You will be able to efficiently support a charity through the gated journey: build and
+              validate their website from one of the two FFC templates, then configure domain
+              management, and finally secure email hosting — in that order, using the tools FFC
               supports.
             </li>
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">

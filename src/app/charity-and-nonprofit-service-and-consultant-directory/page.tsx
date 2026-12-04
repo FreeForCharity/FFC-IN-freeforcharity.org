@@ -1,15 +1,14 @@
+import { pageMetadata } from '@/lib/page-metadata'
+import Link from 'next/link'
 import React from 'react'
-import type { Metadata } from 'next'
 import HeroSection from '@/components/ui/HeroSection'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Charity and Nonprofit Service and Consultant Directory',
   description:
     'Find nonprofit consultants and service providers for marketing, legal, IT, HR, fundraising, and more. A free resource from Free For Charity.',
-  alternates: {
-    canonical: '/charity-and-nonprofit-service-and-consultant-directory/',
-  },
-}
+  canonical: '/charity-and-nonprofit-service-and-consultant-directory/',
+})
 
 const topics = [
   'Marketing',
@@ -47,7 +46,7 @@ const ServiceDirectoryPage = () => {
             ))}
           </div>
 
-          <div className="space-y-6" id="lato-font">
+          <div className="space-y-6" data-font="lato-font">
             <p className="text-[18px] font-[500] leading-[28px] text-[#333]">
               Every nonprofit organization needs help from time to time and there is no reason why
               they can&apos;t ask for it through the various services and consultants that are out
@@ -69,7 +68,7 @@ const ServiceDirectoryPage = () => {
             </p>
 
             <p className="text-[18px] font-[500] leading-[28px] text-[#333]">
-              Free for Charity is a resource that, as the name implies, is free for charities.
+              Free For Charity is a resource that, as the name implies, is free for charities.
               Charities are already doing something good for their community or for a specific
               cause, so they need to have the assistance they require available to them without
               adding a lot of work to their plate.
@@ -85,7 +84,7 @@ const ServiceDirectoryPage = () => {
             <p className="text-[18px] font-[500] leading-[28px] text-[#333]">
               The Charity and Nonprofit Service and Consultant Directory is constantly growing and
               evolving. The goal is for it to be a free resource. As nonprofits discuss their needs
-              with Free for Charity, the directory is likely going to change in order to meet those
+              with Free For Charity, the directory is likely going to change in order to meet those
               needs.
             </p>
           </div>
@@ -98,17 +97,20 @@ const ServiceDirectoryPage = () => {
           <h2 className="text-[28px] md:text-[36px] font-[700] text-white leading-[40px] mb-4">
             Want to Be Listed in the Directory?
           </h2>
-          <p className="text-[18px] text-white font-[500] leading-[28px] mb-6" id="lato-font">
-            For more information about Free for Charity or to obtain information about being added
+          <p
+            className="text-[18px] text-white font-[500] leading-[28px] mb-6"
+            data-font="lato-font"
+          >
+            For more information about Free For Charity or to obtain information about being added
             to the directory, please contact us.
           </p>
-          <a
+          <Link
             href="/contact-us/"
             className="inline-block px-[30px] py-[10px] text-white border border-[#b35000] rounded-[10px] text-[18px] bg-[#b35000] font-[600] shadow-md hover:shadow-[0px_12px_18px_-6px_#b35000] transition-all duration-300"
-            id="montserrat-font"
+            data-font="montserrat-font"
           >
             Contact Us
-          </a>
+          </Link>
         </div>
       </section>
     </div>

@@ -1,5 +1,6 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
+import SmartLink from '@/components/ui/SmartLink'
 
 interface IconTextCardProps {
   icon: React.ReactNode
@@ -13,6 +14,7 @@ const IconTextCard: React.FC<IconTextCardProps> = ({ icon, iconLabel = 'icon', t
   const cardRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
+    const node = cardRef.current
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -25,15 +27,15 @@ const IconTextCard: React.FC<IconTextCardProps> = ({ icon, iconLabel = 'icon', t
       { threshold: 0.3 } // 30% visible triggers animation
     )
 
-    if (cardRef.current) observer.observe(cardRef.current)
+    if (node) observer.observe(node)
 
     return () => {
-      if (cardRef.current) observer.unobserve(cardRef.current)
+      if (node) observer.unobserve(node)
     }
   }, [])
 
   return (
-    <a
+    <SmartLink
       href={href || '#'}
       rel="noopener noreferrer"
       className="
@@ -63,10 +65,13 @@ const IconTextCard: React.FC<IconTextCardProps> = ({ icon, iconLabel = 'icon', t
       </div>
 
       {/* Text */}
-      <h3 className="text-[30px] font-bold leading-[30px] text-center text-gray-900" id="lato-font">
+      <h2
+        className="text-[30px] font-bold leading-[30px] text-center text-gray-900"
+        data-font="lato-font"
+      >
         {text}
-      </h3>
-    </a>
+      </h2>
+    </SmartLink>
   )
 }
 

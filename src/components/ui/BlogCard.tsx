@@ -46,7 +46,7 @@ const InfoCard: React.FC<InfoCardProps> = ({ imageUrl, heading, date, descriptio
 
       {/* Description Section */}
       <div className="p-4">
-        <h3 className="text-[25px] font-[500] text-black leading-[25px]">
+        <h2 className="text-[25px] font-[500] text-black leading-[25px]">
           {href ? (
             <Link href={href} target="_blank" rel="noopener noreferrer">
               {heading}
@@ -54,13 +54,13 @@ const InfoCard: React.FC<InfoCardProps> = ({ imageUrl, heading, date, descriptio
           ) : (
             heading
           )}
-        </h3>
+        </h2>
         {date && (
-          <p id="aria-font" className="text-[14px] font-[600] text-[#b35000] my-2">
+          <p data-font="aria-font" className="text-[14px] font-[600] text-[#b35000] my-2">
             {date}
           </p>
         )}
-        <p id="lato-font" className="text-[#666666] font-[500] text-[18px] leading-relaxed">
+        <p data-font="lato-font" className="text-[#666666] font-[500] text-[18px] leading-relaxed">
           {description}
         </p>
       </div>

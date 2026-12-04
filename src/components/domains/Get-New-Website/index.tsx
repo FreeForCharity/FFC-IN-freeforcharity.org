@@ -1,51 +1,40 @@
 import React from 'react'
-import Transparentbtn from '@/components/ui/Transparentbtn'
-import { hubStore } from '@/lib/config'
+import TrackCards from '@/components/application-guide/TrackCards'
+import { NO_TIMELINE_STATEMENT } from '@/data/faqs'
 
 const index = () => {
   return (
     <div className="pb-[30px]">
       <div>
-        <div className="w-[90%] md:w-[80%] mx-auto text-center pb-[54px]">
-          <h1
-            className="text-[22px] sm:text-[24px] md:text-[26px] font-medium text-[#333] pt-[22px]"
-            id="aria-font"
-          >
-            Ready to Get Started Now?
-          </h1>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-0 sm:gap-6">
-            <Transparentbtn
-              text="501(c)3 Charities Click Here To Get Started!"
-              href={hubStore(
-                'ffc-consulting/free-for-charity-501c3-onboarding-ffc-nonprofit-charity-onboarding'
-              )}
-            />
-            <Transparentbtn
-              text="Pre-501(c)3 Charities Click Here to Get Started!"
-              href={hubStore('ffc-consulting/nonprofit-charity-onboarding')}
-            />
+        <div className="py-[41px]">
+          <div className="pt-[24px] pb-[3px] w-[90%] md:w-[80%] mx-auto max-w-[1080px]">
+            <h2
+              className="mt-[2px] mb-[12px] pb-[10px] text-[30px] md:text-[35px] font-[700] leading-[46px] text-[#0567B1] text-center"
+              data-font="cantata-font"
+            >
+              AND A WEBSITE TO GO WITH IT
+            </h2>
+            <p
+              className="mb-[13px] w-[85%] mx-auto font-[500] text-[20px] leading-[30px] text-center"
+              data-font="raleway-font"
+            >
+              Your website comes first — the domain and email follow it. Free For Charity builds
+              each charity a fast, secure static website on GitHub Pages from the FFC template,
+              validates it live on its free GitHub Pages address, and then registers your .org and
+              points it there. {NO_TIMELINE_STATEMENT}
+            </p>
           </div>
         </div>
 
-        <div className="py-[41px] ">
-          <div className="pt-[24px] pb-[3px] w-[90%] md:w-[80%] mx-auto max-w-[1080px]">
-            <h1
-              className="mt-[2px] mb-[12px] pb-[10px] text-[30px] md:text-[35px] font-[700] leading-[46px] text-[#0567B1] text-center"
-              id="cantata-font"
-            >
-              STEPS TO GET A NEW WEBSITE DESIGNED AND HOSTED
-            </h1>
-            <p
-              className="mb-[13px] w-[85%] mx-auto font-[500] text-[20px] leading-[30px] text-center"
-              id="raleway-font"
-            >
-              New site design has a backlog with Free for Charity but please reach out to get on the
-              list for a new free charity website. We try to support 100 Charities a year. If you
-              have your own design team and just need our hosting, plugins, and themes; follow the
-              steps at either the 501c3 or pre-501c3 onboarding pages to complete next steps.
-            </p>
-          </div>
+        <div className="w-[90%] md:w-[80%] mx-auto text-center pb-[54px]">
+          <h3
+            className="text-[22px] sm:text-[24px] md:text-[26px] font-medium text-[#333] pt-[22px] pb-[10px]"
+            data-font="aria-font"
+          >
+            Ready to apply? Go to your application page
+          </h3>
+
+          <TrackCards withPicker={false} className="mt-[12px]" />
         </div>
       </div>
     </div>

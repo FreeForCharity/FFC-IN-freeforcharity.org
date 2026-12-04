@@ -1,20 +1,24 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
+import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Terms of Service',
   description:
     'Free For Charity terms of service governing access to our website and nonprofit technology services.',
-  alternates: { canonical: '/terms-of-service/' },
-}
+  canonical: '/terms-of-service/',
+})
 
 export default function TermsOfService() {
   return (
     <div className="pt-[130px] pb-[54px]">
       <div className="py-[27px] w-[90%] md:w-[80%] mx-auto">
-        <div id="aria-font">
+        <div data-font="aria-font">
           {/* Effective Date */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 11-20-2024</em>
+            <em>
+              Effective Date: 07-05-2026 (Incorporated Policies section added; original terms
+              effective 11-20-2024)
+            </em>
           </p>
 
           {/* Main Title */}
@@ -206,6 +210,56 @@ export default function TermsOfService() {
             States and the State of North Carolina, without regard to its conflict of law
             principles.
           </p>
+
+          {/* Incorporated Policies */}
+          <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">
+            Incorporated Policies
+          </h1>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            The following Free For Charity policies are incorporated into these Terms by reference.
+            By accepting these Terms — including when ordering services through our management
+            system — you also accept each of them:
+          </p>
+          <ul className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] list-disc list-inside">
+            <li>
+              <Link href="/privacy-policy/" className="text-[#0567B1] underline">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/cookie-policy/" className="text-[#0567B1] underline">
+                Cookie Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/donation-policy/" className="text-[#0567B1] underline">
+                Donation Policy
+              </Link>{' '}
+              and the{' '}
+              <Link href="/free-for-charity-donation-policy/" className="text-[#0567B1] underline">
+                Free For Charity Donation Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/publicity-consent-policy/" className="text-[#0567B1] underline">
+                Publicity &amp; Story Consent Policy
+              </Link>{' '}
+              — permits FFC to feature your organization (name, logo, site link, mission blurb, and
+              a factual account of the free services provided) in case studies, testimonials, the
+              charity spotlight, and directory listings. You can withdraw this consent at any time
+              with no effect on your services.
+            </li>
+            <li>
+              <Link href="/vulnerability-disclosure-policy/" className="text-[#0567B1] underline">
+                Vulnerability Disclosure Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/accessibility-statement/" className="text-[#0567B1] underline">
+                Accessibility Statement
+              </Link>
+            </li>
+          </ul>
 
           {/* Changes to Terms */}
           <h1 className="text-[30px] text-[#333] pb-[10px] leading-[1em] font-[500]">

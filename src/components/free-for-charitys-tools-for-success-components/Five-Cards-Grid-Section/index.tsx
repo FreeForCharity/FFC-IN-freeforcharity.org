@@ -2,33 +2,24 @@
 
 import React from 'react'
 import EducationalSitesCard from '@/components/ui/EducationalSitesCard'
-import { motion, Variants } from 'framer-motion'
+import Reveal from '@/components/ui/Reveal'
 import { assetPath } from '@/lib/assetPath'
-
-const cardVariants: Variants = {
-  offscreen: { opacity: 0, scale: 0.8 },
-  onscreen: {
-    opacity: 1,
-    scale: 1,
-    transition: { type: 'spring', bounce: 0.3, duration: 0.6 },
-  },
-}
 
 const index = () => {
   const firstGrid = [
     {
       imageSrc: assetPath('/Images/upwork.webp'),
       title: 'ittybiz.com Great site for ultra small business info',
-      link: 'http://ittybiz.com/about/',
+      link: 'https://ittybiz.com/about/',
     },
     {
       imageSrc: assetPath('/Images/upwork.webp'),
-      title: 'earn1k.com Program for earning your for $1000 on the side by Ramit',
-      link: 'https://www.iwillteachyoutoberich.com/',
+      title: 'Earnable (formerly Earn1K) Program for earning your first $1000 on the side by Ramit',
+      link: 'https://www.iwillteachyoutoberich.com/get-earnable/',
     },
     {
       imageSrc: assetPath('/Images/upwork.webp'),
-      title: 'appsumo.com Another program for earning your first money online',
+      title: 'appsumo.com Discounted deals on software and online courses',
       link: 'https://appsumo.com/courses-learning/',
     },
   ]
@@ -42,7 +33,7 @@ const index = () => {
     {
       imageSrc: assetPath('/Images/upwork.webp'),
       title: 'theleanstartup.com The next step up book on starting a business',
-      link: 'http://theleanstartup.com/',
+      link: 'https://theleanstartup.com/',
     },
   ]
 
@@ -63,30 +54,18 @@ const index = () => {
       {/* First Grid */}
       <div className="py-[27px] w-[90%] lg:w-[80%] mx-auto max-w-[1080px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[20px] lg:gap-[60px] items-start">
         {firstGrid.map((card, idx) => (
-          <motion.div
-            key={idx}
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={cardVariants}
-          >
+          <Reveal key={idx}>
             <EducationalSitesCard {...card} />
-          </motion.div>
+          </Reveal>
         ))}
       </div>
 
       {/* Second Grid */}
       <div className="py-[27px] w-[90%] md:w-[70%] lg:w-[50%] mx-auto max-w-[1080px] grid grid-cols-1 sm:grid-cols-2 gap-[20px] lg:gap-[60px] items-start">
         {secondGrid.map((card, idx) => (
-          <motion.div
-            key={idx}
-            initial="offscreen"
-            whileInView="onscreen"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={cardVariants}
-          >
+          <Reveal key={idx}>
             <EducationalSitesCard {...card} />
-          </motion.div>
+          </Reveal>
         ))}
       </div>
     </div>

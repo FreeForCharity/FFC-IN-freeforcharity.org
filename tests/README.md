@@ -1,13 +1,13 @@
 # Test Suite
 
-This directory contains automated end-to-end tests for the Free For Charity web application using Playwright.
+This directory contains automated end-to-end (E2E) tests for the Free For Charity web application using Playwright. The project also has Jest + React Testing Library + jest-axe unit, component, and accessibility tests (jsdom) that live alongside the source and run in CI before the E2E suite.
 
 ## Test Statistics
 
 - **Total Tests**: 125 tests across 9 test suites
 - **Status**: ✅ 124 passing, ⏭️ 1 skipped
 - **Execution Time**: ~40-60 seconds
-- **Framework**: Playwright v1.56.0
+- **Framework**: Playwright v1.60
 
 ## Test Files
 
@@ -53,19 +53,20 @@ Tests image loading performance and visibility.
 
 ### `animated-numbers.spec.ts` - Animated Statistics (5 tests)
 
-Tests the Results 2023 section with animated statistics.
+Tests the homepage Results section with animated statistics. The section is
+data-driven from `src/data/impact.json` (see `docs/METRICS-PLAYBOOK.md`).
 
-**Test Suite**: `Results 2023 Animated Numbers`
+**Test Suite**: `Results Animated Numbers`
 
 **Tests:**
 
-1. **`should display the Results-2023 section with all four statistics`**
+1. **`should display the Results section with all four statistics`**
    - Verifies all four statistics cards display
-   - Checks for: Organizational partners, Total volunteers, Organizations accessing technical assistance offerings, and Volunteer hours contributed to the organization
+   - Checks for: Charity domains under management, Charity websites built, Charitable organizations supported, and Years serving nonprofits
 
 2. **`should start with numbers at 0 before scrolling into view`**
    - Ensures numbers are not pre-animated
-   - Verifies all statistics display 0 before scrolling into view
+   - Verifies a numeric card (Charity domains under management) starts at 0 before scrolling into view (the non-numeric "200+" card renders as-is and does not animate)
 
 3. **`should animate numbers only once when scrolled into view`**
    - Verifies animation triggers on scroll and does not repeat
@@ -81,19 +82,23 @@ Tests the Results 2023 section with animated statistics.
 
 ### `mission-video.spec.ts` - Video Functionality (3 tests)
 
-Tests the video element in the mission section.
+Tests the click-to-play video facade in the mission section. The homepage
+ships only a poster image + play button; the real `<video>` element (and its
+multi-megabyte mp4 reference) is mounted on first click to keep initial page
+weight down.
 
 **Test Suite**: `Mission Video`
 
 **Tests:**
 
-1. **`should display video in mission section`**
-   - Verifies video element exists
-   - Checks video visibility on page
+1. **`homepage ships a play facade, not the video element`**
+   - Verifies the play button facade is visible with the correct
+     accessible name and title
+   - Asserts the `<video>` element is NOT in the initial page
 
-2. **`should have video source configured correctly`**
-   - Validates video source configuration
-   - Ensures video src attribute is set correctly
+2. **`clicking the facade mounts a configured video element`**
+   - Clicks the facade and verifies the video appears with controls,
+     aria-label, title, and a single mp4 `<source>`
 
 3. **`video source URL should resolve to a 200 (no dead off-domain redirect)`**
    - Asserts the `<source>` URL is same-origin (no `ffcsites.org` /
@@ -265,41 +270,41 @@ Tests the footer copyright notice and organizational information.
 1. **Build the application:**
 
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 2. **Install Playwright browsers (first time only):**
    ```bash
-   npx playwright install chromium
+   pnpm exec playwright install chromium
    ```
 
 ### Test Commands
 
 ```bash
-# Run all tests in headless mode (default)
-npm test
+# Run all E2E tests in headless mode (default)
+pnpm run test:e2e
 
-# Run tests with browser visible (useful for debugging)
-npm run test:headed
+# Run E2E tests with browser visible (useful for debugging)
+pnpm run test:e2e:headed
 
-# Run tests with Playwright UI (interactive mode)
-npm run test:ui
+# Run E2E tests with Playwright UI (interactive mode)
+pnpm run test:e2e:ui
 ```
 
 ### Running Individual Tests
 
 ```bash
 # Run only logo tests
-npx playwright test logo.spec.ts
+pnpm exec playwright test logo.spec.ts
 
-# Run only GitHub Pages tests
-npx playwright test github-pages.spec.ts
+# Run only the post-deploy smoke tests
+pnpm exec playwright test post-deploy-smoke.spec.ts
 
 # Run a specific test by name
-npx playwright test -g "should display logo in top left corner"
+pnpm exec playwright test -g "should display logo in top left corner"
 
 # Run in debug mode
-npx playwright test --debug
+pnpm exec playwright test --debug
 ```
 
 ## Test Configuration
@@ -308,16 +313,16 @@ Tests are configured in `playwright.config.ts` at the project root.
 
 **Key Configuration:**
 
-- **Base URL**: `http://localhost:3000`
+- **Base URL**: `http://localhost:4173`
 - **Browser**: Chromium (uses system browser when available)
-- **Web Server**: Auto-starts `npm run preview` before tests
+- **Web Server**: Auto-starts `pnpm run preview` before tests
 - **Server Timeout**: 120 seconds
 - **Parallel Execution**: Enabled locally, disabled in CI
 - **Retries**:
   - CI: 2 times
   - Local: 0 times
 - **Trace Collection**: On first retry (for debugging)
-- **Reporter**: HTML (view with `npx playwright show-report`)
+- **Reporter**: HTML (view with `pnpm exec playwright show-report`)
 
 **Special Features**:
 
@@ -328,27 +333,31 @@ Tests are configured in `playwright.config.ts` at the project root.
 
 ## CI/CD Integration
 
-Tests are automatically run in GitHub Actions on every push to the main branch.
+Tests run automatically in GitHub Actions on every push / PR to the `main` branch.
 
-**Workflow**: `.github/workflows/nextjs.yml`
+**Workflow**: `.github/workflows/ci.yml` ("CI - Build and Test")
 
 **CI Pipeline Steps**:
 
 1. ✅ Checkout repository
-2. ✅ Setup Node.js 20
-3. ✅ Install dependencies (`npm ci`)
-4. ✅ Install Playwright browsers with system deps
-5. ✅ Build Next.js with GitHub Pages basePath
-6. ✅ Run test suite
-7. ✅ Upload test artifacts on failure
-8. ✅ Deploy only if tests pass
+2. ✅ Setup Node.js 24.x
+3. ✅ Install dependencies (`pnpm install --frozen-lockfile`)
+4. ✅ Format check and lint
+5. ✅ Run Jest unit/component/a11y tests (jest-axe, jsdom)
+6. ✅ Build the production site (root path, `NEXT_PUBLIC_BASE_PATH=''`)
+7. ✅ Internal link check
+8. ✅ Install Playwright browsers with system deps
+9. ✅ Run Playwright E2E suite
+
+On green, the production deploy (`.github/workflows/deploy-cpanel.yml`) mirrors `out/` into `~/public_html` on InterServer cPanel (the live apex docroot for `freeforcharity.org`), excluding the WHMCS hub at `~/public_html/hub`. GitHub Pages is now a manual staging/preview surface only (`deploy-gh-pages-staging.yml`) at the `/FFC-IN-freeforcharity.org` subpath, where `basePath` + `assetPath()` apply. The old GitHub Pages production workflows (`deploy.yml` / `nextjs.yml`) have been removed.
+
+After deploy, `pnpm run smoke-test` (`scripts/smoke-test.mjs`, also run on a schedule via `scheduled-prod-smoke.yml`) verifies the live apex, the WHMCS `/hub`, and key redirects.
 
 **Test Failure Handling**:
 
-- If any test fails, the build is marked as failed
-- Deployment to GitHub Pages is blocked
+- If any test fails, CI is marked as failed
+- The production deploy is blocked until CI is green
 - Test artifacts and traces are uploaded for debugging
-- Team is notified of failure
 
 ## Writing New Tests
 
@@ -384,7 +393,7 @@ To add new tests:
 
 4. **Run your tests**:
    ```bash
-   npm test
+   pnpm run test:e2e
    ```
 
 ### Best Practices
@@ -433,16 +442,16 @@ page.on('response', (response) => {
 
 ```bash
 # Run tests in headed mode to see browser
-npm run test:headed
+pnpm run test:e2e:headed
 
 # Run in debug mode with Playwright Inspector
-npx playwright test --debug
+pnpm exec playwright test --debug
 
 # Run with trace collection
-npx playwright test --trace on
+pnpm exec playwright test --trace on
 
 # View trace file
-npx playwright show-trace trace.zip
+pnpm exec playwright show-trace trace.zip
 ```
 
 ### CI Debugging
@@ -451,7 +460,7 @@ When tests fail in CI:
 
 1. Check the GitHub Actions workflow run logs
 2. Download test artifacts (screenshots, traces)
-3. View HTML report: `npx playwright show-report`
+3. View HTML report: `pnpm exec playwright show-report`
 4. Compare local vs CI results
 
 ### Common Issues
@@ -528,4 +537,4 @@ When tests fail in CI:
 
 **Test Suite Status**: ✅ 124 passing, 1 skipped
 **Last Updated**: February 2026
-**Framework**: Playwright v1.56.0
+**Framework**: Playwright v1.60

@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { TRACK_KEYS } from '@/data/application-fields'
+import { helpPath, helpTopicsForTrack } from '@/data/application-help'
 
 export const dynamic = 'force-static'
 
@@ -6,9 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.freeforcharity.org'
   const now = new Date()
 
-  // Internal admin pages (/ffcadmin/, /ffcadmin-free-for-charity-cpanel-backup-sop/)
-  // are intentionally omitted. Both carry robots: { index: false } in
-  // their page-level metadata, so listing them here would be incoherent.
+  // The internal admin gateway (/ffcadmin/) is intentionally omitted: it
+  // carries robots: { index: false } in its page-level metadata, so listing
+  // it here would be incoherent.
   const routes = [
     { path: '/', priority: 1, changeFrequency: 'weekly' as const },
     { path: '/about-us', priority: 0.9, changeFrequency: 'monthly' as const },
@@ -39,6 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { path: '/501c3', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/pre501c3', priority: 0.7, changeFrequency: 'monthly' as const },
+    // Per-form application help pages (/501c3/help/<slug>/, /pre501c3/help/<slug>/).
+    ...TRACK_KEYS.flatMap((track) =>
+      helpTopicsForTrack(track).map((topic) => ({
+        path: helpPath(track, topic.slug),
+        priority: 0.5,
+        changeFrequency: 'monthly' as const,
+      }))
+    ),
     {
       path: '/free-for-charity-endowment-fund',
       priority: 0.7,
@@ -47,11 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/guidestar-guide', priority: 0.6, changeFrequency: 'monthly' as const },
     {
       path: '/free-for-charitys-tools-for-success',
-      priority: 0.6,
-      changeFrequency: 'monthly' as const,
-    },
-    {
-      path: '/free-for-charity-ffc-service-delivery-stages',
       priority: 0.6,
       changeFrequency: 'monthly' as const,
     },
@@ -87,6 +92,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/cookie-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/vulnerability-disclosure-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/security-acknowledgements', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/accessibility-statement', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/publicity-consent-policy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },
+    { path: '/charity-onboarding-journey', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/why-website-first', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/website-templates', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/getting-started-checklist', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/m365-email-guide', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/google-for-nonprofits-guide', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/zeffy-donations-guide', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/irs-990n-filing-guide', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/charity-security-guide', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/impact', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/how-we-count', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/cost-transparency', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/charity-profiles', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/charity-faq', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/volunteer-roles', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/volunteer-onboarding-guide', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/contribute', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/volunteer-quiz', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/matching-gifts', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/badge', priority: 0.5, changeFrequency: 'yearly' as const },
+    { path: '/charities-we-support', priority: 0.8, changeFrequency: 'weekly' as const },
+    { path: '/annual-report-2025', priority: 0.6, changeFrequency: 'yearly' as const },
+    { path: '/status', priority: 0.5, changeFrequency: 'weekly' as const },
+    { path: '/search', priority: 0.5, changeFrequency: 'monthly' as const },
+    { path: '/other-ways-to-give', priority: 0.7, changeFrequency: 'monthly' as const },
   ]
 
   return routes.map((route) => ({

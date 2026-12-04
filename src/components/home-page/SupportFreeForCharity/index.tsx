@@ -1,11 +1,9 @@
-import React, { CSSProperties, IframeHTMLAttributes } from 'react'
+import React, { CSSProperties } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
-
-interface ExtendedIframeProps extends IframeHTMLAttributes<HTMLIFrameElement> {
-  allowpaymentrequest?: string
-  allowtransparency?: string
-}
+import LazyZeffyIframe, { ZeffyIframeProps } from '@/components/ui/LazyZeffyIframe'
+import { ZEFFY_BASE } from '@/data/donation-campaigns'
 
 const Index = () => {
   const donationFormStyle: CSSProperties = {
@@ -19,10 +17,10 @@ const Index = () => {
     height: '100%',
   }
 
-  const donationFormProps: ExtendedIframeProps = {
+  const donationFormProps: ZeffyIframeProps = {
     title: 'Donation form powered by Zeffy',
     style: donationFormStyle,
-    src: 'https://www.zeffy.com/embed/donation-form/free-for-charity-endowment-fund',
+    src: `${ZEFFY_BASE}/embed/donation-form/free-for-charity-endowment-fund`,
     allowpaymentrequest: '',
     allowtransparency: 'true',
   }
@@ -32,7 +30,7 @@ const Index = () => {
       <div className="w-[90%] mx-auto py-[27px] mb-[60px] px-[20px] max-w-[1280px]">
         <h2
           className="font-[400] text-[40px] lg:text-[48px] leading-[100%] tracking-[0] text-center mx-auto mb-[60px]"
-          id="faustina-font"
+          data-font="faustina-font"
         >
           Support Free For Charity
         </h2>
@@ -42,17 +40,25 @@ const Index = () => {
           <div className="flex flex-col w-full lg:w-[50%]">
             <p
               className="mb-[20px] font-[400] text-[25px] leading-[150%] tracking-[0] text-center lg:text-left"
-              id="lato-font"
+              data-font="lato-font"
             >
               By donating you help drive our mission and allow us to support more charities with our
               Domain, Website, and other services.
             </p>
+            <Link
+              href="/donate/"
+              className="inline-flex items-center gap-[8px] mb-[20px] text-[20px] font-[500] text-[#b35000] hover:underline lg:justify-start justify-center"
+              data-font="lato-font"
+            >
+              <span>See all donation campaigns</span>
+              <span aria-hidden="true">→</span>
+            </Link>
             {/* Pointing hands image - flipped horizontally to point toward the form on the right */}
             <div className="w-full flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[400px] aspect-[578/386]">
                 <Image
                   src={assetPath('/Images/support-free-for-charity.webp')}
-                  alt="support free for charity image"
+                  alt="Hands pointing toward the Free For Charity donation form"
                   fill
                   className="object-contain scale-x-[-1]"
                 />
@@ -67,7 +73,7 @@ const Index = () => {
               role="region"
               aria-label="Donation form"
             >
-              <iframe {...donationFormProps}></iframe>
+              <LazyZeffyIframe {...donationFormProps} />
             </div>
           </div>
         </div>

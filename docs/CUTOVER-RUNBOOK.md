@@ -1,5 +1,15 @@
 # Cutover Day Runbook
 
+> **⚠️ Historical planning document — superseded.** The cutover did NOT
+> swap the document root to `public_html_next`. It mirrored the Next.js
+> static export straight into `~/public_html` (the live apex docroot),
+> excluding WHMCS at `~/public_html/hub` and the other cPanel keepers.
+> Production now deploys via
+> [`.github/workflows/deploy-cpanel.yml`](../.github/workflows/deploy-cpanel.yml)
+> (mirror-in-place into `~/public_html`); rollback is
+> [`docs/ROLLBACK.md`](ROLLBACK.md). The steps below describe the original
+> swap-based plan and are kept for historical context only.
+
 A single, chronological checklist for flipping freeforcharity.org from
 WordPress to the Next.js static export. Follow top to bottom. Each step
 links to the detailed doc when you need the full reasoning.
@@ -50,7 +60,7 @@ Deep-dive docs:
 - [ ] Confirm `/hub/` renders WHMCS on staging ([#157])
 - [ ] Run the smoke suite against staging:
   ```bash
-  BASE_URL=https://staging.freeforcharity.org npm run smoke-test
+  BASE_URL=https://staging.freeforcharity.org pnpm run smoke-test
   ```
 
 ## Step 3 — THE FLIP
@@ -61,7 +71,7 @@ Deep-dive docs:
 - [ ] Cloudflare → Caching → **Purge Everything**
 - [ ] Smoke the live origin immediately:
   ```bash
-  BASE_URL=https://freeforcharity.org npm run smoke-test
+  BASE_URL=https://freeforcharity.org pnpm run smoke-test
   ```
   Expect: every sitemap URL 200, WP→Next 301s firing, `/hub/` serving
   WHMCS, unknown URL 404.

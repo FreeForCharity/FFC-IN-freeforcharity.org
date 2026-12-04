@@ -1,30 +1,50 @@
-import type { Metadata } from 'next'
-import React from 'react'
-import HeroSection from '@/components/ui/HeroSection'
-import CharityText from '@/components/online-impacts-onboarding-guide-components/charity-text'
-import ReadyToGetStartedNow from '@/components/online-impacts-onboarding-guide-components/Ready-To-Get-Started-Now'
-import CallSection from '@/components/help-for-charities-components/call-section'
+import { pageMetadata } from '@/lib/page-metadata'
+import TrackCards from '@/components/application-guide/TrackCards'
+import { FFC_TEL_HREF, FFC_TEXT_NUMBER } from '@/data/charity-terms'
 
-export const metadata: Metadata = {
-  title: 'Online Impacts Onboarding Guide',
+export const metadata = pageMetadata({
+  title: 'Online Impacts Charities',
   description:
-    'Onboarding guide for charities hosted and designed by Online Impacts, providing instant access to free tools and services.',
-  alternates: { canonical: '/online-impacts-onboarding-guide/' },
-}
+    'Online Impacts has closed. Charities it supported can continue with Free For Charity: contact Clarke Moyer, or apply on the page for your type of organization.',
+  canonical: '/online-impacts-onboarding-guide/',
+})
 
-const index = () => {
+const linkClass = 'text-[#0567B1] underline font-[600]'
+
+/**
+ * Online Impacts has shut down. This short page keeps its old URL working for
+ * the charities it supported and points them to Free For Charity.
+ */
+export default function OnlineImpactsPage() {
   return (
-    <div>
-      <HeroSection
-        heading="Online Impacts Onboarding Guide"
-        paragraph="If you are representing a charity or you currently work for a charity that was hosted or designed by Online Impacts (onlineimpacts.org) start here to get help for your organization. You get instant access to many of our free tools and products right away!"
-        heroImg="/Images/volunteer.webp"
-      />
-      <CharityText />
-      <ReadyToGetStartedNow />
-      <CallSection />
+    <div className="ffc-container pt-[120px] pb-16">
+      <div className="mx-auto max-w-4xl">
+        <h1 className="mb-[20px] font-[var(--font-faustina)] text-[40px] leading-[50px] sm:text-[48px] sm:leading-[60px]">
+          Online Impacts charities
+        </h1>
+        <p className="mb-[16px] text-[19px] leading-[30px] text-[#333]">
+          Online Impacts has closed. Charities that were supported by Online Impacts can continue
+          with Free For Charity.
+        </p>
+        <p className="mb-[32px] text-[19px] leading-[30px] text-[#333]">
+          For help, reach out directly to Clarke Moyer: text{' '}
+          <a href={FFC_TEL_HREF} className={linkClass}>
+            {FFC_TEXT_NUMBER}
+          </a>
+          , or email{' '}
+          <a href="mailto:clarkemoyer@freeforcharity.org" className={linkClass}>
+            clarkemoyer@freeforcharity.org
+          </a>
+          .
+        </p>
+        <h2 className="mb-[16px] text-[26px] font-[700] leading-[34px] text-[#111]">
+          Haven’t applied yet?
+        </h2>
+        <p className="mb-[20px] text-[18px] leading-[28px] text-[#333]">
+          Apply on the page for your type of organization.
+        </p>
+        <TrackCards withPicker={false} />
+      </div>
     </div>
   )
 }
-
-export default index

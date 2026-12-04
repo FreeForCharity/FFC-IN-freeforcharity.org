@@ -9,17 +9,18 @@ export const metadata: Metadata = {
 
 const popularDestinations = [
   { href: '/', label: 'Home' },
-  { href: '/about-us', label: 'About Us' },
-  { href: '/donate', label: 'Donate' },
-  { href: '/volunteer', label: 'Volunteer' },
-  { href: '/help-for-charities', label: 'Help for Charities' },
-  { href: '/contact-us', label: 'Contact Us' },
+  { href: '/about-us/', label: 'About Us' },
+  { href: '/donate/', label: 'Donate' },
+  { href: '/volunteer/', label: 'Volunteer' },
+  { href: '/help-for-charities/', label: 'Help for Charities' },
+  { href: '/search/', label: 'Search the site' },
+  { href: '/contact-us/', label: 'Contact Us' },
 ]
 
 export default function NotFound() {
   return (
     <div className="pt-[140px] pb-[80px]">
-      <div className="w-[90%] md:w-[80%] mx-auto max-w-[720px] text-center" id="aria-font">
+      <div className="w-[90%] md:w-[80%] mx-auto max-w-[720px] text-center" data-font="aria-font">
         <p className="text-[14px] font-[500] text-[#666] uppercase tracking-wider mb-[10px]">
           404 &mdash; Page Not Found
         </p>
@@ -48,7 +49,7 @@ export default function NotFound() {
 
         <p className="text-[14px] leading-[22px] font-[500] text-[#888]">
           Still can&rsquo;t find what you&rsquo;re looking for?{' '}
-          <Link href="/contact-us" className="text-[#f47c20] underline">
+          <Link href="/contact-us/" className="text-[#f47c20] underline">
             Get in touch
           </Link>
           .

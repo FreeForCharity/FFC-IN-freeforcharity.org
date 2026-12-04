@@ -28,7 +28,7 @@ test.describe('Mobile Navigation', () => {
   })
 
   test('hamburger button should have correct aria attributes', async ({ page }) => {
-    const hamburger = page.locator('header button[aria-expanded]')
+    const hamburger = page.locator('header button[aria-controls="mobile-menu"]')
     await expect(hamburger).toHaveAttribute('aria-expanded', 'false')
     await expect(hamburger).toHaveAttribute('aria-label', 'Open menu')
   })
@@ -84,9 +84,9 @@ test.describe('Mobile Navigation', () => {
 
     const mobileMenu = page.locator('header .lg\\:hidden.absolute')
     const subItems = [
-      '501c3 Onboarding Guide',
-      'Pre501c3 Onboarding Guide',
-      'Online Impacts Onboarding Guide',
+      'Website Templates & the FFC Footer',
+      '501(c)(3) Application',
+      'Pre-501(c)(3) Application',
       'GuideStar Profile Setup Guide',
     ]
 
@@ -127,18 +127,20 @@ test.describe('Mobile Navigation', () => {
     await expect(mobileMenu.getByText('Free Charity Web Hosting')).toBeVisible()
   })
 
-  test('should display FFCAdmin dropdown sub-items', async ({ page }) => {
+  test('should display the FFCAdmin link in the mobile menu', async ({ page }) => {
     await page.locator('button[aria-label="Open menu"]').click()
 
+    // FFCAdmin is now a direct link (its former sub-pages moved to ffcadmin.org).
+    // href prefix match tolerates the trailingSlash canonicalization (/ffcadmin/).
     const mobileMenu = page.locator('header .lg\\:hidden.absolute')
-    await expect(mobileMenu.getByText('FFC Admin cPanel Backup')).toBeVisible()
+    await expect(mobileMenu.locator('a[href^="/ffcadmin"]')).toBeVisible()
   })
 
   test('should navigate to a sub-page from mobile menu', async ({ page }) => {
     await page.locator('button[aria-label="Open menu"]').click()
 
     const mobileMenu = page.locator('header .lg\\:hidden.absolute')
-    await mobileMenu.getByText('501c3 Onboarding Guide', { exact: true }).click()
+    await mobileMenu.getByText('501(c)(3) Application', { exact: true }).click()
 
     await expect(page).toHaveURL(/501c3/)
   })

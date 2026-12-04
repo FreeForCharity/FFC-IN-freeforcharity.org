@@ -46,11 +46,22 @@ RewriteRule ^our-organization-earned-a-2021-platinum-seal-of-transparency/?$ /bl
 RewriteRule ^we-just-updated-for-the-2022-guidestar-platinum-seal/?$ /blog/ [R=301,L]
 RewriteRule ^using-a-registered-agent-service-northwest-registered-agent/?$ /blog/ [R=301,L]
 
+# FFC Admin sub-pages consolidated onto the FFC Admin portal (ffcadmin.org).
+# The full technical/automation docs live on ffcadmin.org; these stub pages
+# were removed and 301 to their canonical FFC Admin equivalents.
+RewriteRule ^free-for-charity-ffc-service-delivery-stages/?$ https://ffcadmin.org/sites-list/ [R=301,L]
+RewriteRule ^ffcadmin-free-for-charity-cpanel-backup-sop/?$ https://ffcadmin.org/legacy-wordpress-administration/wordpress-cpanel-backup-sop/ [R=301,L]
+
 # Content consolidation
 RewriteRule ^podio-sponsorship-program/?$ /help-for-charities/ [R=301,L]
 RewriteRule ^what-is-the-cost/?$ /help-for-charities/ [R=301,L]
 RewriteRule ^donor-dashboard/?$ /donate/ [R=301,L]
 RewriteRule ^submit-information/?$ /contact-us/ [R=301,L]
+# choosing-your-org-domain guide merged into the /domains "Check your .org" section
+RewriteRule ^choosing-your-org-domain/?$ /domains/ [R=301,L]
+# Standalone eligibility wizard retired: eligibility now happens on-page via the
+# "Help me choose" guide on the funnel pages; apply lives on Help for Charities.
+RewriteRule ^eligibility-check/?$ /help-for-charities/ [R=301,L]
 
 # Testimonials inlined on homepage
 RewriteRule ^testimonial/american-legion-ahwatukee-post-64/?$ /#testimonials [R=301,L]
@@ -58,8 +69,9 @@ RewriteRule ^testimonial/keith-ray/?$ /#testimonials [R=301,L]
 RewriteRule ^testimonial/pardhasaradhi-namburi/?$ /#testimonials [R=301,L]
 RewriteRule ^testimonial/tashonda-payne/?$ /#testimonials [R=301,L]
 
-# Dropped WP archives + plumbing → home
-RewriteRule ^author/(adagraves|admin|clarkemoyer|globaladmin|joel|tempmigrationadmin)/?$ / [R=301,L]
+# Author archives dropped → closest equivalent content
+RewriteRule ^author/(adagraves|admin|clarkemoyer|globaladmin|joel|tempmigrationadmin)/?$ /about-us/ [R=301,L]
+# Dropped WP archives + plumbing → home (or closest section)
 RewriteRule ^category/uncategorized/?$ /blog/ [R=301,L]
 RewriteRule ^layout_type/(row|section)/?$ / [R=301,L]
 RewriteRule ^module_width/regular/?$ / [R=301,L]
@@ -183,8 +195,9 @@ ErrorDocument 404 /404.html
 
   # Content-Security-Policy in Report-Only mode. Lets us discover the
   # exact set of inline-style / inline-script / third-party origins
-  # Tailwind + Lucide + Swiper + cookie-consent + Zeffy + PayPal + GA4
-  # actually need, without blocking the site if the policy is too tight.
+  # Tailwind + Lucide + cookie-consent + Zeffy + GA4 actually
+  # need, without blocking the site if the policy is too tight.
+  # (PayPal was removed when donations moved to Zeffy.)
   #
   # No report-uri/report-to directive is set today: violations surface
   # in browser DevTools (Console + Network) for manual collection while
@@ -199,5 +212,9 @@ ErrorDocument 404 /404.html
   # styles for arbitrary class values). 'unsafe-inline' on script-src
   # is required by Next.js hydration markers. These can be tightened
   # with hash- or nonce-based policies in a follow-up.
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://embed.tawk.to https://*.tawk.to https://*.zeffy.com https://www.paypal.com https://www.paypalobjects.com; style-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to; img-src 'self' data: https: blob:; font-src 'self' data: https://embed.tawk.to https://*.tawk.to; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://*.tawk.to wss://*.tawk.to https://*.zeffy.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io; frame-src https://www.googletagmanager.com https://*.tawk.to https://*.zeffy.com https://www.paypal.com https://widgets.guidestar.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://www.paypal.com"
+  #
+  # KEEP IN SYNC: the third-party embed hosts below are DNS-blocked
+  # during audits in .github/workflows/lighthouse.yml; the Zeffy hosts
+  # specifically also live in src/data/donation-campaigns.ts.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://embed.tawk.to https://*.tawk.to https://*.zeffy.com https://zeffy-scripts.s3.ca-central-1.amazonaws.com; style-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to; img-src 'self' data: https: blob:; font-src 'self' data: https://embed.tawk.to https://*.tawk.to; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://*.tawk.to wss://*.tawk.to https://*.zeffy.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.ingest.de.sentry.io; frame-src https://www.googletagmanager.com https://*.tawk.to https://*.zeffy.com https://widgets.guidestar.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>

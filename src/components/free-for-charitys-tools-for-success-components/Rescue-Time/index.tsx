@@ -3,30 +3,15 @@
 import React from 'react'
 import Image from 'next/image'
 import { IoIosArrowForward } from 'react-icons/io'
-import { motion, Variants } from 'framer-motion'
+import Reveal from '@/components/ui/Reveal'
 import { assetPath } from '@/lib/assetPath'
-
-const sectionVariants: Variants = {
-  offscreen: { opacity: 0, scale: 0.8 },
-  onscreen: {
-    opacity: 1,
-    scale: 1,
-    transition: { type: 'spring', bounce: 0.3, duration: 0.6 },
-  },
-}
 
 const Index = () => {
   return (
     <div className="py-[91px] bg-[#0c5575]">
       <div className="w-[90%] md:w-[80%] mx-auto max-w-[1080px] flex flex-col lg:flex-row items-start gap-[40px] lg:gap-[0px]">
         {/* Left Section */}
-        <motion.div
-          className="w-full lg:w-[46%] mr-[86px] flex flex-col items-start"
-          initial="offscreen"
-          whileInView="onscreen"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={sectionVariants}
-        >
+        <Reveal className="w-full lg:w-[46%] mr-[86px] flex flex-col items-start">
           {/* Image */}
           <div className="relative w-full aspect-[16/9] mb-[30px]">
             <Image
@@ -45,14 +30,15 @@ const Index = () => {
             </div>
 
             <h3 className="text-[28px] font-[600] text-white leading-[36px] pb-[10px] tracking-[1px]">
-              Credit Karma (free add supported)
+              Credit Karma (free, ad supported)
             </h3>
 
-            <div className="text-white text-[18px] leading-[24px] font-[500]" id="lato-font">
-              Credit Karma actually gives you a FREE credit score and report from transunion. When I
+            <div className="text-white text-[18px] leading-[24px] font-[500]" data-font="lato-font">
+              Credit Karma actually gives you a FREE credit score and report from TransUnion. When I
               say free I mean it. At no time does it even ask you for a credit card so it is
-              impossible to charge you. It uses the same model as Mint.com for income and serves you
-              with information based on what it pulls. This is a great way to get your score and
+              impossible to charge you. It is free because it earns from offers it shows you based
+              on what it pulls — and since Intuit retired Mint in 2024, it has taken over
+              Mint&rsquo;s money-tracking features too. This is a great way to get your score and
               report alerts. You don’t really need all three reports this gets the job done.
             </div>
 
@@ -70,7 +56,7 @@ const Index = () => {
                 shadow-md leading-[31px] font-[600]
                 hover:shadow-[0px_12px_18px_-6px_#b35000]
               "
-              id="montserrat-font"
+              data-font="montserrat-font"
             >
               <span className="transition-all duration-300 group-hover:translate-x-1">
                 Get Started
@@ -85,16 +71,10 @@ const Index = () => {
               />
             </a>
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* Right Section */}
-        <motion.div
-          className="w-full lg:w-[46%] flex flex-col items-start"
-          initial="offscreen"
-          whileInView="onscreen"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={sectionVariants}
-        >
+        <Reveal className="w-full lg:w-[46%] flex flex-col items-start">
           {/* Image */}
           <div className="relative w-full aspect-[16/9] mb-[30px]">
             <Image
@@ -116,7 +96,7 @@ const Index = () => {
               Rescue Time (free with a paid premium version)
             </h3>
 
-            <div className="text-white text-[18px] leading-[24px] font-[500]" id="lato-font">
+            <div className="text-white text-[18px] leading-[24px] font-[500]" data-font="lato-font">
               Rescue Time is another FREE tool that really tells you about yourself and how you
               spend your time. It is amazing once you get it set up. The only downside is that you
               may not be able to install this on your work computer. NOTE: I use the paid version on
@@ -137,7 +117,7 @@ const Index = () => {
                 shadow-md leading-[31px] font-[600]
                 hover:shadow-[0px_12px_18px_-6px_#b35000]
               "
-              id="montserrat-font"
+              data-font="montserrat-font"
             >
               <span className="transition-all duration-300 group-hover:translate-x-1">
                 Get Started
@@ -152,7 +132,7 @@ const Index = () => {
               />
             </a>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </div>
   )

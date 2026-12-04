@@ -20,7 +20,7 @@ export default function TestimonialSlider() {
     }, 4000) // Change slide every 4 seconds
 
     return () => clearInterval(interval)
-  }, [isPaused, testimonials.length])
+  }, [isPaused])
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index)
@@ -31,7 +31,7 @@ export default function TestimonialSlider() {
       <div className="py-[30px]">
         <h2
           className="font-[400] text-[40px] lg:text-[48px]  tracking-[0] text-center mx-auto mb-[50px]"
-          id="faustina-font"
+          data-font="faustina-font"
         >
           Voices of Gratitude
         </h2>
@@ -56,7 +56,10 @@ export default function TestimonialSlider() {
                         }`}
                         style={{ minHeight: '200px' }}
                       >
-                        <p className="text-center font-[400] text-[28px] mb-3" id="fauna-font">
+                        <p
+                          className="text-center font-[400] text-[28px] mb-3"
+                          data-font="fauna-font"
+                        >
                           {testimonial.author}
                         </p>
                         <div className="flex justify-center mb-3">
@@ -72,7 +75,7 @@ export default function TestimonialSlider() {
                           ))}
                         </div>
 
-                        <p className="text-center text-[21px] font-[400]" id="fauna-font">
+                        <p className="text-center text-[21px] font-[400]" data-font="fauna-font">
                           &ldquo;{testimonial.quote}&rdquo;
                         </p>
                       </div>
@@ -85,14 +88,20 @@ export default function TestimonialSlider() {
                   {testimonials.map((_, index) => (
                     <button
                       key={index}
+                      type="button"
                       onClick={() => goToSlide(index)}
-                      className={`transition-all duration-300 rounded-full ${
-                        index === currentIndex
-                          ? 'w-3 h-3 bg-[#D9D9D9] scale-150'
-                          : 'w-3 h-3 bg-white bg-opacity-50 hover:bg-opacity-75'
-                      }`}
+                      className="group w-6 h-6 flex items-center justify-center rounded-full"
                       aria-label={`Go to slide ${index + 1}`}
-                    />
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`transition-all duration-300 rounded-full ${
+                          index === currentIndex
+                            ? 'w-3 h-3 bg-[#D9D9D9] scale-150'
+                            : 'w-3 h-3 bg-white bg-opacity-50 group-hover:bg-opacity-75'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>

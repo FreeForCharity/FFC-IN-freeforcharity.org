@@ -12,13 +12,20 @@ the matching OneDrive folder via Microsoft Graph, then prunes OneDrive to:
 
 Stdlib only (no pip installs). Auth/secrets come from the environment:
 
-  GRAPH_TOKEN   Microsoft Graph access token (delegated Files.ReadWrite.All)
+  GRAPH_TOKEN   Microsoft Graph access token. Either a delegated token
+                (Files.ReadWrite.All) or an app-only token (Files.ReadWrite.All
+                or Sites.Selected). App-only is preferred — it never expires
+                interactively and needs no refresh token.
   FTP_HOST      cPanel FTPS host
   FTP_USER      cPanel FTP username
   FTP_PASS      cPanel FTP password
   FTP_PORT      (optional, default 21)
 
 Config has sensible defaults for this account; override via env if needed:
+  DRIVE_BASE    Graph drive path prefix. Delegated tokens may use the default
+                "/me/drive"; app-only tokens MUST set an explicit drive, e.g.
+                "/drives/{drive-id}", "/users/{user-id-or-upn}/drive", or
+                "/sites/{site-id}/drive".
   SOFTA_DIR     remote dir (default /softaculous_backups, relative to FTP home)
   DRY_RUN       "1" to log actions without uploading/deleting
 """
@@ -27,6 +34,15 @@ import urllib.request, urllib.error, urllib.parse
 
 GRAPH = "https://graph.microsoft.com/v1.0"
 TOKEN = os.environ["GRAPH_TOKEN"]
+# Drive to target, as a Graph path prefix. Delegated (user) tokens can use the
+# default "/me/drive". App-only tokens have no "me", so DRIVE_BASE must name an
+# explicit drive, e.g. "/users/{user-id-or-upn}/drive", "/drives/{drive-id}", or
+# "/sites/{site-id}/drive". Set it in the workflow when using app-only auth.
+# Normalize to exactly one leading slash and no trailing slash, so a value set
+# without the leading "/" (e.g. "drives/<id>") can't build URLs like ".../v1.0drives".
+DRIVE = "/" + os.environ.get("DRIVE_BASE", "/me/drive").strip().strip("/")
+if DRIVE == "/":
+    raise SystemExit("DRIVE_BASE is empty; set it to e.g. /drives/<id> or /users/<upn>/drive")
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 SOFTA_DIR = os.environ.get("SOFTA_DIR", "/softaculous_backups")
 
@@ -37,6 +53,30 @@ DEST = {
 }
 KEEP_ALL_DAYS = 90
 KEEP_MONTHLY_DAYS = 365
+# Freshness thresholds (hours). The newest archive in each folder should be no
+# older than this; otherwise Softaculous likely stopped producing backups even
+# though the sync itself is green. WHMCS is daily, WordPress weekly.
+def _int_env(name, default):
+    """Parse a positive-int env override; fall back (with a warning) on junk so
+    freshness — which is warning-only — can never crash the whole sync job."""
+    raw = os.environ.get(name)
+    if raw is None or raw == "":
+        return default
+    try:
+        v = int(raw.strip())
+        if v <= 0:
+            raise ValueError
+        return v
+    except ValueError:
+        # print directly: this runs at import, before log() is defined.
+        print(f"::warning::{name}={raw!r} is not a positive integer; using default {default}", flush=True)
+        return default
+
+
+FRESH_MAX_HOURS = {
+    "whmcs.": _int_env("FRESH_WHMCS_MAX_H", 26),
+    "wp.": _int_env("FRESH_WP_MAX_H", 192),  # 8 days
+}
 DATE_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})")
 # Strict allowlist for backup filenames. The names come from the REMOTE server's
 # directory listing and are used to build local + OneDrive paths, so reject
@@ -78,7 +118,7 @@ def graph(method, path, data=None, headers=None, raw_url=None):
 
 def list_children(folder):
     """Return {name: item} for a OneDrive folder (drive-root relative path)."""
-    items, url = {}, GRAPH + "/me/drive/root:" + urllib.parse.quote(folder) + ":/children?$select=name,id,size&$top=200"
+    items, url = {}, GRAPH + DRIVE + "/root:" + urllib.parse.quote(folder) + ":/children?$select=name,id,size&$top=200"
     while url:
         st, d = graph("GET", None, raw_url=url)
         if st == 404:
@@ -96,7 +136,7 @@ def upload_large(local_path, folder, name):
     item_path = urllib.parse.quote(folder + "/" + name)
     st, sess = graph(
         "POST",
-        "/me/drive/root:" + item_path + ":/createUploadSession",
+        DRIVE + "/root:" + item_path + ":/createUploadSession",
         {"item": {"@microsoft.graph.conflictBehavior": "replace"}},
     )
     if st >= 400:
@@ -141,7 +181,7 @@ def delete_item(item_id, name):
     if DRY_RUN:
         log(f"    [dry-run] would delete {name}")
         return
-    st, d = graph("DELETE", "/me/drive/items/" + item_id)
+    st, d = graph("DELETE", DRIVE + "/items/" + item_id)
     if st not in (200, 204):
         log(f"    WARN delete {name}: {st} {d}")
     else:
@@ -212,6 +252,32 @@ def ftps_connect():
     return ftp
 
 
+def check_freshness():
+    """Warn (don't fail) if the newest archive in a folder is older than its
+    threshold -- a sign Softaculous stopped producing backups. Reuses the
+    already-minted Graph token so it adds no second token consumer."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    stale = []
+    for prefix, folder in DEST.items():
+        dated = [dt for n, _ in list_children(folder).items() if (dt := file_date(n)) and n.startswith(prefix)]
+        if not dated:
+            log(f"Freshness: {folder}: NO dated archives found")
+            stale.append((prefix, folder, None))
+            continue
+        newest = max(dated)
+        age_h = (now - newest).total_seconds() / 3600.0
+        limit = FRESH_MAX_HOURS.get(prefix, 26)
+        flag = "STALE" if age_h > limit else "ok"
+        log(f"Freshness: {folder}: newest {newest:%Y-%m-%d %H:%M}Z ({age_h:.1f}h old, limit {limit}h) -> {flag}")
+        if age_h > limit:
+            stale.append((prefix, folder, age_h))
+    for prefix, folder, age_h in stale:
+        msg = f"{folder}: no archive younger than {FRESH_MAX_HOURS.get(prefix, 26)}h" if age_h is None \
+            else f"{folder}: newest archive is {age_h:.0f}h old (limit {FRESH_MAX_HOURS.get(prefix, 26)}h)"
+        log(f"::warning::Backup freshness: {msg}")
+    return stale
+
+
 def main():
     log(f"== Softaculous -> OneDrive sync ({'DRY-RUN' if DRY_RUN else 'live'}) ==")
     ftp = ftps_connect()
@@ -256,6 +322,10 @@ def main():
     for folder in DEST.values():
         log(f"Retention: {folder}")
         apply_retention(folder, list_children(folder))
+
+    # Freshness check (warning-only; the scheduled monitor workflow is the
+    # hard alarm). Run after retention so it reflects the final folder state.
+    check_freshness()
 
     log(f"Done. Uploaded {uploaded} new archive(s).")
 
