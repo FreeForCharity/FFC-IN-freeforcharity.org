@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { TRACK_KEYS } from '@/data/application-fields'
+import { helpPath, helpTopicsForTrack } from '@/data/application-help'
 
 export const dynamic = 'force-static'
 
@@ -39,6 +41,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { path: '/501c3', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/pre501c3', priority: 0.7, changeFrequency: 'monthly' as const },
+    // Per-form application help pages (/501c3/help/<slug>/, /pre501c3/help/<slug>/).
+    ...TRACK_KEYS.flatMap((track) =>
+      helpTopicsForTrack(track).map((topic) => ({
+        path: helpPath(track, topic.slug),
+        priority: 0.5,
+        changeFrequency: 'monthly' as const,
+      }))
+    ),
     {
       path: '/free-for-charity-endowment-fund',
       priority: 0.7,
@@ -97,6 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/impact', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/how-we-count', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/cost-transparency', priority: 0.6, changeFrequency: 'monthly' as const },
+    { path: '/charity-profiles', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/charity-faq', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/volunteer-roles', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/volunteer-onboarding-guide', priority: 0.6, changeFrequency: 'monthly' as const },

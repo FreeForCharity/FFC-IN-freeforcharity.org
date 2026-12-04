@@ -49,14 +49,14 @@ const index = () => {
           <AccordionItem number="3" title=" Microsoft 365 or Google Workspace">
             <ul className="list-disc list-inside space-y-1">
               <li>
-                For You: Professional email and collaboration tools — free Microsoft 365 or Google
-                Workspace for verified 501(c)(3) organizations
+                For You: Professional email and collaboration tools — free Microsoft 365 Business
+                Basic or Google Workspace, once your organization is a recognized 501(c)(3)
               </li>
               <li>For Us: Streamlined communication and support processes</li>
             </ul>
           </AccordionItem>
 
-          <AccordionItem number="4" title=" VolunteerMatch">
+          <AccordionItem number="4" title=" Idealist (formerly VolunteerMatch)">
             <ul className="list-disc list-inside space-y-1">
               <li>For You: Access to a large pool of potential volunteers</li>
               <li>For Us: Validation of your active community engagement</li>
@@ -77,7 +77,18 @@ const index = () => {
             </ul>
           </AccordionItem>
 
-          <AccordionItem number="7" title=" Zeffy">
+          <AccordionItem number="7" title=" Goodstack">
+            <ul className="list-disc list-inside space-y-1">
+              <li>
+                For You: The nonprofit verification Google for Nonprofits (including the
+                $10,000/month Ad Grant), Canva, and many other tools require before they grant free
+                or discounted access
+              </li>
+              <li>For Us: A third independent confirmation of your non-profit status</li>
+            </ul>
+          </AccordionItem>
+
+          <AccordionItem number="8" title=" Zeffy">
             <ul className="list-disc list-inside space-y-1">
               <li>For You: Easy, secure online donation processing with 0% platform fees</li>
               <li>For Us: Standardized financial transaction system for all partners</li>

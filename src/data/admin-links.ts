@@ -68,9 +68,6 @@ export const adminLinks = {
   'contributor-ladder': {
     newModel: '/contributor-ladder/',
   },
-  'fiscal-sponsorship': {
-    newModel: '/intake-help/fiscal-sponsorship/',
-  },
   'workforce-development': {
     newModel: '/training/',
   },
@@ -94,8 +91,42 @@ export const adminLinks = {
     newModel: '/training/',
     legacy: '/legacy-wordpress-administration/wordpress-training-programs/',
   },
-  onboarding: {
-    newModel: '/charity-prerequisites/',
+  // Per-field step-by-step setup guides linked from the onboarding pages.
+  // The application field guides themselves (and the former /intake-help/
+  // topics) live on this site: the field guide inline on /501c3/ and
+  // /pre501c3/, and the help pages at /<track>/help/<slug>/.
+  candid: {
+    newModel: '/guides/candid/',
+  },
+  'facebook-page': {
+    newModel: '/guides/facebook-organization/',
+  },
+  'linkedin-page': {
+    newModel: '/guides/linkedin-organization/',
+  },
+  'linkedin-profile': {
+    newModel: '/guides/linkedin/',
+  },
+  'github-account': {
+    newModel: '/guides/github-account/',
+  },
+  'accept-invitation': {
+    newModel: '/site-owner/accept-invitation/',
+  },
+  'google-voice': {
+    newModel: '/guides/google-voice/',
+  },
+  'website-templates': {
+    newModel: '/guides/website-templates-and-footer-standard/',
+  },
+  zeffy: {
+    newModel: '/guides/zeffy-organization/',
+  },
+  idealist: {
+    newModel: '/guides/idealist-organization/',
+  },
+  techsoup: {
+    newModel: '/guides/techsoup/',
   },
   'site-owner': {
     newModel: '/site-owner/',
