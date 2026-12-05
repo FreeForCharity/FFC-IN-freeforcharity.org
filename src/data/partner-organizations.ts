@@ -236,13 +236,13 @@ export const partnerCategories: PartnerCategory[] = [
   {
     id: 'past-partners',
     heading: 'Past partners',
-    intro: 'Organizations we worked with that have since closed.',
+    intro: 'Organizations we worked with that are no longer active.',
     organizations: [
       {
         name: 'Online Impacts',
         href: '/online-impacts-onboarding-guide/',
         description:
-          'A nonprofit that built websites and gave free tech help to other nonprofits. It has closed, and the charities it supported can continue with Free For Charity.',
+          'A nonprofit that built websites and gave free tech help to other nonprofits. It is no longer active, and the charities it supported can continue with Free For Charity.',
         status: 'retired',
       },
     ],
