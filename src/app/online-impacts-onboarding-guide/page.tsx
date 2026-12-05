@@ -5,7 +5,7 @@ import { FFC_TEL_HREF, FFC_TEXT_NUMBER } from '@/data/charity-terms'
 export const metadata = pageMetadata({
   title: 'Online Impacts Charities',
   description:
-    'Online Impacts has closed. Charities it supported can continue with Free For Charity: contact Clarke Moyer, or apply on the page for your type of organization.',
+    'Online Impacts has shut down. All requests now route to Free For Charity: contact Clarke Moyer, or apply on the page for your type of organization.',
   canonical: '/online-impacts-onboarding-guide/',
 })
 
@@ -23,8 +23,8 @@ export default function OnlineImpactsPage() {
           Online Impacts charities
         </h1>
         <p className="mb-[16px] text-[19px] leading-[30px] text-[#333]">
-          Online Impacts has closed. Charities that were supported by Online Impacts can continue
-          with Free For Charity.
+          Online Impacts has shut down. All requests for Online Impacts now route to Free For
+          Charity, and the charities it supported can continue with us.
         </p>
         <p className="mb-[32px] text-[19px] leading-[30px] text-[#333]">
           For help, reach out directly to Clarke Moyer: text{' '}
