@@ -108,6 +108,23 @@ function readStoredConsent(): string | null {
   }
 }
 
+/**
+ * Serialises a value for embedding inside an inline `<script>` body.
+ *
+ * `JSON.stringify` supplies the surrounding quotes and escapes quotes and
+ * newlines, but it does NOT escape `<`, so a value containing `</script>`
+ * would still close the element early. Escaping `<` closes that. U+2028 and
+ * U+2029 are escaped too: legal in JSON strings, but illegal in JS string
+ * literals before ES2019. The IDs are build-time values, so this is defence
+ * in depth: the loaders only check that an ID is non-empty.
+ */
+export function scriptString(value: string): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+}
+
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false)
   const [showPreferences, setShowPreferences] = useState(false)
@@ -144,7 +161,7 @@ export default function CookieConsent() {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', '${GA_MEASUREMENT_ID}', {
+        gtag('config', ${scriptString(GA_MEASUREMENT_ID)}, {
           'anonymize_ip': true,
           'cookie_flags': 'SameSite=Lax${secureFlag}',
           'linker': { 'domains': ${JSON.stringify(CROSS_DOMAIN_DOMAINS)} }
@@ -167,7 +184,7 @@ export default function CookieConsent() {
         t.src=v;s=b.getElementsByTagName(e)[0];
         s.parentNode.insertBefore(t,s)}(window, document,'script',
         'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '${META_PIXEL_ID}');
+        fbq('init', ${scriptString(META_PIXEL_ID)});
         fbq('track', 'PageView');
       `
       document.head.appendChild(fbScript)
@@ -206,7 +223,7 @@ export default function CookieConsent() {
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','${GTM_CONTAINER_ID}');
+        })(window,document,'script','dataLayer',${scriptString(GTM_CONTAINER_ID)});
       `
       document.head.appendChild(gtmScript)
     }
@@ -240,7 +257,7 @@ export default function CookieConsent() {
           c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
           t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
           y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
+        })(window, document, "clarity", "script", ${scriptString(CLARITY_PROJECT_ID)});
       `
       document.head.appendChild(clarityScript)
     }
@@ -436,6 +453,18 @@ export default function CookieConsent() {
         deleteMarketingCookies()
       }
 
+      // Tell the Google tags what the visitor actually chose. This must
+      // happen before (or alongside) loading them: for an EEA/UK/CH
+      // visitor it is what lifts the regional denied-by-default state,
+      // and for a declining visitor anywhere it is what drops storage to
+      // denied. Tags that are already loaded pick it up immediately.
+      //
+      // Queued BEFORE the custom `consent_update` event below: both land in
+      // the same dataLayer queue and GTM processes it in order, so a trigger
+      // keyed on that event would otherwise see the old consent state.
+      // Locked by __tests__/components/CookieConsent.consent-order.test.tsx.
+      updateGoogleConsent(prefs)
+
       // Push consent update to GTM dataLayer
       if (typeof window !== 'undefined') {
         window.dataLayer = window.dataLayer || []
@@ -446,13 +475,6 @@ export default function CookieConsent() {
           marketing_consent: prefs.marketing ? 'granted' : 'denied',
         })
       }
-
-      // Tell the Google tags what the visitor actually chose. This must
-      // happen before (or alongside) loading them: for an EEA/UK/CH
-      // visitor it is what lifts the regional denied-by-default state,
-      // and for a declining visitor anywhere it is what drops storage to
-      // denied. Tags that are already loaded pick it up immediately.
-      updateGoogleConsent(prefs)
 
       // GTM rides alongside GA4. Which of the two actually configures
       // GA4 is decided by GA_DELIVERY — never by blanking a measurement
