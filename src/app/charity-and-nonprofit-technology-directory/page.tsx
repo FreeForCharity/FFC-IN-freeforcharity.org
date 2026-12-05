@@ -77,6 +77,18 @@ const TechDirectoryPage = () => {
               not offer the best solutions and should be compared to the best solutions industry
               wide.
             </p>
+
+            <p className="text-[18px] font-[500] leading-[28px] text-[#333]">
+              For the organizations we work alongside and the companies with nonprofit programs, see
+              our{' '}
+              <Link
+                href="/partner-and-sister-organizations/"
+                className="text-[#0567B1] underline font-[600]"
+              >
+                partner and sister organizations
+              </Link>
+              .
+            </p>
           </div>
 
           {/* Category Grid */}
