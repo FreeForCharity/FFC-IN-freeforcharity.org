@@ -35,6 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
     },
     {
+      path: '/partner-and-sister-organizations',
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+    },
+    {
       path: '/charity-and-nonprofit-case-studies',
       priority: 0.7,
       changeFrequency: 'monthly' as const,
