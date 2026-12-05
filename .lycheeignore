@@ -198,3 +198,6 @@ https://nccs\.urban\.org/
 # 403 to lychee from GitHub Actions IPs while serving 200 in browsers.
 # Bot-block, not a dead link.
 https://www\.google\.com/maps/
+
+# Microsoft Clarity dashboard links (bot-blocked for lychee).
+https://clarity\.microsoft\.com/
