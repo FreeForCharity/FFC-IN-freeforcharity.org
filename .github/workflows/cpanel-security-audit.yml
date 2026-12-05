@@ -1,0 +1,192 @@
+name: 'cPanel security drift audit'
+
+# Scheduled tamper-detection for the cPanel account. Pulls a set of read-only
+# UAPI views through the Azure API Management gateway, reduces each to a
+# privacy-preserving fingerprint (item count + SHA-256 of the normalized
+# list — NEVER the raw values), and compares against a committed baseline.
+# Any drift (a new FTP account, email forwarder, cron job, addon domain, DB,
+# etc.) fails the run so an operator investigates.
+#
+# Why fingerprints: this repo is PUBLIC. Email addresses, FTP usernames, cron
+# commands and DB names are operationally sensitive, so only their hash and
+# count are stored/printed — enough to detect change, nothing to leak.
+#
+# Secrets (repo or environment):
+#   APIM_GATEWAY_URL       e.g. https://apim-ffc-gateway-prod.azure-api.net
+#   APIM_SUBSCRIPTION_KEY  the "cpanel-ops" subscription primary key
+#   CPANEL_USER            cPanel account username (the Email/list_filters account)
+#
+# Baseline: security/cpanel-audit-baseline.json (counts + hashes only).
+# To (re)establish it after an intended change, run this workflow manually
+# with update_baseline = true and commit the produced file.
+
+on:
+  schedule:
+    # Daily 06:00 UTC.
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      update_baseline:
+        description: 'Recompute and commit the baseline instead of diffing (use after an intended change)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cpanel-security-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: 'Fingerprint cPanel config and diff'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 'Collect fingerprints via gateway'
+        env:
+          BASE: ${{ secrets.APIM_GATEWAY_URL }}
+          KEY: ${{ secrets.APIM_SUBSCRIPTION_KEY }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE:-}" ] || [ -z "${KEY:-}" ] || [ -z "${CPANEL_USER:-}" ]; then
+            echo "::error::Set APIM_GATEWAY_URL, APIM_SUBSCRIPTION_KEY and CPANEL_USER secrets first."
+            exit 1
+          fi
+          base="${BASE%/}"
+          # Writes the body to $body_file and prints the HTTP status ("000" if
+          # curl itself failed), so transport/auth failures are never mistaken
+          # for "endpoint not offered on this account".
+          body_file=$(mktemp)
+          api() { curl -sS --max-time 45 -o "$body_file" -w '%{http_code}' -H "Ocp-Apim-Subscription-Key: ${KEY}" -H 'Accept: application/json' "$@" || echo 000; }
+
+          # endpoint label  ->  UAPI Module/function  ->  optional query (url-encoded k=v;k=v)
+          # Read-only views whose membership changing is a security signal.
+          declare -A EP=(
+            [domains]="DomainInfo/list_domains|"
+            [ftp_accounts]="Ftp/list_ftp|"
+            [cron_jobs]="Cron/list_lines|"
+            [email_forwarders]="Email/list_forwarders|"
+            [email_filters]="Email/list_filters|account=${CPANEL_USER}"
+            [databases]="Mysql/list_databases|"
+            [db_users]="Mysql/list_users|"
+            [api_tokens]="Tokens/list_tokens|"
+          )
+
+          out='{}'
+          for label in "${!EP[@]}"; do
+            spec="${EP[$label]}"; path="${spec%%|*}"; query="${spec#*|}"
+            url="${base}/cpanel/execute/${path}"
+            args=(--get)
+            if [ -n "$query" ]; then
+              IFS=';' read -ra kvs <<< "$query"
+              for kv in "${kvs[@]}"; do args+=(--data-urlencode "$kv"); done
+            fi
+            http=$(api "${args[@]}" "$url")
+            resp=$(cat "$body_file")
+            # Gateway/auth/transport failure: the audit cannot vouch for anything.
+            if [ "$http" != "200" ] || ! printf '%s' "$resp" | jq -e 'has("status")' >/dev/null 2>&1; then
+              echo "::error::${label}: gateway unreachable or refused (HTTP ${http}). No audit was performed."
+              exit 1
+            fi
+            status=$(printf '%s' "$resp" | jq -r '.status')
+            if [ "$status" != "1" ]; then
+              # UAPI answered but this function is not offered on this account.
+              echo "  ~ ${label}: UAPI status=${status} (unavailable on this account)"
+              out=$(printf '%s' "$out" | jq --arg l "$label" '.[$l]={ok:false,count:0,sha256:""}')
+              continue
+            fi
+            # Project to identity fields where UAPI also returns volatile ones
+            # (list_databases carries a daily-changing disk_usage), then
+            # normalize: -S sorts object keys; walk(sort) sorts every array so
+            # a reordered response doesn't show up as false drift.
+            case "$label" in
+              databases) proj='[ .[]? | .database ]' ;;
+              db_users) proj='[ .[]? | {user, databases} ]' ;;
+              *) proj='.' ;;
+            esac
+            norm=$(printf '%s' "$resp" | jq -cS "(.data // []) | ${proj} | walk(if type == \"array\" then sort else . end)")
+            count=$(printf '%s' "$norm" | jq 'length' 2>/dev/null || echo 0)
+            sha=$(printf '%s' "$norm" | sha256sum | cut -d' ' -f1)
+            echo "  ✓ ${label}: count=${count} sha=${sha:0:12}…"
+            out=$(printf '%s' "$out" | jq --arg l "$label" --argjson c "$count" --arg s "$sha" \
+              '.[$l]={ok:true,count:$c,sha256:$s}')
+          done
+          printf '%s' "$out" | jq -S '{generated_utc:(now|todate), endpoints:.}' > current-fingerprint.json
+          echo "Wrote current-fingerprint.json"
+
+      - name: 'Diff against baseline'
+        if: ${{ github.event.inputs.update_baseline != 'true' }}
+        run: |
+          set -euo pipefail
+          baseline=security/cpanel-audit-baseline.json
+          if [ ! -f "$baseline" ]; then
+            # A scheduled run with nothing to compare against is not a pass.
+            level=error; [ "${{ github.event_name }}" = "workflow_dispatch" ] && level=warning
+            echo "::${level}::No baseline at $baseline yet. Run this workflow with update_baseline=true to establish one."
+            jq '.endpoints' current-fingerprint.json
+            [ "$level" = warning ] && exit 0 || exit 1
+          fi
+          # An endpoint that answered for the baseline but not now is lost
+          # visibility, reported as such rather than as drift.
+          lost=$(jq -rn --slurpfile a "$baseline" --slurpfile b current-fingerprint.json '
+            ($a[0].endpoints) as $base | ($b[0].endpoints) as $cur
+            | [ $base | to_entries[] | select(.value.ok == true and ($cur[.key].ok // false) == false) | .key ] | join(", ")')
+          if [ -n "$lost" ]; then
+            echo "::error::Endpoints now unavailable that were audited in the baseline: ${lost}"
+            exit 1
+          fi
+          # Compare endpoint-by-endpoint on (count, sha256). Report only labels + counts.
+          drift=$(jq -n --slurpfile a "$baseline" --slurpfile b current-fingerprint.json '
+            ($a[0].endpoints) as $base | ($b[0].endpoints) as $cur
+            | [ ($base + $cur | keys[]) as $k
+                | { key:$k,
+                    base:($base[$k] // {count:0,sha256:""}),
+                    cur:($cur[$k]  // {count:0,sha256:""}) }
+                | select(.base.sha256 != .cur.sha256) ]')
+          if [ "$(printf '%s' "$drift" | jq 'length')" -eq 0 ]; then
+            echo "✅ No configuration drift detected."
+            exit 0
+          fi
+          echo "::error::cPanel configuration drift detected:"
+          printf '%s' "$drift" | jq -r '.[] | "  - \(.key): count \(.base.count) -> \(.cur.count) (fingerprint changed)"'
+          {
+            echo "## ⚠️ cPanel drift detected"
+            echo ""
+            printf '%s' "$drift" | jq -r '.[] | "- **\(.key)**: count \(.base.count) → \(.cur.count) — fingerprint changed"'
+            echo ""
+            echo "Investigate via the gateway; if the change is expected, re-run with \`update_baseline=true\` and commit the new baseline."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: 'Produce new baseline (manual, after an intended change)'
+        if: ${{ github.event.inputs.update_baseline == 'true' }}
+        run: |
+          set -euo pipefail
+          # Refuse a baseline that audits nothing.
+          okc=$(jq '[.endpoints[] | select(.ok)] | length' current-fingerprint.json)
+          if [ "$okc" -eq 0 ]; then
+            echo "::error::No endpoint returned data; refusing to write an empty baseline."
+            exit 1
+          fi
+          jq -r '.endpoints | to_entries[] | select(.value.ok | not) | "::warning::\(.key) is unavailable on this account and will not be audited."' current-fingerprint.json
+          mkdir -p security
+          cp current-fingerprint.json security/cpanel-audit-baseline.json
+          echo "New baseline written. Download the artifact below and commit it to"
+          echo "security/cpanel-audit-baseline.json via a PR (branch protection keeps"
+          echo "this review-gated). It contains only counts + SHA-256 hashes, no raw data."
+
+      - name: 'Upload new baseline artifact'
+        if: ${{ github.event.inputs.update_baseline == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cpanel-audit-baseline
+          path: security/cpanel-audit-baseline.json
+          if-no-files-found: error
