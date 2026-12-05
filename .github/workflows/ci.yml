@@ -9,6 +9,10 @@ on:
     branches: ['main']
   push:
     branches: ['main']
+  # Lets "Test and Build" be a required check: the merge queue waits for it
+  # on the merge group before landing a PR. deploy-cpanel.yml only deploys
+  # on event == 'push', so queue runs never deploy.
+  merge_group:
   workflow_dispatch:
 
 concurrency:
