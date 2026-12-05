@@ -404,8 +404,8 @@ describe('Clarke’s decisions, on every page touched', () => {
   it('/online-impacts-onboarding-guide/: short closure notice, contact, two application cards', () => {
     const { container } = render(<OnlineImpacts />)
     const text = container.textContent ?? ''
-    expect(text).toMatch(/Online Impacts has closed/)
-    expect(text).toMatch(/can continue\s+with Free For Charity/)
+    expect(text).toMatch(/Online Impacts has shut down/)
+    expect(text).toMatch(/requests for Online Impacts now route to\s+Free For Charity/)
     expect(text).toMatch(/Clarke Moyer/)
     const hrefs = hrefsIn(container)
     expect(hrefs).toContain('tel:+15202228104')

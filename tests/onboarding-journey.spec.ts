@@ -111,7 +111,7 @@ test.describe('Round 2 — stale-model cleanup on the rest of the site (#455/#45
   }) => {
     await page.goto('/online-impacts-onboarding-guide')
     const main = await page.locator('main').innerText()
-    expect(main).toMatch(/Online Impacts has closed/)
+    expect(main).toMatch(/Online Impacts has shut down/)
     expect(main.toLowerCase()).not.toContain('interserver')
     await expect(page.locator('main a[href^="mailto:clarkemoyer@"]')).toHaveCount(1)
     await expect(page.locator('a[href*="confproduct"]')).toHaveCount(0)
