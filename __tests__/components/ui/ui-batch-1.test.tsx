@@ -1,5 +1,5 @@
 import React from 'react'
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import { axe } from '../../utils/axe'
 
 import Accordian from '@/components/ui/Accordian'
@@ -70,6 +70,14 @@ describe('Bluebtn', () => {
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   }, 30000)
+
+  it('opens its link in a new tab without giving that tab access to this page', () => {
+    const open = jest.spyOn(window, 'open').mockImplementation(() => null)
+    const { getByRole } = render(<Bluebtn href="https://example.org/">Go</Bluebtn>)
+    fireEvent.click(getByRole('button'))
+    expect(open).toHaveBeenCalledWith('https://example.org/', '_blank', 'noopener,noreferrer')
+    open.mockRestore()
+  })
 })
 
 describe('CallToActionCard', () => {

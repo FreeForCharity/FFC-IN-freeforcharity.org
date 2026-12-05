@@ -25,4 +25,20 @@ describe('Footer', () => {
     const { container } = render(<Footer />)
     expect(container.querySelector('a[href*="paypal.com"]')).toBeNull()
   })
+
+  it('names each map link by its visible address text (WCAG 2.5.3 label in name)', () => {
+    const { container } = render(<Footer />)
+    const mapLinks = Array.from(container.querySelectorAll('a[href*="google.com/maps"]'))
+    expect(mapLinks).toHaveLength(2)
+    for (const link of mapLinks) {
+      // An aria-label would replace the visible text as the accessible name.
+      expect(link).not.toHaveAttribute('aria-label')
+    }
+    expect(
+      screen.getByRole('link', { name: /Main Address.*4030 Wake Forrest Road/i })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /PA Office Address.*301 Science Park Road/i })
+    ).toBeInTheDocument()
+  })
 })
