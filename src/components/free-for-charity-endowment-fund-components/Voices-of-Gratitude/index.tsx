@@ -7,7 +7,7 @@ const index = () => {
         className="text-[30px] md:text-[50px] font-[500] text-[#111] mb-[10px] pb-[10px] py-[27px] leading-[60px]"
         data-font="cinzel"
       >
-        Why Donors Give
+        What Charities Say
       </h2>
 
       {/* ---- Responsive wrapper ---- */}

@@ -35,12 +35,12 @@ const Index = () => {
               <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
                 <FaInfoCircle className="text-[#003566] text-[36px] sm:text-[40px] flex-shrink-0 mb-[10px] sm:mb-0" />
                 <div className="sm:pl-[15px]">
-                  <h2
+                  <h3
                     className="text-[18px] text-[#111111] pb-[10px] font-[500]"
                     data-font="cinzel"
                   >
                     Sustainable Funding
-                  </h2>
+                  </h3>
                   <p
                     className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px]"
                     data-font="fauna-font"
@@ -55,12 +55,12 @@ const Index = () => {
               <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
                 <FaChartPie className="text-[#003566] text-[40px] sm:text-[44px] flex-shrink-0 mb-[10px] sm:mb-0" />
                 <div className="sm:pl-[15px]">
-                  <h2
+                  <h3
                     className="text-[18px] text-[#111111] pb-[10px] font-[500]"
                     data-font="cinzel"
                   >
                     Long-Term Impact
-                  </h2>
+                  </h3>
                   <p
                     className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px]"
                     data-font="fauna-font"
@@ -75,12 +75,12 @@ const Index = () => {
               <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
                 <FaCreditCard className="text-[#003566] text-[44px] sm:text-[50px] flex-shrink-0 mb-[10px] sm:mb-0" />
                 <div className="sm:pl-[15px]">
-                  <h2
+                  <h3
                     className="text-[18px] text-[#111111] pb-[10px] font-[500]"
                     data-font="cinzel"
                   >
                     Goal of $1,000,000
-                  </h2>
+                  </h3>
                   <p
                     className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px]"
                     data-font="fauna-font"
