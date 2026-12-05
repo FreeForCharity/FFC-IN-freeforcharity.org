@@ -76,9 +76,7 @@ test.describe('Donation flows', () => {
     // embed never loads for visitors who don't reach it. Scroll to the
     // section, then assert the iframe mounts with the right src — that
     // catches "never mounts on scroll" and "mounted with wrong src".
-    await page
-      .getByRole('heading', { name: /Empower Charities with Your Generosity/i })
-      .scrollIntoViewIfNeeded()
+    await page.locator('#donate').scrollIntoViewIfNeeded()
 
     // The thermometer sits just below the heading, so it mounts first.
     // Assert the campaign slug too — a different Zeffy campaign must not
