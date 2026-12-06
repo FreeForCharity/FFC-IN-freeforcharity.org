@@ -1,15 +1,4 @@
 import type { Metadata } from 'next'
-import {
-  ABeeZee,
-  Cantata_One,
-  Cinzel,
-  Faustina,
-  Fauna_One,
-  Lato,
-  Montserrat,
-  Open_Sans,
-  Raleway,
-} from 'next/font/google'
 import './globals.css'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
@@ -18,101 +7,23 @@ import ConversionTracking from '@/components/analytics/ConversionTracking'
 import ZeffyEmbedScript from '@/components/ui/ZeffyEmbedScript'
 import { organizationJsonLd, webSiteJsonLd } from '@/lib/structured-data'
 import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
+import {
+  abeezee,
+  cantataOne,
+  cinzel,
+  faunaOne,
+  faustina,
+  faustinaItalic,
+  lato,
+  latoItalic,
+  montserrat,
+  openSans,
+  openSansItalic,
+  raleway,
+} from '@/lib/fonts'
 
-/* Fonts are self-hosted via next/font: downloaded at build time and served
-   same-origin from /_next/static/media, so the browser never opens the
-   fonts.googleapis.com / fonts.gstatic.com connections or fetches their
-   render-blocking stylesheet. Static families list only the weights the
-   site uses (font-[400..700]); variable families ship one file. Courier
-   Prime was dropped (single decorative use — see globals.css).
-
-   Preload policy (measured against the static export): Faustina (body),
-   Open Sans (header/footer), and Lato render on all 64 exported pages, so
-   their upright faces preload. Raleway renders on 2 pages and the italic
-   faces of Faustina/Open Sans/Lato render on a handful, so those are
-   separate preload:false registrations — next/font emits @font-face under
-   the literal family name either way, so italic text still gets the true
-   italic face, downloaded only on pages that render it. */
-const faustina = Faustina({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-faustina',
-})
-const faustinaItalic = Faustina({
-  preload: false,
-  subsets: ['latin'],
-  style: 'italic',
-  display: 'swap',
-  variable: '--font-faustina-italic',
-})
-const lato = Lato({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-  variable: '--font-lato',
-})
-// Italic Lato only ever renders at weight 400/500 (never bold), so a single
-// 400-italic face avoids shipping a dead 700-italic file.
-const latoItalic = Lato({
-  preload: false,
-  subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  display: 'swap',
-  variable: '--font-lato-italic',
-})
-const openSans = Open_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-open-sans',
-})
-const openSansItalic = Open_Sans({
-  preload: false,
-  subsets: ['latin'],
-  style: 'italic',
-  display: 'swap',
-  variable: '--font-open-sans-italic',
-})
-const raleway = Raleway({
-  preload: false,
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-raleway',
-})
-const montserrat = Montserrat({
-  preload: false,
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-montserrat',
-})
-const cinzel = Cinzel({
-  preload: false,
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-cinzel',
-})
-const cantataOne = Cantata_One({
-  preload: false,
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-cantata-one',
-})
-const faunaOne = Fauna_One({
-  preload: false,
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-fauna-one',
-})
-const abeezee = ABeeZee({
-  preload: false,
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-abeezee',
-})
+/* Font instances live in src/lib/fonts.ts (self-hosted with next/font/local;
+   that file explains the preload policy). */
 
 /* Every font instance must appear here so its @font-face CSS is emitted in
    the build — the italic instances share their family's literal name (e.g.
