@@ -42,7 +42,7 @@ test.describe('Domains page — Cloudflare model, dual email (#447/#448/#449)', 
   })
 })
 
-test.describe('Onboarding journey page — Website before Email (#450)', () => {
+test.describe('Onboarding journey section — Website before Email (#450)', () => {
   // The strict numbered stage ordering (2. Website before 3. Domain before
   // 4. Email) is asserted in the unit test __tests__/app/charity-onboarding-journey.test.tsx,
   // which parses the headings directly. Here we assert the customer-visible
@@ -51,8 +51,8 @@ test.describe('Onboarding journey page — Website before Email (#450)', () => {
   test('email stage states the live-website prerequisite and offers both providers', async ({
     page,
   }) => {
-    await page.goto('/charity-onboarding-journey')
-    const main = await page.locator('main').innerText()
+    await page.goto('/getting-started-checklist/')
+    const main = await page.locator('#onboarding-journey').innerText()
     expect(main).toContain('Google Workspace')
     expect(main).toContain('Microsoft 365')
     expect(main).toMatch(/require a live website/i)
@@ -85,7 +85,7 @@ test.describe('Free charity web hosting — no legacy registrar (#447)', () => {
 })
 
 test.describe('Coupon secrecy — hard rule (#453)', () => {
-  for (const route of ['/501c3', '/pre501c3', '/domains', '/charity-onboarding-journey']) {
+  for (const route of ['/501c3', '/pre501c3', '/domains', '/getting-started-checklist']) {
     test(`does not publish the coupon code on ${route}`, async ({ page }) => {
       await page.goto(route)
       const body = await page.locator('body').innerText()

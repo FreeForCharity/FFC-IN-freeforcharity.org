@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the five-stage gated charity onboarding journey.
  *
- * Rendered by src/app/charity-onboarding-journey/page.tsx (the full stage
+ * Rendered by src/components/getting-started/OnboardingJourneySection.tsx (the full stage
  * cards), by the shared HowItWorks step list (HOW_IT_WORKS_STEPS, shown on
  * /501c3/, /pre501c3/, /free-charity-web-hosting/ and the journey page) and
  * referenced by src/app/getting-started-checklist/page.tsx (the
@@ -108,7 +108,7 @@ export const journeyStages: JourneyStage[] = [
     ffcDoes:
       'We keep the domain renewed, DNS secure, and hosting healthy — and help with changes and fixes as volunteers are available.',
     duration: 'Ongoing',
-    links: [{ href: '/guides/', label: 'All guides' }],
+    links: [{ href: '/getting-started-checklist/#guides', label: 'All guides' }],
   },
 ]
 
