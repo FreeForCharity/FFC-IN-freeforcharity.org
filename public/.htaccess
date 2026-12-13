@@ -11,6 +11,16 @@ Options -Indexes
 ServerSignature Off
 
 # ---------------------------------------------------------------------
+# Canonical host: the naked domain (freeforcharity.org)
+# ---------------------------------------------------------------------
+# Backlinks, charity footers, deploy smoke tests and WHMCS all use the
+# naked domain, so www 301s to it, path and query intact. Runs before the
+# /hub/ hand-off so www.freeforcharity.org/hub/... lands on the same
+# WHMCS install under the naked domain.
+RewriteCond %{HTTP_HOST} ^www\.freeforcharity\.org$ [NC]
+RewriteRule ^ https://freeforcharity.org%{REQUEST_URI} [R=301,L]
+
+# ---------------------------------------------------------------------
 # Hand-off /hub/ to WHMCS untouched
 # ---------------------------------------------------------------------
 # Anything under /hub/ is WHMCS billing/store/admin. Stop processing

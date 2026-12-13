@@ -15,17 +15,17 @@ describe('sitemap', () => {
   })
 
   it('includes the homepage with highest priority', () => {
-    const home = entries.find((e) => e.url === 'https://www.freeforcharity.org/')
+    const home = entries.find((e) => e.url === 'https://freeforcharity.org/')
     expect(home).toBeDefined()
     expect(home!.priority).toBe(1)
   })
 
   it('includes key pages', () => {
     const urls = entries.map((e) => e.url)
-    expect(urls).toContain('https://www.freeforcharity.org/about-us/')
-    expect(urls).toContain('https://www.freeforcharity.org/contact-us/')
-    expect(urls).toContain('https://www.freeforcharity.org/donate/')
-    expect(urls).toContain('https://www.freeforcharity.org/privacy-policy/')
+    expect(urls).toContain('https://freeforcharity.org/about-us/')
+    expect(urls).toContain('https://freeforcharity.org/contact-us/')
+    expect(urls).toContain('https://freeforcharity.org/donate/')
+    expect(urls).toContain('https://freeforcharity.org/privacy-policy/')
   })
 
   it('every URL ends with a trailing slash (matches trailingSlash: true export)', () => {
@@ -36,7 +36,7 @@ describe('sitemap', () => {
 
   it('all entries have required fields', () => {
     for (const entry of entries) {
-      expect(entry.url).toMatch(/^https:\/\/www\.freeforcharity\.org/)
+      expect(entry.url).toMatch(/^https:\/\/freeforcharity\.org\//)
       expect(entry.lastModified).toBeInstanceOf(Date)
       expect(entry.changeFrequency).toBeTruthy()
       expect(entry.priority).toBeGreaterThanOrEqual(0)
