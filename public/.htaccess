@@ -13,12 +13,10 @@ ServerSignature Off
 # ---------------------------------------------------------------------
 # Canonical host: the naked domain (freeforcharity.org)
 # ---------------------------------------------------------------------
-# Backlinks, charity footers, deploy smoke tests and WHMCS all use the
-# naked domain, so www 301s to it, path and query intact. Runs before the
-# /hub/ hand-off so www.freeforcharity.org/hub/... lands on the same
-# WHMCS install under the naked domain.
-RewriteCond %{HTTP_HOST} ^www\.freeforcharity\.org$ [NC]
-RewriteRule ^ https://freeforcharity.org%{REQUEST_URI} [R=301,L]
+# www -> naked is handled at the Cloudflare edge, not here: Single Redirect
+# "Repoint www.freeforcharity.org to freeforcharity.org" (301, path and
+# query kept), managed as code by FFC-Cloudflare-Automation workflow 111.
+# Do not add a host redirect in this file; it would duplicate the edge rule.
 
 # ---------------------------------------------------------------------
 # Hand-off /hub/ to WHMCS untouched
