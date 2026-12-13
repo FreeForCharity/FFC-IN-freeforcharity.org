@@ -22,16 +22,14 @@
       "date": "Jan 9, 2023",
       "isoDate": "2023-01-09",
       "description": "We're excited to share that our organization has earned a 2022 Platinum Seal of Transparency with Candid! Now, you can support our work with trust and confidence by viewing our nonprofit profile.",
-      "imageUrl": "/Images/card-image.webp",
-      "href": "/we-just-updated-for-the-2022-guidestar-platinum-seal/"
+      "imageUrl": "/Images/card-image.webp"
     },
     {
       "heading": "Our organization earned a 2021 Platinum Seal of Transparency!",
       "date": "Jun 1, 2021",
       "isoDate": "2021-06-01",
       "description": "Our organization earned a 2021 Platinum Seal of Transparency! Now, everyone can see our strategy, metrics, and achievements. Check out our updated nonprofit profile on Candid.",
-      "imageUrl": "/Images/donation.webp",
-      "href": "/our-organization-earned-a-2021-platinum-seal-of-transparency/"
+      "imageUrl": "/Images/donation.webp"
     },
     {
       "heading": "What is the cost?",
@@ -39,7 +37,7 @@
       "isoDate": "2017-08-24",
       "description": "You would be amazed at how frequently we get asked this question about our costs. For our consulting engagements we are actually 100% free. While there are many companies and other nonprofits that charge for these services, we provide them for free!",
       "imageUrl": "/Images/donation.webp",
-      "href": "/what-is-the-cost/"
+      "href": "/cost-transparency/"
     },
     {
       "heading": "Free For Charity Just Earned the Platinum Seal of Transparency",

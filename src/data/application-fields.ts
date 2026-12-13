@@ -330,7 +330,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       { slug: 'team-member-5-role', label: 'Team member 5 role', r33: '-', r16: 'O' },
       { slug: 'team-member-5-linkedin', label: 'Team member 5 LinkedIn', r33: '-', r16: 'O' },
     ],
-    why: 'Shows who is building the organization before it has a formal board.',
+    why: "Shows who is doing the work alongside your Chair, Secretary and Treasurer. Even before IRS recognition, FFC asks for these three named officers so someone is accountable for the charity's accounts and decisions.",
     how: 'Names and roles of at least three people.',
     optionalWhy:
       "Small or new groups often have fewer people; the officers' LinkedIn profiles are asked separately and are required.",

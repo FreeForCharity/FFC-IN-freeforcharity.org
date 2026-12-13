@@ -7,6 +7,11 @@
 /** FFC's public phone number for charity questions (text or call). */
 export const FFC_TEXT_NUMBER = '520-222-8104'
 export const FFC_TEL_HREF = 'tel:+15202228104'
+/** Opens a text message to FFC: the one sign-up action for every volunteer role. */
+export const FFC_SMS_HREF = 'sms:+15202228104'
+/** Shown under every volunteer "Text FFC" button (Clarke-approved, 2026-12-13). */
+export const VOLUNTEER_NEXT_STEP =
+  'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
 
 /**
  * How a charity that has already applied gets help. Tickets go through the
@@ -21,6 +26,9 @@ export const SUPPORT_ESCALATION_SENTENCE = `No reply after 3 days, or something 
 export const GITHUB_INVITE_SENTENCE =
   'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly.'
 /** Step-by-step help for accepting the GitHub invitation. */
+/** FFC Admin's site-owner hub: where a charity's volunteers edit their website. */
+export const SITE_OWNER_URL = 'https://ffcadmin.org/site-owner/'
+
 export const ACCEPT_INVITATION_URL = 'https://ffcadmin.org/site-owner/accept-invitation/'
 
 /**
