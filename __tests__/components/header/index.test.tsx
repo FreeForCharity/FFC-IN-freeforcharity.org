@@ -23,9 +23,24 @@ describe('Header Component', () => {
     expect(logoImg).toBeInTheDocument()
 
     // Desktop navigation links are present
-    expect(screen.getByText('Home')).toBeInTheDocument()
-    expect(screen.getByText('Help for Charities')).toBeInTheDocument()
-    expect(screen.getByText('About Us')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Help for Charities' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'About Us' })).toBeInTheDocument()
+  })
+
+  it('links Edit My Site to the FFC Admin site-owner hub', () => {
+    render(<Header />)
+    expect(screen.getByRole('link', { name: 'Edit My Site' })).toHaveAttribute(
+      'href',
+      'https://ffcadmin.org/site-owner/'
+    )
+  })
+
+  it('keeps closed submenu links in the HTML but hidden', () => {
+    const { container } = render(<Header />)
+    const submenu = container.querySelector('#submenu-1')
+    expect(submenu).toHaveAttribute('hidden')
+    expect(submenu?.querySelector('a[href="/501c3"]')).toBeTruthy()
   })
 
   it('toggles mobile menu on button click', () => {

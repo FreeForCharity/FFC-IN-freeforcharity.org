@@ -27,7 +27,7 @@ const HowToApply = () => {
             Find your application
           </a>
           <Link
-            href="/charity-onboarding-journey/"
+            href="/getting-started-checklist/#onboarding-journey"
             className="inline-flex items-center justify-center rounded-[10px] border-2 border-[#0567B1] px-[28px] py-[15px] text-[17px] font-[700] text-[#0567B1] transition-colors duration-200 hover:bg-[#0567B1]/5"
             data-font="raleway-font"
           >

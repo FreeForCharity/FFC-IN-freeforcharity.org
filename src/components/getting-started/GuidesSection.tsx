@@ -1,13 +1,5 @@
-import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import guidesData from '@/data/guides.json'
-
-export const metadata = pageMetadata({
-  title: 'Guides for Charities & Volunteers',
-  description:
-    'Every Free For Charity guide in one place: getting started, email and domains, fundraising visibility, compliance, security, and volunteer training.',
-  canonical: '/guides/',
-})
 
 interface Guide {
   href: string
@@ -28,13 +20,13 @@ function minutesLabel(minutes?: number) {
   return `~${minutes} min`
 }
 
-export default function GuidesHub() {
+export default function GuidesSection() {
   return (
-    <div className="ffc-container py-16">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-4">
+    <section id="guides" className="mt-16 scroll-mt-24 print:hidden">
+      <div>
+        <h2 className="font-[var(--font-faustina)] text-[40px] leading-[50px] mb-4">
           Guides for Charities &amp; Volunteers
-        </h1>
+        </h2>
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] mb-10 text-[#555]">
           Everything we teach, in one place — organized by where you are in the journey. Each guide
           is free, and most take only a few minutes.
@@ -45,9 +37,9 @@ export default function GuidesHub() {
           if (entries.length === 0) return null
           return (
             <section key={group} className="mb-10">
-              <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mb-4">
+              <h3 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mb-4">
                 {group}
-              </h2>
+              </h3>
               <ul className="space-y-4">
                 {entries.map((guide) => (
                   <li
@@ -104,6 +96,6 @@ export default function GuidesHub() {
           — unanswered questions become new guides.
         </p>
       </div>
-    </div>
+    </section>
   )
 }

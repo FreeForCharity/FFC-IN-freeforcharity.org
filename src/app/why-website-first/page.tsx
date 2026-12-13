@@ -188,8 +188,10 @@ export default function WhyWebsiteFirst() {
           <p>
             The whole journey — application, website, domain, email, and ongoing support — is free
             for verified 501(c)(3) organizations. See the full stage-by-stage walkthrough on the{' '}
-            <Link href="/charity-onboarding-journey/">charity onboarding journey page</Link>, or
-            jump straight in:
+            <Link href="/getting-started-checklist/#onboarding-journey">
+              charity onboarding journey page
+            </Link>
+            , or jump straight in:
           </p>
         </div>
 

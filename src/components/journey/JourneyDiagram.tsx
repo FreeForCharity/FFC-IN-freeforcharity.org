@@ -5,7 +5,7 @@
  * SVG. The funding gate — money is only spent after the website is validated
  * live on GitHub Pages — sits between stages 2 and 3 and is highlighted in
  * FFC orange. Rendered on /why-website-first/ and
- * /charity-onboarding-journey/.
+ * /getting-started-checklist/#onboarding-journey.
  *
  * Two variants are rendered and toggled with Tailwind's responsive classes
  * on wrapper divs (media queries cannot toggle Tailwind classes INSIDE an

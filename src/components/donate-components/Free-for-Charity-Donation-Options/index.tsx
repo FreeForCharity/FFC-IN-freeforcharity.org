@@ -20,7 +20,16 @@ const index = () => {
         </div>
 
         {/* Callout Box */}
-        <div className="bg-[#2D7F87] py-[20px] md:py-[40px] md:px-[60px]  px-[30px] flex flex-col items-center justify-center text-center">
+        <div
+          id="endowment"
+          className="bg-[#2D7F87] py-[20px] md:py-[40px] md:px-[60px]  px-[30px] flex flex-col items-center justify-center text-center"
+        >
+          <p
+            className="text-[13px] font-[700] uppercase tracking-[0.12em] text-white pb-[8px]"
+            data-font="lato-font"
+          >
+            Capital campaign
+          </p>
           <h1
             className="text-[26px] font-[500] leading-[26px] text-white pb-[10px]"
             data-font="aria-font"

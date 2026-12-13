@@ -19,7 +19,7 @@ export default function SearchPage() {
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] text-[#555] mb-8">
           Every guide, page, and post on freeforcharity.org, one search box away. Prefer to browse?
           The{' '}
-          <Link href="/guides/" className="text-[#0567B1] underline">
+          <Link href="/getting-started-checklist/#guides" className="text-[#0567B1] underline">
             guides hub
           </Link>{' '}
           groups everything by journey stage.

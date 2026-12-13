@@ -14,7 +14,7 @@ describe('site search index', () => {
 
   it('covers the key charity self-service content', () => {
     const hrefs = entries.map((e) => e.href)
-    for (const expected of ['/m365-email-guide/', '/guides/', '/impact/', '/charity-faq/']) {
+    for (const expected of ['/m365-email-guide/', '/getting-started-checklist/', '/impact/']) {
       expect(hrefs).toContain(expected)
     }
     expect(entries.length).toBeGreaterThan(40)

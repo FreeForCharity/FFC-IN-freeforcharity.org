@@ -1,13 +1,5 @@
-import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import AccordionItem from '@/components/ui/Accordian'
-
-export const metadata = pageMetadata({
-  title: 'Charity Support FAQ',
-  description:
-    'The questions charities actually ask Free For Charity — email at your domain, who owns the domain, onboarding timelines, site changes, migration, and costs.',
-  canonical: '/charity-faq/',
-})
 
 // The ten most-repeated questions from the full census of FFC's support
 // conversations (2023–2025), each answered with a link to the guide that
@@ -61,7 +53,10 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         application is (the application collects your site content), and goes live on its free
         GitHub Pages address. Once it&rsquo;s validated, your domain lands the same week, and email
         a few days after that. The full picture is in{' '}
-        <Link href="/charity-onboarding-journey/" className="text-[#0567B1] underline">
+        <Link
+          href="/getting-started-checklist/#onboarding-journey"
+          className="text-[#0567B1] underline"
+        >
           your onboarding journey
         </Link>
         .
@@ -155,13 +150,13 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
   },
 ]
 
-export default function CharityFaq() {
+export default function CharityFaqSection() {
   return (
-    <div className="ffc-container py-16">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-4">
+    <section id="charity-faq" className="mt-16 scroll-mt-24 print:hidden">
+      <div>
+        <h2 className="font-[var(--font-faustina)] text-[40px] leading-[50px] mb-4">
           Charity Support FAQ
-        </h1>
+        </h2>
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] text-[#555] mb-8">
           These are the ten questions charities actually ask us most — taken from a full census of
           our support conversations, answered once, properly. If yours isn&rsquo;t here,{' '}
@@ -183,12 +178,12 @@ export default function CharityFaq() {
 
         <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-8">
           Looking for deeper walkthroughs? Every topic above has a full guide in the{' '}
-          <Link href="/guides/" className="text-[#0567B1] underline">
+          <Link href="#guides" className="text-[#0567B1] underline">
             guides hub
           </Link>
           .
         </p>
       </div>
-    </div>
+    </section>
   )
 }

@@ -2,28 +2,19 @@ import React from 'react'
 import Link from 'next/link'
 import Transparentbtn from '@/components/ui/Transparentbtn'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
-
-// Free For Charity's Idealist presence. The general board lists every live
-// opportunity; specific postings are linked where they exist.
-const IDEALIST_BOARD =
-  'https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities'
-const IDEALIST_WEB_DEVELOPER =
-  'https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college'
-const IDEALIST_RECRUITER =
-  'https://www.idealist.org/en/volunteer-opportunity/685f715b4d294936898237da5d2649a6-volunteer-recruiter-and-onboarding-manager-state-college-pa-free-for-charity-state-college'
+import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
+import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 // Established volunteer roles beyond the featured Web Developer track. Each
 // links to its FFC Admin detail page (`adminPath`, null where one doesn't exist
-// yet), a free training track (`trainingPath`, null for non-track roles), and an
-// Idealist application (`idealistUrl` — a specific posting where one exists,
-// otherwise the general board until a posting is created). `group` splits the
-// skill-based technical tracks from the cross-cutting / operations roles.
+// yet) and a free training track (`trainingPath`, null for non-track roles).
+// Every role signs up the same way: text FFC (see TextToJoin). `group` splits
+// the skill-based technical tracks from the cross-cutting / operations roles.
 type VolunteerRole = {
   title: string
   blurb: string
   adminPath: string | null
   trainingPath: string | null
-  idealistUrl: string
   group: 'tech' | 'other'
 }
 
@@ -34,7 +25,6 @@ const volunteerRoles: VolunteerRole[] = [
       'Run email, identity, and security for charities—and earn the AB-900 Microsoft 365 fundamentals certification (FFC sponsors the exam).',
     adminPath: '/volunteer/microsoft-365-admin/',
     trainingPath: '/training-plan/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -43,7 +33,6 @@ const volunteerRoles: VolunteerRole[] = [
       'Provision users, drives, and security controls, and support charity staff across Google Workspace.',
     adminPath: '/volunteer/google-workspace-admin/',
     trainingPath: '/training/google-workspace-admin/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -52,7 +41,6 @@ const volunteerRoles: VolunteerRole[] = [
       'Measure impact with consent-gated analytics, dashboards, and on-page SEO alongside the web team.',
     adminPath: '/volunteer/data-analytics/',
     trainingPath: '/training/data-analytics/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -61,17 +49,15 @@ const volunteerRoles: VolunteerRole[] = [
       'Create brand kits, social templates, and marketing collateral for nonprofits with Canva Pro.',
     adminPath: '/volunteer/canva-designer/',
     trainingPath: '/canva-designer-path/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
     title: 'Volunteer Recruiter & Onboarding Manager',
     blurb:
       'Manage FFC’s volunteer pipeline: post opportunities, screen applicants, and onboard new volunteers.',
-    // FFC Admin detail page pending; the role details live on the Idealist posting for now.
+    // FFC Admin detail page pending.
     adminPath: null,
     trainingPath: null,
-    idealistUrl: IDEALIST_RECRUITER,
     group: 'other',
   },
   {
@@ -80,10 +66,39 @@ const volunteerRoles: VolunteerRole[] = [
       'Serving or a veteran? Contribute in any FFC role and track hours toward MOVSM recognition.',
     adminPath: '/volunteer/military-volunteers/',
     trainingPath: null,
-    idealistUrl: IDEALIST_BOARD,
     group: 'other',
   },
 ]
+
+/** The one volunteer sign-up action (text FFC), with what happens next. */
+const TextToJoin = ({ compact = false }: { compact?: boolean }) =>
+  compact ? (
+    <a
+      href={FFC_SMS_HREF}
+      className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#b35000] hover:underline"
+      data-font="lato-font"
+    >
+      <span>Text FFC to get started</span>
+      <span aria-hidden="true">&rarr;</span>
+      <span className="sr-only">({FFC_TEXT_NUMBER})</span>
+    </a>
+  ) : (
+    <div className="max-w-[360px]">
+      <a
+        href={FFC_SMS_HREF}
+        className="inline-block px-6 py-3 text-[16px] font-bold text-white bg-[#0056B3] rounded-md text-center no-underline transition-colors duration-300 ease-in-out hover:bg-[#004494]"
+        data-font="aria-font"
+      >
+        Text FFC to get started: {FFC_TEXT_NUMBER}
+      </a>
+      <p
+        className="text-[14px] font-[500] leading-[22px] mt-[10px] text-[#555]"
+        data-font="lato-font"
+      >
+        {VOLUNTEER_NEXT_STEP}
+      </p>
+    </div>
+  )
 
 const Index = () => {
   const techRoles = volunteerRoles.filter((r) => r.group === 'tech')
@@ -130,17 +145,7 @@ const Index = () => {
             <span className="sr-only">on FFC Admin (opens in a new tab)</span>
           </a>
         ) : null}
-        <a
-          href={role.idealistUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#b35000] hover:underline"
-          data-font="lato-font"
-        >
-          <span>Apply on Idealist</span>
-          <span aria-hidden="true">&rarr;</span>
-          <span className="sr-only">(opens Idealist in a new tab)</span>
-        </a>
+        <TextToJoin compact />
       </div>
     </div>
   )
@@ -210,8 +215,14 @@ const Index = () => {
             we staff every part of a nonprofit&rsquo;s technology: Microsoft 365 and Google
             Workspace administration, data &amp; analytics, design, and the people who recruit and
             onboard volunteers. Most roles have full details and a free training track on the FFC
-            Admin portal, and every one links to an application on Idealist. Pick the one that fits
-            you&mdash;then complete the Core Competencies prerequisite above to get started.
+            Admin portal. Pick the one that fits you, complete the Core Competencies prerequisite
+            above, then text FFC to get started.
+          </p>
+          <p
+            className="text-[16px] font-[600] leading-[26px] text-[#1D6E90] max-w-[820px] mx-auto mt-[12px]"
+            data-font="lato-font"
+          >
+            {VOLUNTEER_NEXT_STEP}
           </p>
         </div>
 
@@ -231,15 +242,13 @@ const Index = () => {
           </p>
           <div className="flex flex-wrap gap-x-[24px] gap-y-[12px] items-center">
             <a
-              href={IDEALIST_WEB_DEVELOPER}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={FFC_SMS_HREF}
               className="inline-flex items-center gap-[8px] rounded-[10px] bg-white px-[24px] py-[10px] text-[16px] font-[700] text-[#2A6682] transition-opacity hover:opacity-90"
               data-font="lato-font"
             >
-              <span>Apply on Idealist</span>
+              <span>Text FFC to get started</span>
               <span aria-hidden="true">&rarr;</span>
-              <span className="sr-only">(opens Idealist in a new tab)</span>
+              <span className="sr-only">({FFC_TEXT_NUMBER})</span>
             </a>
             <a
               href={ffcAdminUrl('/volunteer/web-developer/')}
@@ -275,6 +284,12 @@ const Index = () => {
               <span className="sr-only">(opens FFC Admin in a new tab)</span>
             </a>
           </div>
+          <p
+            className="text-[14px] font-[500] leading-[22px] mt-[14px] text-white/90"
+            data-font="lato-font"
+          >
+            {VOLUNTEER_NEXT_STEP}
+          </p>
         </div>
 
         {/* Technical tracks */}
@@ -366,6 +381,36 @@ const Index = () => {
             </a>
           </div>
         </div>
+
+        {/* New-volunteer path: fit quiz, first two weeks, logging hours */}
+        <h3
+          className="text-[22px] md:text-[26px] font-[700] text-[#333] mb-[16px] mt-[44px]"
+          data-font="lato-font"
+        >
+          Your first steps
+        </h3>
+        <ul
+          className="grid grid-cols-1 md:grid-cols-2 gap-[16px] list-none pl-0"
+          data-font="lato-font"
+        >
+          <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">
+            <Link
+              href="/volunteer-quiz/"
+              className="text-[18px] font-[700] text-[#1D6E90] hover:underline"
+            >
+              Not sure which role? Take the 2-minute quiz &rarr;
+            </Link>
+          </li>
+          <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">
+            <Link
+              href="/volunteer-onboarding-guide/"
+              className="text-[18px] font-[700] text-[#1D6E90] hover:underline"
+            >
+              Your first two weeks: the onboarding guide &rarr;
+            </Link>
+          </li>
+        </ul>
+        <HoursReportCallout />
       </div>
 
       {/* Two-Column Section - Responsive */}
@@ -408,15 +453,7 @@ const Index = () => {
 
         {/* Right Column - Button */}
         <div>
-          <a
-            href={IDEALIST_BOARD}
-            className="inline-block px-6 py-3 text-[16px] font-bold text-white bg-[#0056B3] rounded-md text-center no-underline transition-colors duration-300 ease-in-out hover:bg-[#004494]"
-            data-font="aria-font"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Browse all volunteer opportunities on Idealist
-          </a>
+          <TextToJoin />
         </div>
       </div>
     </div>
