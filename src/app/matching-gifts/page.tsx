@@ -63,7 +63,7 @@ export default function MatchingGifts() {
               </div>
               <div>
                 <dt className="font-[700] inline">Website: </dt>
-                <dd className="inline">https://www.freeforcharity.org</dd>
+                <dd className="inline">https://freeforcharity.org</dd>
               </div>
               <div>
                 <dt className="font-[700] inline">Verification: </dt>

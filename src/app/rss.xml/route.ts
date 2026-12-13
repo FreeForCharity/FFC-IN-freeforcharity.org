@@ -4,7 +4,7 @@ import blogData from '@/data/blog-posts.json'
 // Static export: this route handler runs during `next build` only.
 export const dynamic = 'force-static'
 
-const SITE = 'https://www.freeforcharity.org'
+const SITE = 'https://freeforcharity.org'
 
 function escapeXml(s: string) {
   return s

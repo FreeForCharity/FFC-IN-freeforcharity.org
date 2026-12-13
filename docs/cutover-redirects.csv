@@ -29,3 +29,11 @@ https://freeforcharity.org/layout_type/row/,https://freeforcharity.org/,301,disa
 https://freeforcharity.org/layout_type/section/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
 https://freeforcharity.org/module_width/regular/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
 https://freeforcharity.org/scope/not_global/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
+https://freeforcharity.org/volunteer/sign-up/,https://freeforcharity.org/volunteer/,301,disabled,disabled,404 with external backlinks (Moz 2026-12)
+https://freeforcharity.org/volunteer-or-donate-to-free-for-charity/,https://freeforcharity.org/volunteer/,301,disabled,disabled,404 with external backlinks (Moz 2026-12)
+https://freeforcharity.org/escalation-runbook/,https://ffcadmin.org/legacy-wordpress-administration/wordpress-escalation-runbook/,301,disabled,disabled,404 with external backlinks (Moz 2026-12)
+https://freeforcharity.org/help-for-charities/charity-nonprofit-service-consultant-directory/,https://freeforcharity.org/charity-and-nonprofit-service-and-consultant-directory/,301,disabled,disabled,Old WP child page with backlinks (Moz 2026-12)
+https://freeforcharity.org/help-for-charities/charity-nonprofit-technology-directory/,https://freeforcharity.org/charity-and-nonprofit-technology-directory/,301,disabled,disabled,Old WP child page
+https://freeforcharity.org/help-for-charities/charity-nonprofit-research-papers/,https://freeforcharity.org/help-for-charities/,301,disabled,disabled,Retired WP child page with backlinks; .htaccess catches any other help-for-charities child
+https://freeforcharity.org/page/2/,https://freeforcharity.org/blog/,301,disabled,disabled,WP pagination (any /page/N/)
+https://freeforcharity.org/we-just-updated-for-the-2022-guidestar-platinum-seal/feed/,https://freeforcharity.org/rss.xml,301,disabled,disabled,WP per-post RSS feed with backlinks; .htaccess catches any */feed/
