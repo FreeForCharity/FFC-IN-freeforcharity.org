@@ -66,8 +66,9 @@ const index = () => {
                 The nonprofit-status validator that Google for Nonprofits relies on — including the
                 $10,000/month Google Ad Grant — and that Canva, Zoom, OpenAI and many other
                 technology companies use before granting nonprofit pricing. Register once with your
-                EIN and IRS determination letter, alongside Candid and TechSoup, and your charity is
-                already verified when those programs check — our{' '}
+                EIN, alongside Candid and TechSoup (Goodstack runs its own check and may ask you for
+                its own documents), and your charity is already verified when those programs check —
+                our{' '}
                 <Link href="/google-for-nonprofits-guide/" className="underline">
                   Google for Nonprofits guide
                 </Link>{' '}

@@ -12,7 +12,7 @@ export const WRONG_TRACK_WARNING: Record<Track, { headline: string; stop: string
   },
   pre501c3: {
     headline: 'Only apply here if your organization is NOT yet IRS-recognized as a 501(c)(3).',
-    stop: 'Already recognized, with an IRS determination letter? STOP: do not click Apply. Use the 501(c)(3) application instead.',
+    stop: 'Already recognized, and findable by your EIN on the IRS and Candid sites? STOP: do not click Apply. Use the 501(c)(3) application instead.',
   },
 }
 

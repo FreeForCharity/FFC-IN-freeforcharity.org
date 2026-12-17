@@ -7,7 +7,7 @@ import FocusStatement from '@/components/ui/FocusStatement'
 /** Who each application is for. The $1M revenue limit is a hard gate. */
 export const TRACK_CRITERIA: Record<Track, string[]> = {
   '501c3': [
-    'The IRS has recognized your organization as a 501(c)(3), and you have its determination letter.',
+    'The IRS has recognized your organization as a 501(c)(3), and it shows up when you search its EIN on the IRS Tax Exempt Organization Search and on Candid.',
     'You are based in the United States (US territories count).',
     'Your annual revenue is under $1 million. This is a hard limit.',
     'You are not primarily funded by federal grants or contracts.',
