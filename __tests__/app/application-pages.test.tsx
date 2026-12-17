@@ -257,18 +257,18 @@ describe('Help me choose', () => {
     }
   })
 
-  it('on /501c3/: a determination letter is the right place; pre-501(c)(3) is STOP', () => {
+  it('on /501c3/: IRS recognition is the right place; pre-501(c)(3) is STOP', () => {
     const { container } = render(<HelpMeChoose embedded currentTrack="501c3" />)
-    pick(container, /determination letter/)
+    pick(container, /IRS has recognized us/)
     expect(container.textContent).toMatch(/You’re in the right place/)
     pick(container, /applied for 501\(c\)\(3\) but aren’t approved/)
     expect(container.textContent).toMatch(/STOP: do not click Apply on this page/)
     expect(hrefsIn(container)).toContain('/pre501c3')
   })
 
-  it('on /pre501c3/: a determination letter is STOP, with a text link to /501c3/', () => {
+  it('on /pre501c3/: IRS recognition is STOP, with a text link to /501c3/', () => {
     const { container } = render(<HelpMeChoose embedded currentTrack="pre501c3" />)
-    pick(container, /determination letter/)
+    pick(container, /IRS has recognized us/)
     expect(container.textContent).toMatch(/STOP: do not click Apply on this page/)
     expect(hrefsIn(container)).toContain('/501c3')
   })
@@ -322,7 +322,7 @@ describe('Funnel pages route to the application pages (no direct Apply buttons)'
     expect(
       within(section as HTMLElement).getByRole('heading', { name: 'Which application is yours?' })
     ).toBeInTheDocument()
-    expect(section.textContent).toMatch(/determination letter/)
+    expect(section.textContent).toMatch(/search its EIN/)
     expect(section.querySelectorAll('[data-testid="track-card"]')).toHaveLength(2)
     expect(within(section as HTMLElement).getByText('Help me choose')).toBeInTheDocument()
     expect(hrefsIn(container)).not.toContain('#apply')

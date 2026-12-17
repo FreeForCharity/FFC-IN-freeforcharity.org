@@ -144,7 +144,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
     fields: [{ slug: 'org-name', label: 'Organization name', r33: 'R', r16: 'R' }],
     why: 'We use it to find your application, match it to IRS and Candid records, and name your website. Also enter it in the Company Name box of your account (that box is now required).',
     how: {
-      '501c3': 'Use the exact name on your IRS determination letter.',
+      '501c3': 'Use your exact legal name as the IRS has it for your EIN.',
       pre501c3: 'Use the exact name on your state filing (your articles of incorporation).',
     },
     links: [],
@@ -163,9 +163,9 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
     why: 'It puts you on the right track (501(c)(3) or pre-501(c)(3)) and decides which services you qualify for.',
     how: {
       '501c3':
-        'Pick the option that matches your IRS determination letter. Not approved yet? Apply on the Pre-501(c)(3) form instead.',
+        'Pick the option that matches your IRS status. Not approved yet? Apply on the Pre-501(c)(3) form instead.',
       pre501c3:
-        'Pick the option that describes your organization today. Already have your IRS determination letter? Apply on the 501(c)(3) form instead.',
+        'Pick the option that describes your organization today. Already recognized by the IRS? Apply on the 501(c)(3) form instead.',
     },
     links: [{ href: '/irs-990n-filing-guide/', only: '501c3' }],
     help: ['getting-501c3'],
@@ -177,7 +177,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
     why: 'It verifies your organization with the IRS and appears in your website footer (it is public for registered charities).',
     how: {
       '501c3':
-        'Format NN-NNNNNNN, exactly as it appears on your IRS determination letter. Every 501(c)(3) charity has an EIN, and you must enter yours.',
+        'Format NN-NNNNNNN, exactly as the IRS has it. We look your organization up by EIN on the validation sites we use (such as the IRS Tax Exempt Organization Search and Candid), so we never need your IRS letter. Every 501(c)(3) charity has an EIN, and you must enter yours.',
       pre501c3:
         'Format NN-NNNNNNN. An EIN is free from the IRS online in minutes; never pay for one. Pre-501(c)(3) groups that do not have an EIN yet may enter NONE (we can help you get one).',
     },

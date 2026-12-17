@@ -64,11 +64,12 @@ interface ChoiceOutcome {
 
 const choices: ChoiceOutcome[] = [
   {
-    label: 'We have our IRS 501(c)(3) determination letter',
+    label: 'The IRS has recognized us as a 501(c)(3)',
     result: ({ currentTrack }) => (
       <div className="space-y-[12px]">
         <p>
-          You’re a <b>501(c)(3)</b>: the 501(c)(3) application is yours. Have your EIN handy.
+          You’re a <b>501(c)(3)</b>: the 501(c)(3) application is yours. Have your EIN handy: we
+          look you up by it, so no IRS letter is needed.
         </p>
         <Verdict recommended="501c3" currentTrack={currentTrack} />
       </div>

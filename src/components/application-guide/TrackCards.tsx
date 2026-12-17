@@ -4,7 +4,7 @@ import HelpMeChoose from '@/components/ui/HelpMeChoose'
 import { TRACKS, TRACK_KEYS } from '@/data/application-fields'
 
 const WHO: Record<string, string> = {
-  '501c3': 'Your organization is IRS-recognized as a 501(c)(3) and has its determination letter.',
+  '501c3': 'Your organization is IRS-recognized as a 501(c)(3), and we can look it up by its EIN.',
   pre501c3:
     'Your nonprofit is formed but not IRS-recognized yet: still forming, or waiting on the IRS.',
 }

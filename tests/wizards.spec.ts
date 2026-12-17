@@ -21,7 +21,7 @@ test.describe('On-page "Help me choose" apply guide', () => {
       .filter({ has: page.locator('summary', { hasText: 'Help me choose' }) })
       .first()
     await guide.locator('summary').click()
-    await guide.getByText('We have our IRS 501(c)(3) determination letter').click()
+    await guide.getByText('The IRS has recognized us as a 501(c)(3)').click()
 
     // The recommendation appears in place and routes to the application page,
     // where the single Apply button sits under the wrong-application warning.
@@ -88,7 +88,7 @@ test.describe('On-page "Help me choose" apply guide', () => {
   test('/pre501c3/: the picker inside the red box says STOP to a 501(c)(3)', async ({ page }) => {
     await page.goto('/pre501c3/')
     const box = page.locator('[data-testid="right-application-box"]')
-    await box.getByText('We have our IRS 501(c)(3) determination letter').click()
+    await box.getByText('The IRS has recognized us as a 501(c)(3)').click()
     const result = box.locator('[aria-live="polite"]')
     await expect(result.getByText(/STOP: do not click Apply on this page/)).toBeVisible()
     await expect(result.getByRole('link', { name: '501(c)(3) Application' })).toHaveAttribute(
