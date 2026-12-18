@@ -157,7 +157,11 @@ FFC-Cloudflare-Automation  ──►  sites_list.json  ──►  metrics deriva
       "confidence": "low",
       "note": "no WHMCS partner flag yet — see §5",
     },
-    "volunteers": { "value": null, "source": "github+manual", "confidence": "low" },
+    "volunteers": {
+      "value": null,
+      "source": "github roster (ffcadmin)+manual",
+      "confidence": "low",
+    },
     "volunteerHours": { "value": null, "source": "manual", "confidence": "low" },
     "uncapturedLeads": { "value": null, "source": "email/text discovery", "confidence": "low" },
     "endowmentGoalUsd": { "value": 1000000, "source": "static" },
@@ -258,6 +262,9 @@ WHMCS clients  <  true reach    (the deficit ≈ legacy WP + uncaptured comms)
 - The **definition of "charity partner"** and whether to add the WHMCS field/group.
 - Ratify the **volunteer-hours model** coefficients (§11) and wire the pending
   engagement counts (M365 email, onboarding) once their WHMCS/M365 exports land.
+- Wire `volunteers` from the **ffcadmin volunteer roster** (§14) once it is
+  merged, and decide whether the public figure counts every roster volunteer
+  or only those who opted in to be named.
 - Which mailboxes to mine for discovery, and the reporting window.
 - Confirm `endowmentRaisedUsd` comes from the Zeffy export (vs. manual figure).
 - Whether metric derivation lives in `FFC-Cloudflare-Automation` (next to the
@@ -433,3 +440,26 @@ the update mechanism — but it directly supports this playbook:
 | `identify_locations`               | Normalize partner locations for geographic-reach reporting                                                                                                                                           |
 | `taxonomy_terms`                   | Map FFC programs to Candid's Philanthropy Classification System so profile text uses Candid's own vocabulary                                                                                         |
 | `knowledge_resources`              | Candid's KB — e.g. current Platinum seal requirements — straight from the source                                                                                                                     |
+
+---
+
+## 14. Volunteer count — the ffcadmin volunteer roster
+
+The source of record for **who FFC's volunteers are** is the volunteer roster
+in FFC-IN-ffcadmin.org:
+
+- **Page:** `https://ffcadmin.org/volunteer-roster/` — each volunteer's GitHub
+  profile, pull requests, merges, repositories and active months (live once
+  FFC-IN-ffcadmin.org PR #2130 merges).
+- **Data:** `src/data/github-volunteers.json` in FFC-IN-ffcadmin.org, refreshed
+  by `scripts/generate-github-volunteers.mjs` (PR search across public
+  FreeForCharity repositories; the founder and bots are excluded).
+- **Sides:** `ffc` (FFC volunteers and board) and `charity` (charity-side site
+  managers using FFC's system) are both counted as volunteers; `outside`
+  one-off contributors and `unplaced` new accounts are not.
+
+`impact.json` → `volunteers` should be read from that roster (count of `ffc` +
+`charity` entries) rather than kept by hand here. Volunteers who contribute
+outside GitHub (M365 admin, calls) are not on the roster yet and still need the
+manual roster. Volunteer **hours** stay modeled per engagement (§11); the roster
+gives the people, not the hours.
