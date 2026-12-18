@@ -455,11 +455,16 @@ in FFC-IN-ffcadmin.org:
   by `scripts/generate-github-volunteers.mjs` (PR search across public
   FreeForCharity repositories; the founder and bots are excluded).
 - **Sides:** `ffc` (FFC volunteers and board) and `charity` (charity-side site
-  managers using FFC's system) are both counted as volunteers; `outside`
-  one-off contributors and `unplaced` new accounts are not.
+  managers using FFC's system) are both counted as volunteers. `outside`
+  contributors (developers with no other FFC tie) are counted as their own
+  category, apart from volunteers. `unplaced` new accounts are not counted until
+  someone places them.
+- **As of 2026-12-18:** 37 volunteers (10 FFC-side, 27 charity-side) and 3
+  outside contributors, 40 in all.
 
 `impact.json` → `volunteers` should be read from that roster (count of `ffc` +
-`charity` entries) rather than kept by hand here. Volunteers who contribute
+`charity` entries) rather than kept by hand here; report outside contributors next to it, not
+inside it. Volunteers who contribute
 outside GitHub (M365 admin, calls) are not on the roster yet and still need the
 manual roster. Volunteer **hours** stay modeled per engagement (§11); the roster
 gives the people, not the hours.
