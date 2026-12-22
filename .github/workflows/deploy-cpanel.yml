@@ -666,6 +666,21 @@ jobs:
                 if (e.status !== 422) throw e // 422 = label already exists
               }
             }
+            // During a hosting outage the outage monitor
+            // (cpanel-backup-freshness.yml) already has an issue open. It runs
+            // right after this deploy, lists the failure there and stays open
+            // until a deploy is green, so a second incident would only be noise.
+            const outages = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              labels: 'hosting-outage',
+              state: 'open',
+            })
+            const outage = outages.data.find((i) => !i.pull_request)
+            if (outage) {
+              console.log(`Hosting outage issue #${outage.number} is open; not opening another.`)
+              return
+            }
             // Dedupe: append to an open deploy-failure issue so a flapping
             // deploy doesn't spam the tracker.
             const existing = await github.rest.issues.listForRepo({
@@ -726,6 +741,8 @@ jobs:
                 '_Opened automatically by `.github/workflows/deploy-cpanel.yml`._',
               ].join('\n'),
               labels: ['deploy-failure', 'incident', 'production-health'],
+              // Without an assignee GitHub emails nobody about a bot-opened issue.
+              assignees: ['clarkemoyer'],
             })
             console.log('Created high-priority deploy-failure issue')
 

@@ -1,4 +1,6 @@
 name: 'cPanel Softaculous backups -> OneDrive'
+# The outage monitor skips runs titled "(dry run)": they succeed without copying anything.
+run-name: "cPanel Softaculous backups -> OneDrive${{ inputs.dry_run && ' (dry run)' || '' }}"
 
 # Softaculous already creates app-aware, RESTORABLE backups on the server
 # (WHMCS daily ~00:50, WordPress weekly) under ~/softaculous_backups, but the
