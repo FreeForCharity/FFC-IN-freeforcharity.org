@@ -156,13 +156,10 @@ export function newestArchives(files) {
 const isDryRun = (run) => /\(dry run\)/i.test(run.display_title || '')
 
 export function readSyncHistory(runs) {
-  const real = runs.filter((r) => r.status === 'completed' && !isDryRun(r))
-  const good = real.filter((r) => r.conclusion === 'success')
-  const lastSuccess = good.length ? Math.max(...good.map((r) => Date.parse(r.updated_at))) : null
-  const failedSince = real.filter(
-    (r) => r.conclusion === 'failure' && (!lastSuccess || Date.parse(r.created_at) > lastSuccess)
-  )
-  return { lastSuccess, failedSince: failedSince.length }
+  const good = runs.filter((r) => r.conclusion === 'success' && !isDryRun(r))
+  return {
+    lastSuccess: good.length ? Math.max(...good.map((r) => Date.parse(r.updated_at))) : null,
+  }
 }
 
 /** The newest production deploy that reached a verdict, when that verdict was failure. */

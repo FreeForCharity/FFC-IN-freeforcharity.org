@@ -19,7 +19,7 @@ const at = (iso) => Date.parse(iso)
 const PASSWORD = 'not-a-real-"password"\\1'
 
 // --- A tiny FTP server that can fail the way the real host did -----------------------
-// `ports: 'blocked'` accepts the login and hands out a passive port that never answers.
+// `ports: 'blocked'` accepts the login, then never delivers a listing.
 async function fakeFtp({ ports = 'open', login = 'ok', files = [] } = {}) {
   const sockets = new Set()
   const seen = { password: null }
@@ -238,7 +238,6 @@ test('a dry run of the sync does not count as a backup', () => {
     syncRun('2026-12-17T06:16:00Z', 'success'),
   ])
   assert.equal(history.lastSuccess, at('2026-12-17T06:16:00Z'))
-  assert.equal(history.failedSince, 1)
 })
 
 test('skipped and cancelled deploys do not hide a failed one', () => {
