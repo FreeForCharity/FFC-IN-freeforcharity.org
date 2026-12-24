@@ -182,6 +182,11 @@ export default function TextMessagingTerms() {
             you. Whatever your age, use a mobile number that is yours or that you have permission to
             use.
           </p>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            Volunteers under 18 join through an organized program, such as Boy Scouts, Girl Scouts
+            or a similar club, a high school program, or a college program. If that is you, tell us
+            which program when you text.
+          </p>
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Changes and contact
           </h2>
