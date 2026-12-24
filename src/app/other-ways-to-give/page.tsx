@@ -56,7 +56,7 @@ export default function OtherWaysToGive() {
               </div>
               <div>
                 <dt className="font-[700] inline">Mailing address: </dt>
-                <dd className="inline">4030 Wake Forrest Road, Suite 349, Raleigh, NC</dd>
+                <dd className="inline">4030 Wake Forest Road, Suite 349, Raleigh, NC</dd>
               </div>
               <div>
                 <dt className="font-[700] inline">Verification: </dt>

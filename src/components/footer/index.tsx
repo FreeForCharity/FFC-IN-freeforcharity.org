@@ -183,6 +183,10 @@ const Footer: React.FC = () => {
                   href: '/terms-of-service',
                 },
                 {
+                  name: 'Text Messaging Terms and Privacy',
+                  href: '/text-messaging-terms',
+                },
+                {
                   name: 'Free For Charity Vulnerability Disclosure Policy',
                   href: '/vulnerability-disclosure-policy',
                 },
@@ -260,7 +264,7 @@ const Footer: React.FC = () => {
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609"
+              href="https://www.google.com/maps/search/?api=1&query=4030+Wake+Forest+Road+Suite+349+Raleigh+NC+27609"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-3 hover:opacity-80 transition-opacity"
@@ -269,7 +273,7 @@ const Footer: React.FC = () => {
               <div>
                 <p className="font-[500] text-[22px]">Main Address</p>
                 <p className="font-[500] text-[16px]" data-font="aria-font">
-                  4030 Wake Forrest Road
+                  4030 Wake Forest Road
                   <br />
                   Suite 349 Raleigh North
                   <br />

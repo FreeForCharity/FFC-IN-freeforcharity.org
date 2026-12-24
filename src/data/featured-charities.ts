@@ -16,9 +16,12 @@ export interface FeaturedCharity {
   slug: string
   name: string
   status: string
+  /** Set for a site we host that is not a charity's own. */
+  kind?: 'project' | 'memorial'
   /** YYYY-MM the charity is the homepage spotlight, when it has a month. */
   month?: string
   website: string
+  /** Empty when the site names no place. */
   location: string
   /** Ids from `charityCategories`. */
   categories: string[]

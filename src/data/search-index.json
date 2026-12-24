@@ -140,6 +140,24 @@
       "type": "page"
     },
     {
+      "title": "April Hansen | Memorial Website",
+      "description": "A memorial to April Hansen, a graphic designer and artist who volunteered with Free For Charity. See the website we host in her memory.",
+      "href": "/featured-charities/april-hansen-memorial/",
+      "type": "page"
+    },
+    {
+      "title": "Cactus Wren Cooperative Preschool | Featured Charity",
+      "description": "Cactus Wren Cooperative Preschool offers play-based learning in Sierra Vista, Arizona. See the website Free For Charity built with it.",
+      "href": "/featured-charities/cactus-wren-cooperative-preschool/",
+      "type": "page"
+    },
+    {
+      "title": "Canada to Key West Coastal Run | Featured Website",
+      "description": "Stephen Moyer ran over 2,300 miles from Canada to Key West to raise awareness of multiple sclerosis. See the website we built for the run.",
+      "href": "/featured-charities/canada-to-key-west-coastal-run/",
+      "type": "page"
+    },
+    {
       "title": "Catnip and Cattitude | Featured Charity",
       "description": "Catnip and Cattitude cares for community cats in southern Glenn County, California. See the website Free For Charity built with it.",
       "href": "/featured-charities/catnip-and-cattitude/",
@@ -149,6 +167,12 @@
       "title": "Droplets of Love | Featured Charity",
       "description": "Droplets of Love runs a free wellness clinic in Sacramento and helps children in Latin America. See the website Free For Charity built with it.",
       "href": "/featured-charities/droplets-of-love/",
+      "type": "page"
+    },
+    {
+      "title": "Freedom Rising USA | Featured Charity",
+      "description": "Freedom Rising USA runs the Independence Day Parade in State College, Pennsylvania. See its work and the website Free For Charity built with it.",
+      "href": "/featured-charities/freedom-rising-usa/",
       "type": "page"
     },
     {
@@ -176,6 +200,18 @@
       "type": "page"
     },
     {
+      "title": "Nittany American Legion Post 245 | Featured Charity",
+      "description": "Nittany American Legion Post 245 serves veterans and families in State College, Pennsylvania. See the website Free For Charity built with it.",
+      "href": "/featured-charities/nittany-american-legion-post-245/",
+      "type": "page"
+    },
+    {
+      "title": "Saving Water Saves the Planet | Featured Website",
+      "description": "Saving Water Saves the Planet shows how to water trees with less waste. See the Girl Scout Gold Award project and the website we built with it.",
+      "href": "/featured-charities/saving-water-saves-the-planet/",
+      "type": "page"
+    },
+    {
       "title": "Shaw Spouses’ Club | Featured Charity",
       "description": "Shaw Spouses’ Club supports military families at Shaw Air Force Base, South Carolina. See its work and the website Free For Charity built with it.",
       "href": "/featured-charities/shaw-spouses-club/",
@@ -191,6 +227,12 @@
       "title": "Sporting2Impact | Featured Charity",
       "description": "Sporting2Impact makes sports accessible and inclusive in Maryland. See its work and the website Free For Charity built with it.",
       "href": "/featured-charities/sporting2impact/",
+      "type": "page"
+    },
+    {
+      "title": "The Way of Yeshua Ministries | Featured Charity",
+      "description": "The Way of Yeshua Ministries shares Bible teachings and helps people in prison and people who need a car. See the website built with Free For Charity.",
+      "href": "/featured-charities/the-way-of-yeshua-ministries/",
       "type": "page"
     },
     {
@@ -377,6 +419,12 @@
       "title": "Terms of Service",
       "description": "Free For Charity terms of service governing access to our website and nonprofit technology services.",
       "href": "/terms-of-service/",
+      "type": "page"
+    },
+    {
+      "title": "Text Messaging Terms and Privacy",
+      "description": "How Free For Charity uses text messages: how you opt in, how to stop, what it costs, and how we protect your phone number.",
+      "href": "/text-messaging-terms/",
       "type": "page"
     },
     {

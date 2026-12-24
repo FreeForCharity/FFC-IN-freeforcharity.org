@@ -75,7 +75,7 @@ export default function CharityLookup({ charities, categories }: Props) {
       </div>
 
       <p role="status" className="mb-6 text-[16px] text-[#555]">
-        Showing {shown.length} of {charities.length} charities
+        Showing {shown.length} of {charities.length} websites
       </p>
 
       <ul className="grid gap-6 md:grid-cols-2">
@@ -97,8 +97,12 @@ export default function CharityLookup({ charities, categories }: Props) {
                 {charity.name}
               </h2>
               <p className="mb-3 text-[15px] text-[#555]">
-                {charity.location}
-                <br />
+                {charity.location ? (
+                  <>
+                    {charity.location}
+                    <br />
+                  </>
+                ) : null}
                 {charity.builtByUs
                   ? 'Website built with Free For Charity'
                   : 'Website built by the charity, with our support'}
