@@ -57,6 +57,28 @@ export const siteRoutes = [
   },
   { route: '/featured-charities/droplets-of-love', name: 'Featured Charity: Droplets of Love' },
   { route: '/featured-charities/sporting2impact', name: 'Featured Charity: Sporting2Impact' },
+  {
+    route: '/featured-charities/nittany-american-legion-post-245',
+    name: 'Featured Charity: Nittany American Legion Post 245',
+  },
+  { route: '/featured-charities/freedom-rising-usa', name: 'Featured Charity: Freedom Rising USA' },
+  {
+    route: '/featured-charities/cactus-wren-cooperative-preschool',
+    name: 'Featured Charity: Cactus Wren Cooperative Preschool',
+  },
+  {
+    route: '/featured-charities/saving-water-saves-the-planet',
+    name: 'Featured Charity: Saving Water Saves the Planet',
+  },
+  {
+    route: '/featured-charities/canada-to-key-west-coastal-run',
+    name: 'Featured Charity: Canada to Key West Coastal Run',
+  },
+  { route: '/featured-charities/april-hansen-memorial', name: 'Featured Charity: April Hansen' },
+  {
+    route: '/featured-charities/the-way-of-yeshua-ministries',
+    name: 'Featured Charity: The Way of Yeshua Ministries',
+  },
   { route: '/volunteer/web-developer', name: 'Volunteer Role: AI-assisted web developer' },
   { route: '/volunteer/microsoft-365-admin', name: 'Volunteer Role: Microsoft 365 administrator' },
   {

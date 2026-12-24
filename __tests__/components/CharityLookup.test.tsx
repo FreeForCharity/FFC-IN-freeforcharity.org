@@ -30,7 +30,7 @@ describe('CharityLookup', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Faith' }))
     expect(names()).toEqual(['Church'])
-    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 2 charities')
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 1 of 2 websites')
     expect(screen.getByRole('button', { name: 'Faith' })).toHaveAttribute('aria-pressed', 'true')
     expect(window.location.search).toBe('?category=faith')
 
