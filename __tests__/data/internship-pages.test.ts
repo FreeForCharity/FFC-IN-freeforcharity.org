@@ -30,6 +30,17 @@ describe('Penn State internship pages data', () => {
     }
   })
 
+  it.each(pages)('$slug offers in person, hybrid and remote', (page) => {
+    for (const text of [page.intro, page.description]) {
+      expect(text).toMatch(
+        /in person (in State College, PA|\(State College, PA\)), hybrid or remote\./i
+      )
+    }
+    expect(page.facts.find((f) => f.label === 'Where')?.value).toMatch(
+      /^In person in State College, PA, hybrid or remote\./
+    )
+  })
+
   it('states the 240-hour rule only for IST 495', () => {
     const withRule = pages.filter((p) => JSON.stringify(p).includes('240 hours'))
     expect(withRule.map((p) => p.slug)).toEqual(['penn-state-ist-495'])
