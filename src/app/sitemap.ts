@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { TRACK_KEYS } from '@/data/application-fields'
 import { helpPath, helpTopicsForTrack } from '@/data/application-help'
+import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
 
 export const dynamic = 'force-static'
 
@@ -17,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact-us', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/donate', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/volunteer', priority: 0.8, changeFrequency: 'monthly' as const },
+    // Volunteer role landing pages (/volunteer/<role>/).
+    ...volunteerRolePages.map((page) => ({
+      path: volunteerRolePath(page.slug),
+      priority: 0.8,
+      changeFrequency: 'monthly' as const,
+    })),
     { path: '/domains', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/free-charity-web-hosting', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/help-for-charities', priority: 0.8, changeFrequency: 'monthly' as const },
