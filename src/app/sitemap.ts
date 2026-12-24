@@ -110,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/terms-of-service', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/cookie-policy', priority: 0.3, changeFrequency: 'yearly' as const },
+    { path: '/text-messaging-terms', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/vulnerability-disclosure-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/security-acknowledgements', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/accessibility-statement', priority: 0.3, changeFrequency: 'yearly' as const },

@@ -183,6 +183,10 @@ const Footer: React.FC = () => {
                   href: '/terms-of-service',
                 },
                 {
+                  name: 'Text Messaging Terms and Privacy',
+                  href: '/text-messaging-terms',
+                },
+                {
                   name: 'Free For Charity Vulnerability Disclosure Policy',
                   href: '/vulnerability-disclosure-policy',
                 },

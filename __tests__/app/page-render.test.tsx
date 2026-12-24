@@ -49,6 +49,7 @@ import PrivacyPolicy from '../../src/app/privacy-policy/page'
 import SecurityAcknowledgements from '../../src/app/security-acknowledgements/page'
 import Techstack from '../../src/app/techstack/page'
 import TermsOfService from '../../src/app/terms-of-service/page'
+import TextMessagingTerms from '../../src/app/text-messaging-terms/page'
 import Volunteer from '../../src/app/volunteer/page'
 import VulnerabilityDisclosurePolicy from '../../src/app/vulnerability-disclosure-policy/page'
 import WebsiteTemplates from '../../src/app/website-templates/page'
@@ -85,6 +86,7 @@ const pages: [string, React.ComponentType][] = [
   ['Security Acknowledgements', SecurityAcknowledgements],
   ['Tech Stack', Techstack],
   ['Terms of Service', TermsOfService],
+  ['Text Messaging Terms and Privacy', TextMessagingTerms],
   ['Volunteer', Volunteer],
   ['Vulnerability Disclosure Policy', VulnerabilityDisclosurePolicy],
   ['Website Templates', WebsiteTemplates],
