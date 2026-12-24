@@ -69,6 +69,11 @@ RewriteRule ^choosing-your-org-domain/?$ /domains/ [R=301,L]
 # Standalone eligibility wizard retired: eligibility now happens on-page via the
 # "Help me choose" guide on the funnel pages; apply lives on Help for Charities.
 RewriteRule ^eligibility-check/?$ /help-for-charities/ [R=301,L]
+# Onboarding journey, charity FAQ and guides hub folded into the Getting
+# Started Checklist as sections (NE keeps the # anchor unescaped).
+RewriteRule ^charity-onboarding-journey/?$ /getting-started-checklist/#onboarding-journey [R=301,L,NE]
+RewriteRule ^charity-faq/?$ /getting-started-checklist/#charity-faq [R=301,L,NE]
+RewriteRule ^guides/?$ /getting-started-checklist/#guides [R=301,L,NE]
 
 # Testimonials inlined on homepage
 RewriteRule ^testimonial/american-legion-ahwatukee-post-64/?$ /#testimonials [R=301,L]

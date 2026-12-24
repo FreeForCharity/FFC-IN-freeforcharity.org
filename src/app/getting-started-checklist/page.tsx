@@ -1,11 +1,14 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { GATE_SENTENCE } from '@/data/journey'
+import OnboardingJourneySection from '@/components/getting-started/OnboardingJourneySection'
+import CharityFaqSection from '@/components/getting-started/CharityFaqSection'
+import GuidesSection from '@/components/getting-started/GuidesSection'
 
 export const metadata = pageMetadata({
   title: 'Getting Started Checklist',
   description:
-    'The printable one-page checklist for charities joining Free For Charity: what to gather before applying, during onboarding, and after launch.',
+    'Everything a charity needs to join Free For Charity in one place: the printable checklist, the onboarding journey, the charity FAQ, and every guide.',
   canonical: '/getting-started-checklist/',
 })
 
@@ -43,6 +46,25 @@ export default function GettingStartedChecklist() {
             website, domain, and email (in that order). Print it (this page is print-formatted) or
             work through it on screen; each item links to the guide that explains it.
           </p>
+          <nav aria-label="On this page" className="print:hidden not-prose">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[16px]">
+              <li>
+                <a href="#onboarding-journey" className="text-[#0567B1] underline">
+                  Your onboarding journey
+                </a>
+              </li>
+              <li>
+                <a href="#charity-faq" className="text-[#0567B1] underline">
+                  Charity FAQ
+                </a>
+              </li>
+              <li>
+                <a href="#guides" className="text-[#0567B1] underline">
+                  Guides
+                </a>
+              </li>
+            </ul>
+          </nav>
 
           <h2 className={h2}>Before you apply</h2>
           <p className="print:text-[11px]">
@@ -100,7 +122,7 @@ export default function GettingStartedChecklist() {
           <ul className="space-y-2 list-none pl-0">
             <Item>
               Application submitted via <Link href="/help-for-charities/">Help for Charities</Link>{' '}
-              and approved. <Link href="/charity-onboarding-journey/">What happens next</Link>
+              and approved. <Link href="#onboarding-journey">What happens next</Link>
             </Item>
             <Item>
               Website content included in your application (template, tagline, descriptions, first
@@ -151,6 +173,10 @@ export default function GettingStartedChecklist() {
             <Link href="/contact-us/">freeforcharity.org/contact-us</Link>
           </p>
         </div>
+
+        <OnboardingJourneySection />
+        <CharityFaqSection />
+        <GuidesSection />
       </div>
     </div>
   )

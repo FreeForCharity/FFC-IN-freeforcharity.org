@@ -56,18 +56,6 @@
       "type": "page"
     },
     {
-      "title": "Charity Support FAQ",
-      "description": "The questions charities actually ask Free For Charity — email at your domain, who owns the domain, onboarding timelines, site changes, migration, and costs.",
-      "href": "/charity-faq/",
-      "type": "page"
-    },
-    {
-      "title": "Your Onboarding Journey",
-      "description": "What happens after your charity applies to Free For Charity: the five stages, who does what, how long each takes, and what to prepare.",
-      "href": "/charity-onboarding-journey/",
-      "type": "page"
-    },
-    {
       "title": "Charity Profiles",
       "description": "Free For Charity's profile pages at independent charity-profile and giving platforms: verify our 501(c)(3) status, give through your workplace or donor-advised fund, or volunteer.",
       "href": "/charity-profiles/",
@@ -171,7 +159,7 @@
     },
     {
       "title": "Getting Started Checklist",
-      "description": "The printable one-page checklist for charities joining Free For Charity: what to gather before applying, during onboarding, and after launch.",
+      "description": "Everything a charity needs to join Free For Charity in one place: the printable checklist, the onboarding journey, the charity FAQ, and every guide.",
       "href": "/getting-started-checklist/",
       "type": "page"
     },
@@ -179,12 +167,6 @@
       "title": "Google for Nonprofits & Ad Grants",
       "description": "Claim Google for Nonprofits with your FFC-hosted site: eligibility, verification, the $10,000/month Ad Grant, and the rules that keep it active.",
       "href": "/google-for-nonprofits-guide/",
-      "type": "page"
-    },
-    {
-      "title": "Guides for Charities & Volunteers",
-      "description": "Every Free For Charity guide in one place: getting started, email and domains, fundraising visibility, compliance, security, and volunteer training.",
-      "href": "/guides/",
       "type": "page"
     },
     {
@@ -240,12 +222,6 @@
       "description": "Donor-advised funds, appreciated stock, bequests, IRA qualified charitable distributions, and employer matching — every way to support Free For Charity beyond the donate button.",
       "href": "/other-ways-to-give/",
       "type": "page"
-    },
-    {
-      "title": "Our organization earned a 2021 Platinum Seal of Transparency!",
-      "description": "Our organization earned a 2021 Platinum Seal of Transparency! Now, everyone can see our strategy, metrics, and achievements. Check out our updated nonprofit profile on Candid.",
-      "href": "/our-organization-earned-a-2021-platinum-seal-of-transparency/",
-      "type": "post"
     },
     {
       "title": "Partner and Sister Organizations",
@@ -332,22 +308,10 @@
       "type": "page"
     },
     {
-      "title": "We just updated for the 2022 GuideStar Platinum Seal",
-      "description": "We're excited to share that our organization has earned a 2022 Platinum Seal of Transparency with Candid! Now, you can support our work with trust and confidence by viewing our nonprofit profile.",
-      "href": "/we-just-updated-for-the-2022-guidestar-platinum-seal/",
-      "type": "post"
-    },
-    {
       "title": "Website Templates & the FFC Footer, Explained",
       "description": "Which of the two open-source FFC templates fits your charity, every feature they ship, and why each item in the FFC footer exists — from the Candid profile link grant seekers rely on to the donation pathway, policy pages, and consent banner.",
       "href": "/website-templates/",
       "type": "page"
-    },
-    {
-      "title": "What is the cost?",
-      "description": "You would be amazed at how frequently we get asked this question about our costs. For our consulting engagements we are actually 100% free. While there are many companies and other nonprofits that charge for these services, we provide them for free!",
-      "href": "/what-is-the-cost/",
-      "type": "post"
     },
     {
       "title": "Why We Build Your Website Before Buying Your Domain",

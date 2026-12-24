@@ -221,7 +221,7 @@ test.describe('Desktop Dropdown Menus from the keyboard', () => {
       .filter({ hasText: /^Donate/ })
       .first()
       .hover()
-    await expect(page.locator('header nav div.absolute')).toHaveCount(1)
+    await expect(page.locator('header nav div.absolute:visible')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Help for Charities submenu' })).toHaveAttribute(
       'aria-expanded',
       'false'
@@ -242,7 +242,7 @@ test.describe('Desktop Dropdown Menus from the keyboard', () => {
     )
     await page.getByRole('button', { name: 'Donate submenu' }).focus()
     await page.keyboard.press('Enter')
-    await expect(page.locator('header nav div.absolute')).toHaveCount(1)
+    await expect(page.locator('header nav div.absolute:visible')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Volunteer submenu' })).toHaveAttribute(
       'aria-expanded',
       'false'

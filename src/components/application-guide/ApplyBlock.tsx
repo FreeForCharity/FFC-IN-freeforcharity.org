@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { ApplyButton } from '@/components/ui/apply-buttons'
 import { TRACKS, type Track } from '@/data/application-fields'
 import WrongTrackWarning from './WrongTrackWarning'
@@ -31,7 +32,16 @@ const ApplyBlock: React.FC<ApplyBlockProps> = ({ track, idSuffix }) => (
     <p className="mt-[16px] mb-[16px] text-[16px] leading-[25px] text-[#333]" data-font="lato-font">
       Have every answer saved in your own document first, then copy each one into the form.
     </p>
-    <ApplyButton kind={track === '501c3' ? 'full501c3' : 'pre501c3'} />
+    <div className="flex flex-wrap items-center gap-[16px]">
+      <ApplyButton kind={track === '501c3' ? 'full501c3' : 'pre501c3'} />
+      <Link
+        href="/getting-started-checklist/"
+        className="text-[16px] font-[600] text-[#0567B1] underline"
+        data-font="lato-font"
+      >
+        Prepare with the getting-started checklist
+      </Link>
+    </div>
   </section>
 )
 

@@ -74,7 +74,7 @@ export default function SiteSearch() {
         {query.trim() !== '' && results.length === 0 ? (
           <p className="font-[var(--font-lato)] text-[16px] text-[#555]">
             Nothing matched &ldquo;{query}&rdquo; — try a shorter word, browse the{' '}
-            <Link href="/guides/" className="text-[#0567B1] underline">
+            <Link href="/getting-started-checklist/#guides" className="text-[#0567B1] underline">
               guides hub
             </Link>
             , or{' '}

@@ -29,17 +29,6 @@ const index = () => {
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           <li>
             <a
-              href="https://www.youtube.com/watch?v=example-lastpass-101"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline font-medium"
-            >
-              LastPass 101: How to Use LastPass (Official Video)
-            </a>{' '}
-            - The best starting point for understanding your vault.
-          </li>
-          <li>
-            <a
               href="https://usertraining.lastpass.com/"
               target="_blank"
               rel="noopener noreferrer"
