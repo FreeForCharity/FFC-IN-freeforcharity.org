@@ -6,7 +6,6 @@ import OurMission from '@/components/free-for-charity-endowment-fund-components/
 import EndowmentFeatures from '@/components/free-for-charity-endowment-fund-components/Endowment-Features'
 import EmpoweringCharities from '@/components/free-for-charity-endowment-fund-components/Empowering-Charities'
 import SupportOurMission from '@/components/free-for-charity-endowment-fund-components/Support-Our-Mission'
-import VoicesofGratitude from '@/components/free-for-charity-endowment-fund-components/Voices-of-Gratitude'
 import EmpowerCharities from '@/components/free-for-charity-endowment-fund-components/Empower-Charities'
 
 export const metadata = pageMetadata({
@@ -26,7 +25,6 @@ const index = () => {
         <EndowmentFeatures />
         <EmpoweringCharities />
         <SupportOurMission />
-        <VoicesofGratitude />
         <EmpowerCharities />
       </div>
     </div>
