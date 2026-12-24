@@ -74,7 +74,7 @@ export const siteRoutes = [
   },
   {
     route: '/ffc-volunteer-proving-ground-core-competencies',
-    name: 'Volunteer Proving Ground',
+    name: 'Core Competencies for Charity Founders',
   },
   {
     route:

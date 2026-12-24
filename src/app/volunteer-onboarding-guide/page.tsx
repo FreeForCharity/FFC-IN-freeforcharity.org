@@ -24,11 +24,11 @@ export default function VolunteerOnboardingGuide() {
           <p>
             Welcome! Your most motivated weeks are your first ones, so this guide gets you from
             &ldquo;accepted&rdquo; to &ldquo;shipped something for a real charity&rdquo; fast. It
-            complements the{' '}
-            <Link href="/ffc-volunteer-proving-ground-core-competencies/">
-              proving-ground competency modules
-            </Link>{' '}
-            (the what-to-learn); this is the how-things-work.
+            explains how things work; the optional{' '}
+            <a href={ffcAdminUrl('/training/')} target="_blank" rel="noopener noreferrer">
+              training tracks on FFC Admin
+            </a>{' '}
+            cover what to learn along the way.
           </p>
 
           <h2 className={h2}>Week 1 — accounts and the lay of the land</h2>
