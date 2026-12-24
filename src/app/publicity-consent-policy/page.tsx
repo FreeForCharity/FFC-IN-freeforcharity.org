@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata = pageMetadata({
   title: 'Publicity & Story Consent Policy',
   description:
-    'How Free For Charity obtains and honors consent before featuring a supported charity in case studies, testimonials, or the homepage spotlight — and how to opt out at any time.',
+    'What Free For Charity may publish about a supported charity, what comes only from its own public pages, what needs its permission, and how to opt out at any time.',
   canonical: '/publicity-consent-policy/',
 })
 
@@ -27,7 +27,10 @@ export default function PublicityConsentPolicy() {
           </p>
 
           <h2 className={h2}>What we may publish</h2>
-          <p>With consent, Free For Charity may feature a supported organization in:</p>
+          <p>
+            With consent, or using only material already on the organization&rsquo;s own public
+            pages, Free For Charity may feature a supported organization in:
+          </p>
           <ul>
             <li>
               <strong>Case studies</strong> — a before/after story of the services FFC provided
@@ -43,16 +46,22 @@ export default function PublicityConsentPolicy() {
               the organization&rsquo;s site
             </li>
             <li>
+              <strong>Featured charities</strong> — a page about the organization, with a screenshot
+              of its website, in our{' '}
+              <Link href="/featured-charities/">list of charity websites</Link>
+            </li>
+            <li>
               <strong>Directory listings</strong> — the organization&rsquo;s domain on the{' '}
               <Link href="/charities-we-support/">charities we support</Link> page
             </li>
           </ul>
           <p>
             Featured content is limited to: the organization&rsquo;s name and logo, its public
-            website address, a short description of its mission, a factual account of the services
-            FFC provided, and quotes its representatives gave us. We never publish personal contact
-            details, financial information beyond what the organization already publishes, or
-            anything about the individuals the charity serves.
+            website address, screenshots of its public pages, a short description of its mission, a
+            factual account of the services FFC provided, and quotes its representatives gave us. We
+            never publish personal contact details. We also never publish financial information, or
+            anything about the individuals the charity serves, beyond what the organization already
+            publishes.
           </p>
 
           <h2 className={h2}>How consent is granted</h2>
@@ -62,6 +71,11 @@ export default function PublicityConsentPolicy() {
               For Charity policies (terms of service, privacy policy) when an organization orders
               services through our management system. Accepting the policies at checkout grants FFC
               permission to feature the organization as described above.
+            </li>
+            <li>
+              <strong>From an organization&rsquo;s own website:</strong> we may feature any
+              organization we support using the public items on its website, such as screenshots. We
+              will change or remove any of it if the organization asks.
             </li>
             <li>
               <strong>For organizations onboarded before this policy existed:</strong> features
@@ -77,18 +91,19 @@ export default function PublicityConsentPolicy() {
               identify them only by name, role, and organization.
             </li>
             <li>
-              <strong>For photos and logos:</strong> published only with explicit permission — the
-              testimonial form asks about photo/logo use as a separate question, and it is never
-              implied by any other consent.
+              <strong>For other photos and logos:</strong> apart from what appears in those
+              screenshots, published only with explicit permission — the testimonial form asks about
+              photo/logo use as a separate question, and it is never implied by any other consent.
             </li>
           </ul>
 
           <h2 className={h2}>Opting out — anytime, no questions asked</h2>
           <p>
             Any organization can withdraw publicity consent at any time, even after accepting it at
-            signup. <Link href="/contact-us/">Contact us</Link> and we will remove the requested
-            content in the next site update, normally within a few business days. Opting out never
-            affects the free services an organization receives from FFC.
+            signup, and any organization can ask us to change or remove a page or screenshot.{' '}
+            <Link href="/contact-us/">Contact us</Link> and we will remove the requested content in
+            the next site update, normally within a few business days. Opting out never affects the
+            free services an organization receives from FFC.
           </p>
 
           <h2 className={h2}>Review before publication</h2>

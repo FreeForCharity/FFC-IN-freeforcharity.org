@@ -57,6 +57,18 @@ for (const [file, prefix] of LANDING_PAGES) {
   }
 }
 
+// 1c. Featured charity pages: published entries only.
+const featured = JSON.parse(readFileSync(join(root, 'src/data/featured-charities.json'), 'utf8'))
+for (const charity of featured.charities) {
+  if (charity.status !== 'published') continue
+  entries.push({
+    title: charity.title,
+    description: charity.description,
+    href: `/featured-charities/${charity.slug}/`,
+    type: 'page',
+  })
+}
+
 // 2. Guides: promises make better search text than page descriptions.
 const guides = JSON.parse(readFileSync(join(root, 'src/data/guides.json'), 'utf8'))
 for (const g of guides.guides) {

@@ -48,6 +48,13 @@ export default function CharitiesWeSupport() {
           </Link>
           .
         </p>
+        <p className="font-[var(--font-lato)] text-[18px] leading-[28px] mb-8">
+          Looking for an example?{' '}
+          <Link href="/featured-charities/" className="text-[#0567B1] underline">
+            See charity websites we have built
+          </Link>
+          , sorted by cause.
+        </p>
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2">
           {charities.map((c) => (

@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { featuredCharities, featuredCharityPath } from '@/data/featured-charities'
 import spotlightsData from '@/data/spotlights.json'
 
 /**
@@ -7,7 +8,8 @@ import spotlightsData from '@/data/spotlights.json'
  * picks the queue entry matching the build month (YYYY-MM); when no entry
  * matches, the most recent past entry renders so the section never goes
  * empty. Consent per /publicity-consent-policy/ is recorded on each entry
- * in src/data/spotlights.json.
+ * in src/data/spotlights.json. Charities with their own page come from
+ * src/data/featured-charities.json and link to that page.
  */
 
 interface Spotlight {
@@ -16,12 +18,26 @@ interface Spotlight {
   website: string
   status: string
   blurb: string
+  /** Our own page about the charity, when it has one. */
+  page?: string
 }
 
 function pickSpotlight(): Spotlight | null {
   // Same publish gate as case studies: queued-but-unreviewed months never
   // auto-publish just because their date arrived.
-  const entries = (spotlightsData.spotlights as Spotlight[])
+  const featured: Spotlight[] = featuredCharities.flatMap((charity) =>
+    charity.month
+      ? {
+          month: charity.month,
+          organization: charity.name,
+          website: charity.website,
+          status: charity.status,
+          blurb: charity.summary,
+          page: featuredCharityPath(charity.slug),
+        }
+      : []
+  )
+  const entries = [...(spotlightsData.spotlights as Spotlight[]), ...featured]
     .filter((e) => e.status === 'published')
     .sort((a, b) => a.month.localeCompare(b.month))
   if (entries.length === 0) return null
@@ -65,6 +81,14 @@ export default function CharitySpotlight() {
           data-font="lato-font"
         >
           {spotlight.blurb}
+          {spotlight.page ? (
+            <>
+              {' '}
+              <Link href={spotlight.page} className="text-[#0567B1] underline">
+                Read about their work
+              </Link>
+            </>
+          ) : null}
         </p>
         {/* #6f6f6f (not #777): 4.74:1 on the section's #f4f9fd — WCAG AA needs 4.5. */}
         <p
@@ -72,8 +96,8 @@ export default function CharitySpotlight() {
           data-font="lato-font"
         >
           A different supported charity is featured each month.{' '}
-          <Link href="/charity-and-nonprofit-case-studies/" className="text-[#0567B1] underline">
-            Read their full stories
+          <Link href="/featured-charities/" className="text-[#0567B1] underline">
+            See charity websites we have built
           </Link>{' '}
           or{' '}
           <Link href="/charities-we-support/" className="text-[#0567B1] underline">

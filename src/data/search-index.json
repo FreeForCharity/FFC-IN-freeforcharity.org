@@ -122,6 +122,78 @@
       "type": "page"
     },
     {
+      "title": "Charity Websites We Have Built",
+      "description": "See live charity websites built with Free For Charity. Find one by cause, visit the site, and read about the nonprofit behind it.",
+      "href": "/featured-charities/",
+      "type": "page"
+    },
+    {
+      "title": "A New Beginning Triad Church of Faith | Featured Charity",
+      "description": "A New Beginning is a non-denominational church in Stokesdale, North Carolina. See the website Free For Charity built with it.",
+      "href": "/featured-charities/a-new-beginning-triad-church-of-faith/",
+      "type": "page"
+    },
+    {
+      "title": "Aaria’s Blue Elephant | Featured Charity",
+      "description": "Aaria’s Blue Elephant runs inclusive events where neurodivergent and neurotypical children grow together. See its work and how Free For Charity helps.",
+      "href": "/featured-charities/aarias-blue-elephant/",
+      "type": "page"
+    },
+    {
+      "title": "Catnip and Cattitude | Featured Charity",
+      "description": "Catnip and Cattitude cares for community cats in southern Glenn County, California. See the website Free For Charity built with it.",
+      "href": "/featured-charities/catnip-and-cattitude/",
+      "type": "page"
+    },
+    {
+      "title": "Droplets of Love | Featured Charity",
+      "description": "Droplets of Love runs a free wellness clinic in Sacramento and helps children in Latin America. See the website Free For Charity built with it.",
+      "href": "/featured-charities/droplets-of-love/",
+      "type": "page"
+    },
+    {
+      "title": "Garrison Area Caregivers | Featured Charity",
+      "description": "Garrison Area Caregivers runs a volunteer food shelf and thrift store in Garrison, Minnesota. See its work and how Free For Charity helps.",
+      "href": "/featured-charities/garrison-area-caregivers/",
+      "type": "page"
+    },
+    {
+      "title": "Koenig Childhood Cancer Foundation | Featured Charity",
+      "description": "Koenig Childhood Cancer Foundation gives financial and emotional support to children with cancer and their families. See its work and how Free For Charity helps.",
+      "href": "/featured-charities/koenig-childhood-cancer-foundation/",
+      "type": "page"
+    },
+    {
+      "title": "Mitchell County Historical Society | Featured Charity",
+      "description": "Mitchell County Historical Society preserves the stories of a North Carolina mountain county. See the website Free For Charity built with it.",
+      "href": "/featured-charities/mitchell-county-historical-society/",
+      "type": "page"
+    },
+    {
+      "title": "New Heights Educational Group | Featured Charity",
+      "description": "New Heights Educational Group promotes literacy for children and adults. See its work and the website Free For Charity built with it.",
+      "href": "/featured-charities/new-heights-educational-group/",
+      "type": "page"
+    },
+    {
+      "title": "Shaw Spouses’ Club | Featured Charity",
+      "description": "Shaw Spouses’ Club supports military families at Shaw Air Force Base, South Carolina. See its work and the website Free For Charity built with it.",
+      "href": "/featured-charities/shaw-spouses-club/",
+      "type": "page"
+    },
+    {
+      "title": "Slopes To Hope | Featured Charity",
+      "description": "Slopes To Hope collects clothing left behind at Colorado ski resorts and hotels for people in need. See its work and how Free For Charity helps.",
+      "href": "/featured-charities/slopes-to-hope/",
+      "type": "page"
+    },
+    {
+      "title": "Sporting2Impact | Featured Charity",
+      "description": "Sporting2Impact makes sports accessible and inclusive in Maryland. See its work and the website Free For Charity built with it.",
+      "href": "/featured-charities/sporting2impact/",
+      "type": "page"
+    },
+    {
       "title": "Core Competencies for Charity Founders",
       "description": "Free training for charity founders: password security, AI assistants, Microsoft 365, and Teams. Work through it at your own pace; it is not needed to apply or to volunteer.",
       "href": "/ffc-volunteer-proving-ground-core-competencies/",
@@ -273,7 +345,7 @@
     },
     {
       "title": "Publicity & Story Consent Policy",
-      "description": "How Free For Charity obtains and honors consent before featuring a supported charity in case studies, testimonials, or the homepage spotlight — and how to opt out at any time.",
+      "description": "What Free For Charity may publish about a supported charity, what comes only from its own public pages, what needs its permission, and how to opt out at any time.",
       "href": "/publicity-consent-policy/",
       "type": "page"
     },

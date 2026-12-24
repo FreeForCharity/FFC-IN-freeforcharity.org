@@ -125,6 +125,90 @@
       "eyebrow": "Penn State BA 495A",
       "title": "An internship in nonprofit operations",
       "line": "Remote and supervised. Unpaid, with AI credits covered"
+    },
+    {
+      "path": "/featured-charities/",
+      "file": "featured-charities",
+      "eyebrow": "Our work",
+      "title": "See charity websites we have built",
+      "line": "Find one by cause, then visit the live site"
+    },
+    {
+      "path": "/featured-charities/koenig-childhood-cancer-foundation/",
+      "file": "featured-koenig-childhood-cancer-foundation",
+      "eyebrow": "Charity spotlight",
+      "title": "Koenig Childhood Cancer Foundation",
+      "line": "Support for children with cancer and their families"
+    },
+    {
+      "path": "/featured-charities/slopes-to-hope/",
+      "file": "featured-slopes-to-hope",
+      "eyebrow": "Charity spotlight",
+      "title": "Slopes To Hope",
+      "line": "Left-behind ski clothing for people in need"
+    },
+    {
+      "path": "/featured-charities/garrison-area-caregivers/",
+      "file": "featured-garrison-area-caregivers",
+      "eyebrow": "Charity spotlight",
+      "title": "Garrison Area Caregivers",
+      "line": "Neighbors helping neighbors in Minnesota"
+    },
+    {
+      "path": "/featured-charities/aarias-blue-elephant/",
+      "file": "featured-aarias-blue-elephant",
+      "eyebrow": "Charity spotlight",
+      "title": "Aaria’s Blue Elephant",
+      "line": "Inclusive events where all children grow together"
+    },
+    {
+      "path": "/featured-charities/shaw-spouses-club/",
+      "file": "featured-shaw-spouses-club",
+      "eyebrow": "Charity spotlight",
+      "title": "Shaw Spouses’ Club",
+      "line": "Friendship and scholarships for military families"
+    },
+    {
+      "path": "/featured-charities/mitchell-county-historical-society/",
+      "file": "featured-mitchell-county-historical-society",
+      "eyebrow": "Charity spotlight",
+      "title": "Mitchell County Historical Society",
+      "line": "Preserving the stories of a mountain county"
+    },
+    {
+      "path": "/featured-charities/a-new-beginning-triad-church-of-faith/",
+      "file": "featured-a-new-beginning-triad-church-of-faith",
+      "eyebrow": "Charity spotlight",
+      "title": "A New Beginning Triad Church of Faith",
+      "line": "We walk by faith, not by sight"
+    },
+    {
+      "path": "/featured-charities/catnip-and-cattitude/",
+      "file": "featured-catnip-and-cattitude",
+      "eyebrow": "Charity spotlight",
+      "title": "Catnip and Cattitude",
+      "line": "Compassionate care for community cats"
+    },
+    {
+      "path": "/featured-charities/new-heights-educational-group/",
+      "file": "featured-new-heights-educational-group",
+      "eyebrow": "Charity spotlight",
+      "title": "New Heights Educational Group",
+      "line": "Literacy for children and adults"
+    },
+    {
+      "path": "/featured-charities/droplets-of-love/",
+      "file": "featured-droplets-of-love",
+      "eyebrow": "Charity spotlight",
+      "title": "Droplets of Love",
+      "line": "Health education and help for children"
+    },
+    {
+      "path": "/featured-charities/sporting2impact/",
+      "file": "featured-sporting2impact",
+      "eyebrow": "Charity spotlight",
+      "title": "Sporting2Impact",
+      "line": "Sports open to all ages and abilities"
     }
   ]
 }
