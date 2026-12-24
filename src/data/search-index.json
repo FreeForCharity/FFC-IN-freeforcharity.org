@@ -20,12 +20,6 @@
       "type": "page"
     },
     {
-      "title": "2025 Annual Report",
-      "description": "Free For Charity's 2025 annual report: 248 nonprofits served, 106 new members, 41 active volunteers — every figure derived from dated records and published to Candid.",
-      "href": "/annual-report-2025/",
-      "type": "page"
-    },
-    {
       "title": "Powered by Free For Charity Badge",
       "description": "Show your supporters your site runs on donated infrastructure — copy the Powered by Free For Charity badge embed for your nonprofit website.",
       "href": "/badge/",
@@ -207,13 +201,13 @@
     },
     {
       "title": "How We Count What We Report",
-      "description": "The methodology behind every Free For Charity metric: span evidence from dated records, a full census of support conversations, and the corrections we made to our own history.",
+      "description": "The methodology behind every Free For Charity metric: delivered services from dated records, a full census of support conversations, and the corrections we made to our own history.",
       "href": "/how-we-count/",
       "type": "page"
     },
     {
       "title": "Our Impact — Evidence-Based Metrics",
-      "description": "Free For Charity impact, from dated records: nonprofits served per year, domains under management, support interactions, and volunteers — the same numbers published on our Candid profile.",
+      "description": "Free For Charity impact, from dated records: nonprofits served per year, domains under management, support interactions, and volunteers — computed the same way every time.",
       "href": "/impact/",
       "type": "page"
     },

@@ -23,16 +23,16 @@ export default function CharitiesWeSupport() {
           Charities We Support
         </h1>
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] text-[#555] mb-2">
-          These are {charities.length} organizations with live websites running on Free For
-          Charity&rsquo;s donated infrastructure — domains we keep registered, DNS we keep secure,
-          and sites our volunteers build and maintain. (Our full estate is larger:{' '}
+          These {charities.length} charity websites run with Free For Charity&rsquo;s help — domains
+          we keep registered, DNS we keep secure, and sites our volunteers build and maintain. Not
+          every charity we help is listed (see{' '}
           <Link href="/impact/" className="text-[#0567B1] underline">
-            see the impact numbers
+            the impact numbers
           </Link>
-          . This directory lists only currently-live public sites.)
+          ).
         </p>
         <p className="font-[var(--font-lato)] text-[14px] leading-[22px] text-[#767672] mb-8">
-          Snapshot from our operational sites inventory ({snapshotDate}), outbound links verified on{' '}
+          Snapshot from our operational sites inventory ({snapshotDate}), last checked on{' '}
           {linksVerifiedDate} — the full inventory with health and migration detail is public on{' '}
           <a
             href="https://ffcadmin.org/sites-list/"

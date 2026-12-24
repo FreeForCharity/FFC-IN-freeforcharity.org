@@ -12,6 +12,9 @@ two gaps that keep the real numbers from being knowable today.
 > touched once a year. The goal: derive each number from an authoritative system
 > on a schedule, review it in a PR, and reuse it for the annual Candid update.
 
+> **To refresh the numbers, go straight to section 15.** Sections 1 to 14 record how the system came
+> to be. Figures quoted in them (376 domains, 41 sites, 221 partners) are history, not current values.
+
 ---
 
 ## 1. Pre-refactor state — the metrics audit
@@ -468,3 +471,40 @@ inside it. Volunteers who contribute
 outside GitHub (M365 admin, calls) are not on the roster yet and still need the
 manual roster. Volunteer **hours** stay modeled per engagement (§11); the roster
 gives the people, not the hours.
+
+---
+
+## 15. Current method and refresh (since 2026-12-24)
+
+**Rules.** The public definitions are on `/how-we-count/`. The code that applies them is workflow 220
+in `FFC-Cloudflare-Automation`, whose `docs/runbooks/public-metrics-refresh.md` is the full
+procedure. In short: only **delivered** services to nonprofits count. Fraud, pending and
+never-approved orders, accepted applicants still waiting for a first service, for-profit customers
+and FFC's own domains do not.
+
+**Refresh.** Run workflow 220, save its JSON, then:
+
+```bash
+node scripts/refresh-impact.mjs --served whmcs_served_metrics.json \
+  --sites sites_list.json --sites-date YYYY-MM-DD --internal metrics-internal-domains.json
+node scripts/candid-update.mjs
+node scripts/build-search-index.mjs
+pnpm test
+```
+
+`--sites` and `--internal` are `sites-list/sites_list.json` and
+`config/metrics-internal-domains.json` in `FFC-Cloudflare-Automation`; `--sites-date` is the date of
+the inventory's last commit.
+
+| File                       | Written by                | Edited by hand?                                |
+| -------------------------- | ------------------------- | ---------------------------------------------- |
+| `whmcs-members.json`       | `refresh-impact.mjs`      | Only `candid.publishedAt`                      |
+| `impact.json`              | `refresh-impact.mjs`      | Only metrics the script does not compute       |
+| `supported-charities.json` | `refresh-impact.mjs`      | Additions and opt-outs                         |
+| `docs/candid-update.md`    | `candid-update.mjs`       | Never                                          |
+| `text-metrics.json`        | The yearly message census | Yes, once a year (2026 is still to be counted) |
+
+`__tests__/data/impact-consistency.test.ts` fails when the cards and the yearly series disagree, or
+when a page has an impact count typed into it.
+
+**Social posts** use the values on `/impact/`, with the year or "so far in 2026" beside them.
