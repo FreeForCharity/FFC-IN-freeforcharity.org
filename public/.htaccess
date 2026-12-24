@@ -64,6 +64,8 @@ RewriteRule ^ffcadmin-free-for-charity-cpanel-backup-sop/?$ https://ffcadmin.org
 # They land on the application page, not the /hub/ cart: the cart has no
 # Google tag, so a visit that skipped the site would never be measured.
 # 302 so the destination can change; QSA keeps utm_* tags.
+# The bare /apply is what people shorten the links to.
+RewriteRule ^apply/?$ /help-for-charities/ [R=302,L,QSA]
 RewriteRule ^apply/501c3/?$ /501c3/ [R=302,L,QSA]
 RewriteRule ^apply/pre-?501c3/?$ /pre501c3/ [R=302,L,QSA]
 

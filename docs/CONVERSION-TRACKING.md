@@ -227,12 +227,13 @@ post that brought the visitor.
 
 ### Short application links
 
-| Link                                 | Goes to      |
-| ------------------------------------ | ------------ |
-| `freeforcharity.org/apply/501c3`     | `/501c3/`    |
-| `freeforcharity.org/apply/pre-501c3` | `/pre501c3/` |
+| Link                                 | Goes to                |
+| ------------------------------------ | ---------------------- |
+| `freeforcharity.org/apply`           | `/help-for-charities/` |
+| `freeforcharity.org/apply/501c3`     | `/501c3/`              |
+| `freeforcharity.org/apply/pre-501c3` | `/pre501c3/`           |
 
-Both keep the tags. They stop at the application page rather than the
+All three keep the tags. The last two stop at the application page rather than the
 `/hub/cart.php` form because the cart has no Google tag: the visit is recorded on
 the page, and its Apply button records `service_application_start`. They are
 Apache redirects in `public/.htaccess`, so they do not work on GitHub Pages

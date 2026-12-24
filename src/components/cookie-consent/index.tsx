@@ -125,6 +125,17 @@ export function scriptString(value: string): string {
     .replace(/\u2029/g, '\\u2029')
 }
 
+declare global {
+  interface Window {
+    /** Tawk.to's chat API: https://developer.tawk.to/jsapi/ */
+    Tawk_API?: {
+      onLoad?: () => void
+      hideWidget?: () => void
+      showWidget?: () => void
+    }
+  }
+}
+
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false)
   const [showPreferences, setShowPreferences] = useState(false)
@@ -582,6 +593,23 @@ export default function CookieConsent() {
       delete window.openCookiePreferences
     }
   }, [loadPreferencesFromLocalStorage])
+
+  // On a phone the Tawk.to chat bubble sits on top of the "Accept All" button.
+  // Hide the bubble while the notice is up and bring it back afterwards. This
+  // changes only what is visible, not when chat loads.
+  useEffect(() => {
+    if (!showBanner || !window.matchMedia?.('(max-width: 767px)').matches) return
+
+    const tawk = (window.Tawk_API ??= {})
+    const hide = () => window.Tawk_API?.hideWidget?.()
+    tawk.onLoad = hide // chat usually finishes loading after the notice opens
+    hide() // already loaded when the notice is reopened from the footer
+
+    return () => {
+      if (window.Tawk_API) window.Tawk_API.onLoad = undefined
+      window.Tawk_API?.showWidget?.()
+    }
+  }, [showBanner])
 
   // Open the preferences as a native modal dialog (Modern Web Guidance:
   // ui-components/dialog). showModal() makes the page behind inert, moves
