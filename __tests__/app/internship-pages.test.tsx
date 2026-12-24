@@ -4,6 +4,7 @@ import InternshipPage, {
   generateStaticParams,
 } from '../../src/app/internships/[slug]/page'
 import internshipPages from '../../src/data/internship-pages.json'
+import { ffcSmsHref } from '../../src/data/charity-terms'
 import { axe } from '../utils/axe'
 
 describe.each(internshipPages.pages)('/internships/$slug/', (page) => {
@@ -16,6 +17,7 @@ describe.each(internshipPages.pages)('/internships/$slug/', (page) => {
 
     const text = container.querySelector('a[href^="sms:"]')
     expect(text).toHaveAttribute('data-ffc-conversion-id', page.trackingId)
+    expect(text).toHaveAttribute('href', ffcSmsHref(page.textMessage))
 
     expect(container.querySelectorAll('a[href*="/internships/"]')).toHaveLength(4)
     expect(await axe(container)).toHaveNoViolations()

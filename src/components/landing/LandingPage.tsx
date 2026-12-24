@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import SmartLink from '@/components/ui/SmartLink'
-import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
+import { FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP, ffcSmsHref } from '@/data/charity-terms'
 import { CONVERSION_EVENTS, conversionAttrs } from '@/lib/analytics-events'
 
 /**
@@ -34,6 +34,8 @@ export interface LandingStep {
 }
 
 export interface LandingPageContent {
+  /** Typed into the visitor's text message for them; ends where they add their name. */
+  textMessage: string
   slug: string
   /** Metadata: browser title and search description. */
   title: string
@@ -98,7 +100,7 @@ function SignUpActions({
     <div>
       <div className="flex flex-wrap gap-4">
         <a
-          href={FFC_SMS_HREF}
+          href={ffcSmsHref(content.textMessage)}
           {...conversionAttrs(CONVERSION_EVENTS.VOLUNTEER_APPLY, {
             conversion_label: 'Text FFC',
             conversion_id: trackingId,

@@ -2,6 +2,7 @@
   "pages": [
     {
       "slug": "penn-state-ist-495",
+      "textMessage": "Hi, I'm interested in the IST 495 internship. My semester and name: ",
       "trackingId": "internship-ist-495",
       "title": "Penn State IST 495 Internship",
       "description": "Do your Penn State IST 495 internship with Free For Charity: remote, supervised work on AI web development, Microsoft 365, security, data and UX for real nonprofits.",
@@ -106,6 +107,7 @@
     },
     {
       "slug": "penn-state-cmpsc-495",
+      "textMessage": "Hi, I'm interested in the CMPSC 495 internship. My semester and name: ",
       "trackingId": "internship-cmpsc-495",
       "title": "Penn State CMPSC 495 Internship",
       "description": "Penn State computer science internship with Free For Charity: remote, supervised AI-assisted web development on GitHub for nonprofits. Check CMPSC 495 rules first.",
@@ -207,6 +209,7 @@
     },
     {
       "slug": "penn-state-comm-495",
+      "textMessage": "Hi, I'm interested in the COMM 495 internship. My semester and name: ",
       "trackingId": "internship-comm-495",
       "title": "Penn State COMM 495 Internship",
       "description": "Penn State COMM 495 internship with Free For Charity: remote, supervised social media, writing and campaign work for a nonprofit that serves other nonprofits.",
@@ -306,6 +309,7 @@
     },
     {
       "slug": "penn-state-digit-495",
+      "textMessage": "Hi, I'm interested in the DIGIT 495 internship. My semester and name: ",
       "trackingId": "internship-digit-495",
       "title": "Penn State DIGIT 495 Internship",
       "description": "Penn State Behrend DIGIT 495 internship with Free For Charity: remote, supervised digital design and Canva work for nonprofits, with a public portfolio.",
@@ -404,6 +408,7 @@
     },
     {
       "slug": "penn-state-ba-495a",
+      "textMessage": "Hi, I'm interested in the BA 495A internship. My semester and name: ",
       "trackingId": "internship-ba-495a",
       "title": "Penn State BA 495A Internship",
       "description": "Penn State BA 495A business internship with Free For Charity: remote, supervised operations, project and volunteer management work with measurable results.",

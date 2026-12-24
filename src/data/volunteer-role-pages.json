@@ -2,6 +2,7 @@
   "pages": [
     {
       "slug": "web-developer",
+      "textMessage": "Hi, I'm interested in the AI-assisted web developer volunteer role. My name is ",
       "navLabel": "AI-assisted web developer",
       "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
       "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
@@ -118,6 +119,7 @@
     },
     {
       "slug": "microsoft-365-admin",
+      "textMessage": "Hi, I'm interested in the Microsoft 365 administrator volunteer role. My name is ",
       "navLabel": "Microsoft 365 administrator",
       "title": "Volunteer Microsoft 365 Administrator for Nonprofits",
       "description": "Volunteer as a Microsoft 365 administrator for nonprofits. Run email, sign-in security and DNS for real charities while FFC sponsors your AB-900 exam.",
@@ -211,6 +213,7 @@
     },
     {
       "slug": "google-workspace-admin",
+      "textMessage": "Hi, I'm interested in the Google Workspace administrator volunteer role. My name is ",
       "navLabel": "Google Workspace administrator",
       "title": "Volunteer Google Workspace Administrator for Nonprofits",
       "description": "Volunteer as a Google Workspace administrator for nonprofits. Manage users, shared drives and security for charities that run on Gmail and Google Drive.",
@@ -288,6 +291,7 @@
     },
     {
       "slug": "data-analytics",
+      "textMessage": "Hi, I'm interested in the data and analytics volunteer role. My name is ",
       "navLabel": "Data and analytics",
       "title": "Volunteer Data Analyst for Nonprofits: Google Analytics and SEO",
       "description": "Volunteer your data skills for nonprofits. Set up Google Analytics with consent, build dashboards charity boards can read, and improve search visibility.",
@@ -369,6 +373,7 @@
     },
     {
       "slug": "canva-designer",
+      "textMessage": "Hi, I'm interested in the Canva designer volunteer role. My name is ",
       "navLabel": "Canva designer",
       "title": "Volunteer Canva Designer for Nonprofits",
       "description": "Volunteer as a Canva designer for nonprofits. Create brand kits, social media templates and print materials for charities that have no designer.",
@@ -457,6 +462,7 @@
     },
     {
       "slug": "social-media",
+      "textMessage": "Hi, I'm interested in the social media volunteer role. My name is ",
       "navLabel": "Social media with Meta Muse",
       "title": "Volunteer Social Media Manager for Nonprofits (Meta Muse)",
       "description": "Volunteer to run social media for a nonprofit. Plan three posts a week, draft with Meta Muse, design in Canva, and help a charity get noticed.",
@@ -544,6 +550,7 @@
     },
     {
       "slug": "recruiter",
+      "textMessage": "Hi, I'm interested in the volunteer recruiter role. My name is ",
       "navLabel": "Volunteer recruiter and onboarding",
       "title": "Volunteer Recruiter and Onboarding Manager for a Nonprofit",
       "description": "Volunteer as a recruiter for Free For Charity. Post volunteer opportunities, screen applicants, welcome new people and help them reach a first task.",
@@ -628,6 +635,7 @@
     },
     {
       "slug": "military-volunteers",
+      "textMessage": "Hi, I'm interested in volunteering as a service member (MOVSM). My name is ",
       "navLabel": "Military volunteers (MOVSM)",
       "title": "Military Volunteer Opportunities and the MOVSM",
       "description": "Volunteer online for charities while you serve. Keep a record of your hours and results for the Military Outstanding Volunteer Service Medal. Veterans welcome.",
