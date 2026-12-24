@@ -69,6 +69,19 @@ describe('classifyConversionHref', () => {
       expect(result?.params.conversion_id).toBe('web-developer')
     })
 
+    it.each(['sms:+15202228104', 'sms:15202228104', 'sms:520-222-8104?&body=Web%20developer'])(
+      'classifies a text to FFC (%s)',
+      (href) => {
+        const result = classifyConversionHref(href)
+        expect(result?.event).toBe(CONVERSION_EVENTS.VOLUNTEER_APPLY)
+        expect(result?.params.conversion_destination).toBe('sms')
+      }
+    )
+
+    it('does not classify a text to another number', () => {
+      expect(classifyConversionHref('sms:+15551234567')).toBeNull()
+    })
+
     it('does not classify other ffcadmin pages', () => {
       expect(classifyConversionHref('https://ffcadmin.org/continuing-education/')).toBeNull()
     })

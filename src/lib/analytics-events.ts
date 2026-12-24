@@ -4,7 +4,8 @@
 // at a boundary GA4 cannot observe on its own:
 //
 //   Donations  → Zeffy (cross-origin iframe or zeffy.com in a new tab)
-//   Volunteer  → Idealist postings and ffcadmin.org (separate origins)
+//   Volunteer  → the visitor's messaging app (text FFC), Idealist postings,
+//                and ffcadmin.org (separate origins)
 //   Services   → /hub/cart.php (WHMCS, a different app on the same host)
 //
 // So the site measures the last thing it CAN see — the visitor committing
@@ -36,7 +37,7 @@ export const CONVERSION_EVENTS = {
   DONATE_OPEN: 'donate_open',
   /** A Zeffy donation form was actually rendered on screen (iframe embed). */
   DONATE_FORM_VIEW: 'donate_form_view',
-  /** Visitor followed a volunteer role application link off-site. */
+  /** Visitor opened a text to FFC, or followed a role application link off-site. */
   VOLUNTEER_APPLY: 'volunteer_apply',
   /** Charity opened a WHMCS onboarding/service application form. */
   SERVICE_APPLICATION_START: 'service_application_start',
@@ -62,7 +63,7 @@ export interface ConversionParams {
   conversion_id?: string
   /** Where the click happened, e.g. '/donate/'. */
   conversion_source?: string
-  /** Destination host for handoffs, e.g. 'www.zeffy.com'. */
+  /** Destination host for handoffs, e.g. 'www.zeffy.com', or 'sms' for a text. */
   conversion_destination?: string
 }
 
@@ -83,8 +84,21 @@ declare global {
     // straight into dataLayer as an arguments object).
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     gtag?: (...args: any[]) => void
+    // Defined only once the Meta Pixel has loaded, which requires marketing
+    // consent and a configured META_PIXEL_ID (see cookie-consent).
+    fbq?: (...args: unknown[]) => void
     openCookiePreferences?: () => void
   }
+}
+
+/**
+ * Meta Pixel standard event mirrored for each conversion (issue #626).
+ * Like the GA4 events these record intent: CompleteRegistration means the
+ * application form was opened, not that it was submitted.
+ */
+const META_PIXEL_EVENTS: Partial<Record<ConversionEvent, string>> = {
+  [CONVERSION_EVENTS.VOLUNTEER_APPLY]: 'Lead',
+  [CONVERSION_EVENTS.SERVICE_APPLICATION_START]: 'CompleteRegistration',
 }
 
 /**
@@ -120,6 +134,12 @@ export function trackConversion(event: ConversionEvent, params: ConversionParams
 
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event, ...clean })
+
+  // No-op unless the visitor has granted marketing consent: nothing else
+  // loads the pixel. Do not also add a Meta tag in GTM, which would count
+  // every event twice.
+  const metaEvent = META_PIXEL_EVENTS[event]
+  if (metaEvent) window.fbq?.('track', metaEvent, clean)
 }
 
 /**
@@ -155,6 +175,16 @@ const HUB_HOST = (() => {
   }
 })()
 
+/** FFC's text line, digits only without the US country code. */
+const FFC_TEXT_DIGITS = '5202228104'
+
+/**
+ * `data-ffc-conversion` value for a link that would classify as a
+ * conversion by destination but is not one, e.g. the text number offered
+ * for reporting a security vulnerability.
+ */
+export const NOT_A_CONVERSION = 'none'
+
 /**
  * Classify a link by where it GOES, so conversions are tracked without
  * every call site having to remember to tag itself.
@@ -181,6 +211,21 @@ export function classifyConversionHref(
     url = new URL(href, base ?? SITE_ORIGIN)
   } catch {
     return null
+  }
+
+  // Volunteering: texting FFC is the first sign-up action on volunteer
+  // pages. The number's formatting varies between links (`+1…`, `1…`), so
+  // compare digits. A text link that is not a sign-up opts out with
+  // NOT_A_CONVERSION; the default is to count, so a new "text us" button
+  // cannot ship untracked.
+  if (url.protocol === 'sms:') {
+    const digits = url.pathname.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
+    return digits === FFC_TEXT_DIGITS
+      ? {
+          event: CONVERSION_EVENTS.VOLUNTEER_APPLY,
+          params: { conversion_destination: 'sms' },
+        }
+      : null
   }
 
   const host = url.host.toLowerCase()
