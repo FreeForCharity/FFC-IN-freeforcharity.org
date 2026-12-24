@@ -29,6 +29,7 @@ https://freeforcharity.org/layout_type/row/,https://freeforcharity.org/,301,disa
 https://freeforcharity.org/layout_type/section/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
 https://freeforcharity.org/module_width/regular/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
 https://freeforcharity.org/scope/not_global/,https://freeforcharity.org/,301,disabled,disabled,Divi taxonomy archive
+https://freeforcharity.org/apply/,https://freeforcharity.org/help-for-charities/,302,enabled,disabled,Shortened form of the application links (#628); keeps utm tags
 https://freeforcharity.org/apply/501c3/,https://freeforcharity.org/501c3/,302,enabled,disabled,Short application link for social posts (#628); keeps utm tags
 https://freeforcharity.org/apply/pre-501c3/,https://freeforcharity.org/pre501c3/,302,enabled,disabled,Short application link for social posts (#628); keeps utm tags
 https://freeforcharity.org/volunteer/sign-up/,https://freeforcharity.org/volunteer/,301,disabled,disabled,404 with external backlinks (Moz 2026-12)

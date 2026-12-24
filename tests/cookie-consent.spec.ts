@@ -383,4 +383,26 @@ test.describe('Cookie Consent Banner on a phone', () => {
     await expect(privacyLink).toBeVisible()
     await expect(banner.getByText('If you make no choice')).toBeVisible()
   })
+
+  test('keeps the chat bubble off the buttons until a choice is made', async ({ page }) => {
+    // Stands in for Tawk.to, which finishes loading after the notice opens.
+    await page.addInitScript(() => {
+      window.Tawk_API = {
+        hideWidget: () => document.documentElement.setAttribute('data-chat', 'hidden'),
+        showWidget: () => document.documentElement.setAttribute('data-chat', 'shown'),
+      }
+    })
+    await page.goto('/')
+    const html = page.locator('html')
+    await expect(page.getByRole('button', { name: 'Accept All' })).toBeVisible()
+    await expect(html).toHaveAttribute('data-chat', 'hidden')
+
+    await html.evaluate((el) => el.removeAttribute('data-chat'))
+    await page.evaluate(() => window.Tawk_API?.onLoad?.())
+    await expect(html).toHaveAttribute('data-chat', 'hidden')
+
+    await page.getByRole('button', { name: 'Decline All' }).click()
+    await expect(html).toHaveAttribute('data-chat', 'shown')
+    expect(await page.evaluate(() => window.Tawk_API?.onLoad)).toBeUndefined()
+  })
 })
