@@ -25,8 +25,9 @@ const WhichApplication: React.FC = () => (
         className="text-[17px] font-[500] leading-[27px] text-[#555] max-w-[720px] mx-auto mb-[12px]"
         data-font="lato-font"
       >
-        How to tell: if the IRS has sent your organization a <b>determination letter</b> recognizing
-        it as a 501(c)(3), use the 501(c)(3) application; if not, use the pre-501(c)(3) application.
+        How to tell: if the IRS has recognized your organization as a 501(c)(3), and it shows up
+        when you search its <b>EIN</b> on the IRS Tax Exempt Organization Search or Candid, use the
+        501(c)(3) application; if not, use the pre-501(c)(3) application.
       </p>
       <p
         className="text-[16px] font-[500] leading-[25px] text-[#555] max-w-[720px] mx-auto mb-[12px]"

@@ -46,7 +46,7 @@ export const journeyStages: JourneyStage[] = [
     name: '1. Application & validation',
     gateNote: 'Approval here is the gate for every later stage.',
     youDo:
-      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile, charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your IRS determination letter handy (pre-501c3 orgs: your formation documents).',
+      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile, charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your EIN handy: we look your organization up by EIN on the validation sites we use, so no IRS letter is needed (pre-501c3 orgs: your formation documents).',
     ffcDoes:
       'We validate your organization (IRS status, Candid profile) and confirm program fit. Every later stage requires this approval first.',
     duration: 'Typically a few days',

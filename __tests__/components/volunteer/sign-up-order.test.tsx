@@ -10,7 +10,7 @@ describe('Volunteer sign-up actions', () => {
     const { container } = render(<VolunteerOptions />)
     const links = Array.from(container.querySelectorAll('a'))
     const sms = links.filter((a) => a.getAttribute('href')?.startsWith('sms:'))
-    const idealist = links.filter((a) => a.getAttribute('href')?.includes('idealist.org'))
+    const idealist = links.filter((a) => new URL(a.href).hostname === 'www.idealist.org')
     expect(sms.length).toBeGreaterThan(0)
     expect(idealist.length).toBe(sms.length)
     for (const link of idealist) {

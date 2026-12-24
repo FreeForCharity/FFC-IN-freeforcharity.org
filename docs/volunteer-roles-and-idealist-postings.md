@@ -48,19 +48,19 @@ split "Time Commitment" / "Commitment Details"):
 
 ### House defaults (apply to every role unless the role overrides them)
 
-| Field                                   | Default value                                                                                                                                  |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Recurrence                              | Recurring                                                                                                                                      |
-| Time Commitment                         | A few hours per week                                                                                                                           |
-| Commitment Details                      | At least 100 hours per year; flexible, self-scheduled; long-term encouraged.                                                                   |
-| Volunteers Needed                       | Multiple                                                                                                                                       |
-| Age Requirement                         | 18 or older                                                                                                                                    |
-| Long-term opportunity                   | Yes                                                                                                                                            |
-| Location                                | Remote (United States) — FFC operates hybrid from State College, PA                                                                            |
-| Associated Location                     | Free For Charity, 301 Science Park Road, Suite 119, State College, PA 16803                                                                    |
-| Cause Areas                             | Science & Technology (+ role-specific below)                                                                                                   |
-| How to apply                            | Apply through Idealist                                                                                                                         |
-| Prerequisite (put in every Description) | "Before starting, all volunteers complete the free **Core Competencies Training** (our proving ground): https://freeforcharity.org/volunteer/" |
+| Field                                   | Default value                                                                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Recurrence                              | Recurring                                                                                                                    |
+| Time Commitment                         | A few hours per week                                                                                                         |
+| Commitment Details                      | At least 100 hours per year; flexible, self-scheduled; long-term encouraged.                                                 |
+| Volunteers Needed                       | Multiple                                                                                                                     |
+| Age Requirement                         | 18 or older                                                                                                                  |
+| Long-term opportunity                   | Yes                                                                                                                          |
+| Location                                | Remote (United States) — FFC operates hybrid from State College, PA                                                          |
+| Associated Location                     | Free For Charity, 301 Science Park Road, Suite 119, State College, PA 16803                                                  |
+| Cause Areas                             | Science & Technology (+ role-specific below)                                                                                 |
+| How to apply                            | Apply through Idealist                                                                                                       |
+| How to start (put in every Description) | "There is no training to finish first. Text FFC at 520-222-8104 or pick a first task: https://freeforcharity.org/volunteer/" |
 
 ---
 
@@ -79,7 +79,7 @@ split "Time Commitment" / "Commitment Details"):
 - **Description:** Build and maintain free, fast, secure GitHub Pages websites for
   nonprofits using AI development agents. You'll work the Issue → PR → merge flow
   with your AI agent, keep sites accessible and secure, and help charity owners
-  hand off to self-service editing. _Prerequisite (above)._ Details:
+  hand off to self-service editing. _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/web-developer/ · Training:
   https://ffcadmin.org/training/web-developer/
 
@@ -95,7 +95,7 @@ split "Time Commitment" / "Commitment Details"):
   contributor-ladder progression.
 - **Description:** Run email, identity, and security for the charities FFC supports —
   provision mailboxes and licenses, enforce MFA and Conditional Access, and manage
-  compliance and data retention. _Prerequisite (above)._ Details:
+  compliance and data retention. _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/microsoft-365-admin/
 
 ### Posting 3 — Google Workspace Administrator
@@ -110,7 +110,7 @@ split "Time Commitment" / "Commitment Details"):
 - **Description:** Manage Google Workspace for charities — provision users, groups,
   and shared drives, configure security and sharing controls, and support charity
   staff on Workspace tools, coordinating with the web and analytics roles.
-  _Prerequisite (above)._ Details:
+  _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/google-workspace-admin/ · Training:
   https://ffcadmin.org/training/google-workspace-admin/
 
@@ -125,7 +125,7 @@ split "Time Commitment" / "Commitment Details"):
 - **Description:** Measure impact for the charities FFC supports — configure
   consent-gated analytics and event tracking, build dashboards and impact reports,
   maintain on-page SEO, and partner with web developers during site builds.
-  _Prerequisite (above)._ Details:
+  _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/data-analytics/ · Training:
   https://ffcadmin.org/training/data-analytics/
 
@@ -140,7 +140,7 @@ split "Time Commitment" / "Commitment Details"):
   portfolio; contributor-ladder progression.
 - **Description:** Create brand identities and marketing materials for nonprofits
   using Canva Pro — build complete brand kits and style guides, social media and
-  email templates, and print/marketing collateral. _Prerequisite (above)._ Details:
+  email templates, and print/marketing collateral. _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/canva-designer/ · Training:
   https://ffcadmin.org/canva-designer-path/
 
@@ -155,7 +155,7 @@ split "Time Commitment" / "Commitment Details"):
 - **Responsibilities (Description body):** Develop and refine volunteer opportunities
   as new projects launch; set up opportunities in VolunteerMatch and on the website;
   perform initial sorting of applicants to verify requirements; enter all contacts
-  into the charity CRM and other systems. _Prerequisite (above)._
+  into the charity CRM and other systems. _How to start (above)._
 - **Languages:** English (posting also offered in Spanish and Portuguese).
 - **Location:** Remote, or the State College, PA office; volunteer must be in the US.
 
@@ -171,7 +171,7 @@ split "Time Commitment" / "Commitment Details"):
   board attestation.
 - **Description:** Serving or a veteran? Contribute in any FFC role and track
   qualifying volunteer hours toward MOVSM recognition. Text FFC at 520-222-8104 to find
-  your fit. _Prerequisite (above)._ Details:
+  your fit. _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/military-volunteers/ · Eligibility:
   https://ffcadmin.org/movsm/
 
@@ -197,8 +197,7 @@ Match the existing `/volunteer/<role>/` page pattern. Suggested content:
   - Enter all contacts into the charity CRM and supporting systems
 - **Commitment:** Full-time volunteer — at least 8 hours/week for 10 months
   (≈800 hours/year). Valid Driver's License; attend Orientation; 18+.
-- **Prerequisite & setup (match sibling pages):** Core Competencies Training first;
-  personal accounts with MFA (GitHub, password manager, AI assistant); confidentiality;
+- **Setup (match sibling pages):** personal accounts with MFA (GitHub, password manager, AI assistant); confidentiality;
   responsible AI use; unpaid / at-will / open-source contributions.
 - **Apply:** Link to the live Idealist posting (Recruiter & Onboarding) and back to
   `https://freeforcharity.org/volunteer/`.

@@ -76,7 +76,7 @@ const Getting501c3: React.FC = () => (
         because most groups cannot set them up before the IRS recognizes them.
       </li>
       <li>
-        When your IRS determination letter arrives, let us know through our{' '}
+        When the IRS recognizes your organization as a 501(c)(3), let us know through our{' '}
         <Link href="/contact-us/">contact page</Link> so we can update your record.
       </li>
     </ul>

@@ -44,6 +44,10 @@ const menuItems: MenuItem[] = [
           'Charity Validation Guide – Ensuring Mutual Benefit Through Comprehensive Validation Processes',
         path: '/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes',
       },
+      {
+        label: 'Core Competencies for Charity Founders',
+        path: '/ffc-volunteer-proving-ground-core-competencies',
+      },
     ],
   },
   {
@@ -52,10 +56,6 @@ const menuItems: MenuItem[] = [
     hasDropdown: true,
     dropdownItems: [
       { label: 'Volunteer', path: '/volunteer' },
-      {
-        label: 'FFC Volunteer Proving Ground: Core Competencies',
-        path: '/ffc-volunteer-proving-ground-core-competencies',
-      },
       {
         label: 'Free For Charity (FFC) Web Developer Training Guide',
         path: '/free-for-charity-ffc-web-developer-training-guide',

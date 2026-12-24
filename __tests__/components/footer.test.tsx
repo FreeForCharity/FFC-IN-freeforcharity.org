@@ -21,6 +21,13 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: /^Donate$/i })).toHaveAttribute('href', '/donate')
   })
 
+  it('credits the web host with a plain, followable link', () => {
+    render(<Footer />)
+    const credit = screen.getByRole('link', { name: 'Powered by InterServer' })
+    expect(credit).toHaveAttribute('href', 'https://www.interserver.net/')
+    expect(credit.getAttribute('rel') ?? '').not.toContain('nofollow')
+  })
+
   it('contains no PayPal links', () => {
     const { container } = render(<Footer />)
     expect(container.querySelector('a[href*="paypal.com"]')).toBeNull()

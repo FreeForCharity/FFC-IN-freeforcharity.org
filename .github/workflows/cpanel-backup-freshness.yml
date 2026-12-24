@@ -1,111 +1,120 @@
-name: 'cPanel backup freshness monitor'
+name: 'cPanel upload and backup outage monitor'
 
-# Hard alarm for the off-server backup pipeline. The daily sync
-# (cpanel-softaculous-backup-sync.yml) already emits a per-folder freshness
-# WARNING from inside its run (it has the Graph token), which catches
-# "Softaculous stopped producing backups while the sync is still green."
+# Opens ONE assigned issue (label `hosting-outage`) when this repo can no longer publish
+# to, or back up from, the InterServer cPanel host, and closes it on recovery.
 #
-# This complementary monitor catches the case that one can't: the sync
-# workflow itself stopped running or started failing (disabled, broken creds,
-# expired OneDrive refresh token, etc.). It only reads GitHub Actions run
-# history via GITHUB_TOKEN -- it does NOT mint a Graph token, so it cannot
-# collide with the sync's single-use (rotating) OneDrive refresh token.
+# On 2026-12-18 the host stopped answering on its passive FTP ports. Logins still worked,
+# so nothing that only checked the login noticed. Every backup sync and one production
+# deploy failed for five days. This workflow (then only a backup freshness check) did go
+# red each morning, but a red run is just one more "Run failed" email.
 #
-# Alarms (fails the run) if either:
-#   * there is no SUCCESSFUL sync run within MAX_AGE_HOURS, or
-#   * the most recent sync run concluded in failure.
+# It checks, in scripts/outage-monitor.mjs:
+#   * uploads: a real FTPS folder listing, which needs the passive data ports. Read-only.
+#   * backups being made: the newest archive names in that listing.
+#   * backups being copied: the last successful OneDrive sync, not counting dry runs.
+#   * after an outage: that the last production deploy went out.
+#
+# GREEN DOES NOT MEAN HEALTHY. An outage that is recorded in the issue leaves this run
+# green. Red means the monitor itself could not do its job. Workflow 740 in
+# FFC-Cloudflare-Automation is meant to watch it by its `name:`, so change both together.
 
 on:
   schedule:
-    - cron: '0 8 * * *' # daily 08:00 UTC, ~2h after the 06:00 sync
+    - cron: '23 2,8,14,20 * * *' # 08:23 UTC is about two hours after the daily sync
+  # Straight after a sync or a production deploy, so an outage is caught at the first
+  # failure and the issue closes as soon as the catch-up run is green.
+  workflow_run:
+    workflows:
+      - 'cPanel Softaculous backups -> OneDrive'
+      - 'Deploy to InterServer cPanel (production)'
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
-      max_age_hours:
-        description: 'Fail if no successful sync within this many hours'
+      dry_run:
+        description: 'Check for real, but only print what would be posted'
         required: false
-        default: '30'
-        type: string
+        default: true
+        type: boolean
+      simulate_blocked_ports:
+        description: 'Block the passive FTP ports on the runner, as in December 2026 (never posts)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
-  actions: read
+
+# One at a time, so two runs can never both open an issue.
+concurrency:
+  group: cpanel-outage-monitor
+  cancel-in-progress: false
 
 jobs:
   monitor:
-    name: 'Check the backup sync is running and succeeding'
+    name: 'Check uploads and backups'
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Same environment, identity and FTP account as the backup sync, so this tests the
+    # path the backups really use.
+    environment: cpanel-apim-deploy
+    permissions:
+      id-token: write # OIDC to Azure
+      contents: read
+      actions: read # sync and deploy run history
+      issues: write # the outage issue
     steps:
-      - name: 'Inspect cpanel-softaculous-backup-sync run history'
+      - uses: actions/checkout@v7
+
+      # The next two steps may fail without stopping the job: the backup history can still
+      # be checked. The script then fails the run, because uploads were not tested.
+      - name: 'Azure login (OIDC), Key Vault reader'
+        continue-on-error: true
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_DEPLOY_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: 'Load cPanel FTPS creds from Key Vault'
+        continue-on-error: true
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          SYNC_WF: cpanel-softaculous-backup-sync.yml
-          MAX_AGE_HOURS: ${{ inputs.max_age_hours || '30' }}
+          KV: kv-ffc-admin-prod-cbm
         run: |
           set -euo pipefail
-          # Validate the dispatch input up front so a bad value fails with a
-          # clear message instead of a cryptic bash arithmetic syntax error.
-          if ! printf '%s' "$MAX_AGE_HOURS" | grep -Eq '^[1-9][0-9]*$'; then
-            echo "::error::max_age_hours must be a positive integer (got '${MAX_AGE_HOURS}')."
-            exit 1
-          fi
-          now=$(date -u +%s)
-          max_age=$(( MAX_AGE_HOURS * 3600 ))
-
-          runs=$(gh run list --workflow "$SYNC_WF" --limit 20 \
-            --json databaseId,status,conclusion,createdAt,updatedAt)
-
-          if [ "$(printf '%s' "$runs" | jq 'length')" -eq 0 ]; then
-            echo "::error::No runs found for ${SYNC_WF}. Is the workflow present/enabled?"
-            exit 1
-          fi
-
-          # Most recent run overall (by createdAt).
-          latest=$(printf '%s' "$runs" | jq -c 'sort_by(.createdAt) | last')
-          latest_concl=$(printf '%s' "$latest" | jq -r '.conclusion // ""')
-          latest_status=$(printf '%s' "$latest" | jq -r '.status // ""')
-          latest_when=$(printf '%s' "$latest" | jq -r '.updatedAt // .createdAt')
-
-          # Most recent SUCCESSFUL run.
-          last_ok=$(printf '%s' "$runs" | jq -c '[.[] | select(.conclusion=="success")] | sort_by(.updatedAt) | last // empty')
-
-          fail=0
-          if [ -z "$last_ok" ]; then
-            echo "::error::No successful ${SYNC_WF} run in the last 20 runs."
-            fail=1
-          else
-            ok_when=$(printf '%s' "$last_ok" | jq -r '.updatedAt // .createdAt')
-            ok_epoch=$(date -u -d "$ok_when" +%s)
-            age=$(( now - ok_epoch ))
-            age_h=$(( age / 3600 ))
-            echo "Last successful sync: ${ok_when} (${age_h}h ago, limit ${MAX_AGE_HOURS}h)"
-            if [ "$age" -gt "$max_age" ]; then
-              echo "::error::Last successful backup sync was ${age_h}h ago (> ${MAX_AGE_HOURS}h). Backups may be stale."
-              fail=1
-            fi
-          fi
-
-          # A currently in-progress run isn't a failure; only alarm on a
-          # decided failure of the most recent run.
-          if [ "$latest_status" = "completed" ] && [ "$latest_concl" != "success" ]; then
-            echo "::error::Most recent ${SYNC_WF} run concluded '${latest_concl}' at ${latest_when}."
-            fail=1
-          fi
-
+          kv() { az keyvault secret show --vault-name "$KV" --name "$1" --query value -o tsv; }
+          # The hostname from the ...-server URL, so the certificate can be verified.
+          host=$(kv wr-all-cbm-cpanel-ffc-interserver-server | sed -E 's#^https?://##; s#[:/].*$##')
+          user=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-user)
+          pass=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-password)
+          port=$(kv wr-all-cbm-cpanel-ffc-interserver-ftp-port)
+          echo "::add-mask::$host"
+          echo "::add-mask::$user"
+          echo "::add-mask::$pass"
           {
-            echo "## Backup freshness monitor"
-            echo ""
-            echo "- Latest sync run: \`${latest_status}/${latest_concl:-?}\` at ${latest_when}"
-            if [ -n "$last_ok" ]; then
-              echo "- Last successful sync: ${ok_when} (${age_h}h ago)"
-            else
-              echo "- Last successful sync: **none in recent history**"
-            fi
-            echo "- Threshold: ${MAX_AGE_HOURS}h"
-            echo "- Result: $( [ "$fail" -eq 0 ] && echo '✅ healthy' || echo '⛔ ALARM' )"
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo "FTP_HOST=$host"
+            echo "FTP_USER=$user"
+            echo "FTP_PASS=$pass"
+            echo "FTP_PORT=$port"
+          } >> "$GITHUB_ENV"
 
-          if [ "$fail" -ne 0 ]; then
-            exit 1
-          fi
-          echo "✅ Backup pipeline healthy."
+      - name: 'Simulation: block the passive FTP ports on this runner'
+        if: ${{ inputs.simulate_blocked_ports }}
+        run: |
+          set -euo pipefail
+          getent ahostsv4 "$FTP_HOST" | awk '{print $1}' | sort -u | while read -r ip; do
+            sudo iptables -I OUTPUT -p tcp -d "$ip" --dport 1024:65535 -j DROP
+          done
+          echo "Passive ports blocked on this runner only. The server is not touched."
+
+      - name: 'Check, and keep the outage issue up to date'
+        uses: actions/github-script@v9
+        env:
+          OUTAGE_ASSIGNEE: clarkemoyer
+          # A simulation always implies a dry run, so it can never open a public issue.
+          DRY_RUN: ${{ inputs.dry_run || inputs.simulate_blocked_ports || false }}
+        with:
+          script: |
+            const { run } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/outage-monitor.mjs`)
+            await run({ github, context, core })

@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test'
  * - Column 1: Endorsements (Candid/GuideStar seal, EIN)
  * - Column 2: Quick Links (13 nav links + 7 policy links)
  * - Column 3: Contact Us (email, phone, addresses, social icons)
- * - Bottom bar: Copyright with current year
+ * - Bottom bar: Copyright with current year, web host credit
  */
 
 test.describe('Footer - Column 1: Endorsements', () => {
@@ -183,5 +183,13 @@ test.describe('Footer - Copyright', () => {
     // href attribute so the test survives staging deploys that ship from
     // a non-production origin.
     await expect(footer.getByRole('link', { name: 'https://freeforcharity.org' })).toBeVisible()
+  })
+
+  test('should display the InterServer hosting credit link', async ({ page }) => {
+    await page.goto('/')
+
+    const credit = page.locator('footer').getByRole('link', { name: 'Powered by InterServer' })
+    await expect(credit).toBeVisible()
+    await expect(credit).toHaveAttribute('href', 'https://www.interserver.net/')
   })
 })

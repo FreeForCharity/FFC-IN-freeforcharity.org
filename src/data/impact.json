@@ -47,7 +47,7 @@
     "volunteers": {
       "value": null,
       "label": "Active volunteers",
-      "source": "pending — GitHub contributors + manual roster",
+      "source": "pending — GitHub volunteer roster (ffcadmin.org/volunteer-roster, src/data/github-volunteers.json in FFC-IN-ffcadmin.org) + manual roster",
       "confidence": "unknown"
     },
     "volunteerHours": {

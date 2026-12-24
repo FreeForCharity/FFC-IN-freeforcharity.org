@@ -74,7 +74,9 @@ export default function GettingStartedChecklist() {
           </p>
           <ul className="space-y-2 list-none pl-0">
             <Item>
-              EIN and IRS determination letter located (pre-501(c)(3): formation documents).{' '}
+              EIN ready, and your organization shows up when you search it on the IRS Tax Exempt
+              Organization Search and Candid (pre-501(c)(3): formation documents). We look you up by
+              EIN, so no IRS letter is needed.{' '}
               <Link href="/irs-990n-filing-guide/">Confirm your 990 filings are current.</Link>
             </Item>
             <Item>
@@ -106,8 +108,8 @@ export default function GettingStartedChecklist() {
             <Item>Details of any existing domain, website, or email accounts written down.</Item>
             <Item>
               Recommended, not required: registered and verified with Goodstack (formerly Percent)
-              using your EIN and determination letter — the validator Google for Nonprofits, Canva,
-              and many other tools use to confirm nonprofit status.{' '}
+              using your EIN — the validator Google for Nonprofits, Canva, and many other tools use
+              to confirm nonprofit status.{' '}
               <Link href="/google-for-nonprofits-guide/">Google for Nonprofits guide</Link>
             </Item>
           </ul>
@@ -137,6 +139,13 @@ export default function GettingStartedChecklist() {
             <Item>
               Microsoft for Nonprofits or Google Workspace registration started (after the site is
               live). <Link href="/m365-email-guide/">M365 email guide</Link>
+            </Item>
+            <Item>
+              Founders working through the{' '}
+              <Link href="/ffc-volunteer-proving-ground-core-competencies/">
+                core competencies training
+              </Link>{' '}
+              (33 to 46 hours at your own pace; not needed to apply).
             </Item>
             <Item>DNS verification codes sent to FFC when Microsoft or Google displays them.</Item>
             <Item>

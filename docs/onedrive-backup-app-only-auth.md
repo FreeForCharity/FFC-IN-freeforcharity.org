@@ -57,7 +57,7 @@ run both green; lists/retention against the same folders).
 - **⚠️ Setting `ONEDRIVE_DRIVE_BASE` from Windows Git-Bash** mangles the leading
   `/drives/...` into `C:/Program Files/Git/drives/...` (MSYS path conversion). Set it
   with `MSYS_NO_PATHCONV=1 gh variable set …` or from a non-MSYS shell.
-- **Freshness** monitor (`cpanel-backup-freshness.yml`) remains the safety net.
+- **Outage** monitor (`cpanel-backup-freshness.yml`) remains the safety net.
 
 ## Retiring the old delegated path (optional cleanup — now safe)
 

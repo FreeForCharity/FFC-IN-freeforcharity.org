@@ -1,9 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
-import Transparentbtn from '@/components/ui/Transparentbtn'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
+
+// Open starter tasks in this repository, the friendliest place to begin.
+const HELP_WANTED_ISSUES =
+  'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22'
 
 // Free For Charity's Idealist presence, the secondary sign-up path. The general
 // board lists every live opportunity; specific postings are linked where they
@@ -211,36 +214,105 @@ const Index = () => {
           </p>
         </div>
 
-        {/* Callout Box */}
-        <div className="bg-[#2D7F87] py-[20px] md:py-[40px] md:px-[60px]  px-[30px] flex flex-col items-center justify-center text-center">
-          <h1
-            className="text-[26px] font-[500] leading-[26px] text-white pb-[10px]"
-            data-font="aria-font"
+        {/* Two audiences: helping FFC, or managing your own charity's site */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]" data-font="lato-font">
+          <section
+            aria-labelledby="help-ffc-heading"
+            className="flex flex-col rounded-[20px] bg-[#2A6682] p-8 text-white"
           >
-            IMPORTANT: A Prerequisite for All Applicants
-          </h1>
-          <p
-            className="text-[14px] font-[500] leading-[24px] text-white pb-[1em]"
-            data-font="aria-font"
+            <h2 id="help-ffc-heading" className="text-[26px] font-[700] leading-[32px] mb-[10px]">
+              Help Free For Charity
+            </h2>
+            <p className="text-[16px] font-[500] leading-[26px] mb-[16px]">
+              Start right away. There is no training to finish first: automated checks and a
+              mentor&rsquo;s review protect every change you make.
+            </p>
+            <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
+              <li>
+                Set up{' '}
+                <a
+                  href={ffcAdminUrl('/guides/')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  your accounts
+                  <span className="sr-only"> (opens FFC Admin in a new tab)</span>
+                </a>
+                : GitHub, two-step sign-in, a password manager, and an AI assistant.
+              </li>
+              <li>
+                Pick a{' '}
+                <a
+                  href={HELP_WANTED_ISSUES}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  help wanted task
+                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                </a>
+                .
+              </li>
+              <li>
+                Open a pull request, and a mentor reviews it.{' '}
+                <Link href="/contribute/" className="underline underline-offset-4">
+                  See how it works
+                </Link>
+                .
+              </li>
+            </ol>
+            <a
+              href={FFC_SMS_HREF}
+              className="inline-block self-start rounded-[10px] bg-white px-[24px] py-[10px] text-[16px] font-[700] text-[#2A6682] transition-opacity hover:opacity-90"
+            >
+              Text FFC to get started: {FFC_TEXT_NUMBER}
+            </a>
+            <p className="text-[14px] font-[500] leading-[22px] mt-[10px]">{VOLUNTEER_NEXT_STEP}</p>
+            <IdealistLink
+              href={IDEALIST_BOARD}
+              className="mt-[10px] self-start text-white underline"
+            />
+          </section>
+
+          <section
+            aria-labelledby="manage-site-heading"
+            className="flex flex-col rounded-[20px] border-2 border-[#2A6682] bg-white p-8 text-[#333]"
           >
-            To ensure the highest standards of security and competence for the non-profits we serve,
-            all prospective volunteers must first complete our{' '}
-            <span className="font-[700]">Core Competencies Training Program.</span> This mandatory
-            first step is our “proving ground” and ensures you have the foundational skills needed
-            to succeed.
-          </p>
-          <p
-            className="text-[14px] font-[500] leading-[24px] text-white pb-[20px]"
-            data-font="aria-font"
-          >
-            After you have successfully completed the training and received your certificate, you
-            may then apply for one of the specific roles listed below.
-          </p>
-          <Transparentbtn
-            text="Click Here to Start the Core Competencies Training"
-            href="/ffc-volunteer-proving-ground-core-competencies/"
-            color="#fff"
-          />
+            <h2
+              id="manage-site-heading"
+              className="text-[26px] font-[700] leading-[32px] text-[#2A6682] mb-[10px]"
+            >
+              Manage your own charity&rsquo;s site
+            </h2>
+            <p className="text-[16px] font-[500] leading-[26px] mb-[16px]">
+              For the person a charity has chosen to look after the website we built for it.
+            </p>
+            <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
+              <li>Accept your GitHub invitation as the site&rsquo;s maintainer.</li>
+              <li>Set up your AI assistant.</li>
+              <li>Describe the change you want, check it, and publish it.</li>
+            </ol>
+            <a
+              href={ffcAdminUrl(adminLinks['site-owner'].newModel)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block self-start rounded-[10px] bg-[#2A6682] px-[24px] py-[10px] text-[16px] font-[700] text-white transition-opacity hover:opacity-90"
+            >
+              Edit my charity&rsquo;s website
+              <span className="sr-only"> (opens FFC Admin in a new tab)</span>
+            </a>
+            <p className="text-[14px] font-[500] leading-[22px] mt-[10px]">
+              Founding a charity? See the{' '}
+              <Link
+                href="/ffc-volunteer-proving-ground-core-competencies/"
+                className="text-[#0567B1] underline"
+              >
+                core competencies training for founders
+              </Link>
+              .
+            </p>
+          </section>
         </div>
       </div>
 
@@ -258,15 +330,8 @@ const Index = () => {
             we staff every part of a nonprofit&rsquo;s technology: Microsoft 365 and Google
             Workspace administration, data &amp; analytics, design, and the people who recruit and
             onboard volunteers. Most roles have full details and a free training track on the FFC
-            Admin portal. Pick the one that fits you, complete the Core Competencies prerequisite
-            above, then text FFC to get started (or apply on Idealist if you prefer a formal
-            application).
-          </p>
-          <p
-            className="text-[16px] font-[600] leading-[26px] text-[#1D6E90] max-w-[820px] mx-auto mt-[12px]"
-            data-font="lato-font"
-          >
-            {VOLUNTEER_NEXT_STEP}
+            Admin portal. Pick the one that fits you, then text FFC to get started (or apply on
+            Idealist if you prefer a formal application).
           </p>
         </div>
 
