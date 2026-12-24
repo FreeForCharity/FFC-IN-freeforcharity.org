@@ -42,7 +42,7 @@ describe('Footer', () => {
       expect(link).not.toHaveAttribute('aria-label')
     }
     expect(
-      screen.getByRole('link', { name: /Main Address.*4030 Wake Forrest Road/i })
+      screen.getByRole('link', { name: /Main Address.*4030 Wake Forest Road/i })
     ).toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: /PA Office Address.*301 Science Park Road/i })
