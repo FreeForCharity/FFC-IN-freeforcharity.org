@@ -209,6 +209,55 @@
       "eyebrow": "Charity spotlight",
       "title": "Sporting2Impact",
       "line": "Sports open to all ages and abilities"
+    },
+    {
+      "path": "/featured-charities/nittany-american-legion-post-245/",
+      "file": "featured-nittany-american-legion-post-245",
+      "eyebrow": "Charity spotlight",
+      "title": "Nittany American Legion Post 245",
+      "line": "Serving veterans in State College since 1919"
+    },
+    {
+      "path": "/featured-charities/freedom-rising-usa/",
+      "file": "featured-freedom-rising-usa",
+      "eyebrow": "Charity spotlight",
+      "title": "Freedom Rising USA",
+      "line": "Home of the State College July 4th parade"
+    },
+    {
+      "path": "/featured-charities/cactus-wren-cooperative-preschool/",
+      "file": "featured-cactus-wren-cooperative-preschool",
+      "eyebrow": "Charity spotlight",
+      "title": "Cactus Wren Cooperative Preschool",
+      "line": "Play-based learning in Sierra Vista since 1979"
+    },
+    {
+      "path": "/featured-charities/saving-water-saves-the-planet/",
+      "file": "featured-saving-water-saves-the-planet",
+      "eyebrow": "Website spotlight",
+      "title": "Saving Water Saves the Planet",
+      "line": "A simple pipe that helps trees use less water"
+    },
+    {
+      "path": "/featured-charities/canada-to-key-west-coastal-run/",
+      "file": "featured-canada-to-key-west-coastal-run",
+      "eyebrow": "Website spotlight",
+      "title": "Canada to Key West Coastal Run",
+      "line": "Over 2,300 miles for multiple sclerosis awareness"
+    },
+    {
+      "path": "/featured-charities/april-hansen-memorial/",
+      "file": "featured-april-hansen-memorial",
+      "eyebrow": "In memoriam",
+      "title": "April Hansen",
+      "line": "Graphic designer, artist and volunteer"
+    },
+    {
+      "path": "/featured-charities/the-way-of-yeshua-ministries/",
+      "file": "featured-the-way-of-yeshua-ministries",
+      "eyebrow": "Charity spotlight",
+      "title": "The Way of Yeshua Ministries",
+      "line": "Bible teaching, prison outreach and repaired cars"
     }
   ]
 }

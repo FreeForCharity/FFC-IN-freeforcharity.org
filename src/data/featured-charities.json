@@ -1,9 +1,13 @@
 {
-  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. screenshot: 1280x800 webp of one of the charity's own public pages, and which page it shows. Any other photo, logo or quote needs the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
+  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. kind (optional): 'project' or 'memorial' for a site we host that is not a charity's own; its page then uses wording that does not call it a charity. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. screenshot: 1280x800 webp of one of the charity's own public pages, and which page it shows. Any other photo, logo or quote needs the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
   "categories": [
     {
       "id": "animals",
       "label": "Animals"
+    },
+    {
+      "id": "arts",
+      "label": "Arts and design"
     },
     {
       "id": "children-and-families",
@@ -12,6 +16,10 @@
     {
       "id": "education",
       "label": "Education"
+    },
+    {
+      "id": "environment",
+      "label": "Environment"
     },
     {
       "id": "faith",
@@ -403,6 +411,222 @@
       ],
       "screenshot": {
         "src": "/Images/featured-charities/sporting2impact.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "nittany-american-legion-post-245",
+      "name": "Nittany American Legion Post 245",
+      "status": "published",
+      "website": "https://nittanypost245.org/",
+      "location": "State College, Pennsylvania",
+      "categories": ["military-and-veterans"],
+      "siteBuiltBy": "ffc",
+      "cause": "Veterans",
+      "title": "Nittany American Legion Post 245 | Featured Charity",
+      "description": "Nittany American Legion Post 245 serves veterans and families in State College, Pennsylvania. See the website Free For Charity built with it.",
+      "summary": "Nittany American Legion Post 245 serves veterans, active military and their families in State College and Centre County.",
+      "story": [
+        "Known locally as “The Legion in the Woods,” the post was chartered on October 19, 1919.",
+        "It helps veterans with benefits, and its Honor Guard provides funeral services for them. It also supports youth programs such as Boys State, American Legion Baseball and scholarships."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Meeting times and post events",
+        "Membership pages for each part of the post",
+        "Newsletters and meeting minutes",
+        "Fundraiser information"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/nittany-american-legion-post-245.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "freedom-rising-usa",
+      "name": "Freedom Rising USA",
+      "status": "published",
+      "website": "https://freedomrisingusa.org/",
+      "location": "State College, Pennsylvania",
+      "categories": ["military-and-veterans", "history-and-culture"],
+      "siteBuiltBy": "ffc",
+      "cause": "Patriotic community events",
+      "title": "Freedom Rising USA | Featured Charity",
+      "description": "Freedom Rising USA runs the Independence Day Parade in State College, Pennsylvania. See its work and the website Free For Charity built with it.",
+      "summary": "Freedom Rising USA celebrates American holidays with community events in Centre County, and supports veterans and military families.",
+      "story": [
+        "It organizes the Independence Day Parade in State College. The 2026 parade was the 99th, and the first run by Freedom Rising USA. About four dozen organizations marched.",
+        "It also hosts events for Gold Star and Blue Star families, and takes part in local Memorial Day and Flag Day services."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Parade information and registration",
+        "News coverage of its events",
+        "Volunteer and donation pages"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/freedom-rising-usa.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "cactus-wren-cooperative-preschool",
+      "name": "Cactus Wren Cooperative Preschool",
+      "status": "published",
+      "website": "https://cactuswrenpreschool.com/",
+      "location": "Sierra Vista, Arizona",
+      "categories": ["education", "children-and-families"],
+      "siteBuiltBy": "ffc",
+      "cause": "Early learning",
+      "title": "Cactus Wren Cooperative Preschool | Featured Charity",
+      "description": "Cactus Wren Cooperative Preschool offers play-based learning in Sierra Vista, Arizona. See the website Free For Charity built with it.",
+      "summary": "Cactus Wren Cooperative Preschool is a secular, nonprofit, play-based preschool for children ages 3 to 5.",
+      "story": [
+        "Established in 1979, the preschool teaches through hands-on learning. Classes have no more than 16 children, with a teacher and a qualified aide.",
+        "As a cooperative, it also relies on parent volunteers in the classroom and at events."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Enrollment and tuition information",
+        "Class schedules and a calendar",
+        "Scholarship information",
+        "A photo gallery"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/cactus-wren-cooperative-preschool.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "saving-water-saves-the-planet",
+      "name": "Saving Water Saves the Planet",
+      "status": "published",
+      "kind": "project",
+      "website": "https://savewatersaveplanet.org/",
+      "location": "",
+      "categories": ["environment", "education"],
+      "siteBuiltBy": "ffc",
+      "cause": "Water conservation",
+      "title": "Saving Water Saves the Planet | Featured Website",
+      "description": "Saving Water Saves the Planet shows how to water trees with less waste. See the Girl Scout Gold Award project and the website we built with it.",
+      "summary": "Saving Water Saves the Planet teaches homeowners to make a simple pipe that waters the deep roots of a tree.",
+      "story": [
+        "It began as a Girl Scout Gold Award project.",
+        "The pipe sends water to the roots, so less is lost to evaporation. The project says it can save up to half of the water normally used, and that five pipes cost about $30 to make."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Steps to make your own pipe",
+        "A guide to watering your tree",
+        "Charts of water use and savings in three California cities",
+        "A photo gallery"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/saving-water-saves-the-planet.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "canada-to-key-west-coastal-run",
+      "name": "Canada to Key West Coastal Run",
+      "status": "published",
+      "kind": "project",
+      "website": "https://canadatokeywestcoastalrun.org/",
+      "location": "St. Stephen, New Brunswick, to Key West, Florida",
+      "categories": ["health", "sports-and-recreation"],
+      "siteBuiltBy": "ffc",
+      "cause": "Multiple sclerosis awareness",
+      "title": "Canada to Key West Coastal Run | Featured Website",
+      "description": "Stephen Moyer ran over 2,300 miles from Canada to Key West to raise awareness of multiple sclerosis. See the website we built for the run.",
+      "summary": "In 2015, Stephen Moyer ran from Canada to Key West, Florida, to raise awareness of multiple sclerosis (MS).",
+      "story": [
+        "He left St. Stephen, New Brunswick, on July 11, 2015, and reached Key West in late November. The run covered over 2,300 miles in 137 days, through 15 states and the District of Columbia.",
+        "The run is complete, and the site keeps its story. Its donate buttons go straight to the National Multiple Sclerosis Society."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "A map of the route",
+        "A blog from the run",
+        "A photo gallery",
+        "Donation links to the National Multiple Sclerosis Society"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/canada-to-key-west-coastal-run.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "april-hansen-memorial",
+      "name": "April Hansen",
+      "status": "published",
+      "kind": "memorial",
+      "website": "https://aprilhansen.com/",
+      "location": "",
+      "categories": ["arts"],
+      "siteBuiltBy": "ffc",
+      "cause": "In memoriam",
+      "title": "April Hansen | Memorial Website",
+      "description": "A memorial to April Hansen, a graphic designer and artist who volunteered with Free For Charity. See the website we host in her memory.",
+      "summary": "April Hansen, known to many as “The Trendy Little Geek,” worked in graphic design, art and textiles.",
+      "story": [
+        "April volunteered her graphic design services to Free For Charity. We host and support this site in her memory."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "The story of her life and work",
+        "Highlights of her work in design, art and textiles"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/april-hansen-memorial.webp",
+        "page": "home page"
+      },
+      "services": ["Website built and hosted", "DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "the-way-of-yeshua-ministries",
+      "name": "The Way of Yeshua Ministries",
+      "status": "published",
+      "website": "https://thewayofyeshuaministries.org/",
+      "location": "Sun City, Arizona",
+      "categories": ["faith"],
+      "siteBuiltBy": "ffc",
+      "cause": "Christian ministry",
+      "title": "The Way of Yeshua Ministries | Featured Charity",
+      "description": "The Way of Yeshua Ministries shares Bible teachings and helps people in prison and people who need a car. See the website built with Free For Charity.",
+      "summary": "The Way of Yeshua Ministries is a young Christian ministry that shares Bible teachings and builds a faith community.",
+      "story": [
+        "Its prison outreach program sends communion and holy day supplies to believers who are incarcerated.",
+        "Volunteers also repair donated vehicles, which go to people who need transportation. The ministry is raising funds for tiny homes and a church building."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Pages for each program",
+        "A blog with weekly reflections",
+        "An inspirational video and photo gallery",
+        "Online donations"
+      ],
+      "screenshot": {
+        "src": "/Images/featured-charities/the-way-of-yeshua-ministries.webp",
         "page": "home page"
       },
       "services": ["Website built and hosted", "Domain name and DNS management"],

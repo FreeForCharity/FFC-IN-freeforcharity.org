@@ -39,6 +39,13 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
   if (!charity) notFound()
   const testimonial = approvedTestimonial(charity)
 
+  const aboutHeading =
+    charity.kind === 'memorial'
+      ? `About ${charity.name}`
+      : charity.kind === 'project'
+        ? 'About the project'
+        : 'What they do'
+
   const checked = new Date(`${charity.checked}T00:00:00Z`).toLocaleDateString('en-US', {
     dateStyle: 'long',
     timeZone: 'UTC',
@@ -81,14 +88,14 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
       <div className="ffc-container">
         <div className="mx-auto max-w-4xl space-y-12 py-12">
           <section>
-            <h2 className={h2}>What they do</h2>
+            <h2 className={h2}>{aboutHeading}</h2>
             <div className="space-y-4">
               {charity.story.map((paragraph) => (
                 <p key={paragraph} className={body}>
                   {paragraph}
                 </p>
               ))}
-              <p className={body}>Based in {charity.location}.</p>
+              {charity.kind ? null : <p className={body}>Based in {charity.location}.</p>}
             </div>
           </section>
 
@@ -109,7 +116,7 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
           ) : null}
 
           <section>
-            <h2 className={h2}>Their website</h2>
+            <h2 className={h2}>The website</h2>
             <figure className="mb-6">
               <Image
                 src={assetPath(charity.screenshot.src)}
@@ -132,7 +139,7 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-            <p className={`${body} mb-4`}>We provide these services at no cost to the charity:</p>
+            <p className={`${body} mb-4`}>We provide these services at no cost:</p>
             <ul className={`${body} list-disc space-y-2 pl-6`}>
               {charity.services.map((service) => (
                 <li key={service}>{service}</li>
@@ -142,26 +149,28 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
 
           {testimonial ? <CharityTestimonial testimonial={testimonial} /> : null}
 
-          <section>
-            <h2 className={h2}>Want the same for your nonprofit?</h2>
-            <ul className={`${body} space-y-2`}>
-              <li>
-                <Link href="/501c3/" className={textLink}>
-                  Apply as a 501(c)(3)
-                </Link>
-              </li>
-              <li>
-                <Link href="/pre501c3/" className={textLink}>
-                  Apply before you have 501(c)(3) status
-                </Link>
-              </li>
-              <li>
-                <Link href="/volunteer/" className={textLink}>
-                  Volunteer with Free For Charity
-                </Link>
-              </li>
-            </ul>
-          </section>
+          {charity.kind === 'memorial' ? null : (
+            <section>
+              <h2 className={h2}>Want a website for your nonprofit?</h2>
+              <ul className={`${body} space-y-2`}>
+                <li>
+                  <Link href="/501c3/" className={textLink}>
+                    Apply as a 501(c)(3)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/pre501c3/" className={textLink}>
+                    Apply before you have 501(c)(3) status
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/volunteer/" className={textLink}>
+                    Volunteer with Free For Charity
+                  </Link>
+                </li>
+              </ul>
+            </section>
+          )}
 
           <p className="border-t border-gray-200 pt-6 text-[15px] leading-[23px] text-[#555]">
             The facts and the screenshot on this page come from{' '}
