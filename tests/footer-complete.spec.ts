@@ -148,7 +148,7 @@ test.describe('Footer - Column 3: Contact Us', () => {
   test('should display Main Address', async ({ page }) => {
     const footer = page.locator('footer')
     await expect(footer.getByText('Main Address')).toBeVisible()
-    await expect(footer.getByText('4030 Wake Forrest Road')).toBeVisible()
+    await expect(footer.getByText('4030 Wake Forest Road')).toBeVisible()
     await expect(footer.getByText('Carolina 27609')).toBeVisible()
   })
 

@@ -38,7 +38,7 @@ const ContactSection = () => {
               <MdLocationOn className="w-[55px] h-[55px] text-[#1D6E90] mx-auto mb-4" />
               <p className="font-[600] text-[24px] text-black mb-2">Main Address</p>
               <p className="font-[600] text-[18px] text-[#666666]" data-font="lato-font">
-                4030 Wake Forrest Road STE 349 Raleigh North Carolina 27609
+                4030 Wake Forest Road STE 349 Raleigh North Carolina 27609
               </p>
             </div>
 

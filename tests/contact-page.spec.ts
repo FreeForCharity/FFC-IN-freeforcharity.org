@@ -40,7 +40,7 @@ test.describe('Contact Page', () => {
   test('should display Main Address in Raleigh NC', async ({ page }) => {
     // Scope to first match (page content, not footer)
     await expect(page.getByText('Main Address').first()).toBeVisible()
-    await expect(page.getByText('4030 Wake Forrest Road').first()).toBeVisible()
+    await expect(page.getByText('4030 Wake Forest Road').first()).toBeVisible()
   })
 
   test('should display PA Office Address in State College PA', async ({ page }) => {
