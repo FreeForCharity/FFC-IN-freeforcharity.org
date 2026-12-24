@@ -318,6 +318,16 @@ const Footer: React.FC = () => {
             https://freeforcharity.org
           </Link>
         </p>
+        <p className="mt-3">
+          <a
+            href="https://www.interserver.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-[#5BA3D9] hover:text-[#5BA3D9] transition-colors"
+          >
+            Powered by InterServer
+          </a>
+        </p>
       </div>
     </footer>
   )
