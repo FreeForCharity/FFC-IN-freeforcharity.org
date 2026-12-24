@@ -7,11 +7,21 @@
       "description": "Do your Penn State IST 495 internship with Free For Charity: remote, supervised work on AI web development, Microsoft 365, security, data and UX for real nonprofits.",
       "eyebrow": "Penn State IST 495",
       "heading": "IST 495 internship: build real technology for real charities",
-      "intro": "Free For Charity gives nonprofits free websites, domains and email. IST students can do supervised, remote project work with us and submit it to the college for IST 495 approval. The college decides whether it counts for credit.",
+      "intro": "Free For Charity gives nonprofits free websites, domains and email. IST students can do supervised, remote project work with us and submit it to the college for IST 495 approval. The college decides whether it counts for credit. The internship is unpaid, but we pay for the AI credits and other program costs your work needs.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention IST 495 when you apply.",
       "nextStep": "Text your name, \"IST 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "facts": [
+        {
+          "label": "We pay for",
+          "value": "AI credits and any other costs of taking part in our program, for the work you want to do."
+        },
+        {
+          "label": "Pay",
+          "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        }
+      ],
       "steps": {
         "heading": "How to set it up",
         "items": [
@@ -86,7 +96,7 @@
         },
         {
           "question": "Is it paid?",
-          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit."
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit. We do pay for AI credits and any other costs of taking part in our program for the work you want to do. Penn State's tuition for the credit is separate."
         },
         {
           "question": "Can I split the 240 hours?",
@@ -101,11 +111,21 @@
       "description": "Penn State computer science internship with Free For Charity: remote, supervised AI-assisted web development on GitHub for nonprofits. Check CMPSC 495 rules first.",
       "eyebrow": "Penn State CMPSC 495",
       "heading": "CMPSC 495 internship: ship code that charities use",
-      "intro": "Work in public GitHub repositories on websites and tools that nonprofits depend on, with a mentor reviewing your pull requests. Your department decides whether the work earns CMPSC 495 credit.",
+      "intro": "Work in public GitHub repositories on websites and tools that nonprofits depend on, with a mentor reviewing your pull requests. Your department decides whether the work earns CMPSC 495 credit. The internship is unpaid, but we pay for the AI credits and other program costs your work needs.",
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
       "applyNote": "This opens our web developer listing. Mention CMPSC 495 when you apply.",
       "nextStep": "Text your name, \"CMPSC 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "facts": [
+        {
+          "label": "We pay for",
+          "value": "AI credits and any other costs of taking part in our program, for the work you want to do."
+        },
+        {
+          "label": "Pay",
+          "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        }
+      ],
       "steps": {
         "heading": "How to set it up",
         "items": [
@@ -177,7 +197,7 @@
         },
         {
           "question": "Is it paid?",
-          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State may charge tuition for the credit."
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit. We do pay for AI credits and any other costs of taking part in our program for the work you want to do. Penn State's tuition for the credit is separate."
         },
         {
           "question": "Can I take part without credit?",
@@ -192,11 +212,21 @@
       "description": "Penn State COMM 495 internship with Free For Charity: remote, supervised social media, writing and campaign work for a nonprofit that serves other nonprofits.",
       "eyebrow": "Penn State COMM 495",
       "heading": "COMM 495 internship: tell the stories of small charities",
-      "intro": "Plan, write and measure social media and web content for a nonprofit that helps other nonprofits get online. The Bellisario College of Communications decides whether it counts for COMM 495 credit.",
+      "intro": "Plan, write and measure social media and web content for a nonprofit that helps other nonprofits get online. The Bellisario College of Communications decides whether it counts for COMM 495 credit. The internship is unpaid, but we pay for the AI credits and other program costs your work needs.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention COMM 495 when you apply.",
       "nextStep": "Text your name, \"COMM 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "facts": [
+        {
+          "label": "We pay for",
+          "value": "AI credits and any other costs of taking part in our program, for the work you want to do."
+        },
+        {
+          "label": "Pay",
+          "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        }
+      ],
       "steps": {
         "heading": "How to set it up",
         "items": [
@@ -266,7 +296,7 @@
         },
         {
           "question": "Is it paid?",
-          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit."
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit. We do pay for AI credits and any other costs of taking part in our program for the work you want to do. Penn State's tuition for the credit is separate."
         },
         {
           "question": "How many hours a week is three credits?",
@@ -281,11 +311,21 @@
       "description": "Penn State Behrend DIGIT 495 internship with Free For Charity: remote, supervised digital design and Canva work for nonprofits, with a public portfolio.",
       "eyebrow": "Penn State DIGIT 495",
       "heading": "DIGIT 495 internship: design for charities that need it",
-      "intro": "Create brand kits, graphics and web pages that small nonprofits put to use. DIGIT 495 is the internship course for the Digital Media, Arts, and Technology major at Penn State Behrend, and the program decides whether your work earns credit.",
+      "intro": "Create brand kits, graphics and web pages that small nonprofits put to use. DIGIT 495 is the internship course for the Digital Media, Arts, and Technology major at Penn State Behrend, and the program decides whether your work earns credit. The internship is unpaid, but we pay for the AI credits and other program costs your work needs.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention DIGIT 495 when you apply.",
       "nextStep": "Text your name, \"DIGIT 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "facts": [
+        {
+          "label": "We pay for",
+          "value": "AI credits and any other costs of taking part in our program, for the work you want to do."
+        },
+        {
+          "label": "Pay",
+          "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        }
+      ],
       "steps": {
         "heading": "How to set it up",
         "items": [
@@ -354,7 +394,7 @@
         },
         {
           "question": "Is it paid?",
-          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State may charge tuition for the credit."
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit. We do pay for AI credits and any other costs of taking part in our program for the work you want to do. Penn State's tuition for the credit is separate."
         },
         {
           "question": "Do I need to know how to code?",
@@ -369,11 +409,21 @@
       "description": "Penn State BA 495A business internship with Free For Charity: remote, supervised operations, project and volunteer management work with measurable results.",
       "eyebrow": "Penn State BA 495A",
       "heading": "BA 495A internship: help run a nonprofit that serves nonprofits",
-      "intro": "Take on a business project with deliverables you can measure, such as charity onboarding, volunteer recruiting or process improvement. Your campus's BA 495A coordinator decides whether it is approved for credit.",
+      "intro": "Take on a business project with deliverables you can measure, such as charity onboarding, volunteer recruiting or process improvement. Your campus's BA 495A coordinator decides whether it is approved for credit. The internship is unpaid, but we pay for the AI credits and other program costs your work needs.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention BA 495A when you apply.",
       "nextStep": "Text your name, \"BA 495A\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "facts": [
+        {
+          "label": "We pay for",
+          "value": "AI credits and any other costs of taking part in our program, for the work you want to do."
+        },
+        {
+          "label": "Pay",
+          "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        }
+      ],
       "steps": {
         "heading": "How to set it up",
         "items": [
@@ -442,7 +492,7 @@
         },
         {
           "question": "Is it paid?",
-          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit. World Campus rules allow paid or unpaid internships."
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit. We do pay for AI credits and any other costs of taking part in our program for the work you want to do. Penn State's tuition for the credit is separate. World Campus rules allow paid or unpaid internships."
         },
         {
           "question": "Can I start in spring 2027?",
