@@ -136,16 +136,20 @@ Restores are deliberately manual (rare, and a few clicks):
   MFA, so a pause in the schedule or a Conditional Access sign-in-frequency
   policy cannot break it. If the Graph token step fails, confirm the OneDrive
   backup app still has `Files.ReadWrite.All` (application) with admin consent.
-- **Freshness monitor.** `cpanel-backup-freshness.yml` runs daily at 08:00 UTC,
-  about two hours after the sync. It reads only the sync's Actions run history
-  and fails if there is no successful sync within 30 hours (by default) or the
-  latest sync failed. The sync itself also logs a per-folder freshness warning
-  if Softaculous stops producing new archives.
+- **Outage monitor.** `cpanel-backup-freshness.yml` runs four times a day, and right
+  after every sync and production deploy. It lists the backup folder over FTPS (which
+  needs the passive data ports, not only a login), checks that Softaculous is still
+  making archives, and checks that a sync succeeded within 30 hours. If anything is
+  wrong it opens one issue labelled `hosting-outage`, assigned to Clarke, adds to it
+  when something changes or once a day, and closes it when uploads, backups and the
+  last deploy are all good. The run stays green when the issue records the outage; red
+  means the monitor itself broke. To rehearse it without posting anything, run it by
+  hand with `simulate_blocked_ports` ticked.
 - **FTPS certificate.** Verified against the system CA store by default. If the
   host ever presents an unverifiable cert, pin it via the `FTPS_CACERT` env (PEM
   path or contents); `FTPS_INSECURE=1` is an explicit, logged last resort.
 - **Monitoring.** Failures surface in the Actions run (and as a non-zero
-  conclusion). The job logs a per-folder summary and never prints secrets or
+  conclusion), and in the outage issue above. The job logs a per-folder summary and never prints secrets or
   backup payloads.
 
 ## Related
