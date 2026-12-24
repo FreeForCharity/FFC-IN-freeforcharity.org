@@ -1,0 +1,40 @@
+name: Count charity email providers
+
+# Looks up the live MX record of every active charity domain and counts
+# Microsoft, Google, other and none. Read-only: public DNS and the public
+# sites inventory. To publish a new count, copy email-providers.json from the
+# run's artifact to src/data/ in a pull request (METRICS-PLAYBOOK section 16).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 1 * *' # monthly
+  pull_request:
+    paths:
+      - 'scripts/count-mail-providers.mjs'
+      - '.github/workflows/count-mail-providers.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Count providers
+        run: |
+          curl -fsSL --retry 3 -o sites_list.json \
+            https://raw.githubusercontent.com/FreeForCharity/FFC-Cloudflare-Automation/main/sites-list/sites_list.json
+          node scripts/count-mail-providers.mjs --sites sites_list.json --out email-providers
+          cat email-providers/email-providers.json >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: email-providers
+          path: email-providers/
