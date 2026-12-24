@@ -57,6 +57,55 @@ export default function TextMessagingTerms() {
             We do not send marketing blasts or automated campaigns by text.
           </p>
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
+            People we text with
+          </h2>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            Most people we text with contacted us first. They are usually:
+          </p>
+          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Charities</strong> asking about our free services, applying for them, or
+              getting help with a site, domain, or email account.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Volunteers</strong> asking about a role, finishing their application or
+              onboarding, or coordinating their work with us.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Internship applicants and interns</strong> asking about a placement, their
+              application, or their schedule.
+            </li>
+          </ul>
+          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
+            When you text us first
+          </h2>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            A person at FFC reads your message and replies to you. Your text is your agreement to
+            get replies about what you asked. It does not sign you up for anything else.
+          </p>
+          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              We may ask for your name, your charity’s name, or the role you want, so we can help
+              you.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              We may send you a link to the right page or form on our website.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              We may ask to continue by phone or email when a text is not a good fit.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              We may not answer spam, sales offers, or abusive messages, and we may block those
+              numbers.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              If you text STOP, we stop, even if your question is still open.
+            </li>
+          </ul>
+          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
+            Replies are not instant. Do not text us in an emergency. Call 911.
+          </p>
+          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             How you opt in
           </h2>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
