@@ -118,6 +118,13 @@ export default function GettingStartedChecklist() {
               Microsoft for Nonprofits or Google Workspace registration started (after the site is
               live). <Link href="/m365-email-guide/">M365 email guide</Link>
             </Item>
+            <Item>
+              Founders working through the{' '}
+              <Link href="/ffc-volunteer-proving-ground-core-competencies/">
+                core competencies training
+              </Link>{' '}
+              (33 to 46 hours at your own pace; not needed to apply).
+            </Item>
             <Item>DNS verification codes sent to FFC when Microsoft or Google displays them.</Item>
             <Item>
               MFA turned on for every new mailbox.{' '}
