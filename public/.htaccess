@@ -11,6 +11,14 @@ Options -Indexes
 ServerSignature Off
 
 # ---------------------------------------------------------------------
+# Canonical host: the naked domain (freeforcharity.org)
+# ---------------------------------------------------------------------
+# www -> naked is handled at the Cloudflare edge, not here: Single Redirect
+# "Repoint www.freeforcharity.org to freeforcharity.org" (301, path and
+# query kept), managed as code by FFC-Cloudflare-Automation workflow 111.
+# Do not add a host redirect in this file; it would duplicate the edge rule.
+
+# ---------------------------------------------------------------------
 # Hand-off /hub/ to WHMCS untouched
 # ---------------------------------------------------------------------
 # Anything under /hub/ is WHMCS billing/store/admin. Stop processing
@@ -91,6 +99,24 @@ RewriteRule ^scope/not_global/?$ / [R=301,L]
 RewriteRule ^sample-page/?$ / [R=301,L]
 RewriteRule ^codetest/?$ / [R=301,L]
 RewriteRule ^__qs/?$ / [R=301,L]
+
+# Broken URLs that still receive external backlinks (found in Moz Link
+# Explorer, 2026-12). Each one 404ed live; send the link equity to the
+# closest current page instead.
+RewriteRule ^volunteer/sign-up/?$ /volunteer/ [R=301,L]
+RewriteRule ^volunteer-or-donate-to-free-for-charity/?$ /volunteer/ [R=301,L]
+RewriteRule ^escalation-runbook/?$ https://ffcadmin.org/legacy-wordpress-administration/wordpress-escalation-runbook/ [R=301,L]
+RewriteRule ^help-for-charities/charity-nonprofit-service-consultant-directory/?$ /charity-and-nonprofit-service-and-consultant-directory/ [R=301,L]
+RewriteRule ^help-for-charities/charity-nonprofit-technology-directory/?$ /charity-and-nonprofit-technology-directory/ [R=301,L]
+# Any other retired WP child page of Help for Charities. The -f/-d guards
+# keep DirectoryIndex sub-requests (help-for-charities/index.html) and any
+# future real child route from being caught.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^help-for-charities/.+$ /help-for-charities/ [R=301,L]
+# WordPress pagination and RSS feeds → blog index / current RSS feed
+RewriteRule ^page/[0-9]+/?$ /blog/ [R=301,L]
+RewriteRule ^(.+/)?feed/?$ /rss.xml [R=301,L]
 
 # Block legacy WordPress admin/include paths (defense-in-depth in case
 # any old WP files linger in public_html after the deploy swap)

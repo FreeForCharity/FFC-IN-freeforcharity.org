@@ -46,6 +46,6 @@ describe('partner organizations data', () => {
 
   it('the page is in the sitemap', () => {
     const urls = sitemap().map((e) => e.url)
-    expect(urls).toContain('https://www.freeforcharity.org/partner-and-sister-organizations/')
+    expect(urls).toContain('https://freeforcharity.org/partner-and-sister-organizations/')
   })
 })

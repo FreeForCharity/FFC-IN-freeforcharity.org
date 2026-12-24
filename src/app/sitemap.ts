@@ -6,7 +6,7 @@ import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pag
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.freeforcharity.org'
+  const baseUrl = 'https://freeforcharity.org'
   const now = new Date()
 
   // The internal admin gateway (/ffcadmin/) is intentionally omitted: it
