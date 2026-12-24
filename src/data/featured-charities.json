@@ -1,5 +1,5 @@
 {
-  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. screenshot: 1280x800 webp of one of the charity's own public pages, and which page it shows; pick a page with no identifiable children and no people the charity serves. Any other photo, logo or quote needs the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
+  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. screenshot: 1280x800 webp of one of the charity's own public pages, and which page it shows. Any other photo, logo or quote needs the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
   "categories": [
     {
       "id": "animals",
@@ -73,7 +73,7 @@
       "siteFeatures": ["Program pages for Family Aid, Crazy Socks and camp", "Online donations"],
       "screenshot": {
         "src": "/Images/featured-charities/koenig-childhood-cancer-foundation.webp",
-        "page": "Financials page"
+        "page": "home page"
       },
       "services": ["Domain name and DNS management"],
       "testimonial": null,
@@ -118,7 +118,7 @@
       ],
       "screenshot": {
         "src": "/Images/featured-charities/slopes-to-hope.webp",
-        "page": "Our Story page"
+        "page": "home page"
       },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,

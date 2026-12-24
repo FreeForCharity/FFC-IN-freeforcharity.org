@@ -59,8 +59,9 @@ export default function PublicityConsentPolicy() {
             Featured content is limited to: the organization&rsquo;s name and logo, its public
             website address, screenshots of its public pages, a short description of its mission, a
             factual account of the services FFC provided, and quotes its representatives gave us. We
-            never publish personal contact details, financial information beyond what the
-            organization already publishes, or anything about the individuals the charity serves.
+            never publish personal contact details. We also never publish financial information, or
+            anything about the individuals the charity serves, beyond what the organization already
+            publishes.
           </p>
 
           <h2 className={h2}>How consent is granted</h2>
@@ -72,11 +73,9 @@ export default function PublicityConsentPolicy() {
               permission to feature the organization as described above.
             </li>
             <li>
-              <strong>From an organization&rsquo;s own public pages:</strong> we may feature any
-              organization we support without asking first, but only with material that is already
-              on its own public pages, such as screenshots of its website. We do not use screenshots
-              that show identifiable children or the people the organization serves. We will change
-              or remove any of it if the organization asks.
+              <strong>From an organization&rsquo;s own website:</strong> we may feature any
+              organization we support using the public items on its website, such as screenshots. We
+              will change or remove any of it if the organization asks.
             </li>
             <li>
               <strong>For organizations onboarded before this policy existed:</strong> features
