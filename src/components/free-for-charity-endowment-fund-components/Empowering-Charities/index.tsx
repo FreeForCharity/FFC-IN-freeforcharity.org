@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import ProgressBar from '@/components/ui/ProgressBar'
 import { assetPath } from '@/lib/assetPath'
-import { requireValue } from '@/data/impact'
+import { requireValue, reportingYear } from '@/data/impact'
 
 const Index = () => {
   return (
@@ -35,11 +35,11 @@ const Index = () => {
               className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px]"
               data-font="fauna-font"
             >
-              Our Free For Charity Domain Program has already supported over{' '}
-              {requireValue('organizationsSupported')} charitable organizations, providing them with
-              essential digital tools to enhance their outreach and impact. With the establishment
-              of the endowment we can sustainably maintain our current charities and support{' '}
-              {requireValue('newCharitiesAnnualTarget')} new charities annually.
+              Free For Charity has served {requireValue('organizationsSupported')} nonprofits so far
+              in {reportingYear}, providing them with essential digital tools to enhance their
+              outreach and impact. With the establishment of the endowment we can sustainably
+              maintain our current charities and support {requireValue('newCharitiesAnnualTarget')}{' '}
+              new charities annually.
             </p>
 
             <div className="mt-[30px] space-y-[20px] md:space-y-[30px]">

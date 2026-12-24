@@ -6,7 +6,7 @@
       "key": "websiteBuild",
       "label": "Charity website built (GitHub Pages)",
       "hoursPerUnit": 20,
-      "unitMetric": "sitesBuilt",
+      "unitMetric": "liveSites",
       "rationale": "Discovery, template apply, content migration, accessibility/SEO review, deploy."
     },
     {
@@ -27,7 +27,7 @@
       "key": "maintenance",
       "label": "Ongoing hosting & maintenance (per active site / year)",
       "hoursPerUnit": 3,
-      "unitMetric": "sitesBuilt",
+      "unitMetric": "liveSites",
       "rationale": "Monitoring, dependency/security updates, and support per active site per year."
     },
     {

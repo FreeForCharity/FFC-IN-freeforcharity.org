@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
-import { metric } from '@/data/impact'
+import { metric, reportingYear } from '@/data/impact'
 
 export const metadata = pageMetadata({
   title: 'What $16.50 Per Charity Per Year Buys',
@@ -64,7 +64,8 @@ export default function CostTransparency() {
 
           <h2 className={h2}>The multiplication story</h2>
           <p>
-            With {String(orgsSupported)}+ organizations supported, small gifts scale strangely well:
+            With {String(orgsSupported)} nonprofits served so far in {reportingYear}, small gifts
+            scale strangely well:
           </p>
           <ul>
             <li>

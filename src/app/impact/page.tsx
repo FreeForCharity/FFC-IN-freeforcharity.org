@@ -7,7 +7,7 @@ import { textMetrics, metric, reportingYear } from '@/data/impact'
 export const metadata = pageMetadata({
   title: 'Our Impact — Evidence-Based Metrics',
   description:
-    'Free For Charity impact, from dated records: nonprofits served per year, domains under management, support interactions, and volunteers — the same numbers published on our Candid profile.',
+    'Free For Charity impact, from dated records: nonprofits served per year, domains under management, support interactions, and volunteers — computed the same way every time.',
   canonical: '/impact/',
 })
 
@@ -16,7 +16,7 @@ interface ServedYear {
   newMembers: number
   cumulativeMembers: number
   domainsUnderManagement: number
-  billingActive: number
+  acceptedNotYetServed: number
 }
 
 const served = (
@@ -24,6 +24,7 @@ const served = (
     served: {
       years: Record<string, ServedYear>
       ytdYear: string
+      generatedAt: string
       nonprofitClientsAllTime: number
     }
     candid: { profileUrl: string; publishedAt: string }
@@ -31,6 +32,9 @@ const served = (
 ).served
 const candid = (whmcsMembers as unknown as { candid: { profileUrl: string; publishedAt: string } })
   .candid
+
+// Candid is updated by hand, so say so whenever it is behind this page.
+const candidIsCurrent = candid.publishedAt >= served.generatedAt
 
 const servedYears = Object.keys(served.years).sort()
 const completeYears = servedYears.filter((y) => y !== served.ytdYear)
@@ -79,7 +83,7 @@ export default function ImpactPage() {
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] text-[#555]">
           Every number on this page is derived programmatically from records that carry their own
           dates — service registrations, domain lifespans, and a full census of our support
-          conversations. The same series is published on our Candid nonprofit profile. Read{' '}
+          conversations. Read{' '}
           <Link href="/how-we-count/" className="text-[#0567B1] underline">
             how we count
           </Link>{' '}
@@ -93,8 +97,11 @@ export default function ImpactPage() {
               value: served.years[latestYear]?.servedNonprofits,
               label: `Nonprofits served in ${latestYear}`,
             },
-            { value: served.nonprofitClientsAllTime, label: 'Nonprofit members all-time' },
-            { value: domains.value, label: 'Domains under management' },
+            {
+              value: served.years[served.ytdYear].servedNonprofits,
+              label: `Nonprofits served in ${served.ytdYear}, year to date`,
+            },
+            { value: domains.value, label: 'Active charity domains today' },
             {
               value: textMetrics.years[latestYear]?.charityThreads,
               label: `Support interactions in ${latestYear}`,
@@ -114,35 +121,37 @@ export default function ImpactPage() {
 
         <h2 className={h2}>Nonprofits served per year</h2>
         <p className={sectionNote}>
-          A nonprofit counts as served in a year when a charity service or registered domain was in
-          force during that year. (*{served.ytdYear} is year-to-date.)
+          A nonprofit counts as served in a year when a service we delivered, or a domain we
+          registered for it, was in force during that year. Applications we have accepted but not
+          yet served are not counted. (*{served.ytdYear} is year to date.) Since {servedYears[0]} we
+          have served {served.nonprofitClientsAllTime} nonprofits in all.
         </p>
         <BarChart
           title={`Nonprofits served, ${servedYears[0]}–${served.ytdYear}`}
           unit="nonprofits served"
           data={servedSeries}
-          source={`Source: WHMCS span evidence — published to Candid ${candid.publishedAt}.`}
+          source={`Source: dated WHMCS service records, ${served.generatedAt}.`}
         />
 
-        <h2 className={h2}>Domains under management</h2>
+        <h2 className={h2}>Charity domains</h2>
         <p className={sectionNote}>
           Each domain is a charity&rsquo;s web and email identity that we keep registered, secured,
-          and renewed. The current-year figure includes organizations on legacy hosting we manage
-          outside WHMCS.
+          and renewed. A domain counts for every year in which its registration was in force, so
+          this is a count for the whole year, not for one day.
         </p>
         <BarChart
-          title={`Charity domains under management by year-end`}
+          title="Charity domains registered during each year"
           unit="domains"
           data={domainsSeries}
-          source="Source: WHMCS domain registration spans + the FFC sites-list."
+          source={`Source: dated WHMCS domain registrations, ${served.generatedAt}.`}
         />
 
-        <h2 className={h2}>New nonprofit members</h2>
+        <h2 className={h2}>New nonprofits served</h2>
         <BarChart
-          title={`New members by first charity service, last ${newMembersSeries.length} complete years`}
-          unit="new members"
+          title={`Nonprofits first served that year, last ${newMembersSeries.length} complete years`}
+          unit="new nonprofits"
           data={newMembersSeries}
-          source="Source: first charity-service registration dates in WHMCS."
+          source="Source: the start date of each nonprofit's first delivered service in WHMCS."
         />
 
         <h2 className={h2}>Hands-on support, from a full census</h2>
@@ -186,10 +195,13 @@ export default function ImpactPage() {
           </a>
           <div className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555]">
             <p>
-              These metrics are published on Free For Charity&rsquo;s Candid (GuideStar) nonprofit
-              profile — EIN 46-2471893 — most recently on <strong>{candid.publishedAt}</strong>. The
-              seal shown here is served live by Candid and always reflects our current transparency
-              level.
+              Free For Charity&rsquo;s Candid (GuideStar) nonprofit profile — EIN 46-2471893 — was
+              last updated on <strong>{candid.publishedAt}</strong>.{' '}
+              {candidIsCurrent
+                ? 'It carries the same metrics as this page.'
+                : 'We have corrected our figures since then, so until its next update this page is the current source.'}{' '}
+              The seal shown here is served live by Candid and always reflects our current
+              transparency level.
             </p>
             <p className="mt-2">
               <a
@@ -213,7 +225,7 @@ export default function ImpactPage() {
           <Link href="/annual-report-2025/" className="text-[#0567B1] underline">
             2025 annual report
           </Link>
-          . Reporting year: {reportingYear}.
+          . Reporting year: {reportingYear}. Data as of {served.generatedAt}.
         </p>
       </div>
     </div>

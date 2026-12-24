@@ -6,8 +6,7 @@ import { textMetrics, metric, textSupportHoursByYear } from '@/data/impact'
 
 export const metadata = pageMetadata({
   title: '2025 Annual Report',
-  description:
-    "Free For Charity's 2025 annual report: 248 nonprofits served, 106 new members, 41 active volunteers — every figure derived from dated records and published to Candid.",
+  description: `Free For Charity's 2025 annual report: ${whmcsMembers.served.years['2025'].servedNonprofits} nonprofits served, ${whmcsMembers.served.years['2025'].newMembers} of them new, and ${textMetrics.years['2025'].activeContacts?.volunteer} active volunteers, all from dated records.`,
   canonical: '/annual-report-2025/',
 })
 
@@ -24,7 +23,7 @@ interface ServedYear {
 
 const served = (
   whmcsMembers as unknown as {
-    served: { years: Record<string, ServedYear>; ytdYear: string }
+    served: { years: Record<string, ServedYear>; ytdYear: string; generatedAt: string }
     candid: { profileUrl: string; publishedAt: string }
   }
 ).served
@@ -62,7 +61,7 @@ export default function AnnualReport2025() {
           <Link href="/how-we-count/" className="text-[#0567B1] underline">
             how we count
           </Link>
-          ). The same figures are published on our{' '}
+          ). Our{' '}
           <a
             href={candid.profileUrl}
             target="_blank"
@@ -71,15 +70,15 @@ export default function AnnualReport2025() {
           >
             Candid profile
           </a>{' '}
-          (Platinum Transparency).
+          holds the Platinum Seal of Transparency.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 print:grid-cols-4">
           {[
             { value: y.servedNonprofits, label: 'Nonprofits served' },
-            { value: y.newMembers, label: 'New members onboarded' },
+            { value: y.newMembers, label: 'New nonprofits served' },
             { value: census?.activeContacts?.volunteer ?? 0, label: 'Active volunteers' },
-            { value: y.domainsUnderManagement, label: 'Domains under management' },
+            { value: y.domainsUnderManagement, label: 'Charity domains' },
           ].map((s) => (
             <div key={s.label} className="border border-gray-200 rounded-lg p-4 text-center">
               <div className="font-[var(--font-faustina)] text-[36px] leading-[42px] text-[#0567B1]">
@@ -90,21 +89,31 @@ export default function AnnualReport2025() {
           ))}
         </div>
 
+        <p className="font-[var(--font-lato)] text-[15px] leading-[24px] text-[#555] mt-6 border-l-4 border-[#0567B1] pl-4">
+          <strong>Corrected December 2026.</strong> The first edition, published in July 2026, said
+          248 nonprofits served, 106 new members and 224 domains. Those counts included applications
+          that were never completed or approved, and some domains that did not belong to nonprofits.{' '}
+          <Link href="/how-we-count/#corrections" className="text-[#0567B1] underline">
+            See what changed
+          </Link>
+          .
+        </p>
+
         <h2 className={h2}>The year in one chart</h2>
         <BarChart
           title="Nonprofits served per year (span evidence)"
           unit="nonprofits served"
           data={servedSeries}
-          source={`Source: dated WHMCS records — published to Candid ${candid.publishedAt}.`}
+          source={`Source: dated WHMCS service records, ${served.generatedAt}.`}
         />
         <p className="font-[var(--font-lato)] text-[17px] leading-[27px] text-[#555]">
-          {y.servedNonprofits} nonprofits had a charity service or managed domain in force during{' '}
-          {YEAR} — up {y.servedNonprofits - prior.servedNonprofits} (
+          {y.servedNonprofits} nonprofits had a service we delivered, or a domain we registered for
+          them, in force during {YEAR} — up {y.servedNonprofits - prior.servedNonprofits} (
           {Math.round(
             ((y.servedNonprofits - prior.servedNonprofits) / prior.servedNonprofits) * 100
           )}
-          %) from {prior.servedNonprofits} in {Number(YEAR) - 1}. {y.newMembers} organizations
-          joined the program, our largest intake ever.
+          %) from {prior.servedNonprofits} in {Number(YEAR) - 1}. We served {y.newMembers} of them
+          for the first time.
         </p>
 
         <h2 className={h2}>Hands-on support</h2>
@@ -149,7 +158,8 @@ export default function AnnualReport2025() {
         </ul>
 
         <p className="font-[var(--font-lato)] text-[15px] leading-[24px] text-[#767672] mt-10 print:mt-6">
-          Published July 2026. Every metric derives from the versioned data files that also power{' '}
+          Published July 2026, corrected December 2026. Every metric derives from the versioned data
+          files that also power{' '}
           <Link href="/impact/" className="underline">
             the live impact dashboard
           </Link>
