@@ -1,6 +1,11 @@
 import React from 'react'
 import Link from 'next/link'
-import { FFC_TEL_HREF, FFC_TEXT_NUMBER } from '@/data/charity-terms'
+import {
+  FFC_OFFICE_NUMBER,
+  FFC_OFFICE_TEL_HREF,
+  FFC_TEL_HREF,
+  FFC_TEXT_NUMBER,
+} from '@/data/charity-terms'
 import SupportStatement from '@/components/ui/SupportStatement'
 import { linkClass, sectionH2 } from './styles'
 
@@ -11,7 +16,11 @@ const TrackContact: React.FC = () => (
       Questions?
     </h2>
     <p className="text-[17px] leading-[27px] text-[#333]">
-      Text or call{' '}
+      Call our State College office at{' '}
+      <a href={FFC_OFFICE_TEL_HREF} className={linkClass}>
+        {FFC_OFFICE_NUMBER}
+      </a>
+      , text or call Clarke Moyer directly at{' '}
       <a href={FFC_TEL_HREF} className={linkClass}>
         {FFC_TEXT_NUMBER}
       </a>

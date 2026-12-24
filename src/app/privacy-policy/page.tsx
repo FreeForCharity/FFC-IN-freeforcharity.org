@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
@@ -310,7 +311,7 @@ export default function PrivacyPolicy() {
             <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#0056B3] underline">
               clarkemoyer@freeforcharity.org
             </a>{' '}
-            or 520-222-8104.
+            or <FfcPhoneNumbers linkClassName="text-[#0056B3] underline" />.
           </p>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
@@ -543,8 +544,10 @@ export default function PrivacyPolicy() {
               <strong>Email:</strong>{' '}
               <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#0056B3] underline">
                 clarkemoyer@freeforcharity.org
-              </a>{' '}
-              520-222-8104
+              </a>
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Phone:</strong> <FfcPhoneNumbers linkClassName="text-[#0056B3] underline" />
             </li>
           </ul>
 
@@ -570,7 +573,7 @@ export default function PrivacyPolicy() {
               <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#0056B3] underline">
                 clarkemoyer@freeforcharity.org
               </a>{' '}
-              520-222-8104
+              520-222-8104 (direct)
             </li>
           </ul>
 

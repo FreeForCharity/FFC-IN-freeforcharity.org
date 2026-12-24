@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { FFC_OFFICE_TEL_HREF } from '@/data/charity-terms'
 
 const index = () => {
   return (
@@ -11,7 +12,13 @@ const index = () => {
             Looking to chat? Give a real person a call:
           </h1>
           <p className="text-[22px] font-[500] text-black" data-font="lato-font">
-            Clarke Moyer{' '}
+            State College office{' '}
+            <Link className="text-[#b35000]" href={FFC_OFFICE_TEL_HREF}>
+              (814) 699-8028
+            </Link>
+          </p>
+          <p className="text-[22px] font-[500] text-black" data-font="lato-font">
+            Clarke Moyer, direct{' '}
             <Link className="text-[#b35000]" href="tel:+15202228104">
               (520) 222-8104
             </Link>

@@ -8,6 +8,7 @@ describe('structured data (JSON-LD)', () => {
     expect(organizationJsonLd.taxID).toBe('46-2471893')
     expect(organizationJsonLd.nonprofitStatus).toBe('https://schema.org/Nonprofit501c3')
     expect(organizationJsonLd.url).toBe('https://freeforcharity.org/')
+    expect(organizationJsonLd.telephone).toBe('+1-814-699-8028')
   })
 
   it('sameAs includes the Candid profile and GitHub org', () => {

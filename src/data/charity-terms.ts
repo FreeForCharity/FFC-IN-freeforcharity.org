@@ -4,7 +4,15 @@
  * Service (/terms-of-service/) is the binding version.
  */
 
-/** FFC's public phone number for charity questions (text or call). */
+/**
+ * FFC's State College, PA office line. Voice calls only: it runs on a phone
+ * menu and cannot receive texts, so never put it behind a "Text FFC" button.
+ */
+export const FFC_OFFICE_NUMBER = '814-699-8028'
+export const FFC_OFFICE_TEL_HREF = 'tel:+18146998028'
+/** When a person answers the office line (Clarke-set, 2026-12-24). */
+export const FFC_OFFICE_HOURS = 'Every day, 11 AM to 10 PM Eastern, then voicemail'
+/** Clarke Moyer's direct number (text or call), and the only one that takes texts. */
 export const FFC_TEXT_NUMBER = '520-222-8104'
 export const FFC_TEL_HREF = 'tel:+15202228104'
 /** Opens a text message to FFC: the one sign-up action for every volunteer role. */

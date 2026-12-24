@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import React from 'react'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 export const metadata: Metadata = {
   title: { absolute: 'Free For Charity Donation Policy' },
@@ -272,7 +273,7 @@ const index = () => {
             >
               clarkemoyer@freeforcharity.org
             </a>{' '}
-            520-222-8104
+            or call <FfcPhoneNumbers linkClassName="text-[#0567B1] underline" />.
           </p>
         </div>
       </div>

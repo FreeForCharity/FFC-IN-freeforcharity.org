@@ -34,9 +34,7 @@ const Index = () => {
                 verification codes, send them to us: Free For Charity adds the DNS records for you.
                 You never edit DNS yourself.
               </li>
-              <li>
-                Stuck? Open a ticket with Microsoft, or text Free For Charity at 520-222-8104.
-              </li>
+              <li>Stuck? Open a ticket with Microsoft, or text Clarke Moyer at 520-222-8104.</li>
             </ul>
           </div>
         </div>
@@ -50,7 +48,7 @@ const Index = () => {
             setup. Apply on the 501(c)(3) or pre-501(c)(3) application page and the coupon arrives
             in your welcome email — hold onto it. The domain order itself unlocks later, once your
             website is live and you have approved it. Checkout shows a $1 verification charge, and
-            the coupon brings it to $0. Questions? Text (520) 222-8104.
+            the coupon brings it to $0. Questions? Text Clarke Moyer at (520) 222-8104.
           </p>
         </div>
       </div>

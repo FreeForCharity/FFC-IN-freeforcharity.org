@@ -5,10 +5,10 @@
       "textMessage": "Hi, I'm interested in the IST 495 internship. My semester and name: ",
       "trackingId": "internship-ist-495",
       "title": "Penn State IST 495 Internship",
-      "description": "Do your Penn State IST 495 internship with Free For Charity: remote, supervised work on AI web development, Microsoft 365, security, data and UX for real nonprofits.",
+      "description": "Penn State IST 495 internship with Free For Charity: AI web development, Microsoft 365, security and data for nonprofits. In person (State College, PA), hybrid or remote.",
       "eyebrow": "Penn State IST 495",
       "heading": "IST 495 internship: tech for charities",
-      "intro": "Do supervised, remote technology work for nonprofits. It's unpaid, but we pay for the AI credits and other program costs your work needs. The college decides on IST 495 credit.",
+      "intro": "Do supervised technology work for nonprofits: in person in State College, PA, hybrid or remote. It's unpaid, but we pay for the AI credits and other program costs your work needs. The college decides on IST 495 credit.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention IST 495 when you apply.",
@@ -21,6 +21,10 @@
         {
           "label": "Pay",
           "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        },
+        {
+          "label": "Where",
+          "value": "In person in State College, PA, hybrid or remote. Tell us which you want when you text."
         }
       ],
       "steps": {
@@ -110,10 +114,10 @@
       "textMessage": "Hi, I'm interested in the CMPSC 495 internship. My semester and name: ",
       "trackingId": "internship-cmpsc-495",
       "title": "Penn State CMPSC 495 Internship",
-      "description": "Penn State computer science internship with Free For Charity: remote, supervised AI-assisted web development on GitHub for nonprofits. Check CMPSC 495 rules first.",
+      "description": "Penn State CMPSC 495 internship with Free For Charity: AI-assisted web development on GitHub for nonprofits. In person (State College, PA), hybrid or remote.",
       "eyebrow": "Penn State CMPSC 495",
       "heading": "CMPSC 495 internship: code for charities",
-      "intro": "Ship reviewed code that nonprofits use, working remotely. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your department decides on credit.",
+      "intro": "Ship reviewed code that nonprofits use: in person in State College, PA, hybrid or remote. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your department decides on credit.",
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
       "applyNote": "This opens our web developer listing. Mention CMPSC 495 when you apply.",
@@ -126,6 +130,10 @@
         {
           "label": "Pay",
           "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        },
+        {
+          "label": "Where",
+          "value": "In person in State College, PA, hybrid or remote. Tell us which you want when you text."
         }
       ],
       "steps": {
@@ -212,13 +220,13 @@
       "textMessage": "Hi, I'm interested in the COMM 495 internship. My semester and name: ",
       "trackingId": "internship-comm-495",
       "title": "Penn State COMM 495 Internship",
-      "description": "Penn State COMM 495 internship with Free For Charity: remote, supervised social media, writing and campaign work for a nonprofit that serves other nonprofits.",
+      "description": "Penn State COMM 495 internship with Free For Charity: social media, writing and campaign work for nonprofits. In person (State College, PA), hybrid or remote.",
       "eyebrow": "Penn State COMM 495",
       "heading": "COMM 495 internship: charity stories",
-      "intro": "Plan, write and measure content for nonprofits, working remotely. It's unpaid, but we pay for the AI credits and other program costs your work needs. The college decides on credit.",
+      "intro": "Plan, write and measure nonprofit content: in person in State College, PA, hybrid or remote. It's unpaid, but we pay for the AI credits and other program costs your work needs. The college decides on credit.",
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/fd1d14d2ecde4501a71c835f3b86a104-social-media-manager-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
-      "applyNote": "This opens our remote “Social Media Manager” volunteer listing. Mention COMM 495 when you apply.",
+      "applyNote": "This opens our “Social Media Manager” volunteer listing. Mention COMM 495 when you apply.",
       "nextStep": "Text your name, \"COMM 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
@@ -228,6 +236,10 @@
         {
           "label": "Pay",
           "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        },
+        {
+          "label": "Where",
+          "value": "In person in State College, PA, hybrid or remote. Tell us which you want when you text."
         }
       ],
       "steps": {
@@ -312,13 +324,13 @@
       "textMessage": "Hi, I'm interested in the DIGIT 495 internship. My semester and name: ",
       "trackingId": "internship-digit-495",
       "title": "Penn State DIGIT 495 Internship",
-      "description": "Penn State Behrend DIGIT 495 internship with Free For Charity: remote, supervised digital design and Canva work for nonprofits, with a public portfolio.",
+      "description": "Penn State DIGIT 495 internship with Free For Charity: digital design and Canva work for nonprofits. In person (State College, PA), hybrid or remote.",
       "eyebrow": "Penn State DIGIT 495",
       "heading": "DIGIT 495 internship: charity design",
-      "intro": "Design brands and web pages that nonprofits use, working remotely. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your program decides on credit.",
+      "intro": "Design brands and web pages for nonprofits: in person in State College, PA, hybrid or remote. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your program decides on credit.",
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/8da3ae3511864b468ce9f573db2665c5-figma-canva-graphic-designer-work-from-home-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
-      "applyNote": "This opens our remote graphic designer volunteer listing. Mention DIGIT 495 when you apply.",
+      "applyNote": "This opens our graphic designer volunteer listing. Mention DIGIT 495 when you apply.",
       "nextStep": "Text your name, \"DIGIT 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
@@ -328,6 +340,10 @@
         {
           "label": "Pay",
           "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        },
+        {
+          "label": "Where",
+          "value": "In person in State College, PA, hybrid or remote. Tell us which you want when you text."
         }
       ],
       "steps": {
@@ -411,10 +427,10 @@
       "textMessage": "Hi, I'm interested in the BA 495A internship. My semester and name: ",
       "trackingId": "internship-ba-495a",
       "title": "Penn State BA 495A Internship",
-      "description": "Penn State BA 495A business internship with Free For Charity: remote, supervised operations, project and volunteer management work with measurable results.",
+      "description": "Penn State BA 495A internship with Free For Charity: operations, project and volunteer management with measurable results. In person (State College, PA), hybrid or remote.",
       "eyebrow": "Penn State BA 495A",
       "heading": "BA 495A internship: nonprofit operations",
-      "intro": "Lead a remote business project with results you can measure. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your campus decides on credit.",
+      "intro": "Lead a business project with measurable results: in person in State College, PA, hybrid or remote. It's unpaid, but we pay for the AI credits and other program costs your work needs. Your campus decides on credit.",
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention BA 495A when you apply.",
@@ -427,6 +443,10 @@
         {
           "label": "Pay",
           "value": "Unpaid. Tuition for course credit is separate and goes to Penn State."
+        },
+        {
+          "label": "Where",
+          "value": "In person in State College, PA, hybrid or remote. Tell us which you want when you text."
         }
       ],
       "steps": {

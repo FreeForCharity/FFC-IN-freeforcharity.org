@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 // One page holds the texting terms AND the texting privacy statement, because
 // carriers (10DLC campaign review) ask for a public link to each. Keep the
@@ -139,11 +140,7 @@ export default function TextMessagingTerms() {
             <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#0567B1] underline">
               clarkemoyer@freeforcharity.org
             </a>
-            , or call{' '}
-            <a href="tel:5202228104" className="text-[#0567B1] underline">
-              520-222-8104
-            </a>
-            .
+            , or call <FfcPhoneNumbers linkClassName="text-[#0567B1] underline" />.
           </p>
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Text messaging privacy
@@ -196,11 +193,8 @@ export default function TextMessagingTerms() {
             <a href="mailto:clarkemoyer@freeforcharity.org" className="text-[#0567B1] underline">
               clarkemoyer@freeforcharity.org
             </a>{' '}
-            or{' '}
-            <a href="tel:5202228104" className="text-[#0567B1] underline">
-              520-222-8104
-            </a>
-            . Free For Charity is a 501(c)(3) nonprofit, EIN 46-2471893.
+            or <FfcPhoneNumbers linkClassName="text-[#0567B1] underline" />. Free For Charity is a
+            501(c)(3) nonprofit, EIN 46-2471893.
           </p>
         </div>
       </div>

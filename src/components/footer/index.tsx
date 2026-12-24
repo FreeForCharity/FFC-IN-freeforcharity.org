@@ -254,12 +254,25 @@ const Footer: React.FC = () => {
               <div>
                 <p className="font-[500] text-[22px]">Call Us Today</p>
                 <a
-                  href="tel:+15202228104"
+                  href="tel:+18146998028"
                   className="font-[500] text-[16px] hover:text-cyan-400 transition-colors"
+                  data-font="aria-font"
+                >
+                  (814) 699-8028
+                </a>
+                <p className="text-[14px]" data-font="aria-font">
+                  State College office, calls only
+                </p>
+                <a
+                  href="tel:+15202228104"
+                  className="mt-2 inline-block font-[500] text-[16px] hover:text-cyan-400 transition-colors"
                   data-font="aria-font"
                 >
                   (520) 222-8104
                 </a>
+                <p className="text-[14px]" data-font="aria-font">
+                  Clarke Moyer, direct
+                </p>
               </div>
             </div>
 

@@ -9,7 +9,7 @@ import { test, expect, type Page } from '@playwright/test'
 const PATH = '/free-for-charitys-tools-for-success/'
 
 function lastCard(page: Page) {
-  return page.getByText(/theleanstartup\.com The next step/).first()
+  return page.getByText(/The Lean Startup: The next step/).first()
 }
 
 test('a card below the fold is hidden, then revealed when scrolled to', async ({ page }) => {

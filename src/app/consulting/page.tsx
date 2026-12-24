@@ -4,6 +4,7 @@ import React from 'react'
 import HeroSection from '@/components/ui/HeroSection'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
+import { FFC_OFFICE_TEL_HREF } from '@/data/charity-terms'
 
 export const metadata = pageMetadata({
   title: 'Consulting',
@@ -44,7 +45,14 @@ const ConsultingPage = () => {
           </p>
 
           <div className="bg-white rounded-[20px] shadow-[0px_2px_18px_0px_rgba(0,0,0,0.1)] p-8 inline-block">
-            <p className="text-[22px] font-[600] text-[#1D6E90]">Clarke Moyer</p>
+            <p className="text-[22px] font-[600] text-[#1D6E90]">State College office</p>
+            <a
+              href={FFC_OFFICE_TEL_HREF}
+              className="text-[24px] font-[700] text-[#b35000] underline"
+            >
+              (814) 699-8028
+            </a>
+            <p className="mt-4 text-[22px] font-[600] text-[#1D6E90]">Clarke Moyer, direct</p>
             <a href="tel:+15202228104" className="text-[24px] font-[700] text-[#b35000] underline">
               (520) 222-8104
             </a>
