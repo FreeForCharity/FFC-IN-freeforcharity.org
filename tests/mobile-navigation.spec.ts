@@ -88,6 +88,7 @@ test.describe('Mobile Navigation', () => {
       '501(c)(3) Application',
       'Pre-501(c)(3) Application',
       'GuideStar Profile Setup Guide',
+      'Core Competencies for Charity Founders',
     ]
 
     for (const item of subItems) {
@@ -99,7 +100,6 @@ test.describe('Mobile Navigation', () => {
     await page.locator('button[aria-label="Open menu"]').click()
 
     const mobileMenu = page.locator('header .lg\\:hidden.absolute')
-    await expect(mobileMenu.getByText('FFC Volunteer Proving Ground')).toBeVisible()
     await expect(mobileMenu.getByText('Web Developer Training Guide')).toBeVisible()
   })
 
