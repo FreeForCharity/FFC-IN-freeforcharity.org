@@ -16,8 +16,8 @@ export default function TermsOfService() {
           {/* Effective Date */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <em>
-              Effective Date: 07-05-2026 (Incorporated Policies section added; original terms
-              effective 11-20-2024)
+              Effective Date: 12-24-2026 (Text Messaging Terms added to Incorporated Policies;
+              original terms effective 11-20-2024)
             </em>
           </p>
 
@@ -229,6 +229,11 @@ export default function TermsOfService() {
             <li>
               <Link href="/cookie-policy/" className="text-[#0567B1] underline">
                 Cookie Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/text-messaging-terms/" className="text-[#0567B1] underline">
+                Text Messaging Terms and Privacy
               </Link>
             </li>
             <li>

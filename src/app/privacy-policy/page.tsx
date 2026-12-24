@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
             <strong>Privacy Policy</strong>
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 08-30-2026</em>
+            <em>Effective Date: 12-24-2026</em>
           </p>
 
           {/* Section 1 */}
@@ -69,6 +69,15 @@ export default function PrivacyPolicy() {
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Email:</strong> When you write to us using an address published on this site,
               we receive whatever you choose to include in that message.
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Text messages:</strong> When you text us, we receive your mobile number and
+              your messages. We do not share mobile information or text messaging consent with third
+              parties for marketing. See our{' '}
+              <Link href="/text-messaging-terms/" className="text-blue-600 underline">
+                Text Messaging Terms and Privacy
+              </Link>
+              .
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Applications for our services:</strong> Applying as a charity takes you to our

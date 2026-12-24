@@ -422,6 +422,12 @@
       "type": "page"
     },
     {
+      "title": "Text Messaging Terms and Privacy",
+      "description": "How Free For Charity uses text messages: how you opt in, how to stop, what it costs, and how we protect your phone number.",
+      "href": "/text-messaging-terms/",
+      "type": "page"
+    },
+    {
       "title": "Volunteer Onboarding: Your First Two Weeks",
       "description": "The technical volunteer ramp-up at Free For Charity: accounts, the repo landscape, how a charity site goes live, communication norms, and your guaranteed first task.",
       "href": "/volunteer-onboarding-guide/",

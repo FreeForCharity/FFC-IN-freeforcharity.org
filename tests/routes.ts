@@ -143,6 +143,7 @@ export const siteRoutes = [
   { route: '/privacy-policy', name: 'Privacy Policy' },
   { route: '/terms-of-service', name: 'Terms of Service' },
   { route: '/cookie-policy', name: 'Cookie Policy' },
+  { route: '/text-messaging-terms', name: 'Text Messaging Terms and Privacy' },
   { route: '/vulnerability-disclosure-policy', name: 'Vulnerability Disclosure Policy' },
   { route: '/security-acknowledgements', name: 'Security Acknowledgements' },
   { route: '/accessibility-statement', name: 'Accessibility Statement' },

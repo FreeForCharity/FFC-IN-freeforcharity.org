@@ -15,6 +15,7 @@ const pages = [
   { path: 'privacy-policy/page', name: 'Privacy Policy' },
   { path: 'terms-of-service/page', name: 'Terms of Service' },
   { path: 'cookie-policy/page', name: 'Cookie Policy' },
+  { path: 'text-messaging-terms/page', name: 'Text Messaging Terms and Privacy' },
   { path: '501c3/page', name: '501c3' },
   { path: 'pre501c3/page', name: 'Pre-501c3' },
   { path: 'blog/page', name: 'Blog' },
