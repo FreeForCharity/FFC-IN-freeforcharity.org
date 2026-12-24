@@ -51,15 +51,27 @@ const ytdYear = runDate.slice(0, 4)
 // --- Live charity websites ---------------------------------------------------
 const isInternal = (d) => internal.some((i) => d === i || d.endsWith(`.${i}`))
 const hostOf = (d) => d.toLowerCase().split('/')[0]
-const isLiveCharitySite = (r) =>
-  r['Site Health'] === 'Live' &&
+const exceptions = read(join(dataDir, 'verified-live-sites.json'))
+const verified = new Set(exceptions.verified.map((v) => v.domain))
+const notCharities = new Set(exceptions.notCharities.map((v) => v.domain))
+// Hosting we run. An unknown or outside host proves nothing by itself.
+const OUR_HOSTING = /^(GitHub Pages|Hostinger|HostPapa|Krystal\.io|InterServer( .*)?)$/
+const hasSiteRepo = (r) =>
   /\/FFC-EX-/.test(r['Repo URL'] ?? '') &&
   r['Repo Archived'] !== 'Yes' &&
+  !['Fraud', 'Cancelled', 'Transferred Away', 'Expired'].includes(r.Status)
+const weHostIt = (r) => OUR_HOSTING.test(r['Host Category'] ?? '') || r['In WPMUDEV'] === 'Yes'
+// Live, a nonprofit's own site, and tied to us by a site repository, by
+// hosting, or by having been opened and confirmed.
+const isLiveCharitySite = (r) =>
+  r['Site Health'] === 'Live' &&
   !['For-Profit', 'Subdomain'].includes(r.Section) &&
-  !['Fraud', 'Cancelled', 'Transferred Away', 'Expired'].includes(r.Status) &&
+  !['Fraud', 'Transferred Away'].includes(r.Status) &&
   !r['Left FFC'] &&
   !r['Is Staging'] &&
-  !isInternal(hostOf(r.Domain))
+  !isInternal(hostOf(r.Domain)) &&
+  !notCharities.has(hostOf(r.Domain)) &&
+  (hasSiteRepo(r) || weHostIt(r) || verified.has(hostOf(r.Domain)))
 const live = sites.filter(isLiveCharitySite)
 if (live.length === 0) throw new Error('refresh-impact: no live charity sites in the inventory')
 const liveDomains = new Set(live.map((r) => hostOf(r.Domain)))
@@ -113,7 +125,7 @@ set(
   'liveSites',
   live.length,
   'Live charity websites we support',
-  `${inventory}: nonprofit sites that answered as Live on ${args['sites-date']} and have an FFC site repository`,
+  `${inventory}: nonprofit sites that answered as Live on ${args['sites-date']} and have an FFC site repository, run on FFC hosting, or were opened and confirmed`,
   args['sites-date']
 )
 set(

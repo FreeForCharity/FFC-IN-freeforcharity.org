@@ -7,7 +7,7 @@
     "publishedSeries": ["servedNonprofits", "newMembers", "domainsUnderManagement"]
   },
   "served": {
-    "source": "FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51623138568 (2026-12-24)",
+    "source": "FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51661432537 (2026-12-24)",
     "generatedAt": "2026-12-24",
     "definition": {
       "served": "Distinct nonprofit clients with a delivered service or registered domain in force at any time during the year. Onboarding alone does not count",
@@ -15,9 +15,9 @@
       "charityDomains": "Distinct registered domains owned by those nonprofits and in force at any time during the year",
       "caveat": "WHMCS exposes no termination date, so an ended service is taken to run to its next-due or expiry date"
     },
-    "nonprofitClientsAllTime": 149,
-    "nonprofitsActiveNow": 101,
-    "charityDomainsActiveNow": 102,
+    "nonprofitClientsAllTime": 164,
+    "nonprofitsActiveNow": 115,
+    "charityDomainsActiveNow": 116,
     "ytdYear": "2026",
     "years": {
       "2014": {
@@ -28,87 +28,87 @@
         "acceptedNotYetServed": 0
       },
       "2015": {
-        "servedNonprofits": 3,
-        "newMembers": 2,
-        "cumulativeMembers": 3,
-        "domainsUnderManagement": 6,
+        "servedNonprofits": 4,
+        "newMembers": 3,
+        "cumulativeMembers": 4,
+        "domainsUnderManagement": 8,
         "acceptedNotYetServed": 0
       },
       "2016": {
-        "servedNonprofits": 13,
-        "newMembers": 10,
-        "cumulativeMembers": 13,
-        "domainsUnderManagement": 25,
+        "servedNonprofits": 16,
+        "newMembers": 12,
+        "cumulativeMembers": 16,
+        "domainsUnderManagement": 29,
         "acceptedNotYetServed": 0
       },
       "2017": {
-        "servedNonprofits": 41,
-        "newMembers": 29,
-        "cumulativeMembers": 42,
-        "domainsUnderManagement": 50,
+        "servedNonprofits": 45,
+        "newMembers": 30,
+        "cumulativeMembers": 46,
+        "domainsUnderManagement": 55,
         "acceptedNotYetServed": 3
       },
       "2018": {
-        "servedNonprofits": 55,
-        "newMembers": 15,
-        "cumulativeMembers": 57,
-        "domainsUnderManagement": 64,
+        "servedNonprofits": 63,
+        "newMembers": 19,
+        "cumulativeMembers": 65,
+        "domainsUnderManagement": 75,
         "acceptedNotYetServed": 3
       },
       "2019": {
-        "servedNonprofits": 63,
-        "newMembers": 12,
-        "cumulativeMembers": 69,
-        "domainsUnderManagement": 79,
+        "servedNonprofits": 72,
+        "newMembers": 13,
+        "cumulativeMembers": 78,
+        "domainsUnderManagement": 91,
         "acceptedNotYetServed": 4
       },
       "2020": {
-        "servedNonprofits": 69,
-        "newMembers": 9,
-        "cumulativeMembers": 78,
-        "domainsUnderManagement": 76,
+        "servedNonprofits": 79,
+        "newMembers": 10,
+        "cumulativeMembers": 88,
+        "domainsUnderManagement": 88,
         "acceptedNotYetServed": 10
       },
       "2021": {
-        "servedNonprofits": 72,
-        "newMembers": 5,
-        "cumulativeMembers": 83,
-        "domainsUnderManagement": 76,
+        "servedNonprofits": 85,
+        "newMembers": 8,
+        "cumulativeMembers": 96,
+        "domainsUnderManagement": 92,
         "acceptedNotYetServed": 12
       },
       "2022": {
-        "servedNonprofits": 67,
-        "newMembers": 0,
-        "cumulativeMembers": 83,
-        "domainsUnderManagement": 77,
+        "servedNonprofits": 81,
+        "newMembers": 1,
+        "cumulativeMembers": 97,
+        "domainsUnderManagement": 93,
         "acceptedNotYetServed": 12
       },
       "2023": {
-        "servedNonprofits": 74,
+        "servedNonprofits": 88,
         "newMembers": 7,
-        "cumulativeMembers": 90,
-        "domainsUnderManagement": 77,
+        "cumulativeMembers": 104,
+        "domainsUnderManagement": 93,
         "acceptedNotYetServed": 14
       },
       "2024": {
-        "servedNonprofits": 81,
+        "servedNonprofits": 95,
         "newMembers": 9,
-        "cumulativeMembers": 99,
-        "domainsUnderManagement": 83,
+        "cumulativeMembers": 113,
+        "domainsUnderManagement": 99,
         "acceptedNotYetServed": 22
       },
       "2025": {
-        "servedNonprofits": 116,
+        "servedNonprofits": 130,
         "newMembers": 36,
-        "cumulativeMembers": 135,
-        "domainsUnderManagement": 113,
+        "cumulativeMembers": 149,
+        "domainsUnderManagement": 129,
         "acceptedNotYetServed": 51
       },
       "2026": {
-        "servedNonprofits": 125,
-        "newMembers": 14,
-        "cumulativeMembers": 149,
-        "domainsUnderManagement": 107,
+        "servedNonprofits": 139,
+        "newMembers": 15,
+        "cumulativeMembers": 164,
+        "domainsUnderManagement": 121,
         "acceptedNotYetServed": 93
       }
     }

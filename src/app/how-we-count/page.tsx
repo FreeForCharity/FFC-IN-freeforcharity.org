@@ -71,9 +71,10 @@ export default function HowWeCount() {
 
           <h2 className={h2}>&ldquo;Live charity websites&rdquo;</h2>
           <p>
-            Nonprofit websites that answered our automated check on the date of the data and that
-            have a Free For Charity site repository. Redirects, sites that were down, for-profit
-            sites and our own sites are left out.
+            Nonprofit websites that answered our automated check on the date of the data and that we
+            support in one of three ways: we keep a site repository for them, we host them, or we
+            hold their domain and have opened the site to confirm it is real. Redirects, sites that
+            were down, for-profit sites and our own sites are left out.
           </p>
 
           <h2 className={h2}>Support and volunteer metrics — a full census</h2>
@@ -118,6 +119,12 @@ export default function HowWeCount() {
               inventory, including expired and cancelled ones.
             </li>
           </ul>
+          <p>
+            For a few hours on December 24, this page and our homepage showed corrected figures that
+            were too low (116 nonprofits served in 2025). They left out hosted charities that had
+            never filed an application form. We now also recognize a charity by the website we
+            maintain for it.
+          </p>
           <p>
             <strong>July 2026.</strong> We stopped using dashboard readings taken on different days
             with different methods. The most visible error was the 2023 member count of 221, which

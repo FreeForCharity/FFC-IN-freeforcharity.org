@@ -4,16 +4,16 @@
   "irsDesignationYear": 2014,
   "metrics": {
     "domainsManaged": {
-      "value": 102,
+      "value": 116,
       "label": "Active charity domains we manage",
-      "source": "WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51623138568)",
+      "source": "WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51661432537)",
       "verifiedAt": "2026-12-24",
       "confidence": "high"
     },
     "organizationsSupported": {
-      "value": 125,
+      "value": 139,
       "label": "Nonprofits served in 2026",
-      "source": "Nonprofits with a delivered service or registered domain in force during 2026, year to date (workflow 220, run 51623138568)",
+      "source": "Nonprofits with a delivered service or registered domain in force during 2026, year to date (workflow 220, run 51661432537)",
       "verifiedAt": "2026-12-24",
       "confidence": "high"
     },
@@ -80,9 +80,9 @@
       "confidence": "medium"
     },
     "liveSites": {
-      "value": 86,
+      "value": 101,
       "label": "Live charity websites we support",
-      "source": "FFC-Cloudflare-Automation sites-list/sites_list.json: nonprofit sites that answered as Live on 2026-12-21 and have an FFC site repository",
+      "source": "FFC-Cloudflare-Automation sites-list/sites_list.json: nonprofit sites that answered as Live on 2026-12-21 and have an FFC site repository, run on FFC hosting, or were opened and confirmed",
       "verifiedAt": "2026-12-21",
       "confidence": "high"
     }

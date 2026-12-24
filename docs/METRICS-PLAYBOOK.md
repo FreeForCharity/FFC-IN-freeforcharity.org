@@ -501,6 +501,7 @@ the inventory's last commit.
 | `whmcs-members.json`       | `refresh-impact.mjs`      | Only `candid.publishedAt`                      |
 | `impact.json`              | `refresh-impact.mjs`      | Only metrics the script does not compute       |
 | `supported-charities.json` | `refresh-impact.mjs`      | Additions and opt-outs                         |
+| `verified-live-sites.json` | A person                  | Yes: open the site first, then add it          |
 | `docs/candid-update.md`    | `candid-update.mjs`       | Never                                          |
 | `text-metrics.json`        | The yearly message census | Yes, once a year (2026 is still to be counted) |
 
