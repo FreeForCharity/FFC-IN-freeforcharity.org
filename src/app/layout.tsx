@@ -57,7 +57,7 @@ const SOCIAL_DESCRIPTION =
   'Free websites for nonprofits—fast, secure GitHub Pages static sites built with AI—plus free domains and Microsoft 365.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.freeforcharity.org'),
+  metadataBase: new URL('https://freeforcharity.org'),
   title: {
     default: 'Free For Charity | Reduce Costs, Increase Impact',
     template: '%s | Free For Charity',
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://www.freeforcharity.org/',
+    url: 'https://freeforcharity.org/',
     siteName: 'Free For Charity',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,

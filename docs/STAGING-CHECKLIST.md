@@ -159,8 +159,8 @@ document.querySelector('link[rel="canonical"]').href
 
 - [ ] Homepage title: `Free For Charity | Reduce Costs, Increase Impact`
 - [ ] Each page has a unique `<title>` tag (use `pnpm run build` output to verify)
-- [ ] Canonical URLs point to `https://www.freeforcharity.org/[path]`
-- [ ] On staging: `robots.txt` accessible at `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/robots.txt`; on production: `https://www.freeforcharity.org/robots.txt` — both allow Googlebot
+- [ ] Canonical URLs point to `https://freeforcharity.org/[path]`
+- [ ] On staging: `robots.txt` accessible at `https://freeforcharity.github.io/FFC-IN-freeforcharity.org/robots.txt`; on production: `https://freeforcharity.org/robots.txt` — both allow Googlebot
 - [ ] `.htaccess` is in place at `~/public_html_next/.htaccess` after first cPanel deploy (check via cPanel File Manager → "Show Hidden Files")
 
 ---
@@ -207,7 +207,7 @@ All items below must be confirmed before flipping the document root:
 After the document-root swap, monitor:
 
 - [ ] `https://freeforcharity.org/` returns 200 and serves the Figma redesign (not WordPress)
-- [ ] `https://www.freeforcharity.org/` redirects/resolves correctly
+- [ ] `https://www.freeforcharity.org/` redirects (301) to `https://freeforcharity.org/`
 - [ ] `https://freeforcharity.org/hub/` renders the WHMCS storefront — **critical billing check**
 - [ ] `https://freeforcharity.org/hub/globaladmin` reaches WHMCS admin
 - [ ] Homepage loads without any `404` or `5xx` errors

@@ -59,13 +59,13 @@ when editing — a second ask splits the click.
   `og:image` for `/why-website-first/`, so posts that share that link bare
   get the same card automatically.
 - **Live diagram:** the interactive version at
-  `https://www.freeforcharity.org/why-website-first/` (screenshot if a
+  `https://freeforcharity.org/why-website-first/` (screenshot if a
   platform needs an alternate crop).
 - `[PLACEHOLDER — consent-gated]` **Before/after screenshots of Catnip &
   Cattitude** (original GoDaddy site vs. the GitHub Pages rebuild) for the
   rung-1 pilot story. Do not capture-and-post until written publicity
   consent is on file per the
-  [publicity consent policy](https://www.freeforcharity.org/publicity-consent-policy/).
+  [publicity consent policy](https://freeforcharity.org/publicity-consent-policy/).
 
 ---
 
@@ -74,7 +74,7 @@ when editing — a second ask splits the click.
 ### LinkedIn 1 — Charity-recruiting angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/help-for-charities/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting`
+`https://freeforcharity.org/help-for-charities/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting`
 
 Is your 501(c)(3) still paying for hosting — or worse, running without a
 website at all?
@@ -89,12 +89,12 @@ free Microsoft 365 or Google Workspace email.
 No setup fees. No hosting bills. No sunk costs if you're not ready yet.
 
 Apply here:
-https://www.freeforcharity.org/help-for-charities/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting
+https://freeforcharity.org/help-for-charities/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting
 
 ### LinkedIn 2 — Volunteer-recruiting angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/volunteer/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting`
+`https://freeforcharity.org/volunteer/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting`
 
 Want a portfolio project that actually ships — and stays online serving a real
 nonprofit?
@@ -110,12 +110,12 @@ charity that genuinely needs you. Every merged PR is public proof of your
 work.
 
 See open roles:
-https://www.freeforcharity.org/volunteer/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting
+https://freeforcharity.org/volunteer/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting
 
 ### LinkedIn 3 — Donor-trust angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/why-website-first/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust`
+`https://freeforcharity.org/why-website-first/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust`
 
 How do you make sure a donated dollar is never wasted? You spend it last.
 
@@ -127,7 +127,7 @@ spend, it's on a charity whose site is already live and proven.
 
 We wrote up the full reasoning — donor trust, zero sunk costs, and the four
 gates every charity passes through:
-https://www.freeforcharity.org/why-website-first/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust
+https://freeforcharity.org/why-website-first/?utm_source=linkedin&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust
 
 ---
 
@@ -136,7 +136,7 @@ https://www.freeforcharity.org/why-website-first/?utm_source=linkedin&utm_medium
 ### Facebook 1 — Charity-recruiting angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/help-for-charities/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting`
+`https://freeforcharity.org/help-for-charities/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting`
 
 Does your nonprofit need a website but not the bills that come with one?
 
@@ -149,12 +149,12 @@ comes through.
 
 Everything before the domain purchase costs nothing, so there's zero risk.
 Apply here:
-https://www.freeforcharity.org/help-for-charities/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting
+https://freeforcharity.org/help-for-charities/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=charity-recruiting
 
 ### Facebook 2 — Volunteer-recruiting angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/volunteer/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting`
+`https://freeforcharity.org/volunteer/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting`
 
 Know your way around websites (or want to learn)? A charity near you needs
 that.
@@ -165,12 +165,12 @@ get support from experienced builders, and end with public, shippable work you
 can point to.
 
 A few hours a week changes a charity's whole online presence. Join us:
-https://www.freeforcharity.org/volunteer/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting
+https://freeforcharity.org/volunteer/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=volunteer-recruiting
 
 ### Facebook 3 — Donor-trust angle
 
 **Link (UTM-tagged):**
-`https://www.freeforcharity.org/why-website-first/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust`
+`https://freeforcharity.org/why-website-first/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust`
 
 Here's a promise most organizations can't make: we never spend money on a
 charity's website until the website already works.
@@ -178,4 +178,4 @@ charity's website until the website already works.
 Free For Charity builds and validates every charity site on free hosting
 first. Only when the site is live and proven do we buy the domain — so every
 donated dollar buys something real. Read how the gated journey works:
-https://www.freeforcharity.org/why-website-first/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust
+https://freeforcharity.org/why-website-first/?utm_source=facebook&utm_medium=social&utm_campaign=gated-journey-launch&utm_content=donor-trust

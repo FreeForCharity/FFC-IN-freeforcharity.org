@@ -3,7 +3,7 @@
 > **DRAFT — do not publish.** This skeleton is for internal drafting only.
 > Publication waits for (1) the charity's production cutover to complete and
 > (2) written consent from Catnip & Cattitude per the
-> [publicity consent policy](https://www.freeforcharity.org/publicity-consent-policy/).
+> [publicity consent policy](https://freeforcharity.org/publicity-consent-policy/).
 > All `[PLACEHOLDER]` markers must be replaced with verified facts and
 > approved quotes before this leaves the repo.
 
@@ -75,7 +75,7 @@ For Charity's new onboarding journey, and we'd love to share that story to
 help other nonprofits find us.
 
 Before we publish anything, we need your written OK — that's our
-[publicity consent policy](https://www.freeforcharity.org/publicity-consent-policy/),
+[publicity consent policy](https://freeforcharity.org/publicity-consent-policy/),
 and it applies to every charity we work with. Here is exactly what a case
 study and related social posts would include:
 
