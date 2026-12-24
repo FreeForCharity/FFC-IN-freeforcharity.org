@@ -2,35 +2,32 @@ import React from 'react'
 import Link from 'next/link'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
+import { getVolunteerRolePage, volunteerRolePath } from '@/data/volunteer-role-pages'
+import internshipPages from '@/data/internship-pages.json'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 // Open starter tasks in this repository, the friendliest place to begin.
 const HELP_WANTED_ISSUES =
   'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22'
 
-// Free For Charity's Idealist presence, the secondary sign-up path. The general
-// board lists every live opportunity; specific postings are linked where they
-// exist.
+// Every live opportunity on Idealist. Postings for one role come from that role's
+// landing page data, so the two pages always link to the same posting.
 const IDEALIST_BOARD =
   'https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities'
-const IDEALIST_WEB_DEVELOPER =
-  'https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college'
-const IDEALIST_RECRUITER =
-  'https://www.idealist.org/en/volunteer-opportunity/685f715b4d294936898237da5d2649a6-volunteer-recruiter-and-onboarding-manager-state-college-pa-free-for-charity-state-college'
+
+const idealistUrlFor = (slug: string) => getVolunteerRolePage(slug)?.applyUrl ?? IDEALIST_BOARD
 
 // Established volunteer roles beyond the featured Web Developer track. Each
-// links to its FFC Admin detail page (`adminPath`, null where one doesn't exist
-// yet) and a free training track (`trainingPath`, null for non-track roles).
-// Every role signs up the same way: text FFC first (see TextToJoin), with an
-// Idealist application second (`idealistUrl`: a specific posting where one
-// exists, otherwise the general board). `group` splits the skill-based
-// technical tracks from the cross-cutting / operations roles.
+// links to its landing page on this site (`slug`, see volunteer-role-pages.json)
+// and a free training track on FFC Admin (`trainingPath`, null for non-track
+// roles). Every role signs up the same way: text FFC first (see TextToJoin),
+// with an Idealist application second. `group` splits the skill-based technical
+// tracks from the cross-cutting / operations roles.
 type VolunteerRole = {
   title: string
   blurb: string
-  adminPath: string | null
+  slug: string
   trainingPath: string | null
-  idealistUrl: string
   group: 'tech' | 'other'
 }
 
@@ -39,55 +36,56 @@ const volunteerRoles: VolunteerRole[] = [
     title: 'Microsoft 365 Administrator',
     blurb:
       'Run email, identity, and security for charities—and earn the AB-900 Microsoft 365 fundamentals certification (FFC sponsors the exam).',
-    adminPath: '/volunteer/microsoft-365-admin/',
+    slug: 'microsoft-365-admin',
     trainingPath: '/training-plan/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
     title: 'Google Workspace Administrator',
     blurb:
       'Provision users, drives, and security controls, and support charity staff across Google Workspace.',
-    adminPath: '/volunteer/google-workspace-admin/',
+    slug: 'google-workspace-admin',
     trainingPath: '/training/google-workspace-admin/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
     title: 'Data & Analytics',
     blurb:
       'Measure impact with consent-gated analytics, dashboards, and on-page SEO alongside the web team.',
-    adminPath: '/volunteer/data-analytics/',
+    slug: 'data-analytics',
     trainingPath: '/training/data-analytics/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
     title: 'Canva Designer',
     blurb:
       'Create brand kits, social templates, and marketing collateral for nonprofits with Canva Pro.',
-    adminPath: '/volunteer/canva-designer/',
+    slug: 'canva-designer',
     trainingPath: '/canva-designer-path/',
-    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
+  },
+  {
+    title: 'Social Media Volunteer',
+    blurb:
+      'Keep a charity visible with three good posts a week, drafted with an AI assistant and finished by you.',
+    slug: 'social-media',
+    trainingPath: null,
+    group: 'other',
   },
   {
     title: 'Volunteer Recruiter & Onboarding Manager',
     blurb:
       'Manage FFC’s volunteer pipeline: post opportunities, screen applicants, and onboard new volunteers.',
-    // FFC Admin detail page pending.
-    adminPath: null,
+    slug: 'recruiter',
     trainingPath: null,
-    idealistUrl: IDEALIST_RECRUITER,
     group: 'other',
   },
   {
     title: 'Military Volunteers (MOVSM)',
     blurb:
       'Serving or a veteran? Contribute in any FFC role and track hours toward MOVSM recognition.',
-    adminPath: '/volunteer/military-volunteers/',
+    slug: 'military-volunteers',
     trainingPath: null,
-    idealistUrl: IDEALIST_BOARD,
     group: 'other',
   },
 ]
@@ -164,19 +162,15 @@ const Index = () => {
         {role.blurb}
       </p>
       <div className="flex flex-wrap gap-x-[20px] gap-y-[8px]">
-        {role.adminPath ? (
-          <a
-            href={ffcAdminUrl(role.adminPath)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
-            data-font="lato-font"
-          >
-            <span>Position details</span>
-            <span aria-hidden="true">&rarr;</span>
-            <span className="sr-only">on FFC Admin (opens in a new tab)</span>
-          </a>
-        ) : null}
+        <Link
+          href={volunteerRolePath(role.slug)}
+          className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+          data-font="lato-font"
+        >
+          <span>Role details</span>
+          <span aria-hidden="true">&rarr;</span>
+          <span className="sr-only">for {role.title}</span>
+        </Link>
         {role.trainingPath ? (
           <a
             href={ffcAdminUrl(role.trainingPath)}
@@ -191,7 +185,7 @@ const Index = () => {
           </a>
         ) : null}
         <TextToJoin compact />
-        <IdealistLink href={role.idealistUrl} />
+        <IdealistLink href={idealistUrlFor(role.slug)} />
       </div>
     </div>
   )
@@ -329,9 +323,9 @@ const Index = () => {
             Our biggest need is building free charity websites with AI development agents&mdash;but
             we staff every part of a nonprofit&rsquo;s technology: Microsoft 365 and Google
             Workspace administration, data &amp; analytics, design, and the people who recruit and
-            onboard volunteers. Most roles have full details and a free training track on the FFC
-            Admin portal. Pick the one that fits you, then text FFC to get started (or apply on
-            Idealist if you prefer a formal application).
+            onboard volunteers. Each role has its own page with what you will do and how to start.
+            Pick the one that fits you, then text FFC to get started (or apply on Idealist if you
+            prefer a formal application).
           </p>
         </div>
 
@@ -359,18 +353,15 @@ const Index = () => {
               <span aria-hidden="true">&rarr;</span>
               <span className="sr-only">({FFC_TEXT_NUMBER})</span>
             </a>
-            <IdealistLink href={IDEALIST_WEB_DEVELOPER} className="text-white" />
-            <a
-              href={ffcAdminUrl('/volunteer/web-developer/')}
-              target="_blank"
-              rel="noopener noreferrer"
+            <IdealistLink href={idealistUrlFor('web-developer')} className="text-white" />
+            <Link
+              href={volunteerRolePath('web-developer')}
               className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline-offset-4 hover:underline"
               data-font="lato-font"
             >
-              <span>Position details on FFC Admin</span>
+              <span>Web developer role details</span>
               <span aria-hidden="true">&rarr;</span>
-              <span className="sr-only">(opens FFC Admin in a new tab)</span>
-            </a>
+            </Link>
             <a
               href={ffcAdminUrl(adminLinks['web-developer-training'].newModel)}
               target="_blank"
@@ -419,6 +410,36 @@ const Index = () => {
           More ways to serve
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">{otherRoles.map(roleCard)}</div>
+
+        {/* Penn State internships, one landing page per course */}
+        <h3
+          className="text-[22px] md:text-[26px] font-[700] text-[#333] mb-[6px] mt-[44px]"
+          data-font="lato-font"
+        >
+          Penn State internships
+        </h3>
+        <p
+          className="text-[16px] font-[500] leading-[26px] text-[#555] mb-[16px] max-w-[820px]"
+          data-font="lato-font"
+        >
+          Taking an internship course? Pick yours to see how it works with Free For Charity.
+          Internships are unpaid, and FFC pays for the AI credits and other program costs your work
+          needs.
+        </p>
+        <ul className="flex flex-wrap gap-x-[24px] gap-y-[10px]">
+          {internshipPages.pages.map((page) => (
+            <li key={page.slug}>
+              <Link
+                href={`/internships/${page.slug}/`}
+                className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+                data-font="lato-font"
+              >
+                <span>{page.eyebrow}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         {/* Grow with us — certifications, CE credits, advancement */}
         <h3

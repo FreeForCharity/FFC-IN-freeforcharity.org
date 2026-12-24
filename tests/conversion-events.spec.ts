@@ -115,7 +115,7 @@ test.describe('Primary conversion events', () => {
   })
 
   test('a volunteer role link fires volunteer_apply', async ({ page }) => {
-    await ready(page, '/volunteer/')
+    await ready(page, '/ffcadmin/')
 
     const roleLink = page.locator('a[href*="ffcadmin.org/volunteer/"]').first()
     await expect(roleLink).toBeAttached()
