@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test'
  *
  * Verifies all three columns of the footer:
  * - Column 1: Endorsements (Candid/GuideStar seal, EIN)
- * - Column 2: Quick Links (8 nav links + 7 policy links)
+ * - Column 2: Quick Links (13 nav links + 7 policy links)
  * - Column 3: Contact Us (email, phone, addresses, social icons)
  * - Bottom bar: Copyright with current year, web host credit
  */
@@ -51,7 +51,7 @@ test.describe('Footer - Column 2: Quick Links', () => {
     await expect(footer.getByText('Quick Links')).toBeVisible()
   })
 
-  test('should have 8 quick navigation links', async ({ page }) => {
+  test('should have 13 quick navigation links', async ({ page }) => {
     const footer = page.locator('footer')
     const expectedLinks = [
       { text: 'Home', href: '/' },
@@ -62,6 +62,17 @@ test.describe('Footer - Column 2: Quick Links', () => {
       { text: 'Pre-501c3 Onboarding', href: '/pre501c3/' },
       { text: '501c3 Onboarding', href: '/501c3/' },
       { text: 'Supported Charity Login', href: /hub/ },
+      { text: 'Edit My Site', href: 'https://ffcadmin.org/site-owner/' },
+      { text: 'Service Status', href: '/status/' },
+      { text: 'Workforce Development', href: '/workforce-development/' },
+      {
+        text: 'Charity Technology Directory',
+        href: '/charity-and-nonprofit-technology-directory/',
+      },
+      {
+        text: 'Service & Consultant Directory',
+        href: '/charity-and-nonprofit-service-and-consultant-directory/',
+      },
     ]
 
     for (const { text, href } of expectedLinks) {

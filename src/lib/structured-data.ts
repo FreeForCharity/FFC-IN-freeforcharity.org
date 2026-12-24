@@ -2,7 +2,7 @@
 // root layout; kept here as plain data so unit tests can validate the shape
 // without rendering the layout.
 
-const SITE_URL = 'https://www.freeforcharity.org'
+const SITE_URL = 'https://freeforcharity.org'
 
 export const organizationJsonLd = {
   '@context': 'https://schema.org',

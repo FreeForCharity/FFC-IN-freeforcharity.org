@@ -23,7 +23,7 @@ import { dirname, resolve } from 'node:path'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const repoRoot = resolve(__dirname, '..')
 
-const BASE_URL = (process.env.BASE_URL || 'https://www.freeforcharity.org').replace(/\/$/, '')
+const BASE_URL = (process.env.BASE_URL || 'https://freeforcharity.org').replace(/\/$/, '')
 const TIMEOUT_MS = Number(process.env.TIMEOUT_MS || 15000)
 
 const PASS = '\x1b[32m✓\x1b[0m'

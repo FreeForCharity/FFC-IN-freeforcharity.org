@@ -94,7 +94,7 @@ describe('Why Website First page', () => {
     )
 
     expect(hrefs.some((h) => h.includes('/help-for-charities'))).toBe(true)
-    expect(hrefs.some((h) => h.includes('/charity-onboarding-journey'))).toBe(true)
+    expect(hrefs.some((h) => h.includes('#onboarding-journey'))).toBe(true)
     expect(hrefs.some((h) => h.includes('/free-charity-web-hosting'))).toBe(true)
   })
 

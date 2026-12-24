@@ -7,8 +7,8 @@ import { test, expect } from '@playwright/test'
 
 test.describe('FAQ accordion', () => {
   test('opens and closes from a click and from the keyboard', async ({ page }) => {
-    await page.goto('/charity-faq/')
-    const item = page.locator('main details').first()
+    await page.goto('/getting-started-checklist/')
+    const item = page.locator('#charity-faq details').first()
     const summary = item.locator('summary')
     await expect(item).not.toHaveAttribute('open')
 
@@ -25,8 +25,8 @@ test.describe('FAQ accordion', () => {
   })
 
   test('renders closed answers in the HTML, hidden until opened', async ({ page }) => {
-    await page.goto('/charity-faq/')
-    const item = page.locator('main details').first()
+    await page.goto('/getting-started-checklist/')
+    const item = page.locator('#charity-faq details').first()
     const answer = item.locator('summary + *')
     await expect(item).not.toHaveAttribute('open')
     const answerText = await answer.evaluate((el) => el.textContent?.trim() ?? '')

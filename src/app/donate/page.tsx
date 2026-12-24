@@ -4,6 +4,7 @@ import HeroSection from '@/components/ui/HeroSection'
 import Measurableimpact from '@/components/donate-components/measurable-impact'
 import FreeForCharityDonationOptions from '@/components/donate-components/Free-for-Charity-Donation-Options'
 import DonationCampaigns from '@/components/donate-components/Donation-Campaigns'
+import OtherWaysToGive from '@/components/donate-components/Other-Ways-To-Give'
 
 export const metadata = pageMetadata({
   title: 'Donate',
@@ -26,6 +27,7 @@ const index = () => {
         <Measurableimpact />
         <FreeForCharityDonationOptions />
         <DonationCampaigns />
+        <OtherWaysToGive />
         {/* Zeffy pop-up engine is loaded globally in src/app/layout.tsx. */}
       </div>
     </div>
