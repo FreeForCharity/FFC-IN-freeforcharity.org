@@ -24,6 +24,39 @@ export const siteRoutes = [
   { route: '/internships/penn-state-comm-495', name: 'Internship: Penn State COMM 495' },
   { route: '/internships/penn-state-digit-495', name: 'Internship: Penn State DIGIT 495' },
   { route: '/internships/penn-state-ba-495a', name: 'Internship: Penn State BA 495A' },
+  { route: '/featured-charities', name: 'Featured Charities' },
+  {
+    route: '/featured-charities/koenig-childhood-cancer-foundation',
+    name: 'Featured Charity: Koenig Childhood Cancer Foundation',
+  },
+  { route: '/featured-charities/slopes-to-hope', name: 'Featured Charity: Slopes To Hope' },
+  {
+    route: '/featured-charities/garrison-area-caregivers',
+    name: 'Featured Charity: Garrison Area Caregivers',
+  },
+  {
+    route: '/featured-charities/aarias-blue-elephant',
+    name: 'Featured Charity: Aaria\u2019s Blue Elephant',
+  },
+  { route: '/featured-charities/shaw-spouses-club', name: 'Featured Charity: Shaw Spouses’ Club' },
+  {
+    route: '/featured-charities/mitchell-county-historical-society',
+    name: 'Featured Charity: Mitchell County Historical Society',
+  },
+  {
+    route: '/featured-charities/a-new-beginning-triad-church-of-faith',
+    name: 'Featured Charity: A New Beginning Triad Church of Faith',
+  },
+  {
+    route: '/featured-charities/catnip-and-cattitude',
+    name: 'Featured Charity: Catnip and Cattitude',
+  },
+  {
+    route: '/featured-charities/new-heights-educational-group',
+    name: 'Featured Charity: New Heights Educational Group',
+  },
+  { route: '/featured-charities/droplets-of-love', name: 'Featured Charity: Droplets of Love' },
+  { route: '/featured-charities/sporting2impact', name: 'Featured Charity: Sporting2Impact' },
   { route: '/volunteer/web-developer', name: 'Volunteer Role: AI-assisted web developer' },
   { route: '/volunteer/microsoft-365-admin', name: 'Volunteer Role: Microsoft 365 administrator' },
   {

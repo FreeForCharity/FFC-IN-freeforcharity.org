@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { TRACK_KEYS } from '@/data/application-fields'
+import { featuredCharities, featuredCharityPath } from '@/data/featured-charities'
 import internshipPages from '@/data/internship-pages.json'
 import { helpPath, helpTopicsForTrack } from '@/data/application-help'
 import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
@@ -132,6 +133,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/matching-gifts', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/badge', priority: 0.5, changeFrequency: 'yearly' as const },
     { path: '/charities-we-support', priority: 0.8, changeFrequency: 'weekly' as const },
+    { path: '/featured-charities', priority: 0.8, changeFrequency: 'monthly' as const },
+    ...featuredCharities.map((charity) => ({
+      path: featuredCharityPath(charity.slug),
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+    })),
     { path: '/annual-report-2025', priority: 0.6, changeFrequency: 'yearly' as const },
     { path: '/status', priority: 0.5, changeFrequency: 'weekly' as const },
     { path: '/search', priority: 0.5, changeFrequency: 'monthly' as const },

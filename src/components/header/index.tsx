@@ -31,6 +31,7 @@ const menuItems: MenuItem[] = [
     hasDropdown: true,
     dropdownItems: [
       { label: 'Help for Charities', path: '/help-for-charities' },
+      { label: 'Charity Websites We Have Built', path: '/featured-charities' },
       { label: 'Website Templates & the FFC Footer', path: '/website-templates' },
       { label: '501(c)(3) Application', path: '/501c3' },
       { label: 'Pre-501(c)(3) Application', path: '/pre501c3' },

@@ -1,0 +1,369 @@
+{
+  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. Do not add photos, logos, screenshots or quotes without the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
+  "categories": [
+    {
+      "id": "animals",
+      "label": "Animals"
+    },
+    {
+      "id": "children-and-families",
+      "label": "Children and families"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "faith",
+      "label": "Faith"
+    },
+    {
+      "id": "food-and-basic-needs",
+      "label": "Food and basic needs"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "history-and-culture",
+      "label": "History and culture"
+    },
+    {
+      "id": "military-and-veterans",
+      "label": "Military and veterans"
+    },
+    {
+      "id": "sports-and-recreation",
+      "label": "Sports and recreation"
+    }
+  ],
+  "charities": [
+    {
+      "slug": "koenig-childhood-cancer-foundation",
+      "name": "Koenig Childhood Cancer Foundation",
+      "status": "published",
+      "month": "2027-01",
+      "website": "https://thekccf.org/",
+      "location": "New York, New York",
+      "categories": ["children-and-families", "health"],
+      "siteBuiltBy": "charity",
+      "cause": "Childhood cancer",
+      "title": "Koenig Childhood Cancer Foundation | Featured Charity",
+      "description": "Koenig Childhood Cancer Foundation gives financial and emotional support to children with cancer and their families. See its work and how Free For Charity helps.",
+      "summary": "Koenig Childhood Cancer Foundation (KCCF) gives financial and emotional support to children with cancer and their families.",
+      "story": [
+        "KCCF was founded in 2020 by a childhood cancer survivor, with $900 from a piggy bank.",
+        "Its Family Aid program helps with urgent costs such as medical bills, transportation, lodging and food. Companies and community groups pack Crazy Socks gift bags for children in the hospital. KCCF also runs a free summer camp for children with cancer and their siblings."
+      ],
+      "numbers": [
+        {
+          "value": "4,800+",
+          "label": "families supported financially"
+        },
+        {
+          "value": "135,000+",
+          "label": "gift bags"
+        },
+        {
+          "value": "7,000+",
+          "label": "volunteers worldwide"
+        }
+      ],
+      "siteFeatures": ["Program pages for Family Aid, Crazy Socks and camp", "Online donations"],
+      "services": ["Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "slopes-to-hope",
+      "name": "Slopes To Hope",
+      "status": "published",
+      "month": "2027-02",
+      "website": "https://slopestohope.org/",
+      "location": "Breckenridge, Colorado",
+      "categories": ["food-and-basic-needs"],
+      "siteBuiltBy": "ffc",
+      "cause": "Homelessness and reuse",
+      "title": "Slopes To Hope | Featured Charity",
+      "description": "Slopes To Hope collects clothing left behind at Colorado ski resorts and hotels for people in need. See its work and how Free For Charity helps.",
+      "summary": "Slopes To Hope collects clothing left behind at Colorado hotels and ski resorts, and gets it to people experiencing homelessness and hardship.",
+      "story": [
+        "The idea began at a Breckenridge lodge, where guests were leaving behind large amounts of winter clothing. Six hotels agreed to take part, and 3,052 pounds went to a Denver homeless shelter in the 2023–2024 ski season.",
+        "Slopes To Hope became a Colorado nonprofit in April 2025. Its goal for the 2026–2027 season is 20,000 pounds."
+      ],
+      "numbers": [
+        {
+          "value": "28,630",
+          "label": "pounds collected and redistributed since December 2023"
+        },
+        {
+          "value": "25",
+          "label": "resort and hotel collection partners"
+        },
+        {
+          "value": "30",
+          "label": "nonprofit and community partners"
+        }
+      ],
+      "siteFeatures": [
+        "Impact totals and season goals",
+        "A list of clothing drop-off locations",
+        "Partner, team and photo gallery pages",
+        "Online donations"
+      ],
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "garrison-area-caregivers",
+      "name": "Garrison Area Caregivers",
+      "status": "published",
+      "month": "2027-03",
+      "website": "https://garrisonareacaregivers.org/",
+      "location": "Garrison, Minnesota",
+      "categories": ["food-and-basic-needs"],
+      "siteBuiltBy": "ffc",
+      "cause": "Food and basic needs",
+      "title": "Garrison Area Caregivers | Featured Charity",
+      "description": "Garrison Area Caregivers runs a volunteer food shelf and thrift store in Garrison, Minnesota. See its work and how Free For Charity helps.",
+      "summary": "Garrison Area Caregivers builds a local volunteer network that serves neighbors in difficult circumstances. Its motto is “Neighbors helping neighbors.”",
+      "story": [
+        "Dorothy’s Rainbow Food Shelf shares groceries and household staples with households in the Garrison area.",
+        "Dorothy’s Rainbow Thrift Store sells affordable clothing, household goods, books and seasonal items, which supports local care."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Food shelf and thrift store pages",
+        "Volunteer sign-up links",
+        "Donation and visitor information"
+      ],
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "aarias-blue-elephant",
+      "name": "Aaria’s Blue Elephant",
+      "status": "published",
+      "month": "2027-04",
+      "website": "https://aariasblueelephant.org/",
+      "location": "Tracy and Mountain House, California",
+      "categories": ["children-and-families"],
+      "siteBuiltBy": "charity",
+      "cause": "Neurodiversity and inclusion",
+      "title": "Aaria’s Blue Elephant | Featured Charity",
+      "description": "Aaria’s Blue Elephant runs inclusive events where neurodivergent and neurotypical children grow together. See its work and how Free For Charity helps.",
+      "summary": "Aaria’s Blue Elephant fosters inclusive events and early intervention, so neurodivergent and neurotypical children can grow together.",
+      "story": [
+        "It holds free, sensory-friendly events and play sessions, and offers no-fail online games and a library of expert videos for families.",
+        "Volunteers can help in person or remotely, on projects that start at one hour."
+      ],
+      "numbers": [
+        {
+          "value": "150+",
+          "label": "families touched"
+        },
+        {
+          "value": "80+",
+          "label": "children embraced in 2025–2026"
+        }
+      ],
+      "siteFeatures": [
+        "Browser games for children",
+        "An events page",
+        "A learning center with videos for families"
+      ],
+      "services": ["Website hosting", "DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "shaw-spouses-club",
+      "name": "Shaw Spouses’ Club",
+      "status": "published",
+      "website": "https://shawspousesclub.org/",
+      "location": "Shaw Air Force Base, South Carolina",
+      "categories": ["military-and-veterans", "education"],
+      "siteBuiltBy": "ffc",
+      "cause": "Military families",
+      "title": "Shaw Spouses’ Club | Featured Charity",
+      "description": "Shaw Spouses’ Club supports military families at Shaw Air Force Base, South Carolina. See its work and the website Free For Charity built with it.",
+      "summary": "Shaw Spouses’ Club supports military families through friendship, social activities, scholarships and charitable giving.",
+      "story": [
+        "The club awards scholarships each year to graduating seniors and military-connected students pursuing college.",
+        "Its fundraisers help pay for those scholarships, and for grants to organizations serving Shaw Air Force Base and the Sumter community."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Membership information",
+        "Social and special activity pages",
+        "Scholarship and charitable request pages",
+        "Board and governance documents"
+      ],
+      "services": ["Website built and hosted", "DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "mitchell-county-historical-society",
+      "name": "Mitchell County Historical Society",
+      "status": "published",
+      "website": "https://mitchellnchistory.org/",
+      "location": "Bakersville, North Carolina",
+      "categories": ["history-and-culture", "education"],
+      "siteBuiltBy": "ffc",
+      "cause": "Local history",
+      "title": "Mitchell County Historical Society | Featured Charity",
+      "description": "Mitchell County Historical Society preserves the stories of a North Carolina mountain county. See the website Free For Charity built with it.",
+      "summary": "Mitchell County Historical Society gathers, preserves and shares the documents, artifacts and stories of Mitchell County’s past.",
+      "story": [
+        "The society works from the Historic Mitchell County Courthouse in Bakersville, where visitors can see its exhibits. It also gives guided tours of the McBee Museum of Mitchell County History.",
+        "Its public programs bring local history to life through presentations and storytelling. The next season begins in April 2027."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Museum visitor information",
+        "An archive of past programs, with videos",
+        "Local history stories",
+        "Membership and donation pages"
+      ],
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "a-new-beginning-triad-church-of-faith",
+      "name": "A New Beginning Triad Church of Faith",
+      "status": "published",
+      "website": "https://anbministries.org/",
+      "location": "Stokesdale, North Carolina",
+      "categories": ["faith", "food-and-basic-needs"],
+      "siteBuiltBy": "ffc",
+      "cause": "Church and community help",
+      "title": "A New Beginning Triad Church of Faith | Featured Charity",
+      "description": "A New Beginning is a non-denominational church in Stokesdale, North Carolina. See the website Free For Charity built with it.",
+      "summary": "A New Beginning Triad Church of Faith is a non-denominational church. Its motto is “We walk by faith, not by sight.”",
+      "story": [
+        "The church began with a service in the family home in December 1993. Its founding pastors, James and Lorraine Frazier, still lead it.",
+        "It holds services on Sundays and Tuesdays, and shares canned food with neighbors who contact the church first."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Service times and visitor information",
+        "Recorded teachings with transcripts",
+        "Devotionals, and pages for kids and families",
+        "A page of local help, with phone numbers"
+      ],
+      "services": ["Website built and hosted", "DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "catnip-and-cattitude",
+      "name": "Catnip and Cattitude",
+      "status": "published",
+      "website": "https://catnipandcattitude.org/",
+      "location": "Willows, California",
+      "categories": ["animals"],
+      "siteBuiltBy": "ffc",
+      "cause": "Cat rescue",
+      "title": "Catnip and Cattitude | Featured Charity",
+      "description": "Catnip and Cattitude cares for community cats in southern Glenn County, California. See the website Free For Charity built with it.",
+      "summary": "Catnip and Cattitude is a small volunteer group that helps cats and kittens in southern Glenn County, California.",
+      "story": [
+        "Formed in September 2021, the group spays, neuters and vaccinates cats. Feral cats are returned to their colonies, where local people care for them.",
+        "Friendly cats and kittens stay with foster families until they are adopted."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Cat adoption listings",
+        "Adoption and foster applications to download",
+        "Donation and wishlist links"
+      ],
+      "services": ["Website built and hosted", "DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "new-heights-educational-group",
+      "name": "New Heights Educational Group",
+      "status": "published",
+      "website": "https://newheightseducation.org/",
+      "location": "Sherwood, Ohio",
+      "categories": ["education", "children-and-families"],
+      "siteBuiltBy": "ffc",
+      "cause": "Literacy and tutoring",
+      "title": "New Heights Educational Group | Featured Charity",
+      "description": "New Heights Educational Group promotes literacy for children and adults. See its work and the website Free For Charity built with it.",
+      "summary": "New Heights Educational Group promotes literacy for children and adults through a range of student support services.",
+      "story": [
+        "It tutors students from kindergarten through 12th grade, guides homeschooling families, and offers online courses for children and adults.",
+        "It also produces an internet radio show about education."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Pages for each student program",
+        "Volunteer information",
+        "Links to its radio show, blog, store and publications"
+      ],
+      "services": ["Website built and hosted"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "droplets-of-love",
+      "name": "Droplets of Love",
+      "status": "published",
+      "website": "https://dropletsoflove.org/",
+      "location": "Sacramento, California",
+      "categories": ["health", "children-and-families"],
+      "siteBuiltBy": "ffc",
+      "cause": "Health education",
+      "title": "Droplets of Love | Featured Charity",
+      "description": "Droplets of Love runs a free wellness clinic in Sacramento and helps children in Latin America. See the website Free For Charity built with it.",
+      "summary": "Droplets of Love (Gotitas de Amor) offers health education in Sacramento, and sends gifts and supplies to children in Latin America.",
+      "story": [
+        "Its free wellness clinic in Sacramento offers screenings, workshops and health resources.",
+        "Each year it sponsors a group of people to train and earn certifications in fields such as medical assisting, emergency medical care and CPR."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "Pages for its community programs",
+        "Health equipment requests",
+        "Donation and contact forms"
+      ],
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    },
+    {
+      "slug": "sporting2impact",
+      "name": "Sporting2Impact",
+      "status": "published",
+      "website": "https://sporting2impact.org/",
+      "location": "Ellicott City, Maryland",
+      "categories": ["sports-and-recreation", "health"],
+      "siteBuiltBy": "ffc",
+      "cause": "Inclusive sports",
+      "title": "Sporting2Impact | Featured Charity",
+      "description": "Sporting2Impact makes sports accessible and inclusive in Maryland. See its work and the website Free For Charity built with it.",
+      "summary": "Sporting2Impact makes sports accessible and inclusive, with community events open to all ages, abilities and backgrounds.",
+      "story": [
+        "It runs hikes, yoga, Pilates and other exercise events, which also raise awareness of local causes.",
+        "In December 2026 it held badminton tournaments in Parkville and a chess tournament in Ellicott City, where 32 students competed."
+      ],
+      "numbers": [],
+      "siteFeatures": [
+        "An events calendar",
+        "News and event recaps",
+        "Team and join-us pages",
+        "Online donations"
+      ],
+      "services": ["Website built and hosted", "Domain name and DNS management"],
+      "testimonial": null,
+      "checked": "2026-12-24"
+    }
+  ]
+}
