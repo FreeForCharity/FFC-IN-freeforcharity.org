@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
@@ -8,6 +9,7 @@ import {
   getFeaturedCharity,
 } from '@/data/featured-charities'
 import CharityTestimonial from '@/components/featured-charities/CharityTestimonial'
+import { assetPath } from '@/lib/assetPath'
 import { pageMetadata } from '@/lib/page-metadata'
 
 type RouteProps = { params: Promise<{ charity: string }> }
@@ -108,6 +110,18 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
 
           <section>
             <h2 className={h2}>Their website</h2>
+            <figure className="mb-6">
+              <Image
+                src={assetPath(charity.screenshot.src)}
+                alt={`${charity.name} website, ${charity.screenshot.page}`}
+                width={1280}
+                height={800}
+                className="h-auto w-full rounded-lg border border-gray-200"
+              />
+              <figcaption className="mt-2 text-[15px] leading-[23px] text-[#555]">
+                The {charity.screenshot.page} at {new URL(charity.website).hostname}, {checked}
+              </figcaption>
+            </figure>
             <p className={`${body} mb-4`}>
               {charity.siteBuiltBy === 'ffc'
                 ? 'This site was built with Free For Charity. On it you will find:'
@@ -150,7 +164,7 @@ export default async function FeaturedCharityPage({ params }: RouteProps) {
           </section>
 
           <p className="border-t border-gray-200 pt-6 text-[15px] leading-[23px] text-[#555]">
-            Facts on this page come from{' '}
+            The facts and the screenshot on this page come from{' '}
             <a
               href={charity.website}
               target="_blank"

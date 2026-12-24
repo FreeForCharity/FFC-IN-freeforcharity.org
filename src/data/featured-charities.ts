@@ -34,6 +34,8 @@ export interface FeaturedCharity {
   numbers: { value: string; label: string }[]
   /** What a visitor finds on the charity's website. */
   siteFeatures: string[]
+  /** One of the charity's own public pages, 1280x800, and which page it is. */
+  screenshot: { src: string; page: string }
   services: string[]
   testimonial: CharityTestimonial | null
   /** YYYY-MM-DD the facts were last checked against the charity's site. */

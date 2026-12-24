@@ -12,6 +12,7 @@ const charity = (name: string, categories: string[]) => ({
   summary: 'Summary',
   categories,
   builtByUs: true,
+  screenshot: { src: '/Images/x.webp', page: 'home page' },
 })
 const charities = [charity('Cats', ['animals']), charity('Church', ['faith'])]
 const categories = [

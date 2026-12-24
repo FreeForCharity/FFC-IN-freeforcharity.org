@@ -40,6 +40,7 @@ export default function FeaturedCharities() {
             summary: charity.summary,
             categories: charity.categories,
             builtByUs: charity.siteBuiltBy === 'ffc',
+            screenshot: charity.screenshot,
           }))}
         />
 

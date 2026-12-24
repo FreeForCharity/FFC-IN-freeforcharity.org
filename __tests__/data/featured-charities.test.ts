@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import data from '@/data/featured-charities.json'
 import {
   approvedTestimonial,
@@ -59,6 +61,7 @@ describe('featured charities', () => {
       expect(charity.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(charity.story.length).toBeGreaterThan(0)
       expect(charity.services.length).toBeGreaterThan(0)
+      expect(existsSync(join('public', charity.screenshot.src))).toBe(true)
       expect(charity.siteFeatures.length).toBeGreaterThan(0)
       expect(['ffc', 'charity']).toContain(charity.siteBuiltBy)
       expect(charity.categories.length).toBeGreaterThan(0)

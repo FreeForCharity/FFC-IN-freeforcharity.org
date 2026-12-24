@@ -1,5 +1,5 @@
 {
-  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. Do not add photos, logos, screenshots or quotes without the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
+  "_comment": "The lookup at /featured-charities/ and a page per charity. Only entries with status 'published' build a page, appear in the lookup, sitemap or search, or show on the homepage. categories: ids from the categories list. siteBuiltBy: 'ffc' when Free For Charity built the site with the charity, 'charity' when the charity's own team built it; never claim a site we did not build. month (YYYY-MM, optional): the month the charity is the homepage spotlight, falling back to spotlights.json. Facts come only from each charity's own public site, checked on `checked`. Never name a child. testimonial: null until the charity has sent its own words and approved them for publication; the page shows nothing while it is null. It needs quote, name, role, contactLabel, contactUrl (a contact page or an organization address the charity already publishes, never a person's private email or phone; this file is public) and approvedOn (YYYY-MM-DD), and the PR that adds it records how approval was given. screenshot: 1280x800 webp of one of the charity's own public pages, and which page it shows; pick a page with no identifiable children and no people the charity serves. Any other photo, logo or quote needs the charity's explicit permission (/publicity-consent-policy/). Opt-out: remove the entry on request and note it in the PR.",
   "categories": [
     {
       "id": "animals",
@@ -71,6 +71,10 @@
         }
       ],
       "siteFeatures": ["Program pages for Family Aid, Crazy Socks and camp", "Online donations"],
+      "screenshot": {
+        "src": "/Images/featured-charities/koenig-childhood-cancer-foundation.webp",
+        "page": "Financials page"
+      },
       "services": ["Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -112,6 +116,10 @@
         "Partner, team and photo gallery pages",
         "Online donations"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/slopes-to-hope.webp",
+        "page": "Our Story page"
+      },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -139,6 +147,10 @@
         "Volunteer sign-up links",
         "Donation and visitor information"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/garrison-area-caregivers.webp",
+        "page": "Thrift Store page"
+      },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -175,6 +187,10 @@
         "An events page",
         "A learning center with videos for families"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/aarias-blue-elephant.webp",
+        "page": "About Us page"
+      },
       "services": ["Website hosting", "DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -202,6 +218,10 @@
         "Scholarship and charitable request pages",
         "Board and governance documents"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/shaw-spouses-club.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -229,6 +249,10 @@
         "Local history stories",
         "Membership and donation pages"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/mitchell-county-historical-society.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -256,6 +280,10 @@
         "Devotionals, and pages for kids and families",
         "A page of local help, with phone numbers"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/a-new-beginning-triad-church-of-faith.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -282,6 +310,10 @@
         "Adoption and foster applications to download",
         "Donation and wishlist links"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/catnip-and-cattitude.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -308,6 +340,10 @@
         "Volunteer information",
         "Links to its radio show, blog, store and publications"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/new-heights-educational-group.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -334,6 +370,10 @@
         "Health equipment requests",
         "Donation and contact forms"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/droplets-of-love.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"
@@ -361,6 +401,10 @@
         "Team and join-us pages",
         "Online donations"
       ],
+      "screenshot": {
+        "src": "/Images/featured-charities/sporting2impact.webp",
+        "page": "home page"
+      },
       "services": ["Website built and hosted", "Domain name and DNS management"],
       "testimonial": null,
       "checked": "2026-12-24"

@@ -1,7 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { assetPath } from '@/lib/assetPath'
 
 export interface LookupCharity {
   slug: string
@@ -13,6 +15,7 @@ export interface LookupCharity {
   summary: string
   categories: string[]
   builtByUs: boolean
+  screenshot: { src: string; page: string }
 }
 
 interface Props {
@@ -79,36 +82,45 @@ export default function CharityLookup({ charities, categories }: Props) {
         {shown.map((charity) => (
           <li
             key={charity.slug}
-            className="flex flex-col rounded-lg border border-gray-200 bg-white p-6"
+            className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white"
           >
-            <p className="text-[15px] font-[700] text-[#A85400]">{charity.cause}</p>
-            <h2 className="my-2 font-[family-name:var(--font-faustina)] text-[26px] leading-[32px]">
-              {charity.name}
-            </h2>
-            <p className="mb-3 text-[15px] text-[#555]">
-              {charity.location}
-              <br />
-              {charity.builtByUs
-                ? 'Website built with Free For Charity'
-                : 'Website built by the charity, with our support'}
-            </p>
-            <p className="mb-5 text-[17px] leading-[27px] text-[#333]">{charity.summary}</p>
-            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={charity.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded-md bg-[#1D4F68] px-5 py-3 text-[16px] font-[700] text-white hover:bg-[#163d51]"
-              >
-                See the live site
-                <span className="sr-only"> of {charity.name} (opens in a new tab)</span>
-              </a>
-              <Link
-                href={charity.path}
-                className="py-2 text-[16px] font-[700] text-[#0567B1] underline underline-offset-4"
-              >
-                Read the feature<span className="sr-only"> on {charity.name}</span>
-              </Link>
+            <Image
+              src={assetPath(charity.screenshot.src)}
+              alt={`${charity.name} website, ${charity.screenshot.page}`}
+              width={1280}
+              height={800}
+              className="h-auto w-full border-b border-gray-200"
+            />
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-[15px] font-[700] text-[#A85400]">{charity.cause}</p>
+              <h2 className="my-2 font-[family-name:var(--font-faustina)] text-[26px] leading-[32px]">
+                {charity.name}
+              </h2>
+              <p className="mb-3 text-[15px] text-[#555]">
+                {charity.location}
+                <br />
+                {charity.builtByUs
+                  ? 'Website built with Free For Charity'
+                  : 'Website built by the charity, with our support'}
+              </p>
+              <p className="mb-5 text-[17px] leading-[27px] text-[#333]">{charity.summary}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href={charity.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-md bg-[#1D4F68] px-5 py-3 text-[16px] font-[700] text-white hover:bg-[#163d51]"
+                >
+                  See the live site
+                  <span className="sr-only"> of {charity.name} (opens in a new tab)</span>
+                </a>
+                <Link
+                  href={charity.path}
+                  className="py-2 text-[16px] font-[700] text-[#0567B1] underline underline-offset-4"
+                >
+                  Read the feature<span className="sr-only"> on {charity.name}</span>
+                </Link>
+              </div>
             </div>
           </li>
         ))}
