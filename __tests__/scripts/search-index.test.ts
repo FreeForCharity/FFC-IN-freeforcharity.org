@@ -26,7 +26,7 @@ describe('site search index', () => {
     for (const entry of entries) {
       expect(entry.title.length).toBeGreaterThan(2)
       expect(entry.description.length).toBeGreaterThan(10)
-      expect(entry.href).toMatch(/^\/[a-z0-9-]*\/?$/)
+      expect(entry.href).toMatch(/^\/([a-z0-9-]+\/)*$/)
       expect(['page', 'guide', 'post']).toContain(entry.type)
     }
   })
