@@ -115,7 +115,7 @@ test.describe('Primary conversion events', () => {
   })
 
   test('a volunteer role link fires volunteer_apply', async ({ page }) => {
-    await ready(page, '/volunteer-roles/')
+    await ready(page, '/volunteer/')
 
     const roleLink = page.locator('a[href*="ffcadmin.org/volunteer/"]').first()
     await expect(roleLink).toBeAttached()
@@ -124,6 +124,28 @@ test.describe('Primary conversion events', () => {
     await expect
       .poll(async () => (await conversionEvents(page)).map((e) => e.event), { timeout: 8000 })
       .toContain('volunteer_apply')
+  })
+
+  test('both sign-up buttons on a role page fire volunteer_apply with the role', async ({
+    page,
+  }) => {
+    await ready(page, '/volunteer/web-developer/')
+
+    await page.locator('a[href^="sms:"]').first().click({ force: true })
+    await page.locator('a[href*="idealist.org"]').first().click({ force: true })
+
+    await expect
+      .poll(
+        async () =>
+          (await conversionEvents(page))
+            .filter((e) => e.event === 'volunteer_apply')
+            .map((e) => [e.conversion_label, e.conversion_id]),
+        { timeout: 8000 }
+      )
+      .toEqual([
+        ['Text FFC', 'web-developer'],
+        ['Apply on Idealist', 'web-developer'],
+      ])
   })
 
   test('a non-campaign zeffy.com link does not fire donate_open', async ({ page }) => {

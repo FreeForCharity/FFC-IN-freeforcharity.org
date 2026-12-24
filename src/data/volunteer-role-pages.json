@@ -656,7 +656,7 @@
         "items": [
           {
             "title": "Choose a role",
-            "body": "Any role on this site counts as work for the civilian community.",
+            "body": "Every role here helps civilian charities, so pick the one that fits your skills.",
             "link": {
               "label": "See all volunteer roles",
               "href": "/volunteer-roles/"
@@ -719,7 +719,7 @@
         },
         {
           "question": "I am a veteran. Can I earn the MOVSM by volunteering now?",
-          "answer": "The medal is for service members. As a veteran you are very welcome in every role, and we can still confirm your hours for an employer or a school."
+          "answer": "The medal is for service members. As a veteran you are very welcome in every role, and we can still confirm your volunteer work in writing."
         },
         {
           "question": "Does Free For Charity award the medal?",

@@ -50,7 +50,7 @@ export default async function VolunteerRoleLandingPage({ params }: RouteProps) {
       <nav aria-labelledby="other-roles">
         <h2
           id="other-roles"
-          className="mb-4 font-[var(--font-faustina)] text-[30px] leading-[38px] text-[#1D4F68]"
+          className="mb-4 font-[family-name:var(--font-faustina)] text-[30px] leading-[38px] text-[#1D4F68]"
         >
           Other volunteer roles
         </h2>

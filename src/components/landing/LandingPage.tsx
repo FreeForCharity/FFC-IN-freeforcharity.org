@@ -67,7 +67,7 @@ interface LandingPageProps {
   children?: React.ReactNode
 }
 
-const h2 = 'font-[var(--font-faustina)] text-[30px] leading-[38px] text-[#1D4F68] mb-4'
+const h2 = 'font-[family-name:var(--font-faustina)] text-[30px] leading-[38px] text-[#1D4F68] mb-4'
 const body = 'text-[17px] leading-[27px] text-[#333]'
 const textLink = 'font-[700] text-[#0567B1] underline underline-offset-4'
 
@@ -137,10 +137,10 @@ export default function LandingPage({
   children,
 }: LandingPageProps) {
   return (
-    <div className="font-[var(--font-lato)]" data-font="lato-font">
+    <div className="font-sans">
       <div className="bg-[#1D4F68] text-white">
         <div className="ffc-container">
-          <div className="mx-auto max-w-4xl py-14 md:py-20">
+          <div className="mx-auto max-w-4xl pt-[110px] pb-14 md:pt-[130px] md:pb-16">
             <nav aria-label="Breadcrumb" className="mb-6 text-[15px]">
               <ol className="flex flex-wrap gap-2">
                 <li>
@@ -153,7 +153,7 @@ export default function LandingPage({
               </ol>
             </nav>
             <p className="mb-2 text-[16px] font-[700] text-[#FFD2A1]">{content.eyebrow}</p>
-            <h1 className="mb-4 font-[var(--font-faustina)] text-[38px] leading-[46px] md:text-[52px] md:leading-[60px]">
+            <h1 className="mb-4 font-[family-name:var(--font-faustina)] text-[38px] leading-[46px] md:text-[52px] md:leading-[60px]">
               {content.heading}
             </h1>
             <p className="mb-8 max-w-[720px] text-[19px] leading-[30px]">{content.intro}</p>
@@ -255,7 +255,7 @@ export default function LandingPage({
                 {stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col-reverse justify-end">
                     <dt className="text-[16px] leading-[24px] text-[#333]">{stat.label}</dt>
-                    <dd className="font-[var(--font-faustina)] text-[42px] leading-[50px] text-[#A85400]">
+                    <dd className="font-[family-name:var(--font-faustina)] text-[42px] leading-[50px] text-[#A85400]">
                       {stat.value}
                     </dd>
                   </div>
@@ -290,7 +290,7 @@ export default function LandingPage({
       <section className="bg-[#1D4F68] text-white">
         <div className="ffc-container">
           <div className="mx-auto max-w-4xl py-12">
-            <h2 className="mb-6 font-[var(--font-faustina)] text-[32px] leading-[40px]">
+            <h2 className="mb-6 font-[family-name:var(--font-faustina)] text-[32px] leading-[40px]">
               Reduce Costs, Increase Impact
             </h2>
             <SignUpActions content={content} trackingId={trackingId} />
