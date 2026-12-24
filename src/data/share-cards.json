@@ -1,0 +1,130 @@
+{
+  "cards": [
+    {
+      "path": "/",
+      "file": "default",
+      "eyebrow": "For U.S. nonprofits",
+      "title": "Free websites, domains and email for nonprofits",
+      "line": "Reduce Costs, Increase Impact"
+    },
+    {
+      "path": "/volunteer/",
+      "file": "volunteer",
+      "eyebrow": "Volunteer",
+      "title": "Use your tech skills to help nonprofits",
+      "line": "Roles in web, email, data, design and more"
+    },
+    {
+      "path": "/501c3/",
+      "file": "501c3",
+      "eyebrow": "For 501(c)(3) charities",
+      "title": "Apply for your free charity website",
+      "line": "Plus a free .org domain and Microsoft 365 email"
+    },
+    {
+      "path": "/pre501c3/",
+      "file": "pre501c3",
+      "eyebrow": "For new nonprofits",
+      "title": "Not a 501(c)(3) yet? You can still apply",
+      "line": "See who qualifies and what the application asks"
+    },
+    {
+      "path": "/donate/",
+      "file": "donate",
+      "eyebrow": "Donate",
+      "title": "Help a small charity get online",
+      "line": "100% of your gift reaches the mission"
+    },
+    {
+      "path": "/volunteer/web-developer/",
+      "file": "volunteer-web-developer",
+      "eyebrow": "Volunteer role",
+      "title": "AI-assisted web developer",
+      "line": "Build real charity websites with an AI coding agent"
+    },
+    {
+      "path": "/volunteer/microsoft-365-admin/",
+      "file": "volunteer-microsoft-365-admin",
+      "eyebrow": "Volunteer role",
+      "title": "Microsoft 365 administrator",
+      "line": "Give small charities secure, working email"
+    },
+    {
+      "path": "/volunteer/google-workspace-admin/",
+      "file": "volunteer-google-workspace-admin",
+      "eyebrow": "Volunteer role",
+      "title": "Google Workspace administrator",
+      "line": "Help charities share files safely"
+    },
+    {
+      "path": "/volunteer/data-analytics/",
+      "file": "volunteer-data-analytics",
+      "eyebrow": "Volunteer role",
+      "title": "Data and analytics volunteer",
+      "line": "Show charities what is working"
+    },
+    {
+      "path": "/volunteer/canva-designer/",
+      "file": "volunteer-canva-designer",
+      "eyebrow": "Volunteer role",
+      "title": "Canva designer",
+      "line": "Give a small charity a look it can keep using"
+    },
+    {
+      "path": "/volunteer/social-media/",
+      "file": "volunteer-social-media",
+      "eyebrow": "Volunteer role",
+      "title": "Social media volunteer",
+      "line": "Keep a charity visible with three good posts a week"
+    },
+    {
+      "path": "/volunteer/recruiter/",
+      "file": "volunteer-recruiter",
+      "eyebrow": "Volunteer role",
+      "title": "Volunteer recruiter and onboarding manager",
+      "line": "Find new volunteers and get them started"
+    },
+    {
+      "path": "/volunteer/military-volunteers/",
+      "file": "volunteer-military-volunteers",
+      "eyebrow": "For service members and veterans",
+      "title": "Military volunteers",
+      "line": "Help charities on a schedule that fits around duty"
+    },
+    {
+      "path": "/internships/penn-state-ist-495/",
+      "file": "internship-ist-495",
+      "eyebrow": "Penn State IST 495",
+      "title": "An internship in tech for charities",
+      "line": "Remote and supervised. Unpaid, with AI credits covered"
+    },
+    {
+      "path": "/internships/penn-state-cmpsc-495/",
+      "file": "internship-cmpsc-495",
+      "eyebrow": "Penn State CMPSC 495",
+      "title": "An internship writing code for charities",
+      "line": "Remote and supervised. Unpaid, with AI credits covered"
+    },
+    {
+      "path": "/internships/penn-state-comm-495/",
+      "file": "internship-comm-495",
+      "eyebrow": "Penn State COMM 495",
+      "title": "An internship telling charity stories",
+      "line": "Remote and supervised. Unpaid, with AI credits covered"
+    },
+    {
+      "path": "/internships/penn-state-digit-495/",
+      "file": "internship-digit-495",
+      "eyebrow": "Penn State DIGIT 495",
+      "title": "An internship in charity design",
+      "line": "Remote and supervised. Unpaid, with AI credits covered"
+    },
+    {
+      "path": "/internships/penn-state-ba-495a/",
+      "file": "internship-ba-495a",
+      "eyebrow": "Penn State BA 495A",
+      "title": "An internship in nonprofit operations",
+      "line": "Remote and supervised. Unpaid, with AI credits covered"
+    }
+  ]
+}
