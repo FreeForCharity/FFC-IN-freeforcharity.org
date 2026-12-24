@@ -5,16 +5,29 @@ import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
+// Free For Charity's Idealist presence, the secondary sign-up path. The general
+// board lists every live opportunity; specific postings are linked where they
+// exist.
+const IDEALIST_BOARD =
+  'https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities'
+const IDEALIST_WEB_DEVELOPER =
+  'https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college'
+const IDEALIST_RECRUITER =
+  'https://www.idealist.org/en/volunteer-opportunity/685f715b4d294936898237da5d2649a6-volunteer-recruiter-and-onboarding-manager-state-college-pa-free-for-charity-state-college'
+
 // Established volunteer roles beyond the featured Web Developer track. Each
 // links to its FFC Admin detail page (`adminPath`, null where one doesn't exist
 // yet) and a free training track (`trainingPath`, null for non-track roles).
-// Every role signs up the same way: text FFC (see TextToJoin). `group` splits
-// the skill-based technical tracks from the cross-cutting / operations roles.
+// Every role signs up the same way: text FFC first (see TextToJoin), with an
+// Idealist application second (`idealistUrl`: a specific posting where one
+// exists, otherwise the general board). `group` splits the skill-based
+// technical tracks from the cross-cutting / operations roles.
 type VolunteerRole = {
   title: string
   blurb: string
   adminPath: string | null
   trainingPath: string | null
+  idealistUrl: string
   group: 'tech' | 'other'
 }
 
@@ -25,6 +38,7 @@ const volunteerRoles: VolunteerRole[] = [
       'Run email, identity, and security for charities—and earn the AB-900 Microsoft 365 fundamentals certification (FFC sponsors the exam).',
     adminPath: '/volunteer/microsoft-365-admin/',
     trainingPath: '/training-plan/',
+    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -33,6 +47,7 @@ const volunteerRoles: VolunteerRole[] = [
       'Provision users, drives, and security controls, and support charity staff across Google Workspace.',
     adminPath: '/volunteer/google-workspace-admin/',
     trainingPath: '/training/google-workspace-admin/',
+    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -41,6 +56,7 @@ const volunteerRoles: VolunteerRole[] = [
       'Measure impact with consent-gated analytics, dashboards, and on-page SEO alongside the web team.',
     adminPath: '/volunteer/data-analytics/',
     trainingPath: '/training/data-analytics/',
+    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -49,6 +65,7 @@ const volunteerRoles: VolunteerRole[] = [
       'Create brand kits, social templates, and marketing collateral for nonprofits with Canva Pro.',
     adminPath: '/volunteer/canva-designer/',
     trainingPath: '/canva-designer-path/',
+    idealistUrl: IDEALIST_BOARD,
     group: 'tech',
   },
   {
@@ -58,6 +75,7 @@ const volunteerRoles: VolunteerRole[] = [
     // FFC Admin detail page pending.
     adminPath: null,
     trainingPath: null,
+    idealistUrl: IDEALIST_RECRUITER,
     group: 'other',
   },
   {
@@ -66,6 +84,7 @@ const volunteerRoles: VolunteerRole[] = [
       'Serving or a veteran? Contribute in any FFC role and track hours toward MOVSM recognition.',
     adminPath: '/volunteer/military-volunteers/',
     trainingPath: null,
+    idealistUrl: IDEALIST_BOARD,
     group: 'other',
   },
 ]
@@ -99,6 +118,29 @@ const TextToJoin = ({ compact = false }: { compact?: boolean }) =>
       </p>
     </div>
   )
+
+/** The secondary sign-up path: an Idealist application, visibly below Text FFC. */
+const IdealistLink = ({
+  href,
+  label = 'Or apply on Idealist',
+  className = 'text-[#555]',
+}: {
+  href: string
+  label?: string
+  /** Text color and spacing; defaults to muted gray on a white background. */
+  className?: string
+}) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`inline-flex items-center gap-[6px] text-[14px] font-[500] underline-offset-4 hover:underline ${className}`}
+    data-font="lato-font"
+  >
+    <span>{label}</span>
+    <span className="sr-only">(opens Idealist in a new tab)</span>
+  </a>
+)
 
 const Index = () => {
   const techRoles = volunteerRoles.filter((r) => r.group === 'tech')
@@ -146,6 +188,7 @@ const Index = () => {
           </a>
         ) : null}
         <TextToJoin compact />
+        <IdealistLink href={role.idealistUrl} />
       </div>
     </div>
   )
@@ -216,7 +259,8 @@ const Index = () => {
             Workspace administration, data &amp; analytics, design, and the people who recruit and
             onboard volunteers. Most roles have full details and a free training track on the FFC
             Admin portal. Pick the one that fits you, complete the Core Competencies prerequisite
-            above, then text FFC to get started.
+            above, then text FFC to get started (or apply on Idealist if you prefer a formal
+            application).
           </p>
           <p
             className="text-[16px] font-[600] leading-[26px] text-[#1D6E90] max-w-[820px] mx-auto mt-[12px]"
@@ -250,6 +294,7 @@ const Index = () => {
               <span aria-hidden="true">&rarr;</span>
               <span className="sr-only">({FFC_TEXT_NUMBER})</span>
             </a>
+            <IdealistLink href={IDEALIST_WEB_DEVELOPER} className="text-white" />
             <a
               href={ffcAdminUrl('/volunteer/web-developer/')}
               target="_blank"
@@ -454,6 +499,11 @@ const Index = () => {
         {/* Right Column - Button */}
         <div>
           <TextToJoin />
+          <IdealistLink
+            href={IDEALIST_BOARD}
+            label="Or browse all volunteer opportunities on Idealist"
+            className="mt-[12px] text-[#555]"
+          />
         </div>
       </div>
     </div>
