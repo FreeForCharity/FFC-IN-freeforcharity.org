@@ -4,6 +4,7 @@ import React from 'react'
 import HeroSection from '@/components/ui/HeroSection'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
+import { FFC_OFFICE_TEL_HREF } from '@/data/charity-terms'
 
 export const metadata = pageMetadata({
   title: 'Charity and Nonprofit Technology Directory',
@@ -131,7 +132,13 @@ const TechDirectoryPage = () => {
           </p>
           <div className="space-y-1 mb-6">
             <p className="text-[18px] text-white font-[600]">
-              Clarke Moyer:{' '}
+              State College office:{' '}
+              <a href={FFC_OFFICE_TEL_HREF} className="text-white underline">
+                (814) 699-8028
+              </a>
+            </p>
+            <p className="text-[18px] text-white font-[600]">
+              Clarke Moyer, direct:{' '}
               <a href="tel:+15202228104" className="text-white underline">
                 (520) 222-8104
               </a>

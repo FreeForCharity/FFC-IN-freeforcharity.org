@@ -1,4 +1,5 @@
 import { pageMetadata } from '@/lib/page-metadata'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 export const metadata = pageMetadata({
   title: 'Donation Policy',
@@ -76,7 +77,7 @@ export default function DonationPolicy() {
               clarkemoyer@freeforcharity.org
             </a>
             <br />
-            Phone: (520) 222-8104
+            Phone: <FfcPhoneNumbers linkClassName="text-primary underline" />
           </p>
         </div>
       </div>

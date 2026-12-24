@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import ScrollableTable from '@/components/ui/ScrollableTable'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 export const metadata = pageMetadata({
   title: 'Cookie Policy',
@@ -523,10 +524,7 @@ export default function CookiePolicy() {
               <strong>Emergency Contact:</strong> Clarke Moyer
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Phone:</strong>{' '}
-              <a href="tel:+15202228104" className="text-blue-600 underline">
-                520-222-8104
-              </a>
+              <strong>Phone:</strong> <FfcPhoneNumbers linkClassName="text-blue-600 underline" />
             </li>
           </ul>
 
