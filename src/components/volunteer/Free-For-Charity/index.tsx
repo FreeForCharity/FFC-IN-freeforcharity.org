@@ -222,6 +222,15 @@ const Index = () => {
               Text FFC to get started: {FFC_TEXT_NUMBER}
             </a>
             <p className="text-[14px] font-[500] leading-[22px] mt-[10px]">{VOLUNTEER_NEXT_STEP}</p>
+            <a
+              href={IDEALIST_BOARD}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start text-[14px] font-[500] leading-[22px] mt-[10px] underline underline-offset-4"
+            >
+              Or apply on Idealist
+              <span className="sr-only"> (opens Idealist in a new tab)</span>
+            </a>
           </section>
 
           <section
