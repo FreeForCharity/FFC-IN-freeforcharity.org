@@ -126,6 +126,24 @@ test.describe('Primary conversion events', () => {
       .toContain('volunteer_apply')
   })
 
+  test('a text-FFC link fires volunteer_apply, except on the vulnerability page', async ({
+    page,
+  }) => {
+    // The vulnerability page's text link opts out: it reports a security
+    // problem, it is not a volunteer sign-up.
+    await ready(page, '/vulnerability-disclosure-policy/')
+    const smsLink = page.locator('a[href^="sms:"]').first()
+    await smsLink.click({ force: true })
+    expect((await conversionEvents(page)).map((e) => e.event)).not.toContain('volunteer_apply')
+
+    // The same link without the opt-out is a sign-up.
+    await smsLink.evaluate((el) => el.removeAttribute('data-ffc-conversion'))
+    await smsLink.click({ force: true })
+    const apply = (await conversionEvents(page)).find((e) => e.event === 'volunteer_apply')
+    expect(apply?.conversion_destination).toBe('sms')
+    expect(apply?.conversion_source).toBe('/vulnerability-disclosure-policy/')
+  })
+
   test('a non-campaign zeffy.com link does not fire donate_open', async ({ page }) => {
     // /cookie-policy/ links to Zeffy's own legal & privacy page.
     // Classification is destination-based, so a host-only match would

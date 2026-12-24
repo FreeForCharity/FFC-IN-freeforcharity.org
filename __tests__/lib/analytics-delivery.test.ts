@@ -83,3 +83,25 @@ describe('GA4 delivery mode', () => {
     expect(gtag).not.toHaveBeenCalled()
   })
 })
+
+describe('Meta Pixel mirroring', () => {
+  const w = window as unknown as { fbq?: jest.Mock }
+  afterEach(() => delete w.fbq)
+
+  it('mirrors volunteer and application conversions, and not donations', () => {
+    const { track, events } = loadWith('gtm')
+    w.fbq = jest.fn()
+    track(events.VOLUNTEER_APPLY, { conversion_destination: 'sms' })
+    track(events.SERVICE_APPLICATION_START, { conversion_id: '33' })
+    track(events.DONATE_OPEN)
+    expect(w.fbq.mock.calls).toEqual([
+      ['track', 'Lead', { conversion_destination: 'sms' }],
+      ['track', 'CompleteRegistration', { conversion_id: '33' }],
+    ])
+  })
+
+  it('does nothing when the pixel has not loaded', () => {
+    const { track, events } = loadWith('gtm')
+    expect(() => track(events.VOLUNTEER_APPLY)).not.toThrow()
+  })
+})

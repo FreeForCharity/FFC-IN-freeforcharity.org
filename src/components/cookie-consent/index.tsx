@@ -452,6 +452,12 @@ export default function CookieConsent() {
       if (!prefs.marketing) {
         deleteMarketingCookies()
       }
+      // A pixel loaded earlier in this visit stays on the page, so tell it
+      // directly. Without this, conversions after a withdrawal would still
+      // reach Meta until the next page load.
+      if (typeof window !== 'undefined') {
+        window.fbq?.('consent', prefs.marketing ? 'grant' : 'revoke')
+      }
 
       // Tell the Google tags what the visitor actually chose. This must
       // happen before (or alongside) loading them: for an EEA/UK/CH
