@@ -1,5 +1,5 @@
 {
-  "_comment": "Registry behind /guides/ (issue #412). Every charity-facing guide self-registers here so the hub, cross-links, and tests stay in sync. href must be an existing kebab-case route with trailing slash. group drives the hub's journey-stage sections; order within a group is the array order.",
+  "_comment": "Registry behind the Guides section of /getting-started-checklist/ (issue #412). Every charity-facing guide self-registers here so the hub, cross-links, and tests stay in sync. href must be an existing kebab-case route with trailing slash. group drives the hub's journey-stage sections; order within a group is the array order.",
   "groups": [
     "Getting started",
     "Email & domain",
@@ -9,13 +9,6 @@
     "For volunteers"
   ],
   "guides": [
-    {
-      "href": "/charity-onboarding-journey/",
-      "title": "Your onboarding journey",
-      "promise": "The five stages after you apply: who does what, and how long each really takes.",
-      "group": "Getting started",
-      "minutes": 5
-    },
     {
       "href": "/why-website-first/",
       "title": "Why your website comes before your domain",
@@ -122,13 +115,6 @@
       "minutes": 1
     },
     {
-      "href": "/charity-faq/",
-      "title": "Charity support FAQ",
-      "promise": "The ten questions charities ask us most, answered once with links to every guide.",
-      "group": "Getting started",
-      "minutes": 5
-    },
-    {
       "href": "/volunteer-roles/",
       "title": "Volunteer roles",
       "promise": "Five ways to serve — skills, hours per week, and what you gain from each.",
@@ -158,9 +144,9 @@
     },
     {
       "href": "/ffc-volunteer-proving-ground-core-competencies/",
-      "title": "Volunteer proving ground: core competencies",
-      "promise": "The competency modules every FFC technical volunteer completes.",
-      "group": "For volunteers",
+      "title": "Core competencies for charity founders",
+      "promise": "The security and collaboration training we expect of charity founders.",
+      "group": "Getting started",
       "minutes": 20
     }
   ]

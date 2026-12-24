@@ -8,9 +8,9 @@ import Modulessection from '@/components/ffc-volunteer-proving-ground-core-compe
 import Footer from '@/components/ffc-volunteer-proving-ground-core-competencies/Footer'
 
 export const metadata = pageMetadata({
-  title: 'Volunteer Proving Ground: Core Competencies',
+  title: 'Core Competencies for Charity Founders',
   description:
-    'Mandatory first step for FFC volunteers. Learn foundational tools for security and effective collaboration in nonprofit technology services—and the path into our AI-driven static-site development workflow.',
+    'Free training for charity founders: password security, AI assistants, Microsoft 365, and Teams. Work through it at your own pace; it is not needed to apply or to volunteer.',
   canonical: '/ffc-volunteer-proving-ground-core-competencies/',
 })
 
@@ -23,7 +23,7 @@ const index = () => {
         <div className="max-w-[760px] mx-auto my-[32px]">
           <AdminGuideLink
             href={ffcAdminUrl(adminLinks['volunteer-core-competencies'].newModel)}
-            description="See the full volunteer onboarding and the contributor ladder on the FFC Admin portal."
+            description="Here to volunteer? See the volunteer roles and training tracks on the FFC Admin portal."
           />
         </div>
         <Modulessection />

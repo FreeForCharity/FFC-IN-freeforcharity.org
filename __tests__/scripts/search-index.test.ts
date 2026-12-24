@@ -14,7 +14,7 @@ describe('site search index', () => {
 
   it('covers the key charity self-service content', () => {
     const hrefs = entries.map((e) => e.href)
-    for (const expected of ['/m365-email-guide/', '/guides/', '/impact/', '/charity-faq/']) {
+    for (const expected of ['/m365-email-guide/', '/getting-started-checklist/', '/impact/']) {
       expect(hrefs).toContain(expected)
     }
     expect(entries.length).toBeGreaterThan(40)
@@ -26,7 +26,7 @@ describe('site search index', () => {
     for (const entry of entries) {
       expect(entry.title.length).toBeGreaterThan(2)
       expect(entry.description.length).toBeGreaterThan(10)
-      expect(entry.href).toMatch(/^\/[a-z0-9-]*\/?$/)
+      expect(entry.href).toMatch(/^\/([a-z0-9-]+\/)*$/)
       expect(['page', 'guide', 'post']).toContain(entry.type)
     }
   })

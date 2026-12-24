@@ -8,7 +8,7 @@ import HelpForCharities from '@/app/help-for-charities/page'
 import Domains from '@/app/domains/page'
 import Hosting from '@/app/free-charity-web-hosting/page'
 import OnlineImpacts from '@/app/online-impacts-onboarding-guide/page'
-import Journey from '@/app/charity-onboarding-journey/page'
+import Journey from '@/components/getting-started/OnboardingJourneySection'
 import ValidationGuide from '@/app/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/page'
 import Help501c3Route, {
   generateStaticParams as help501c3Params,
@@ -344,7 +344,7 @@ describe('Clarke’s decisions, on every page touched', () => {
     ['/domains/', Domains],
     ['/free-charity-web-hosting/', Hosting],
     ['/online-impacts-onboarding-guide/', OnlineImpacts],
-    ['/charity-onboarding-journey/', Journey],
+    ['/getting-started-checklist/#onboarding-journey', Journey],
   ]
 
   it.each(TOUCHED)('%s: no guaranteed response times', (_r, Page) => {
@@ -424,7 +424,7 @@ describe('Clarke’s decisions, on every page touched', () => {
     expect(text).not.toMatch(/Global/)
   })
 
-  it('/charity-onboarding-journey/ renders the same canonical step list', () => {
+  it('the onboarding journey section renders the same canonical step list', () => {
     const { container } = render(<Journey />)
     const steps = container.querySelectorAll('[data-testid="how-it-works-steps"] li')
     expect(steps).toHaveLength(HOW_IT_WORKS_STEPS.length)

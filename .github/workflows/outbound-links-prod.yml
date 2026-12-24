@@ -50,7 +50,7 @@ jobs:
           curl -sSf \
             --user-agent "$BROWSER_UA" \
             --retry 5 --retry-delay 5 --retry-all-errors \
-            https://www.freeforcharity.org/sitemap.xml \
+            https://freeforcharity.org/sitemap.xml \
             | grep -o '<loc>[^<]*</loc>' \
             | sed -e 's/<loc>//' -e 's#</loc>##' > sitemap-urls.txt
           wc -l sitemap-urls.txt

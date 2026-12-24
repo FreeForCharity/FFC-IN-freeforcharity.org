@@ -19,6 +19,17 @@ export const siteRoutes = [
   { route: '/contact-us', name: 'Contact Us' },
   { route: '/donate', name: 'Donate' },
   { route: '/volunteer', name: 'Volunteer' },
+  { route: '/volunteer/web-developer', name: 'Volunteer Role: AI-assisted web developer' },
+  { route: '/volunteer/microsoft-365-admin', name: 'Volunteer Role: Microsoft 365 administrator' },
+  {
+    route: '/volunteer/google-workspace-admin',
+    name: 'Volunteer Role: Google Workspace administrator',
+  },
+  { route: '/volunteer/data-analytics', name: 'Volunteer Role: Data and analytics' },
+  { route: '/volunteer/canva-designer', name: 'Volunteer Role: Canva designer' },
+  { route: '/volunteer/social-media', name: 'Volunteer Role: Social media with Meta Muse' },
+  { route: '/volunteer/recruiter', name: 'Volunteer Role: Volunteer recruiter and onboarding' },
+  { route: '/volunteer/military-volunteers', name: 'Volunteer Role: Military volunteers (MOVSM)' },
   { route: '/domains', name: 'Domains' },
   { route: '/free-charity-web-hosting', name: 'Free Charity Web Hosting' },
   { route: '/help-for-charities', name: 'Help for Charities' },
@@ -58,7 +69,7 @@ export const siteRoutes = [
   },
   {
     route: '/ffc-volunteer-proving-ground-core-competencies',
-    name: 'Volunteer Proving Ground',
+    name: 'Core Competencies for Charity Founders',
   },
   {
     route:
@@ -76,8 +87,6 @@ export const siteRoutes = [
   { route: '/security-acknowledgements', name: 'Security Acknowledgements' },
   { route: '/accessibility-statement', name: 'Accessibility Statement' },
   { route: '/publicity-consent-policy', name: 'Publicity & Story Consent Policy' },
-  { route: '/guides', name: 'Guides Hub' },
-  { route: '/charity-onboarding-journey', name: 'Charity Onboarding Journey' },
   { route: '/why-website-first', name: 'Why Website First' },
   { route: '/website-templates', name: 'Website Templates' },
   { route: '/getting-started-checklist', name: 'Getting Started Checklist' },
@@ -90,7 +99,6 @@ export const siteRoutes = [
   { route: '/how-we-count', name: 'How We Count' },
   { route: '/cost-transparency', name: 'Cost Transparency' },
   { route: '/charity-profiles', name: 'Charity Profiles' },
-  { route: '/charity-faq', name: 'Charity Support FAQ' },
   { route: '/volunteer-roles', name: 'Volunteer Roles' },
   { route: '/volunteer-onboarding-guide', name: 'Volunteer Onboarding Guide' },
   { route: '/contribute', name: 'Contribute on GitHub' },

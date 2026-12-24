@@ -15,7 +15,7 @@ test.describe('Desktop Dropdown Menus', () => {
     await page.goto('/')
   })
 
-  test('should show Help for Charities dropdown on hover with 7 sub-items', async ({ page }) => {
+  test('should show Help for Charities dropdown on hover with 8 sub-items', async ({ page }) => {
     const menuItem = page.locator('header nav li').filter({ hasText: 'Help for Charities' })
     await menuItem.hover()
 
@@ -23,7 +23,7 @@ test.describe('Desktop Dropdown Menus', () => {
     await expect(dropdown).toBeVisible()
 
     const links = dropdown.locator('a')
-    await expect(links).toHaveCount(7)
+    await expect(links).toHaveCount(8)
     // The two application pages are the doors, side by side.
     const labels = await links.allTextContents()
     const i = labels.indexOf('501(c)(3) Application')
@@ -40,7 +40,7 @@ test.describe('Desktop Dropdown Menus', () => {
     ).toBeVisible()
   })
 
-  test('should show Volunteer dropdown on hover with 3 sub-items', async ({ page }) => {
+  test('should show Volunteer dropdown on hover with 2 sub-items', async ({ page }) => {
     const menuItem = page
       .locator('header nav li')
       .filter({ hasText: /^Volunteer/ })
@@ -51,7 +51,7 @@ test.describe('Desktop Dropdown Menus', () => {
     await expect(dropdown).toBeVisible()
 
     const links = dropdown.locator('a')
-    await expect(links).toHaveCount(3)
+    await expect(links).toHaveCount(2)
   })
 
   test('should show Donate dropdown on hover with 2 sub-items', async ({ page }) => {
@@ -221,7 +221,7 @@ test.describe('Desktop Dropdown Menus from the keyboard', () => {
       .filter({ hasText: /^Donate/ })
       .first()
       .hover()
-    await expect(page.locator('header nav div.absolute')).toHaveCount(1)
+    await expect(page.locator('header nav div.absolute:visible')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Help for Charities submenu' })).toHaveAttribute(
       'aria-expanded',
       'false'
@@ -242,7 +242,7 @@ test.describe('Desktop Dropdown Menus from the keyboard', () => {
     )
     await page.getByRole('button', { name: 'Donate submenu' }).focus()
     await page.keyboard.press('Enter')
-    await expect(page.locator('header nav div.absolute')).toHaveCount(1)
+    await expect(page.locator('header nav div.absolute:visible')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Volunteer submenu' })).toHaveAttribute(
       'aria-expanded',
       'false'

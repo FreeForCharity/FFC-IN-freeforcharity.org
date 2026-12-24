@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 
 const index = () => {
   return (
@@ -22,6 +23,13 @@ const index = () => {
           the net result of Free For Charity. As part of the educational mission Free For Charity
           trainees engage local residents, small businesses, and pre 501c3 charities to build up the
           skills needed to work on complex non-profit projects.
+        </p>
+        <p className="text-[18px] font-[500] leading-[27px] text-center pb-[1em]">
+          We work alongside many other organizations that serve nonprofits. See our{' '}
+          <Link href="/partner-and-sister-organizations/" className="text-[#0567B1] underline">
+            partner and sister organizations
+          </Link>
+          .
         </p>
       </div>
     </div>

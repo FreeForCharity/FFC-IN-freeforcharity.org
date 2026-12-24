@@ -1,26 +1,18 @@
-import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import JourneyDiagram from '@/components/journey/JourneyDiagram'
 import HowItWorks from '@/components/application-guide/HowItWorks'
 import { GATE_SENTENCE, journeyStages } from '@/data/journey'
 import SupportStatement from '@/components/ui/SupportStatement'
 
-export const metadata = pageMetadata({
-  title: 'Your Onboarding Journey',
-  description:
-    'What happens after your charity applies to Free For Charity: the five stages, who does what, how long each takes, and what to prepare.',
-  canonical: '/charity-onboarding-journey/',
-})
+const h3 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
 
-const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
-
-export default function CharityOnboardingJourney() {
+export default function OnboardingJourneySection() {
   return (
-    <div className="ffc-container py-16">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-8">
+    <section id="onboarding-journey" className="mt-16 scroll-mt-24 print:hidden">
+      <div>
+        <h2 className="font-[var(--font-faustina)] text-[40px] leading-[50px] mb-8">
           Your Onboarding Journey
-        </h1>
+        </h2>
 
         <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
           <p>
@@ -44,16 +36,16 @@ export default function CharityOnboardingJourney() {
           <HowItWorks heading="How it works, step by step" />
         </div>
 
-        <h2 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-12 mb-2">
+        <h3 className="font-[var(--font-faustina)] text-[32px] leading-[40px] mt-12 mb-2">
           The five stages in detail
-        </h2>
+        </h3>
 
         <ol className="mt-8 space-y-6">
           {journeyStages.map((stage) => (
             <li key={stage.id} className="border border-gray-200 rounded-lg p-6">
-              <h2 className="font-[var(--font-faustina)] text-[26px] leading-[34px] mb-2">
+              <h4 className="font-[var(--font-faustina)] text-[26px] leading-[34px] mb-2">
                 {stage.name}
-              </h2>
+              </h4>
               {/* The gate relationship, from the shared journey module —
                   #A85400 on white is 5.34:1 (WCAG AA). */}
               <p className="font-[var(--font-lato)] text-[15px] leading-[23px] font-[700] text-[#A85400] mb-3">
@@ -88,7 +80,7 @@ export default function CharityOnboardingJourney() {
         </ol>
 
         <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px] mt-10">
-          <h2 className={h2}>Deep dives for every prerequisite</h2>
+          <h3 className={h3}>Deep dives for every prerequisite</h3>
           <p>
             Stuck on a specific application item — mission statement, board requirements, public
             contact info, getting to 501(c)(3), or fiscal sponsorship? Every field on each
@@ -99,7 +91,7 @@ export default function CharityOnboardingJourney() {
             fairly and quickly.
           </p>
 
-          <h2 className={h2}>How we communicate</h2>
+          <h3 className={h3}>How we communicate</h3>
           <p>
             Support happens over email and text with real volunteers. We’re all volunteers, so there
             is no guaranteed response time; if a message seems to have fallen through, please nudge
@@ -108,6 +100,6 @@ export default function CharityOnboardingJourney() {
           </p>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

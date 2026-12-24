@@ -1,6 +1,6 @@
 import React from 'react'
 import { render } from '@testing-library/react'
-import CharityOnboardingJourney from '@/app/charity-onboarding-journey/page'
+import CharityOnboardingJourney from '@/components/getting-started/OnboardingJourneySection'
 import { journeyStages } from '@/data/journey'
 
 describe('Charity Onboarding Journey page', () => {

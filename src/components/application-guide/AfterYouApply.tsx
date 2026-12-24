@@ -97,7 +97,7 @@ const AfterYouApply: React.FC<AfterYouApplyProps> = ({ track, children }) => (
         </a>
       </li>
       <li>
-        <Link href="/charity-onboarding-journey/" className={linkClass}>
+        <Link href="/getting-started-checklist/#onboarding-journey" className={linkClass}>
           The full onboarding journey, stage by stage
         </Link>
       </li>
