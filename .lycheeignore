@@ -65,10 +65,8 @@ https://dash.cloudflare.com/**
 # Chronic external-host timeouts. Even with the bumped lychee retries
 # in .github/workflows/lychee.yml (--max-retries 5 --timeout 60), these
 # hosts respond too slowly from GitHub Actions runners and fail CI on
-# clean PRs that didn't touch them. Both are real, healthy URLs — they
-# just don't tolerate CI's network path. Pinned here to stop the flake.
-http://theleanstartup.com/
-http://theleanstartup.com/**
+# clean PRs that didn't touch them. It is a real, healthy URL that just
+# doesn't tolerate CI's network path. Pinned here to stop the flake.
 https://sdgs.un.org/goals
 https://sdgs.un.org/goals/**
 
@@ -207,3 +205,9 @@ https://www\.google\.com/maps/
 
 # Microsoft Clarity dashboard links (bot-blocked for lychee).
 https://clarity\.microsoft\.com/
+
+# Pages that answer lychee with 403 Forbidden but are live. Checked 2026-12-24:
+# the ProPublica page is Free For Charity's own nonprofit record, and WPMU DEV's
+# community page (https://wpmudev.com/community/) still links to this forum.
+https://projects\.propublica\.org/nonprofits/organizations/462471893
+https://wpmudev\.com/forums/forum/support/

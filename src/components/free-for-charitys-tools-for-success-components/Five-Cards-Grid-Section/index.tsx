@@ -32,8 +32,8 @@ const index = () => {
     },
     {
       imageSrc: assetPath('/Images/upwork.webp'),
-      title: 'theleanstartup.com The next step up book on starting a business',
-      link: 'https://theleanstartup.com/',
+      title: 'The Lean Startup: The next step up book on starting a business',
+      link: 'https://www.penguinrandomhouse.com/books/isbn/9780307887894/',
     },
   ]
 
