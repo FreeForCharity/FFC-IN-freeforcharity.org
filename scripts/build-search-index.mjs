@@ -42,7 +42,10 @@ for (const dir of readdirSync(appDir, { withFileTypes: true })) {
 }
 
 // 1b. Landing pages rendered from data by a dynamic route: [data file, URL prefix].
-const LANDING_PAGES = [['src/data/volunteer-role-pages.json', '/volunteer/']]
+const LANDING_PAGES = [
+  ['src/data/volunteer-role-pages.json', '/volunteer/'],
+  ['src/data/internship-pages.json', '/internships/'],
+]
 for (const [file, prefix] of LANDING_PAGES) {
   for (const page of JSON.parse(readFileSync(join(root, file), 'utf8')).pages) {
     entries.push({

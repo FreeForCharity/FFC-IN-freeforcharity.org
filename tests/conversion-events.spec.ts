@@ -166,6 +166,23 @@ test.describe('Primary conversion events', () => {
       ])
   })
 
+  // A real click, not a forced one: on a first visit the cookie banner is open,
+  // and a page top that is too tall puts the button underneath it.
+  for (const course of ['ist-495', 'cmpsc-495', 'comm-495', 'digit-495', 'ba-495a']) {
+    test(`texting from the ${course} internship page fires volunteer_apply`, async ({ page }) => {
+      await ready(page, `/internships/penn-state-${course}/`)
+      await expect(page.getByRole('button', { name: 'Decline All' })).toBeVisible()
+      await page.locator('a[href^="sms:"]').first().click({ timeout: 5000 })
+
+      await expect
+        .poll(async () => (await conversionEvents(page)).map((e) => e.event), { timeout: 8000 })
+        .toContain('volunteer_apply')
+      const apply = (await conversionEvents(page)).find((e) => e.event === 'volunteer_apply')
+      expect(apply?.conversion_id).toBe(`internship-${course}`)
+      expect(apply?.conversion_source).toBe(`/internships/penn-state-${course}/`)
+    })
+  }
+
   test('a non-campaign zeffy.com link does not fire donate_open', async ({ page }) => {
     // /cookie-policy/ links to Zeffy's own legal & privacy page.
     // Classification is destination-based, so a host-only match would

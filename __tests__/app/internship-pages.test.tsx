@@ -1,0 +1,30 @@
+import { render, screen } from '@testing-library/react'
+import InternshipPage, {
+  generateMetadata,
+  generateStaticParams,
+} from '../../src/app/internships/[slug]/page'
+import internshipPages from '../../src/data/internship-pages.json'
+import { axe } from '../utils/axe'
+
+describe.each(internshipPages.pages)('/internships/$slug/', (page) => {
+  const params = Promise.resolve({ slug: page.slug })
+
+  it('renders the course, its text button and links to the other courses', async () => {
+    const { container } = render(await InternshipPage({ params }))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(page.heading)
+    expect(screen.getByText('Reduce Costs, Increase Impact')).toBeInTheDocument()
+
+    const text = container.querySelector('a[href^="sms:"]')
+    expect(text).toHaveAttribute('data-ffc-conversion-id', page.trackingId)
+
+    expect(container.querySelectorAll('a[href*="/internships/"]')).toHaveLength(4)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('has its own metadata and is exported', async () => {
+    const metadata = await generateMetadata({ params })
+    expect(metadata.openGraph?.title).toBe(page.title)
+    expect(metadata.alternates?.canonical).toBe(`/internships/${page.slug}/`)
+    expect(generateStaticParams()).toContainEqual({ slug: page.slug })
+  })
+})

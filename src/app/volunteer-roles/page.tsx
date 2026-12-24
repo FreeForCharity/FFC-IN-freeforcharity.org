@@ -3,6 +3,7 @@ import Link from 'next/link'
 import whmcsMembers from '@/data/whmcs-members.json'
 import { textMetrics } from '@/data/impact'
 import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
+import internshipPages from '@/data/internship-pages.json'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 export const metadata = pageMetadata({
@@ -165,6 +166,18 @@ export default function VolunteerRoles() {
             </a>
             .
           </p>
+          <h2 className="font-[var(--font-faustina)] text-[26px] leading-[34px] mt-8 mb-3 text-black">
+            Penn State internships
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {internshipPages.pages.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/internships/${page.slug}/`} className="text-[#0567B1] underline">
+                  {page.eyebrow}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
         <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-4">
           Technical volunteer? Read the{' '}
