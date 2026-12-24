@@ -254,7 +254,12 @@ for (const yr of servedYears) {
       `${m.domainsUnderManagement} |`
   )
 }
-push('')
+push(
+  '',
+  `The ${served.ytdYear} value includes ${served.years[served.ytdYear].servedWithoutDatedRecord} charities ` +
+    'with a live website we support and no dated record; earlier years cannot include them.',
+  ''
+)
 
 push('## Reporting-year snapshot metrics', '')
 push('| Candid metric | Value | Year | Source (paste as methodology) |')

@@ -6,14 +6,14 @@
     "domainsManaged": {
       "value": 116,
       "label": "Active charity domains we manage",
-      "source": "WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51661432537)",
+      "source": "WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51677155933)",
       "verifiedAt": "2026-12-24",
       "confidence": "high"
     },
     "organizationsSupported": {
-      "value": 139,
+      "value": 163,
       "label": "Nonprofits served in 2026",
-      "source": "Nonprofits with a delivered service or registered domain in force during 2026, year to date (workflow 220, run 51661432537)",
+      "source": "Nonprofits with a delivered service, a registered domain or a live site we support during 2026, year to date (workflow 220, run 51677155933)",
       "verifiedAt": "2026-12-24",
       "confidence": "high"
     },

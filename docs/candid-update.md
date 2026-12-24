@@ -68,7 +68,7 @@ Classified calendar years: 2023, 2024, 2025. Candid takes one value per year.
 > **Candid needs an update.** It was last edited 2026-07-02; this series is from 2026-12-24. Overwrite every year on the profile with the values
 > below, then set `candid.publishedAt` in `whmcs-members.json` to the date you did it.
 
-Source: FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51661432537 (2026-12-24). Nonprofits served all-time: 164.
+Source: FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51677155933 (2026-12-24). Nonprofits served all-time: 164.
 
 Methodology to paste: a nonprofit is served in a year when a service Free For Charity
 delivered, or a domain it registered for the nonprofit, was in force at any time during that
@@ -90,14 +90,16 @@ by one public, tested script; earlier values were restated the same way in Decem
 | 2023 | 88 | 7 | 104 | 93 |
 | 2024 | 95 | 9 | 113 | 99 |
 | 2025 | 130 | 36 | 149 | 129 |
-| 2026 (YTD) | 139 | 15 | 164 | 121 |
+| 2026 (YTD) | 163 | 15 | 164 | 121 |
+
+The 2026 value includes 24 charities with a live website we support and no dated record; earlier years cannot include them.
 
 ## Reporting-year snapshot metrics
 
 | Candid metric | Value | Year | Source (paste as methodology) |
 | --- | ---: | --- | --- |
-| Nonprofits served (year to date) | 139 | 2026 | Nonprofits with a delivered service or registered domain in force during 2026, year to date (workflow 220, run 51661432537) |
-| Active nonprofit domains managed | 116 | 2026 | WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51661432537) |
+| Nonprofits served (year to date) | 163 | 2026 | Nonprofits with a delivered service, a registered domain or a live site we support during 2026, year to date (workflow 220, run 51677155933) |
+| Active nonprofit domains managed | 116 | 2026 | WHMCS domain registrations active on 2026-12-24 and owned by nonprofits we serve (workflow 220, run 51677155933) |
 | Live nonprofit websites supported | 101 | 2026 | FFC-Cloudflare-Automation sites-list/sites_list.json: nonprofit sites that answered as Live on 2026-12-21 and have an FFC site repository, run on FFC hosting, or were opened and confirmed |
 | Legacy nonprofit sites migrated to stable hosting | 11 | 2026 | FFC-Cloudflare-Automation sites-list/sites_list.json tier 4 |
 | Program cost per nonprofit per year (USD) | 16.5 | 2026 | Cloudflare Registrar .org domain cost |

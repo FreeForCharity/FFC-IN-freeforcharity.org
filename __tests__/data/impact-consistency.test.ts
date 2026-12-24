@@ -39,7 +39,9 @@ describe('impact numbers agree across the site', () => {
     for (const y of Object.keys(years).sort()) {
       total += years[y].newMembers
       expect(years[y].cumulativeMembers).toBe(total)
-      expect(years[y].servedNonprofits).toBeLessThanOrEqual(total)
+      const undated =
+        (years[y] as { servedWithoutDatedRecord?: number }).servedWithoutDatedRecord ?? 0
+      expect(years[y].servedNonprofits - undated).toBeLessThanOrEqual(total)
       expect(years[y].servedNonprofits).toBeGreaterThanOrEqual(years[y].newMembers)
     }
     expect(total).toBe(served.nonprofitClientsAllTime)

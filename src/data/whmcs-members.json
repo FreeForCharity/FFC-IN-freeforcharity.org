@@ -7,7 +7,7 @@
     "publishedSeries": ["servedNonprofits", "newMembers", "domainsUnderManagement"]
   },
   "served": {
-    "source": "FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51661432537 (2026-12-24)",
+    "source": "FFC-Cloudflare-Automation workflow 220 (delivered services only), run 51677155933 (2026-12-24)",
     "generatedAt": "2026-12-24",
     "definition": {
       "served": "Distinct nonprofit clients with a delivered service or registered domain in force at any time during the year. Onboarding alone does not count",
@@ -16,7 +16,7 @@
       "caveat": "WHMCS exposes no termination date, so an ended service is taken to run to its next-due or expiry date"
     },
     "nonprofitClientsAllTime": 164,
-    "nonprofitsActiveNow": 115,
+    "nonprofitsActiveNow": 139,
     "charityDomainsActiveNow": 116,
     "ytdYear": "2026",
     "years": {
@@ -105,11 +105,12 @@
         "acceptedNotYetServed": 51
       },
       "2026": {
-        "servedNonprofits": 139,
+        "servedNonprofits": 163,
         "newMembers": 15,
         "cumulativeMembers": 164,
         "domainsUnderManagement": 121,
-        "acceptedNotYetServed": 93
+        "acceptedNotYetServed": 93,
+        "servedWithoutDatedRecord": 24
       }
     }
   }

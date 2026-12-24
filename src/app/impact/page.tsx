@@ -18,6 +18,7 @@ interface ServedYear {
   cumulativeMembers: number
   domainsUnderManagement: number
   acceptedNotYetServed: number
+  servedWithoutDatedRecord?: number
 }
 
 const served = (
@@ -27,6 +28,7 @@ const served = (
       ytdYear: string
       generatedAt: string
       nonprofitClientsAllTime: number
+      nonprofitsActiveNow: number
     }
     candid: { profileUrl: string; publishedAt: string }
   }
@@ -124,8 +126,11 @@ export default function ImpactPage() {
         <p className={sectionNote}>
           A nonprofit counts as served in a year when a service we delivered, or a domain we
           registered for it, was in force during that year. Applications we have accepted but not
-          yet served are not counted. (*{served.ytdYear} is year to date.) Since {servedYears[0]} we
-          have served {served.nonprofitClientsAllTime} nonprofits in all.
+          yet served are not counted. (*{served.ytdYear} is year to date.) We support{' '}
+          {served.nonprofitsActiveNow} charities today. The {served.ytdYear} figure includes{' '}
+          {served.years[served.ytdYear].servedWithoutDatedRecord} charities whose live website we
+          support but whose service has no recorded start date. We cannot place them in earlier
+          years, so part of the rise from {Number(served.ytdYear) - 1} comes from better records.
         </p>
         <BarChart
           title={`Nonprofits served, ${servedYears[0]}–${served.ytdYear}`}

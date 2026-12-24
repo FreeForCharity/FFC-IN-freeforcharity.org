@@ -51,6 +51,13 @@ export default function HowWeCount() {
             expiry date.
           </p>
 
+          <p>
+            <strong>Charities without a dated record.</strong> We build or host websites for some
+            charities that never had a customer record with us. A live website is proof that we
+            serve them now, so they count in the current year. Nothing dates when we started, so
+            they are missing from earlier years, which makes those years a little low.
+          </p>
+
           <h2 className={h2}>&ldquo;Charity domains&rdquo;</h2>
           <p>
             Domains registered through us and owned by the nonprofits counted above. The figure for
