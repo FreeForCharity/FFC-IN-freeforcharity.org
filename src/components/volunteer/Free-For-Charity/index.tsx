@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
 import { getVolunteerRolePage, volunteerRolePath } from '@/data/volunteer-role-pages'
+import internshipPages from '@/data/internship-pages.json'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 // Open starter tasks in this repository, the friendliest place to begin.
@@ -409,6 +410,36 @@ const Index = () => {
           More ways to serve
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">{otherRoles.map(roleCard)}</div>
+
+        {/* Penn State internships, one landing page per course */}
+        <h3
+          className="text-[22px] md:text-[26px] font-[700] text-[#333] mb-[6px] mt-[44px]"
+          data-font="lato-font"
+        >
+          Penn State internships
+        </h3>
+        <p
+          className="text-[16px] font-[500] leading-[26px] text-[#555] mb-[16px] max-w-[820px]"
+          data-font="lato-font"
+        >
+          Taking an internship course? Pick yours to see how it works with Free For Charity.
+          Internships are unpaid, and FFC pays for the AI credits and other program costs your work
+          needs.
+        </p>
+        <ul className="flex flex-wrap gap-x-[24px] gap-y-[10px]">
+          {internshipPages.pages.map((page) => (
+            <li key={page.slug}>
+              <Link
+                href={`/internships/${page.slug}/`}
+                className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+                data-font="lato-font"
+              >
+                <span>{page.eyebrow}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
 
         {/* Grow with us — certifications, CE credits, advancement */}
         <h3

@@ -2,6 +2,7 @@ import React from 'react'
 import { render } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import { volunteerRolePages } from '@/data/volunteer-role-pages'
+import internshipPages from '@/data/internship-pages.json'
 import VolunteerOptions from '@/components/volunteer/Free-For-Charity/index'
 
 // Sign-up order: Text FFC is the primary action everywhere, with an Idealist
@@ -34,6 +35,14 @@ describe('Volunteer sign-up actions', () => {
     const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'))
     for (const { slug } of volunteerRolePages) {
       expect(hrefs.some((h) => h?.replace(/\/$/, '') === `/volunteer/${slug}`)).toBe(true)
+    }
+  })
+
+  it('links to every Penn State internship page', () => {
+    const { container } = render(<VolunteerOptions />)
+    const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'))
+    for (const { slug } of internshipPages.pages) {
+      expect(hrefs.some((h) => h?.replace(/\/$/, '') === `/internships/${slug}`)).toBe(true)
     }
   })
 })
