@@ -6,7 +6,7 @@ import { test, expect } from '@playwright/test'
  * Verifies the contact page displays all required information:
  * - Contact Us heading
  * - Email address as mailto link
- * - Phone number as tel link
+ * - State College office line and Clarke Moyer's direct number as tel links
  * - Main Address (Raleigh NC)
  * - PA Office Address (State College PA)
  *
@@ -31,10 +31,17 @@ test.describe('Contact Page', () => {
     await expect(emailLink).toContainText('clarkemoyer@freeforcharity.org')
   })
 
-  test('should display phone number as tel link', async ({ page }) => {
-    const phoneLink = page.locator('a[href="tel:+15202228104"]').first()
-    await expect(phoneLink).toBeVisible()
-    await expect(phoneLink).toContainText('(520) 222-8104')
+  test('should display both labeled phone numbers as tel links', async ({ page }) => {
+    const content = page.locator('main')
+    const officeLink = content.locator('a[href="tel:+18146998028"]')
+    await expect(officeLink).toBeVisible()
+    await expect(officeLink).toContainText('(814) 699-8028')
+    await expect(content.getByText('State College office, calls only')).toBeVisible()
+
+    const directLink = content.locator('a[href="tel:+15202228104"]')
+    await expect(directLink).toBeVisible()
+    await expect(directLink).toContainText('(520) 222-8104')
+    await expect(content.getByText('Clarke Moyer, direct')).toBeVisible()
   })
 
   test('should display Main Address in Raleigh NC', async ({ page }) => {

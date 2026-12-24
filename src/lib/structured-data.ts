@@ -16,6 +16,8 @@ export const organizationJsonLd = {
   description:
     'Free For Charity provides free websites, domains, and Microsoft 365 email for 501(c)(3) nonprofit organizations, so charities put more resources back into their missions.',
   email: 'contact@freeforcharity.org',
+  // The State College office line, not Clarke Moyer's direct number.
+  telephone: '+1-814-699-8028',
   foundingDate: '2014',
   sameAs: [
     'https://app.candid.org/profile/9326392/free-for-charity-46-2471893/',

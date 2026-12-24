@@ -138,8 +138,13 @@ test.describe('Footer - Column 3: Contact Us', () => {
     await expect(emailLink).toContainText('clarkemoyer@freeforcharity.org')
   })
 
-  test('should display phone link', async ({ page }) => {
+  test('should display both labeled phone links', async ({ page }) => {
     const footer = page.locator('footer')
+    const officeLink = footer.locator('a[href="tel:+18146998028"]')
+    await expect(officeLink).toBeVisible()
+    await expect(officeLink).toContainText('(814) 699-8028')
+    await expect(footer.getByText('State College office, calls only')).toBeVisible()
+    await expect(footer.getByText('Clarke Moyer, direct')).toBeVisible()
     const phoneLink = footer.locator('a[href="tel:+15202228104"]')
     await expect(phoneLink).toBeVisible()
     await expect(phoneLink).toContainText('(520) 222-8104')

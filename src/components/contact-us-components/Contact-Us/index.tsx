@@ -1,5 +1,6 @@
 import React from 'react'
 import { MdEmail, MdLocationOn, MdPhone } from 'react-icons/md'
+import { FFC_OFFICE_HOURS, FFC_OFFICE_TEL_HREF } from '@/data/charity-terms'
 
 const ContactSection = () => {
   return (
@@ -56,12 +57,27 @@ const ContactSection = () => {
             <MdPhone className="w-[55px] h-[55px] text-[#1D6E90] mx-auto mb-4" />
             <p className="font-[600] text-[24px] text-black mb-2">Call</p>
             <a
-              href="tel:+15202228104"
+              href={FFC_OFFICE_TEL_HREF}
               className="font-[600] text-[#0567B1] text-[18px]"
+              data-font="lato-font"
+            >
+              (814) 699-8028
+            </a>
+            <p className="text-[16px] font-[500] text-[#666666]" data-font="lato-font">
+              State College office, calls only
+              <br />
+              {FFC_OFFICE_HOURS}
+            </p>
+            <a
+              href="tel:+15202228104"
+              className="mt-4 inline-block font-[600] text-[#0567B1] text-[18px]"
               data-font="lato-font"
             >
               (520) 222-8104
             </a>
+            <p className="text-[16px] font-[500] text-[#666666]" data-font="lato-font">
+              Clarke Moyer, direct (call or text)
+            </p>
           </div>
         </div>
       </div>

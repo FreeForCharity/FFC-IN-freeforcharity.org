@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import FfcPhoneNumbers from '@/components/ui/FfcPhoneNumbers'
 
 export const metadata = pageMetadata({
   title: 'Terms of Service',
@@ -318,7 +319,7 @@ export default function TermsOfService() {
             </a>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Phone: 520-222-8104
+            Phone: <FfcPhoneNumbers linkClassName="text-[#0056B3] underline" />
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             Thank you for supporting Free For Charity and for complying with these Terms of Service.
