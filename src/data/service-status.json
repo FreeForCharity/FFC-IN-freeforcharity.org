@@ -1,11 +1,11 @@
 {
   "_comment": "Data behind /status/ (issue #416). Not real-time monitoring: statuses reflect the named automated checks with honest lastChecked stamps, and incident notes are posted by PR — this file's git history doubles as the incident log. status is one of: operational | degraded | outage | unknown.",
-  "updatedAt": "2026-07-03",
+  "updatedAt": "2026-12-24",
   "services": [
     {
       "name": "Charity websites (static hosting)",
       "status": "operational",
-      "detail": "Charity sites are served from static hosting behind Cloudflare. Health is probed weekly by the sites-list pipeline; 129 public charity sites are currently live.",
+      "detail": "Charity sites are served from static hosting behind Cloudflare. Health is probed weekly by the sites-list pipeline.",
       "checkedBy": "Weekly sites-list health probe",
       "lastChecked": "2026-06-08"
     },
@@ -14,7 +14,7 @@
       "status": "operational",
       "detail": "The main site is smoke-tested on a schedule (homepage, donate flow, key routes) and on every production deploy.",
       "checkedBy": "Scheduled production smoke suite",
-      "lastChecked": "2026-07-01"
+      "lastChecked": "2026-12-24"
     },
     {
       "name": "DNS & domains (Cloudflare)",
@@ -28,7 +28,7 @@
       "status": "operational",
       "detail": "The WHMCS member portal for supported charities (logins, service records, tickets).",
       "checkedBy": "Scheduled production smoke suite",
-      "lastChecked": "2026-07-01"
+      "lastChecked": "2026-12-24"
     },
     {
       "name": "Email guidance (Microsoft 365 or Google Workspace)",
