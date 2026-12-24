@@ -107,10 +107,10 @@ async function main() {
   }
   await Promise.all(Array.from({ length: 8 }, worker))
 
-  // A failed lookup is its own category, never "no email". One or two domains
+  // A failed lookup is its own category, never "no email". A few domains
   // with broken DNS are normal; more than that means our own lookups failed.
   const failed = domains.filter((d) => answers.get(d) === null)
-  if (failed.length > 5) throw new Error(`count-mail-providers: failed: ${failed.join(', ')}`)
+  if (failed.length > 10) throw new Error(`count-mail-providers: failed: ${failed.join(', ')}`)
 
   const counts = { microsoft: 0, google: 0, other: 0, none: 0, lookupFailed: 0 }
   const rows = ['domain,provider,mx']

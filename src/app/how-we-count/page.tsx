@@ -59,6 +59,16 @@ export default function HowWeCount() {
             of the data.
           </p>
 
+          <h2 className={h2}>&ldquo;Charity email&rdquo;</h2>
+          <p>
+            For each active charity domain in our sites inventory, we look up the public mail (MX)
+            record that tells other servers where to deliver its email, and note whether it points
+            to Microsoft, Google, another provider or nowhere. The record shows where mail goes. It
+            does not show who administers the account, so we do not present these counts as accounts
+            we manage. The inventory is a separate source from the domain count above, so the two
+            totals can differ slightly.
+          </p>
+
           <h2 className={h2}>&ldquo;Live charity websites&rdquo;</h2>
           <p>
             Nonprofit websites that answered our automated check on the date of the data and that
