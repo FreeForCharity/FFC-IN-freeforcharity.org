@@ -77,13 +77,15 @@ describe('Supported-charities directory', () => {
     }
   })
 
-  it('keeps each pruned org that still has a working destination', () => {
+  it("never lists FFC's own or the founder's business sites as charities", () => {
     const domains = new Set(charities.map((c) => c.domain))
-    // bhakthinivedana kept at its working root; the two dead duplicates kept
-    // via their live sibling domains.
-    expect(domains.has('bhakthinivedana.com')).toBe(true)
-    expect(domains.has('tech4security.com')).toBe(true)
-    expect(domains.has('wonderseedstudio.com')).toBe(true)
-    expect(domains.has('wonderseedstudios.org')).toBe(true)
+    for (const d of [
+      'clarkemoyer.com',
+      'moyermanagement.com',
+      'freeforcharity.org',
+      'ffcadmin.org',
+    ]) {
+      expect(domains.has(d)).toBe(false)
+    }
   })
 })

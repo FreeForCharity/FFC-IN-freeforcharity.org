@@ -1,12 +1,15 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import whmcsMembers from '@/data/whmcs-members.json'
 
 export const metadata = pageMetadata({
   title: 'How We Count What We Report',
   description:
-    'The methodology behind every Free For Charity metric: span evidence from dated records, a full census of support conversations, and the corrections we made to our own history.',
+    'The methodology behind every Free For Charity metric: delivered services from dated records, a full census of support conversations, and the corrections we made to our own history.',
   canonical: '/how-we-count/',
 })
+
+const y2025 = whmcsMembers.served.years['2025']
 
 const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
 
@@ -21,28 +24,46 @@ export default function HowWeCount() {
         <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
           <p>
             Most nonprofit metrics are estimates typed into a form once a year. Ours are computed —
-            every number on our <Link href="/impact/">impact page</Link> and our Candid profile is
-            derived programmatically from records that carry their own dates, so anyone re-running
-            the derivation gets the same answer. This page states each definition and the honest
-            caveats.
+            every number on our <Link href="/impact/">impact page</Link> is derived programmatically
+            from records that carry their own dates, so anyone re-running the derivation gets the
+            same answer. This page states each definition and the honest caveats.
           </p>
 
-          <h2 className={h2}>&ldquo;Nonprofits served&rdquo; — span evidence</h2>
+          <h2 className={h2}>&ldquo;Nonprofits served&rdquo;: delivered services only</h2>
           <p>
-            A nonprofit counts as served in year Y when a charity service or registered domain was{' '}
-            <strong>in force during Y</strong> — measured from each record&rsquo;s registration date
-            to its next-due or expiry date (active services run through today). We deliberately do{' '}
-            <em>not</em> count from billing: our services are free, so most invoices are $0 and
-            payment events dramatically undercount actual service delivery. We also don&rsquo;t
-            count from &ldquo;current status&rdquo; flags, which carry no history.
+            A nonprofit counts as served in a year when a service we{' '}
+            <strong>actually delivered</strong>, or a domain we registered for it, was in force at
+            any time during that year. We measure from each record&rsquo;s start date to its end
+            date; active services run through today. These never count:
+          </p>
+          <ul>
+            <li>orders marked as fraud, and applications still pending;</li>
+            <li>signups cancelled before we ever approved them;</li>
+            <li>
+              accepted applicants still waiting for their first service (being accepted is not being
+              served);
+            </li>
+            <li>for-profit customers, and Free For Charity&rsquo;s own sites and domains.</li>
+          </ul>
+          <p>
+            We do not count from billing, because our services are free and most invoices are $0.
+            Records name no exact end date for a service that stopped, so we use its next-due or
+            expiry date.
           </p>
 
-          <h2 className={h2}>&ldquo;Domains under management&rdquo;</h2>
+          <h2 className={h2}>&ldquo;Charity domains&rdquo;</h2>
           <p>
-            Distinct domains whose registration span covers the year. The current-year figure also
-            includes organizations on legacy hosting that we manage outside our billing system —
-            counted from our operational sites inventory, which is rebuilt weekly from live
-            infrastructure (DNS, hosting, and health probes).
+            Domains registered through us and owned by the nonprofits counted above. The figure for
+            a year covers every domain in force at any time during it. The figure labeled
+            &ldquo;active&rdquo; or &ldquo;today&rdquo; counts only registrations active on the date
+            of the data.
+          </p>
+
+          <h2 className={h2}>&ldquo;Live charity websites&rdquo;</h2>
+          <p>
+            Nonprofit websites that answered our automated check on the date of the data and that
+            have a Free For Charity site repository. Redirects, sites that were down, for-profit
+            sites and our own sites are left out.
           </p>
 
           <h2 className={h2}>Support and volunteer metrics — a full census</h2>
@@ -62,27 +83,52 @@ export default function HowWeCount() {
             the number.
           </p>
 
-          <h2 className={h2}>The corrections we made to our own history</h2>
+          <h2 className={h2} id="corrections">
+            The corrections we made to our own history
+          </h2>
+          <p>Radical transparency includes our mistakes. We have corrected these figures twice.</p>
           <p>
-            Radical transparency includes our mistakes. When we rebuilt the metrics pipeline in
-            2026, we found our previously published member counts came from point-in-time dashboard
-            readings with inconsistent method. Re-deriving from dated records showed:
+            <strong>December 2026.</strong> We found that our July 2026 figures counted every signup
+            from the day it was ordered, whether or not we ever approved it or delivered anything.
+            They also counted some domains that belonged to for-profit customers. We now count only
+            delivered services to nonprofits, and we recomputed every year since 2014 the same way:
           </p>
           <ul>
             <li>
-              The <strong>2022 value (104)</strong> was validated — span evidence gives 99, so the
-              old reading was honest.
+              Nonprofits served in 2025: <strong>{y2025.servedNonprofits}</strong>, not 248.
             </li>
             <li>
-              The <strong>2023 value (221) was wrong</strong> — it was a 2024 reading of a{' '}
-              <em>total accounts</em> counter, not members served. The corrected value is{' '}
-              <strong>108</strong>, and that is what our profile now shows.
+              New nonprofits in 2025: <strong>{y2025.newMembers}</strong>, not 106.
+            </li>
+            <li>
+              Charity domains in 2025: <strong>{y2025.domainsUnderManagement}</strong>, not 224.
+            </li>
+            <li>
+              Our homepage said 376 domains under management. That was every domain in our
+              inventory, including expired and cancelled ones.
             </li>
           </ul>
           <p>
-            We chose to publish the smaller, defensible number. If you see our growth curve jump in
-            2024–2025, that&rsquo;s real growth measured consistently — not a methodology change
-            flattering us.
+            <strong>July 2026.</strong> We stopped using dashboard readings taken on different days
+            with different methods. The most visible error was the 2023 member count of 221, which
+            was a reading of all accounts, taken in 2024.
+          </p>
+          <p>We chose to publish the smaller, defensible numbers.</p>
+
+          <h2 className={h2}>How we repeat it</h2>
+          <p>
+            One report reads the dated records and applies the rules above. One script turns its
+            result into the data behind these pages, and automated tests stop a release if a page
+            and the data disagree. We refresh the year-to-date figures monthly and close each year
+            in the first week of January. The{' '}
+            <a
+              href="https://github.com/FreeForCharity/FFC-Cloudflare-Automation/blob/main/docs/runbooks/public-metrics-refresh.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              full procedure
+            </a>{' '}
+            and the code are public.
           </p>
 
           <h2 className={h2}>Privacy</h2>

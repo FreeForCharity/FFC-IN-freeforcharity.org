@@ -52,6 +52,13 @@ RewriteRule ^using-a-registered-agent-service-northwest-registered-agent/?$ /blo
 RewriteRule ^free-for-charity-ffc-service-delivery-stages/?$ https://ffcadmin.org/sites-list/ [R=301,L]
 RewriteRule ^ffcadmin-free-for-charity-cpanel-backup-sop/?$ https://ffcadmin.org/legacy-wordpress-administration/wordpress-cpanel-backup-sop/ [R=301,L]
 
+# Short application links for social posts, print and speech (issue #628).
+# They land on the application page, not the /hub/ cart: the cart has no
+# Google tag, so a visit that skipped the site would never be measured.
+# 302 so the destination can change; QSA keeps utm_* tags.
+RewriteRule ^apply/501c3/?$ /501c3/ [R=302,L,QSA]
+RewriteRule ^apply/pre-?501c3/?$ /pre501c3/ [R=302,L,QSA]
+
 # Content consolidation
 RewriteRule ^podio-sponsorship-program/?$ /help-for-charities/ [R=301,L]
 RewriteRule ^what-is-the-cost/?$ /help-for-charities/ [R=301,L]

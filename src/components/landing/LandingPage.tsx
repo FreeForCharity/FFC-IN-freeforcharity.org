@@ -144,8 +144,8 @@ export default function LandingPage({
     <div className="font-sans">
       <div className="bg-[#1D4F68] text-white">
         <div className="ffc-container">
-          <div className="mx-auto max-w-4xl pt-[110px] pb-14 md:pt-[130px] md:pb-16">
-            <nav aria-label="Breadcrumb" className="mb-6 text-[15px]">
+          <div className="mx-auto max-w-4xl pt-[96px] pb-12 md:pt-[130px] md:pb-16">
+            <nav aria-label="Breadcrumb" className="mb-6 hidden text-[15px] md:block">
               <ol className="flex flex-wrap gap-2">
                 <li>
                   <Link href={breadcrumb.href} className="underline underline-offset-4">
@@ -157,11 +157,20 @@ export default function LandingPage({
               </ol>
             </nav>
             <p className="mb-2 text-[16px] font-[700] text-[#FFD2A1]">{content.eyebrow}</p>
-            <h1 className="mb-4 font-[family-name:var(--font-faustina)] text-[38px] leading-[46px] md:text-[52px] md:leading-[60px]">
+            <h1 className="mb-4 font-[family-name:var(--font-faustina)] text-[34px] leading-[40px] md:text-[52px] md:leading-[60px]">
               {content.heading}
             </h1>
-            <p className="mb-8 max-w-[720px] text-[19px] leading-[30px]">{content.intro}</p>
-            <SignUpActions content={content} trackingId={trackingId} />
+            {/* On phones the buttons come before the intro: the cookie banner covers
+                the lower half of the screen on a first visit, and most visitors
+                arrive from a phone. */}
+            <div className="flex flex-col gap-8">
+              <p className="order-2 max-w-[720px] text-[19px] leading-[30px] md:order-1">
+                {content.intro}
+              </p>
+              <div className="order-1 md:order-2">
+                <SignUpActions content={content} trackingId={trackingId} />
+              </div>
+            </div>
           </div>
         </div>
       </div>

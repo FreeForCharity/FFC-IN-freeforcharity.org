@@ -10,11 +10,11 @@ GA4 Admin side:
 
 ## The three conversions
 
-| Event                       | Fires when                                              | Where                                          |
-| --------------------------- | ------------------------------------------------------- | ---------------------------------------------- |
-| `donate_open`               | A Zeffy campaign form is opened (pop-up button or link) | `ZeffyPopupButton`, any Zeffy **campaign** URL |
-| `volunteer_apply`           | A volunteer role application link is followed off-site  | Idealist postings, `ffcadmin.org/volunteer/*`  |
-| `service_application_start` | A WHMCS product order form is opened                    | Any `/hub/cart.php` product link on our origin |
+| Event                       | Fires when                                                               | Where                                                                       |
+| --------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| `donate_open`               | A Zeffy campaign form is opened (pop-up button or link)                  | `ZeffyPopupButton`, any Zeffy **campaign** URL                              |
+| `volunteer_apply`           | A text to FFC is opened, or a role application link is followed off-site | `sms:` links to FFC's number, Idealist postings, `ffcadmin.org/volunteer/*` |
+| `service_application_start` | A WHMCS product order form is opened                                     | Any `/hub/cart.php` product link on our origin                              |
 
 Plus one supporting funnel step:
 
@@ -161,6 +161,7 @@ What it matches, precisely:
 | Destination  | Matches                                                                                                                                                        | Does NOT match                                                                    |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Zeffy        | **campaign URLs only** — `/<type>/<slug>`, optionally prefixed by a locale and/or `embed`, where type is `donation-form`, `ticketing`, `membership`, or `shop` | Zeffy's own marketing, support, and legal pages, which this site links to as well |
+| Text FFC     | `sms:` links to 520-222-8104, in any format                                                                                                                    | any other number, or a link tagged `data-ffc-conversion="none"`                   |
 | Idealist     | any `idealist.org` link                                                                                                                                        | —                                                                                 |
 | ffcadmin.org | `/volunteer/*` only                                                                                                                                            | every other ffcadmin page                                                         |
 | WHMCS        | `/hub/cart.php` with a `pid` or `i` product, **on our own origin**                                                                                             | the hub root, a cart with no product, an off-site `cart.php`                      |
@@ -192,7 +193,7 @@ click handler can't swallow the event.
 ### Parameters
 
 `conversion_label`, `conversion_id`, `conversion_source` (the page path), and
-`conversion_destination` (the destination host). Nothing identifying: what was
+`conversion_destination` (the destination host, or `sms` for a text). Nothing identifying: what was
 clicked and where from, never who clicked it.
 
 To report on these in GA4 they must be registered as **custom dimensions**
@@ -200,6 +201,50 @@ To report on these in GA4 they must be registered as **custom dimensions**
 otherwise they are collected but not queryable. All four were registered on
 property `386764754` on 2026-07-25, alongside the pre-existing `event_category`
 and `event_label`.
+
+For `volunteer_apply`, `conversion_source` identifies the role or course landing
+page and `conversion_destination` separates texts (`sms`) from Idealist, so
+per-role reporting needs no extra parameter.
+
+## Tagging social links
+
+Every link in a social post carries all four tags, lowercase:
+
+| Tag            | Value                                                       |
+| -------------- | ----------------------------------------------------------- |
+| `utm_source`   | `facebook` or `instagram`                                   |
+| `utm_medium`   | `social`                                                    |
+| `utm_campaign` | `ffc-restart-2027`                                          |
+| `utm_content`  | `post-NN`, plus the role or course: `post-04-web-developer` |
+
+Use `social`, not `organic`: GA4 files `organic` under Organic Search for some
+sources, and earlier FFC campaigns already use `social`.
+
+Example: `https://freeforcharity.org/volunteer/?utm_source=facebook&utm_medium=social&utm_campaign=ffc-restart-2027&utm_content=post-01`
+
+Never put these tags on links between our own pages. That would overwrite the
+post that brought the visitor.
+
+### Short application links
+
+| Link                                 | Goes to      |
+| ------------------------------------ | ------------ |
+| `freeforcharity.org/apply/501c3`     | `/501c3/`    |
+| `freeforcharity.org/apply/pre-501c3` | `/pre501c3/` |
+
+Both keep the tags. They stop at the application page rather than the
+`/hub/cart.php` form because the cart has no Google tag: the visit is recorded on
+the page, and its Apply button records `service_application_start`. They are
+Apache redirects in `public/.htaccess`, so they do not work on GitHub Pages
+staging or a local server.
+
+## Meta Pixel
+
+The site loads the pixel itself, after marketing consent, once
+`NEXT_PUBLIC_META_PIXEL_ID` (or the default in `analytics-config.ts`) is set. It
+is unset today, so nothing is sent. `volunteer_apply` is mirrored as `Lead` and
+`service_application_start` as `CompleteRegistration`. **Do not add a Meta tag in
+GTM as well**: every event would count twice.
 
 ## Consent model
 
