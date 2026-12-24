@@ -102,7 +102,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@freeforcharity',
+    site: '@freeforcharity1',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,
     images: [shareCardImage('/').url],

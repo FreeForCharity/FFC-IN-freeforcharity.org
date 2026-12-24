@@ -43,7 +43,7 @@ export function pageMetadata(input: {
     },
     twitter: {
       card: 'summary_large_image',
-      site: '@freeforcharity',
+      site: '@freeforcharity1',
       title,
       description,
       images: [ogImage.url],
