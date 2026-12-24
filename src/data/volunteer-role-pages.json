@@ -1,0 +1,731 @@
+{
+  "pages": [
+    {
+      "slug": "web-developer",
+      "navLabel": "AI-assisted web developer",
+      "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
+      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
+      "eyebrow": "Volunteer role",
+      "heading": "AI-assisted web developer",
+      "intro": "Build and maintain real charity websites with an AI coding agent. You pick a small task on GitHub, your agent helps you make the change, and a person reviews it before it goes live.",
+      "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college",
+      "applyLabel": "Apply on Idealist",
+      "facts": [
+        {
+          "label": "Time",
+          "value": "2 to 5 hours a week"
+        },
+        {
+          "label": "Skills",
+          "value": "Some HTML, CSS and Git, or a willingness to learn them"
+        },
+        {
+          "label": "AI agents you can use",
+          "value": "Claude, Codex, GitHub Copilot or Gemini"
+        },
+        {
+          "label": "What the sites are built with",
+          "value": "Next.js, React and Tailwind CSS, hosted free on GitHub Pages"
+        }
+      ],
+      "steps": {
+        "heading": "From first click to first merged change",
+        "items": [
+          {
+            "title": "Set up your accounts",
+            "body": "Create a free GitHub account in your real name, turn on two-factor authentication, and connect the AI agent you prefer.",
+            "link": {
+              "label": "Set up your computer and AI agent",
+              "href": "https://ffcadmin.org/developer-environment-setup/"
+            }
+          },
+          {
+            "title": "Pick a starter task",
+            "body": "Choose an open issue marked “help wanted” or “good first issue” and comment that you are taking it. If nothing there suits you, text us and we will help you find one.",
+            "link": {
+              "label": "See open starter tasks",
+              "href": "https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22%2C%22good+first+issue%22"
+            }
+          },
+          {
+            "title": "Open a pull request",
+            "body": "Describe the change to your agent, read what it wrote, and submit it. Automatic checks test the site for errors and accessibility.",
+            "link": {
+              "label": "Read the contribution rules",
+              "href": "/contribute/"
+            }
+          },
+          {
+            "title": "Get it reviewed",
+            "body": "A maintainer reads your change, asks for fixes if it needs them, and merges it. Your name stays on the work in the public history."
+          },
+          {
+            "title": "Take on more",
+            "body": "Two merged changes complete the first level of our contributor ladder. The next levels add larger features, code review and mentoring.",
+            "link": {
+              "label": "See the contributor ladder",
+              "href": "https://ffcadmin.org/contributor-ladder/"
+            }
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will work on",
+          "items": [
+            "New one-page and multi-page sites for charities that have none",
+            "Text, photo and link updates that charities ask for",
+            "Broken links, slow images and accessibility fixes",
+            "The shared templates, where one fix reaches every charity site built from them later"
+          ]
+        },
+        {
+          "heading": "What you can show for it",
+          "items": [
+            "A public record of reviewed, merged pull requests",
+            "Live websites that real charities use",
+            "Practice directing an AI agent and checking its output, which is how our sites are built"
+          ]
+        },
+        {
+          "heading": "Free training, whenever you want it",
+          "links": [
+            {
+              "label": "Web developer training track",
+              "href": "https://ffcadmin.org/training/web-developer/"
+            },
+            {
+              "label": "Your first two weeks as a technical volunteer",
+              "href": "/volunteer-onboarding-guide/"
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to finish a course before I start?",
+          "answer": "No. Start with a small task and use the training when you want it."
+        },
+        {
+          "question": "Do I need professional experience?",
+          "answer": "No. You need to be able to read a change and say whether it does what you meant. The agent helps with the code, and a maintainer reviews every pull request."
+        },
+        {
+          "question": "Do I have to live near State College, Pennsylvania?",
+          "answer": "The GitHub work is done online. The Idealist listing is written for people in or near State College, so if you live elsewhere in the US, text us."
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-365-admin",
+      "navLabel": "Microsoft 365 administrator",
+      "title": "Volunteer Microsoft 365 Administrator for Nonprofits",
+      "description": "Volunteer as a Microsoft 365 administrator for nonprofits. Run email, sign-in security and DNS for real charities while FFC sponsors your AB-900 exam.",
+      "eyebrow": "Volunteer role",
+      "heading": "Microsoft 365 administrator",
+      "intro": "Give small charities working email on their own domain, and keep their accounts secure. You get hands-on administrator experience, and we sponsor the AB-900 exam for active volunteers.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "See our Idealist listings",
+      "applyNote": "We do not have a separate Idealist listing for this role yet, so the button opens our full list. Name this role when you apply.",
+      "facts": [
+        {
+          "label": "Time",
+          "value": "2 to 4 hours a week"
+        },
+        {
+          "label": "Skills",
+          "value": "Basic IT knowledge and care with other people’s accounts"
+        },
+        {
+          "label": "Certification",
+          "value": "AB-900: Microsoft 365 Copilot and Agent Administration Fundamentals"
+        },
+        {
+          "label": "Also called",
+          "value": "Global Administrator"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Tell us your name, that you want the Microsoft 365 role, and any administrator experience you have."
+          },
+          {
+            "title": "Secure your own accounts",
+            "body": "You will use your own named accounts with multi-factor authentication, never a shared login.",
+            "link": {
+              "label": "Set up multi-factor authentication",
+              "href": "https://ffcadmin.org/guides/multi-factor-authentication/"
+            }
+          },
+          {
+            "title": "Learn while you help",
+            "body": "Work through the administrator training alongside real requests.",
+            "link": {
+              "label": "Open the Microsoft 365 training plan",
+              "href": "https://ffcadmin.org/training-plan/"
+            }
+          },
+          {
+            "title": "Take the AB-900 exam",
+            "body": "When you are ready, we cover the exam voucher.",
+            "link": {
+              "label": "Read Microsoft’s AB-900 study guide",
+              "href": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900"
+            }
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will do",
+          "items": [
+            "Guide charities through Microsoft’s nonprofit grant",
+            "Create mailboxes, assign licenses and set up shared addresses",
+            "Set the DNS records that make email arrive: MX, SPF, DKIM and DMARC",
+            "Turn on multi-factor authentication and other security settings",
+            "Work out why a message was not delivered"
+          ]
+        },
+        {
+          "heading": "Working with Microsoft Copilot",
+          "intro": "AB-900 covers administering Microsoft 365 Copilot and agents as well as the core services, so the exam and the volunteer work support each other. You check what an AI tool suggests before you change a charity’s settings."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will I get Global Administrator access on day one?",
+          "answer": "No. Access grows with training and trust, because these accounts hold charities’ email and files."
+        },
+        {
+          "question": "Who pays for the AB-900 exam?",
+          "answer": "Free For Charity sponsors it for active volunteers."
+        },
+        {
+          "question": "Is this the setup guide for my own charity?",
+          "answer": "No, this page is for volunteers who support many charities. If you run a charity and need email, read our Microsoft 365 email guide or apply for our help."
+        }
+      ]
+    },
+    {
+      "slug": "google-workspace-admin",
+      "navLabel": "Google Workspace administrator",
+      "title": "Volunteer Google Workspace Administrator for Nonprofits",
+      "description": "Volunteer as a Google Workspace administrator for nonprofits. Manage users, shared drives and security for charities that run on Gmail and Google Drive.",
+      "eyebrow": "Volunteer role",
+      "heading": "Google Workspace administrator",
+      "intro": "Some charities run on Gmail, Drive and Calendar. Help them add the right people, share files safely and keep former volunteers out of their accounts.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "See our Idealist listings",
+      "applyNote": "We do not have a separate Idealist listing for this role yet, so the button opens our full list. Name this role when you apply.",
+      "facts": [
+        {
+          "label": "Skills",
+          "value": "Comfortable in Google’s apps; Admin console experience helps but is not required"
+        },
+        {
+          "label": "Certification to aim for",
+          "value": "Associate Google Workspace Administrator"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Tell us your name and that you want the Google Workspace role."
+          },
+          {
+            "title": "Prepare your own account",
+            "body": "Turn on 2-Step Verification and get your personal setup right first.",
+            "link": {
+              "label": "Set up Google Workspace for yourself",
+              "href": "https://ffcadmin.org/guides/google-workspace/"
+            }
+          },
+          {
+            "title": "Follow the training track",
+            "body": "Learn users, groups, shared drives and security settings in order.",
+            "link": {
+              "label": "Open the Google Workspace track",
+              "href": "https://ffcadmin.org/training/google-workspace-admin/"
+            }
+          },
+          {
+            "title": "Help a charity",
+            "body": "Take a request with an experienced volunteer, then handle the next one yourself."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will do",
+          "items": [
+            "Add and suspend users as staff and volunteers come and go",
+            "Create groups and shared drives, so files belong to the charity and not to one person",
+            "Set sharing rules and enforce 2-Step Verification",
+            "Look after the DNS records that charity Gmail depends on",
+            "Answer everyday questions from charity staff"
+          ]
+        },
+        {
+          "heading": "Why charities need this",
+          "intro": "In a small charity, files often sit in one person’s own Drive. When that person leaves, access can leave too. Moving to shared drives and named accounts is routine work for an administrator and a real relief for a board."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need the certification first?",
+          "answer": "No. It is a goal you can work toward, not an entry requirement."
+        },
+        {
+          "question": "What if I know Microsoft 365 better?",
+          "answer": "Look at our Microsoft 365 administrator role. The two teams do similar work with different tools, and you can help with both."
+        }
+      ]
+    },
+    {
+      "slug": "data-analytics",
+      "navLabel": "Data and analytics",
+      "title": "Volunteer Data Analyst for Nonprofits: Google Analytics and SEO",
+      "description": "Volunteer your data skills for nonprofits. Set up Google Analytics with consent, build dashboards charity boards can read, and improve search visibility.",
+      "eyebrow": "Volunteer role",
+      "heading": "Data and analytics volunteer",
+      "intro": "Show charities what is working. You will set up privacy-respecting measurement, turn the numbers into a page a board can read, and help people find charities in search.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "See our Idealist listings",
+      "applyNote": "We do not have a separate Idealist listing for this role yet, so the button opens our full list. Name this role when you apply.",
+      "facts": [
+        {
+          "label": "Skills",
+          "value": "Curiosity about numbers and clear writing; Google Analytics experience helps"
+        },
+        {
+          "label": "Tools",
+          "value": "Google Analytics 4, Tag Manager, Looker Studio and Search Console"
+        },
+        {
+          "label": "Certification to aim for",
+          "value": "Google Analytics Certification, free from Google"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Tell us your name, that you want the data role, and which tools you have used."
+          },
+          {
+            "title": "Follow the training track",
+            "body": "It covers measurement plans, consent, dashboards and search.",
+            "link": {
+              "label": "Open the data and analytics track",
+              "href": "https://ffcadmin.org/training/data-analytics/"
+            }
+          },
+          {
+            "title": "Read a real site’s numbers",
+            "body": "Look at how we count and publish our own results, including what we leave out.",
+            "link": {
+              "label": "See how we count",
+              "href": "/how-we-count/"
+            }
+          },
+          {
+            "title": "Build your first report",
+            "body": "Answer one question a charity actually has, on one page."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will do",
+          "items": [
+            "Set up Google Analytics and Tag Manager so they follow each visitor’s cookie choice",
+            "Track the actions that matter, such as donations started and volunteer sign-ups",
+            "Build one-page dashboards in Looker Studio",
+            "Fix page titles, descriptions and sitemaps so search engines understand a site",
+            "Work with web developers so measurement is in place when a site launches"
+          ]
+        },
+        {
+          "heading": "Using Gemini and other AI tools",
+          "intro": "An AI assistant such as Gemini can help you write a formula, explain a chart or draft a summary. You check every figure against the source before it reaches a charity, and you never paste donor or personal data into a tool we have not approved."
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Will I handle donor data?",
+          "answer": "This role works with website statistics, not donor records. Anything a charity shares with you stays confidential."
+        },
+        {
+          "question": "I am a student. Is this useful experience?",
+          "answer": "Yes. You will have worked with real sites and real questions. Ask each charity before you show its numbers in a portfolio."
+        }
+      ]
+    },
+    {
+      "slug": "canva-designer",
+      "navLabel": "Canva designer",
+      "title": "Volunteer Canva Designer for Nonprofits",
+      "description": "Volunteer as a Canva designer for nonprofits. Create brand kits, social media templates and print materials for charities that have no designer.",
+      "eyebrow": "Volunteer role",
+      "heading": "Canva designer",
+      "intro": "Give a small charity a look it can keep using. You will turn a logo and a few photos into a brand kit, then build templates its volunteers can edit without you.",
+      "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/8da3ae3511864b468ce9f573db2665c5-figma-canva-graphic-designer-work-from-home-free-for-charity-state-college",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "The listing is remote and asks for about 8 hours a week. If you would rather help with one project at a time, text us.",
+      "facts": [
+        {
+          "label": "Time",
+          "value": "By project, about 2 to 6 hours for each charity"
+        },
+        {
+          "label": "Skills",
+          "value": "An eye for layout and some Canva practice; school projects count as a portfolio"
+        },
+        {
+          "label": "Software",
+          "value": "Canva Pro, through the Canva for Nonprofits team you are invited to"
+        },
+        {
+          "label": "Training",
+          "value": "15 to 20 hours, including free Canva Design School courses"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Tell us your name and that you want the Canva role. A link to anything you have designed helps."
+          },
+          {
+            "title": "Set up Canva",
+            "body": "Create your account so we can invite you to the right team.",
+            "link": {
+              "label": "Set up your Canva account",
+              "href": "https://ffcadmin.org/guides/canva/"
+            }
+          },
+          {
+            "title": "Follow the designer path",
+            "body": "It covers brand kits, templates and handing work over.",
+            "link": {
+              "label": "Open the Canva designer path",
+              "href": "https://ffcadmin.org/canva-designer-path/"
+            }
+          },
+          {
+            "title": "Design for one charity",
+            "body": "Start with a brand kit, get the charity’s feedback, and build from there."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will make",
+          "items": [
+            "Brand kits: logo versions, colors and fonts in one place",
+            "Templates for Facebook, Instagram and LinkedIn posts",
+            "Flyers, brochures and event materials",
+            "Email headers and website images"
+          ]
+        },
+        {
+          "heading": "What good work looks like here",
+          "items": [
+            "A volunteer with no design training can edit it",
+            "Text is large enough and has enough contrast to read on a phone",
+            "Photos are ones the charity has permission to use"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I have to pay for Canva Pro?",
+          "answer": "No. Canva gives its Pro features free to verified nonprofits, and you work as an invited member of a nonprofit team."
+        },
+        {
+          "question": "Can I put the work in my portfolio?",
+          "answer": "Ask the charity first. Most of what you make will be public anyway, such as social posts and flyers."
+        }
+      ]
+    },
+    {
+      "slug": "social-media",
+      "navLabel": "Social media with Meta Muse",
+      "title": "Volunteer Social Media Manager for Nonprofits (Meta Muse)",
+      "description": "Volunteer to run social media for a nonprofit. Plan three posts a week, draft with Meta Muse, design in Canva, and help a charity get noticed.",
+      "eyebrow": "Volunteer role",
+      "heading": "Social media volunteer",
+      "intro": "Keep a charity visible with three good posts a week. If you already use Meta Muse, put it to work on drafts and planning, then add the judgment and the local detail that only a person has.",
+      "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/fd1d14d2ecde4501a71c835f3b86a104-social-media-manager-free-for-charity-state-college",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "The listing is called “Social Media Manager” and is remote.",
+      "facts": [
+        {
+          "label": "Rhythm",
+          "value": "Three posts a week for a charity"
+        },
+        {
+          "label": "Skills",
+          "value": "Clear, friendly writing and reliable follow-through"
+        },
+        {
+          "label": "Tools",
+          "value": "Meta Muse for drafts, Canva for graphics, and the charity’s own Facebook Page"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Tell us your name, that you want the social media role, and a page or account you have helped run, if any."
+          },
+          {
+            "title": "Prepare your accounts",
+            "body": "You will help run a Page from your own Facebook profile, so secure it first.",
+            "link": {
+              "label": "Set up Facebook for volunteering",
+              "href": "https://ffcadmin.org/guides/facebook/"
+            }
+          },
+          {
+            "title": "Draft one week",
+            "body": "Plan three posts for one charity: something it did, someone it helped or thanked, and one clear request."
+          },
+          {
+            "title": "Get approval, then post",
+            "body": "The charity approves what goes out in its name. After the first few weeks you will know its voice."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will do",
+          "items": [
+            "Keep a simple calendar of three posts a week",
+            "Write drafts with Meta Muse and rewrite them until they sound like the charity",
+            "Make graphics in Canva from the charity’s own templates",
+            "Pass questions and messages to the right person at the charity",
+            "Note which posts led people to visit, give or sign up"
+          ]
+        },
+        {
+          "heading": "Rules for posting with AI",
+          "items": [
+            "A person reads and approves every post before it is published",
+            "Check every name, date and number with the charity",
+            "Never use an AI-made image as if it showed the charity’s real people or work",
+            "Get permission before posting anyone’s photo or story, and a parent’s permission for a child",
+            "Keep passwords and private messages out of AI tools"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I have to use Meta Muse?",
+          "answer": "No. It suits people who already use it, but any drafting tool, or none, is fine."
+        },
+        {
+          "question": "Is Meta Muse free?",
+          "answer": "Meta says Muse is free for most everyday needs, with paid plans for heavier use. It is Meta’s product, not ours."
+        },
+        {
+          "question": "Will I need the charity’s password?",
+          "answer": "No. The charity gives your own profile a role on its Page and can remove it at any time."
+        }
+      ]
+    },
+    {
+      "slug": "recruiter",
+      "navLabel": "Volunteer recruiter and onboarding",
+      "title": "Volunteer Recruiter and Onboarding Manager for a Nonprofit",
+      "description": "Volunteer as a recruiter for Free For Charity. Post volunteer opportunities, screen applicants, welcome new people and help them reach a first task.",
+      "eyebrow": "Volunteer role",
+      "heading": "Volunteer recruiter and onboarding manager",
+      "intro": "Every website and mailbox we give a charity starts with a volunteer who said yes. Find those people, answer them quickly, and make sure their first week goes somewhere.",
+      "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/986bd4cd8ff24d78b8317626ef822522-volunteer-recruiter-and-onboarding-manager-work-from-home-free-for-charity-state-college",
+      "applyLabel": "Apply on Idealist",
+      "facts": [
+        {
+          "label": "Time",
+          "value": "At least 100 hours a year; the Idealist listing counts 8 hours a week as full-time"
+        },
+        {
+          "label": "Skills",
+          "value": "Warm, clear writing and careful follow-up"
+        },
+        {
+          "label": "Works with",
+          "value": "The executive director, and volunteers in every role"
+        }
+      ],
+      "steps": {
+        "heading": "How you get started",
+        "items": [
+          {
+            "title": "Text us or apply",
+            "body": "The Idealist listing has the full requirements. Text us first if you have a question about them."
+          },
+          {
+            "title": "Go through onboarding yourself",
+            "body": "You will be sending people down this path, so walk it and note what is unclear.",
+            "link": {
+              "label": "Read the onboarding guide",
+              "href": "/volunteer-onboarding-guide/"
+            }
+          },
+          {
+            "title": "Learn the roles",
+            "body": "Know what each role involves, so that you can match people well.",
+            "link": {
+              "label": "See all volunteer roles",
+              "href": "/volunteer-roles/"
+            }
+          },
+          {
+            "title": "Take over part of the pipeline",
+            "body": "Start with one job, such as replying to new applicants, and add more from there."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will do",
+          "items": [
+            "Write and post volunteer opportunities on Idealist and our website",
+            "Screen applicants against what each role needs",
+            "Welcome new volunteers and send them their first steps",
+            "Keep contact records up to date",
+            "Notice where people drop out, and fix that step"
+          ]
+        },
+        {
+          "heading": "What you will gain",
+          "items": [
+            "Recruiting experience from first post to first day",
+            "Practice working directly with a charity’s executive director",
+            "A view of every part of how a technology nonprofit runs"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "I have less than 8 hours a week. Can I still help?",
+          "answer": "Yes. The Idealist listing starts at 100 hours a year, which is about 2 hours a week. Tell us what you can offer."
+        },
+        {
+          "question": "Do I need technical skills?",
+          "answer": "No. You need to understand what the technical roles do well enough to describe them, and we will help with that."
+        }
+      ]
+    },
+    {
+      "slug": "military-volunteers",
+      "navLabel": "Military volunteers (MOVSM)",
+      "title": "Military Volunteer Opportunities and the MOVSM",
+      "description": "Volunteer online for charities while you serve. Keep a record of your hours and results for the Military Outstanding Volunteer Service Medal. Veterans welcome.",
+      "eyebrow": "For service members and veterans",
+      "heading": "Military volunteers",
+      "intro": "Help charities in any of our roles, on a schedule that fits around duty. If you are serving, we can confirm your volunteer work in writing when you ask your command about the Military Outstanding Volunteer Service Medal (MOVSM).",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "See our Idealist listings",
+      "applyNote": "Choose any role when you apply, and mention that you are serving or a veteran.",
+      "facts": [
+        {
+          "label": "Who can volunteer",
+          "value": "Active duty, Guard, Reserve, veterans and military families"
+        },
+        {
+          "label": "Who can earn the medal",
+          "value": "Service members, including the Reserve components"
+        },
+        {
+          "label": "Who awards it",
+          "value": "Your military chain of command, not Free For Charity"
+        }
+      ],
+      "steps": {
+        "heading": "How your service gets recorded",
+        "items": [
+          {
+            "title": "Choose a role",
+            "body": "Every role here helps civilian charities, so pick the one that fits your skills.",
+            "link": {
+              "label": "See all volunteer roles",
+              "href": "/volunteer-roles/"
+            }
+          },
+          {
+            "title": "Report your hours every month",
+            "body": "Write down the month, the hours and the charities you helped, while you still remember."
+          },
+          {
+            "title": "Keep evidence of results",
+            "body": "Websites launched, mailboxes set up and merged changes show results better than hours alone."
+          },
+          {
+            "title": "Ask for a letter, then see your command",
+            "body": "We can write a letter that confirms your volunteer work. Your command decides whether it merits the medal.",
+            "link": {
+              "label": "Read more about FFC and the MOVSM",
+              "href": "https://ffcadmin.org/movsm/"
+            }
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Roles that suit a changing schedule",
+          "items": [
+            "Web developer: small tasks you can finish in one sitting",
+            "Microsoft 365 or Google Workspace administrator: useful practice for IT and cyber careers",
+            "Canva designer: work by project, with no fixed hours",
+            "Recruiter: good for people who lead and organize"
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What the MOVSM requires",
+        "intro": "This is a summary of the Department of Defense manual, not an official ruling. Check current rules with your command.",
+        "items": [
+          "The service must be voluntary and done for the civilian community, which includes the military family community",
+          "It must be significant and produce tangible results",
+          "It must be sustained and direct. There is no fixed number of hours or months",
+          "A single act does not qualify, and neither does attending meetings",
+          "Work you were detailed or tasked to do does not qualify, and neither does community service while deployed to a combat theater"
+        ],
+        "sources": [
+          {
+            "label": "DoD Manual 1348.33, Volume 2 (PDF), paragraph 4.13",
+            "href": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodm/134833_Vol2.PDF"
+          },
+          {
+            "label": "Air Force fact sheet on the MOVSM",
+            "href": "https://www.afpc.af.mil/Fact-Sheets/Display/Article/421889/military-outstanding-volunteer-service-medal"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "How many hours do I need for the MOVSM?",
+          "answer": "The Department of Defense sets no number. Approval authorities look at how much you took part and what it achieved. Your own command may have its own expectations, so ask early."
+        },
+        {
+          "question": "I am a veteran. Can I earn the MOVSM by volunteering now?",
+          "answer": "The medal is for service members. As a veteran you are very welcome in every role, and we can still confirm your volunteer work in writing."
+        },
+        {
+          "question": "Does Free For Charity award the medal?",
+          "answer": "No. We can confirm what you did. Your chain of command makes the decision."
+        }
+      ]
+    }
+  ]
+}

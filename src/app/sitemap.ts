@@ -1,11 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { TRACK_KEYS } from '@/data/application-fields'
+import internshipPages from '@/data/internship-pages.json'
 import { helpPath, helpTopicsForTrack } from '@/data/application-help'
+import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
 
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.freeforcharity.org'
+  const baseUrl = 'https://freeforcharity.org'
   const now = new Date()
 
   // The internal admin gateway (/ffcadmin/) is intentionally omitted: it
@@ -17,6 +19,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact-us', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/donate', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/volunteer', priority: 0.8, changeFrequency: 'monthly' as const },
+    // Volunteer role landing pages (/volunteer/<role>/).
+    ...volunteerRolePages.map((page) => ({
+      path: volunteerRolePath(page.slug),
+      priority: 0.8,
+      changeFrequency: 'monthly' as const,
+    })),
+    // Penn State internship pages (/internships/<slug>/).
+    ...internshipPages.pages.map((page) => ({
+      path: `/internships/${page.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+    })),
     { path: '/domains', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/free-charity-web-hosting', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/help-for-charities', priority: 0.8, changeFrequency: 'monthly' as const },
@@ -99,8 +113,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/security-acknowledgements', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/accessibility-statement', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/publicity-consent-policy', priority: 0.3, changeFrequency: 'yearly' as const },
-    { path: '/guides', priority: 0.8, changeFrequency: 'weekly' as const },
-    { path: '/charity-onboarding-journey', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/why-website-first', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/website-templates', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/getting-started-checklist', priority: 0.7, changeFrequency: 'monthly' as const },
@@ -113,7 +125,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/how-we-count', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/cost-transparency', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/charity-profiles', priority: 0.6, changeFrequency: 'monthly' as const },
-    { path: '/charity-faq', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/volunteer-roles', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/volunteer-onboarding-guide', priority: 0.6, changeFrequency: 'monthly' as const },
     { path: '/contribute', priority: 0.7, changeFrequency: 'monthly' as const },

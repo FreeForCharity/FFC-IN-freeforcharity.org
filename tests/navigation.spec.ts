@@ -17,11 +17,13 @@ test.describe('Header Navigation', () => {
     await expect(header).toBeVisible()
 
     // Check main nav items are present (desktop view)
-    await expect(header.getByText('Home', { exact: true })).toBeVisible()
-    await expect(header.getByText('Help for Charities')).toBeVisible()
-    await expect(header.getByText('Volunteer', { exact: true })).toBeVisible()
-    await expect(header.getByText('Donate', { exact: true })).toBeVisible()
-    await expect(header.getByText('About Us', { exact: true })).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Home', exact: true }).first()).toBeVisible()
+    await expect(
+      header.getByRole('link', { name: 'Help for Charities', exact: true }).first()
+    ).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Volunteer', exact: true }).first()).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Donate', exact: true }).first()).toBeVisible()
+    await expect(header.getByRole('link', { name: 'About Us', exact: true }).first()).toBeVisible()
   })
 
   test('should navigate to About Us page', async ({ page }) => {

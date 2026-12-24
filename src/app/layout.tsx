@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareCardImage } from '@/lib/share-cards'
 import './globals.css'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
@@ -57,7 +58,7 @@ const SOCIAL_DESCRIPTION =
   'Free websites for nonprofits—fast, secure GitHub Pages static sites built with AI—plus free domains and Microsoft 365.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.freeforcharity.org'),
+  metadataBase: new URL('https://freeforcharity.org'),
   title: {
     default: 'Free For Charity | Reduce Costs, Increase Impact',
     template: '%s | Free For Charity',
@@ -93,25 +94,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://www.freeforcharity.org/',
+    url: 'https://freeforcharity.org/',
     siteName: 'Free For Charity',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,
-    images: [
-      {
-        url: `${basePath}/web-app-manifest-512x512.png`,
-        width: 512,
-        height: 512,
-        alt: 'Free For Charity',
-      },
-    ],
+    images: [shareCardImage('/')],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@freeforcharity',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,
-    images: [`${basePath}/web-app-manifest-512x512.png`],
+    images: [shareCardImage('/').url],
   },
   icons: {
     icon: [

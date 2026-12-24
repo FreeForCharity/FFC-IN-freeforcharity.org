@@ -9,6 +9,7 @@ import { RxCross2 } from 'react-icons/rx'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
+import { SITE_OWNER_URL } from '@/data/charity-terms'
 
 interface DropdownItem {
   label: string
@@ -43,6 +44,10 @@ const menuItems: MenuItem[] = [
           'Charity Validation Guide – Ensuring Mutual Benefit Through Comprehensive Validation Processes',
         path: '/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes',
       },
+      {
+        label: 'Core Competencies for Charity Founders',
+        path: '/ffc-volunteer-proving-ground-core-competencies',
+      },
     ],
   },
   {
@@ -51,10 +56,6 @@ const menuItems: MenuItem[] = [
     hasDropdown: true,
     dropdownItems: [
       { label: 'Volunteer', path: '/volunteer' },
-      {
-        label: 'FFC Volunteer Proving Ground: Core Competencies',
-        path: '/ffc-volunteer-proving-ground-core-competencies',
-      },
       {
         label: 'Free For Charity (FFC) Web Developer Training Guide',
         path: '/free-for-charity-ffc-web-developer-training-guide',
@@ -78,6 +79,11 @@ const menuItems: MenuItem[] = [
     path: '/about-us',
     hasDropdown: true,
     dropdownItems: [{ label: 'Contact Us', path: '/contact-us' }],
+  },
+  {
+    label: 'Edit My Site',
+    path: SITE_OWNER_URL,
+    hasDropdown: false,
   },
   {
     label: 'Other',
@@ -245,6 +251,9 @@ const Header: React.FC = () => {
                                 <Link
                                   href={item.path}
                                   onClick={handleLinkClick}
+                                  {...(item.path.startsWith('http')
+                                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                                    : {})}
                                   className={`flex items-center py-2 text-[14px] transition-colors duration-200 ${
                                     item.hasDropdown ? 'pl-3' : 'px-3'
                                   } ${
@@ -304,9 +313,13 @@ const Header: React.FC = () => {
                               )}
                             </div>
 
-                            {item.hasDropdown && isOpen && (
+                            {/* The submenu is always in the page HTML (so crawlers and
+                                no-JS visitors can follow its links) and only shown
+                                while open. */}
+                            {item.hasDropdown && (
                               <div
                                 id={submenuId}
+                                hidden={!isOpen}
                                 className={`absolute left-0 ${
                                   isScrolled ? 'top-[82%]' : 'top-[97%]'
                                 } border-t-3 border-[#0567B1] px-3 shadow-[0_2px_5px_rgba(0,0,0,0.1)] bg-white min-w-[240px] z-50`}
@@ -413,6 +426,9 @@ const Header: React.FC = () => {
                         <Link
                           href={item.path}
                           onClick={handleLinkClick}
+                          {...(item.path.startsWith('http')
+                            ? { target: '_blank', rel: 'noopener noreferrer' }
+                            : {})}
                           className={`block px-4 py-2 rounded-lg text-sm font-[600] ${
                             item.isActive
                               ? 'bg-blue-50 text-blue-600'

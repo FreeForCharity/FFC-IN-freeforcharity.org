@@ -2,6 +2,8 @@ import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import whmcsMembers from '@/data/whmcs-members.json'
 import { textMetrics } from '@/data/impact'
+import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
+import internshipPages from '@/data/internship-pages.json'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 export const metadata = pageMetadata({
@@ -139,64 +141,44 @@ export default function VolunteerRoles() {
 
         <HoursReportCallout />
 
-        <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-8">
-          Each technical role has a detailed working page on the FFC Admin portal —{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/web-developer/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            web developer
-          </a>
-          ,{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/microsoft-365-admin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            Microsoft 365 admin
-          </a>
-          ,{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/canva-designer/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            Canva designer
-          </a>{' '}
-          — plus roles not listed here:{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/google-workspace-admin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            Google Workspace admin
-          </a>
-          ,{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/data-analytics/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            data analytics
-          </a>
-          , and a{' '}
-          <a
-            href="https://ffcadmin.org/volunteer/military-volunteers/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#0567B1] underline"
-          >
-            military volunteers
-          </a>{' '}
-          program (MOVSM-eligible). FFC Admin is the authoritative role catalog; this page is the
-          overview.
-        </p>
+        <section className="mt-8 font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555]">
+          <h2 className="font-[var(--font-faustina)] text-[26px] leading-[34px] mb-3 text-black">
+            How to start in each role
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {volunteerRolePages.map((page) => (
+              <li key={page.slug}>
+                <Link href={volunteerRolePath(page.slug)} className="text-[#0567B1] underline">
+                  {page.navLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3">
+            Training for these roles is on the{' '}
+            <a
+              href="https://ffcadmin.org/training/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0567B1] underline"
+            >
+              FFC Admin portal
+            </a>
+            .
+          </p>
+          <h2 className="font-[var(--font-faustina)] text-[26px] leading-[34px] mt-8 mb-3 text-black">
+            Penn State internships
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {internshipPages.pages.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/internships/${page.slug}/`} className="text-[#0567B1] underline">
+                  {page.eyebrow}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-4">
           Technical volunteer? Read the{' '}
           <Link href="/volunteer-onboarding-guide/" className="text-[#0567B1] underline">

@@ -56,18 +56,6 @@
       "type": "page"
     },
     {
-      "title": "Charity Support FAQ",
-      "description": "The questions charities actually ask Free For Charity — email at your domain, who owns the domain, onboarding timelines, site changes, migration, and costs.",
-      "href": "/charity-faq/",
-      "type": "page"
-    },
-    {
-      "title": "Your Onboarding Journey",
-      "description": "What happens after your charity applies to Free For Charity: the five stages, who does what, how long each takes, and what to prepare.",
-      "href": "/charity-onboarding-journey/",
-      "type": "page"
-    },
-    {
       "title": "Charity Profiles",
       "description": "Free For Charity's profile pages at independent charity-profile and giving platforms: verify our 501(c)(3) status, give through your workplace or donor-advised fund, or volunteer.",
       "href": "/charity-profiles/",
@@ -134,8 +122,8 @@
       "type": "page"
     },
     {
-      "title": "Volunteer Proving Ground: Core Competencies",
-      "description": "Mandatory first step for FFC volunteers. Learn foundational tools for security and effective collaboration in nonprofit technology services—and the path into our AI-driven static-site development workflow.",
+      "title": "Core Competencies for Charity Founders",
+      "description": "Free training for charity founders: password security, AI assistants, Microsoft 365, and Teams. Work through it at your own pace; it is not needed to apply or to volunteer.",
       "href": "/ffc-volunteer-proving-ground-core-competencies/",
       "type": "page"
     },
@@ -171,7 +159,7 @@
     },
     {
       "title": "Getting Started Checklist",
-      "description": "The printable one-page checklist for charities joining Free For Charity: what to gather before applying, during onboarding, and after launch.",
+      "description": "Everything a charity needs to join Free For Charity in one place: the printable checklist, the onboarding journey, the charity FAQ, and every guide.",
       "href": "/getting-started-checklist/",
       "type": "page"
     },
@@ -179,12 +167,6 @@
       "title": "Google for Nonprofits & Ad Grants",
       "description": "Claim Google for Nonprofits with your FFC-hosted site: eligibility, verification, the $10,000/month Ad Grant, and the rules that keep it active.",
       "href": "/google-for-nonprofits-guide/",
-      "type": "page"
-    },
-    {
-      "title": "Guides for Charities & Volunteers",
-      "description": "Every Free For Charity guide in one place: getting started, email and domains, fundraising visibility, compliance, security, and volunteer training.",
-      "href": "/guides/",
       "type": "page"
     },
     {
@@ -209,6 +191,36 @@
       "title": "Our Impact — Evidence-Based Metrics",
       "description": "Free For Charity impact, from dated records: nonprofits served per year, domains under management, support interactions, and volunteers — computed the same way every time.",
       "href": "/impact/",
+      "type": "page"
+    },
+    {
+      "title": "Penn State BA 495A Internship",
+      "description": "Penn State BA 495A business internship with Free For Charity: remote, supervised operations, project and volunteer management work with measurable results.",
+      "href": "/internships/penn-state-ba-495a/",
+      "type": "page"
+    },
+    {
+      "title": "Penn State CMPSC 495 Internship",
+      "description": "Penn State computer science internship with Free For Charity: remote, supervised AI-assisted web development on GitHub for nonprofits. Check CMPSC 495 rules first.",
+      "href": "/internships/penn-state-cmpsc-495/",
+      "type": "page"
+    },
+    {
+      "title": "Penn State COMM 495 Internship",
+      "description": "Penn State COMM 495 internship with Free For Charity: remote, supervised social media, writing and campaign work for a nonprofit that serves other nonprofits.",
+      "href": "/internships/penn-state-comm-495/",
+      "type": "page"
+    },
+    {
+      "title": "Penn State DIGIT 495 Internship",
+      "description": "Penn State Behrend DIGIT 495 internship with Free For Charity: remote, supervised digital design and Canva work for nonprofits, with a public portfolio.",
+      "href": "/internships/penn-state-digit-495/",
+      "type": "page"
+    },
+    {
+      "title": "Penn State IST 495 Internship",
+      "description": "Do your Penn State IST 495 internship with Free For Charity: remote, supervised work on AI web development, Microsoft 365, security, data and UX for real nonprofits.",
+      "href": "/internships/penn-state-ist-495/",
       "type": "page"
     },
     {
@@ -240,12 +252,6 @@
       "description": "Donor-advised funds, appreciated stock, bequests, IRA qualified charitable distributions, and employer matching — every way to support Free For Charity beyond the donate button.",
       "href": "/other-ways-to-give/",
       "type": "page"
-    },
-    {
-      "title": "Our organization earned a 2021 Platinum Seal of Transparency!",
-      "description": "Our organization earned a 2021 Platinum Seal of Transparency! Now, everyone can see our strategy, metrics, and achievements. Check out our updated nonprofit profile on Candid.",
-      "href": "/our-organization-earned-a-2021-platinum-seal-of-transparency/",
-      "type": "post"
     },
     {
       "title": "Partner and Sister Organizations",
@@ -326,28 +332,64 @@
       "type": "page"
     },
     {
+      "title": "Volunteer Canva Designer for Nonprofits",
+      "description": "Volunteer as a Canva designer for nonprofits. Create brand kits, social media templates and print materials for charities that have no designer.",
+      "href": "/volunteer/canva-designer/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Data Analyst for Nonprofits: Google Analytics and SEO",
+      "description": "Volunteer your data skills for nonprofits. Set up Google Analytics with consent, build dashboards charity boards can read, and improve search visibility.",
+      "href": "/volunteer/data-analytics/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Google Workspace Administrator for Nonprofits",
+      "description": "Volunteer as a Google Workspace administrator for nonprofits. Manage users, shared drives and security for charities that run on Gmail and Google Drive.",
+      "href": "/volunteer/google-workspace-admin/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Microsoft 365 Administrator for Nonprofits",
+      "description": "Volunteer as a Microsoft 365 administrator for nonprofits. Run email, sign-in security and DNS for real charities while FFC sponsors your AB-900 exam.",
+      "href": "/volunteer/microsoft-365-admin/",
+      "type": "page"
+    },
+    {
+      "title": "Military Volunteer Opportunities and the MOVSM",
+      "description": "Volunteer online for charities while you serve. Keep a record of your hours and results for the Military Outstanding Volunteer Service Medal. Veterans welcome.",
+      "href": "/volunteer/military-volunteers/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Recruiter and Onboarding Manager for a Nonprofit",
+      "description": "Volunteer as a recruiter for Free For Charity. Post volunteer opportunities, screen applicants, welcome new people and help them reach a first task.",
+      "href": "/volunteer/recruiter/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Social Media Manager for Nonprofits (Meta Muse)",
+      "description": "Volunteer to run social media for a nonprofit. Plan three posts a week, draft with Meta Muse, design in Canva, and help a charity get noticed.",
+      "href": "/volunteer/social-media/",
+      "type": "page"
+    },
+    {
+      "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
+      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
+      "href": "/volunteer/web-developer/",
+      "type": "page"
+    },
+    {
       "title": "Vulnerability Disclosure Policy",
       "description": "Free For Charity's responsible vulnerability disclosure policy for security researchers, including safe harbor provisions.",
       "href": "/vulnerability-disclosure-policy/",
       "type": "page"
     },
     {
-      "title": "We just updated for the 2022 GuideStar Platinum Seal",
-      "description": "We're excited to share that our organization has earned a 2022 Platinum Seal of Transparency with Candid! Now, you can support our work with trust and confidence by viewing our nonprofit profile.",
-      "href": "/we-just-updated-for-the-2022-guidestar-platinum-seal/",
-      "type": "post"
-    },
-    {
       "title": "Website Templates & the FFC Footer, Explained",
       "description": "Which of the two open-source FFC templates fits your charity, every feature they ship, and why each item in the FFC footer exists — from the Candid profile link grant seekers rely on to the donation pathway, policy pages, and consent banner.",
       "href": "/website-templates/",
       "type": "page"
-    },
-    {
-      "title": "What is the cost?",
-      "description": "You would be amazed at how frequently we get asked this question about our costs. For our consulting engagements we are actually 100% free. While there are many companies and other nonprofits that charge for these services, we provide them for free!",
-      "href": "/what-is-the-cost/",
-      "type": "post"
     },
     {
       "title": "Why We Build Your Website Before Buying Your Domain",

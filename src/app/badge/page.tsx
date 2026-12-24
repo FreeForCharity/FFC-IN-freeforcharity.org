@@ -14,10 +14,10 @@ const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
 // Served from the production host (not assetPath) so the snippet works on any
 // charity site and design refreshes propagate to every embedder — the same
 // live-embed principle as the Candid seal.
-const LIGHT = 'https://www.freeforcharity.org/badges/powered-by-ffc.svg'
-const DARK = 'https://www.freeforcharity.org/badges/powered-by-ffc-dark.svg'
+const LIGHT = 'https://freeforcharity.org/badges/powered-by-ffc.svg'
+const DARK = 'https://freeforcharity.org/badges/powered-by-ffc-dark.svg'
 
-const snippet = `<a href="https://www.freeforcharity.org/" title="Free websites, domains, and email for nonprofits">
+const snippet = `<a href="https://freeforcharity.org/" title="Free websites, domains, and email for nonprofits">
   <img src="${LIGHT}" alt="Powered by Free For Charity" width="220" height="44" />
 </a>`
 

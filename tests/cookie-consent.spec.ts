@@ -363,3 +363,24 @@ test.describe('Cookie Consent Accessibility', () => {
     await expect(banner).toHaveAttribute('aria-label', 'Cookie consent notice')
   })
 })
+
+test.describe('Cookie Consent Banner on a phone', () => {
+  test.use({ viewport: { width: 390, height: 664 } })
+
+  test('stays compact with every choice visible, and opens the full notice', async ({ page }) => {
+    await page.goto('/')
+    const banner = page.locator('[role="region"][aria-label="Cookie consent notice"]')
+    await expect(banner).toBeVisible()
+    for (const name of ['Decline All', 'Customize', 'Accept All']) {
+      await expect(banner.getByRole('button', { name })).toBeVisible()
+    }
+    // The old notice was 442px tall and hid the page's main button.
+    expect((await banner.boundingBox())!.height).toBeLessThan(150)
+
+    const privacyLink = banner.getByRole('link', { name: 'Privacy Policy' })
+    await expect(privacyLink).toBeHidden()
+    await banner.getByRole('button', { name: 'Cookie details' }).click()
+    await expect(privacyLink).toBeVisible()
+    await expect(banner.getByText('If you make no choice')).toBeVisible()
+  })
+})

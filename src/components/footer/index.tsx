@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react'
 import { hubUrl } from '@/lib/config'
 import ZeffyPopupButton from '@/components/ui/ZeffyPopupButton'
 import { freeDomainCampaign } from '@/data/donation-campaigns'
+import { SITE_OWNER_URL } from '@/data/charity-terms'
 
 import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
@@ -107,6 +108,17 @@ const Footer: React.FC = () => {
               {
                 name: 'Supported Charity Login',
                 href: hubUrl(),
+              },
+              { name: 'Edit My Site', href: SITE_OWNER_URL },
+              { name: 'Service Status', href: '/status' },
+              { name: 'Workforce Development', href: '/workforce-development' },
+              {
+                name: 'Charity Technology Directory',
+                href: '/charity-and-nonprofit-technology-directory',
+              },
+              {
+                name: 'Service & Consultant Directory',
+                href: '/charity-and-nonprofit-service-and-consultant-directory',
               },
             ].map((link) => {
               const isExternal = link.href.startsWith('http')

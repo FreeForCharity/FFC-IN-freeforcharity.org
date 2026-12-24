@@ -41,6 +41,22 @@ for (const dir of readdirSync(appDir, { withFileTypes: true })) {
   })
 }
 
+// 1b. Landing pages rendered from data by a dynamic route: [data file, URL prefix].
+const LANDING_PAGES = [
+  ['src/data/volunteer-role-pages.json', '/volunteer/'],
+  ['src/data/internship-pages.json', '/internships/'],
+]
+for (const [file, prefix] of LANDING_PAGES) {
+  for (const page of JSON.parse(readFileSync(join(root, file), 'utf8')).pages) {
+    entries.push({
+      title: page.title,
+      description: page.description,
+      href: `${prefix}${page.slug}/`,
+      type: 'page',
+    })
+  }
+}
+
 // 2. Guides: promises make better search text than page descriptions.
 const guides = JSON.parse(readFileSync(join(root, 'src/data/guides.json'), 'utf8'))
 for (const g of guides.guides) {

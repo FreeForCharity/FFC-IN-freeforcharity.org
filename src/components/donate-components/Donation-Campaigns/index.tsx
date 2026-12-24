@@ -42,6 +42,9 @@ const DonationCampaigns = () => {
   const directory = campaigns.filter(
     (c) => !c.featured && !c.primary && c.confirmed && c.key !== 'endowment'
   )
+  // Recurring giving gets its own group so a donor can find "give monthly" at a glance.
+  const monthly = directory.filter((c) => c.category === 'Membership')
+  const otherCampaigns = directory.filter((c) => c.category !== 'Membership')
 
   return (
     <div id="choose-a-campaign" className="w-full pt-[40px] pb-[80px] bg-[#FCFCFC]">
@@ -107,16 +110,38 @@ const DonationCampaigns = () => {
           </div>
         ) : null}
 
-        {directory.length ? (
+        {monthly.length ? (
+          <div id="give-monthly" className="mb-[60px]">
+            <h3
+              className="text-[24px] font-[700] leading-[30px] text-[#333] text-center mb-[8px]"
+              data-font="lato-font"
+            >
+              Give Monthly
+            </h3>
+            <p
+              className="text-[16px] font-[500] leading-[24px] text-[#555] text-center max-w-[760px] mx-auto mb-[24px]"
+              data-font="lato-font"
+            >
+              A recurring membership keeps charity websites hosted and supported month after month.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[32px]">
+              {monthly.map((c) => (
+                <CampaignCard key={c.key} campaign={c} cta="Give monthly" />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {otherCampaigns.length ? (
           <div>
             <h3
               className="text-[24px] font-[700] leading-[30px] text-[#333] text-center mb-[24px]"
               data-font="lato-font"
             >
-              All Campaigns
+              More Campaigns
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]">
-              {directory.map((c) => (
+              {otherCampaigns.map((c) => (
                 <CampaignCard key={c.key} campaign={c} cta="Give" />
               ))}
             </div>

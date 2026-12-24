@@ -31,7 +31,7 @@ For a complete list, see the [Site Map](#site-map) section below.
 
 ## Deployment
 
-- **Primary Site**: [https://www.freeforcharity.org](https://www.freeforcharity.org) (apex domain, served from root path)
+- **Primary Site**: [https://freeforcharity.org](https://freeforcharity.org) (apex domain, served from root path)
 - **Production Hosting**: InterServer cPanel — the static export is served from `~/public_html` at the root path
 - **Production Deployment**: Auto-deploy on merge to `main` after CI passes, via [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml) (FTPS mirror of `out/` into `~/public_html`)
 - **Staging / Preview**: GitHub Pages is a manual preview surface at [https://freeforcharity.github.io/FFC-IN-freeforcharity.org/](https://freeforcharity.github.io/FFC-IN-freeforcharity.org/) (project subpath); a separate cPanel staging account is also available
@@ -368,7 +368,7 @@ vi src/app/robots.ts
 
 ### Production Deployment (cPanel)
 
-Production runs on **InterServer cPanel** at the apex domain [https://www.freeforcharity.org](https://www.freeforcharity.org), served from the **root path**.
+Production runs on **InterServer cPanel** at the apex domain [https://freeforcharity.org](https://freeforcharity.org), served from the **root path**.
 
 - **Hosting**: InterServer cPanel
 - **Docroot**: `~/public_html` (the live apex docroot)
@@ -567,10 +567,10 @@ This project is maintained by Free For Charity, a 501(c)(3) nonprofit organizati
 
 ## Contact
 
-- **Website**: [https://www.freeforcharity.org](https://www.freeforcharity.org)
+- **Website**: [https://freeforcharity.org](https://freeforcharity.org)
 - **Organization**: Free For Charity
 - **EIN**: 46-2471893
-- **Contact**: Use the contact form at [/contact-us/](https://www.freeforcharity.org/contact-us/)
+- **Contact**: Use the contact form at [/contact-us/](https://freeforcharity.org/contact-us/)
 
 ---
 

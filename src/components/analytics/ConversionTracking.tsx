@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import {
   classifyConversionHref,
   isConversionEvent,
+  NOT_A_CONVERSION,
   trackConversion,
   type ConversionParams,
 } from '@/lib/analytics-events'
@@ -46,6 +47,7 @@ export default function ConversionTracking() {
       }
 
       const tagged = target.closest<HTMLElement>('[data-ffc-conversion]')
+      if (tagged?.dataset.ffcConversion === NOT_A_CONVERSION) return
       const anchor = target.closest<HTMLAnchorElement>('a[href]')
 
       // Classification runs for every conversion link, tagged or not.
@@ -79,7 +81,8 @@ export default function ConversionTracking() {
       let destination: string | undefined
       if (anchor?.href) {
         try {
-          destination = new URL(anchor.href, window.location.href).host
+          // Non-web links (sms:) have no host; the classifier names those.
+          destination = new URL(anchor.href, window.location.href).host || undefined
         } catch {
           destination = undefined
         }
@@ -88,7 +91,7 @@ export default function ConversionTracking() {
       trackConversion(event, {
         ...params,
         conversion_source: window.location.pathname,
-        conversion_destination: destination,
+        conversion_destination: destination ?? params.conversion_destination,
       })
     }
 

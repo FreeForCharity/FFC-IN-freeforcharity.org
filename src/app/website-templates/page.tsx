@@ -148,7 +148,8 @@ export default function WebsiteTemplates() {
             validation is what unlocks the free .org domain, which in turn unlocks free nonprofit
             email. The full sequence is on the{' '}
             <Link href="/why-website-first/">why website first</Link> and{' '}
-            <Link href="/charity-onboarding-journey/">onboarding journey</Link> pages.
+            <Link href="/getting-started-checklist/#onboarding-journey">onboarding journey</Link>{' '}
+            pages.
           </p>
 
           <h2 className={h2}>What both templates ship</h2>
