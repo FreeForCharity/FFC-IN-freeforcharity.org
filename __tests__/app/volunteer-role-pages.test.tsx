@@ -6,14 +6,15 @@ import VolunteerRoleLandingPage, {
   generateStaticParams,
 } from '@/app/volunteer/[role]/page'
 import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
-import { FFC_SMS_HREF } from '@/data/charity-terms'
+import { classifyConversionHref } from '@/lib/analytics-events'
+import { ffcSmsHref } from '@/data/charity-terms'
 
 const renderRole = async (role: string) =>
   render(await VolunteerRoleLandingPage({ params: Promise.resolve({ role }) }))
 
 describe('volunteer role landing pages', () => {
   it('has a unique slug, title and description for every role', () => {
-    for (const key of ['slug', 'title', 'description'] as const) {
+    for (const key of ['slug', 'title', 'description', 'textMessage'] as const) {
       const values = volunteerRolePages.map((page) => page[key])
       expect(new Set(values).size).toBe(values.length)
     }
@@ -27,11 +28,18 @@ describe('volunteer role landing pages', () => {
         const { container } = await renderRole(slug)
         const actions = [...container.querySelectorAll('[data-ffc-conversion="volunteer_apply"]')]
         expect(actions).toHaveLength(4) // the pair in the hero and the pair at the end
-        expect(actions[0]).toHaveAttribute('href', FFC_SMS_HREF)
+        expect(actions[0]).toHaveAttribute('href', ffcSmsHref(page.textMessage))
         expect(actions[1].getAttribute('href')).toMatch(/^https:\/\/www\.idealist\.org\//)
         for (const action of actions) {
           expect(action).toHaveAttribute('data-ffc-conversion-id', slug)
         }
+      })
+
+      it('types a message naming the role, still counted as a text to FFC', () => {
+        const href = ffcSmsHref(page.textMessage)
+        expect(href).toMatch(/^sms:\+15202228104\?&body=Hi%2C%20I/)
+        expect(decodeURIComponent(href.split('&body=')[1])).toBe(page.textMessage)
+        expect(classifyConversionHref(href)?.params.conversion_destination).toBe('sms')
       })
 
       it('shows the heading and the exact tagline', async () => {

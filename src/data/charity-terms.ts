@@ -9,6 +9,12 @@ export const FFC_TEXT_NUMBER = '520-222-8104'
 export const FFC_TEL_HREF = 'tel:+15202228104'
 /** Opens a text message to FFC: the one sign-up action for every volunteer role. */
 export const FFC_SMS_HREF = 'sms:+15202228104'
+/**
+ * The same link with the message already typed, so the person only adds their
+ * name. "?&body=" is the form both iPhone and Android messaging apps accept.
+ */
+export const ffcSmsHref = (message: string) =>
+  `${FFC_SMS_HREF}?&body=${encodeURIComponent(message)}`
 /** Shown under every volunteer "Text FFC" button (Clarke-approved, 2026-12-13). */
 export const VOLUNTEER_NEXT_STEP =
   'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
