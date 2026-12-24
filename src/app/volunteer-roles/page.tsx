@@ -1,5 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import whmcsMembers from '@/data/whmcs-members.json'
+import { textMetrics } from '@/data/impact'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
 export const metadata = pageMetadata({
@@ -83,6 +85,9 @@ const roles: Role[] = [
   },
 ]
 
+const served2025 = whmcsMembers.served.years['2025'].servedNonprofits
+const volunteers2025 = textMetrics.years['2025'].activeContacts?.volunteer
+
 export default function VolunteerRoles() {
   return (
     <div className="ffc-container py-16">
@@ -91,8 +96,9 @@ export default function VolunteerRoles() {
           Volunteer Roles
         </h1>
         <p className="font-[var(--font-lato)] text-[18px] leading-[28px] text-[#555] mb-8">
-          In 2025, a few dozen active volunteers supported roughly 250 nonprofits — every role below
-          multiplies directly into charities served. Pick the one that fits, then start at the{' '}
+          In 2025, {volunteers2025} active volunteers helped us serve {served2025} nonprofits —
+          every role below multiplies directly into charities served. Pick the one that fits, then
+          start at the{' '}
           <Link href="/volunteer/" className="text-[#0567B1] underline">
             volunteer page
           </Link>

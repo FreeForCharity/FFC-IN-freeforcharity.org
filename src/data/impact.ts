@@ -80,19 +80,11 @@ function cardValue(key: string): number | string {
   return requireValue(key)
 }
 
-// Format an "approximate" count like "200+", without doubling a "+" if the data
-// already stores the value as the string "200+".
-function approxValue(key: string): string {
-  const s = String(cardValue(key))
-  return s.endsWith('+') ? s : `${s}+`
-}
-
 // The headline cards rendered in the homepage "Results" section. Only
 // high/medium-confidence metrics with a real value are shown — enforced by
 // `cardValue`, so the volunteer/pipeline metrics (low/unknown) can't slip in
 // until the automation backs them with a source (see the playbook). `title` is a
-// string so `ResultCard` animates the numeric ones and renders the rest (e.g.
-// "200+") as-is. `key` is a stable identity independent of the display copy.
+// string; `ResultCard` animates it. `key` is a stable identity independent of the display copy.
 export const resultCards: ResultCard[] = [
   {
     key: 'domainsManaged',
@@ -100,13 +92,13 @@ export const resultCards: ResultCard[] = [
     description: metric('domainsManaged').label,
   },
   {
-    key: 'sitesBuilt',
-    title: String(cardValue('sitesBuilt')),
-    description: metric('sitesBuilt').label,
+    key: 'liveSites',
+    title: String(cardValue('liveSites')),
+    description: metric('liveSites').label,
   },
   {
     key: 'organizationsSupported',
-    title: approxValue('organizationsSupported'),
+    title: String(cardValue('organizationsSupported')),
     description: metric('organizationsSupported').label,
   },
   { key: 'yearsServing', title: String(yearsServing), description: 'Years serving nonprofits' },

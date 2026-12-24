@@ -1,12 +1,8 @@
 {
-  "_comment": "Public directory snapshot for /charities-we-support/ (issue #377). Derived from the FFC sites-list (FFC-Cloudflare-Automation sites-list/sites_list.json, commit c18c5c5, 2026-06-08): domains with a working site (Live/Redirect health), excluding organizations that left FFC, staging domains, and FFC's own infrastructure domains. Org domains are public project data (sites-list precedent); no contact or personal data. OPT-OUT: any organization can be removed on request via the contact page - delete its row here and note the request in the PR. LINK-ROT PRUNE (2026-07-09, issue #444): fixed bhakthinivedana.com (dropped stale /sandbox path, root serves 200) and removed foxtrotenterprises.com (522), ghcd.onlineimpacts.org (403; the umbrella org stays via its other working subdomains), kieranrunnelsdev.org (522), techforsecurity.com (dead; org still listed as tech4security.com), and wonderseed.org (dead; org still listed as wonderseedstudio.com / wonderseedstudios.org) - all failed the working-site criterion in a browser, not just CI.",
-  "sourceCommit": "c18c5c5",
-  "snapshotDate": "2026-06-08",
-  "linksVerifiedDate": "2026-07-09",
+  "_comment": "Public directory for /charities-we-support/ (issue #377). scripts/refresh-impact.mjs removes for-profit sites, FFC's own domains, staging sites and organizations that left. A site that is only down stays listed and is reported for a person to check. Additions are made by hand, one reviewed row at a time, so an organization that opted out never returns by itself. OPT-OUT: delete the row on request and note it in the PR. Org domains are public project data; no contact or personal data.",
+  "snapshotDate": "2026-12-21",
+  "linksVerifiedDate": "2026-12-21",
   "charities": [
-    {
-      "domain": "3dmc2.com"
-    },
     {
       "domain": "aariasblueelephant.org"
     },
@@ -15,9 +11,6 @@
     },
     {
       "domain": "acharyaapp.org"
-    },
-    {
-      "domain": "alltypetowing.com"
     },
     {
       "domain": "amargraves.org"
@@ -33,12 +26,6 @@
     },
     {
       "domain": "amplifiedaid.org"
-    },
-    {
-      "domain": "aprilhansen.com"
-    },
-    {
-      "domain": "aprilunlimited.com"
     },
     {
       "domain": "avengedfastpitch.org"
@@ -65,25 +52,16 @@
       "domain": "bucktownbullsbaseball.org"
     },
     {
-      "domain": "bulldogztowing.com"
-    },
-    {
       "domain": "canadatokeywestcoastalrun.org"
     },
     {
       "domain": "clarasbridge.org"
     },
     {
-      "domain": "clarkemoyer.com"
-    },
-    {
       "domain": "clarkmoyer.com"
     },
     {
       "domain": "coronadonationalforestheritagesociety.org"
-    },
-    {
-      "domain": "cortesdesignworks.com"
     },
     {
       "domain": "ctvip.org"
@@ -104,9 +82,6 @@
       "domain": "educationandempowerment.org"
     },
     {
-      "domain": "emc-professional.com"
-    },
-    {
       "domain": "emc-professional.org"
     },
     {
@@ -122,9 +97,6 @@
       "domain": "fencingtogether.org"
     },
     {
-      "domain": "focus-on-free.com"
-    },
-    {
       "domain": "freedomrisingusa.org"
     },
     {
@@ -137,9 +109,6 @@
       "domain": "greenrecon.org"
     },
     {
-      "domain": "hardpointconsulting.com"
-    },
-    {
       "domain": "harmonycenterfoundation.org"
     },
     {
@@ -147,12 +116,6 @@
     },
     {
       "domain": "homesforchange.org"
-    },
-    {
-      "domain": "hunnewellscottages.com"
-    },
-    {
-      "domain": "iawea.net"
     },
     {
       "domain": "innovatesphere.org"
@@ -179,9 +142,6 @@
       "domain": "legioninthewoods.org"
     },
     {
-      "domain": "letsdanceactivities.com"
-    },
-    {
       "domain": "letsdanceactivities.org"
     },
     {
@@ -201,12 +161,6 @@
     },
     {
       "domain": "movewithcompassion.org"
-    },
-    {
-      "domain": "moyermanagement.com"
-    },
-    {
-      "domain": "muckfichigan.com"
     },
     {
       "domain": "my-missions.org"
@@ -266,13 +220,7 @@
       "domain": "southamptonfriends.org"
     },
     {
-      "domain": "srrn.net"
-    },
-    {
       "domain": "srs806.org"
-    },
-    {
-      "domain": "stylesbysheba.com"
     },
     {
       "domain": "tamkeensports.org"
@@ -299,9 +247,6 @@
       "domain": "thebirf.org"
     },
     {
-      "domain": "thecrookedhouse.net"
-    },
-    {
       "domain": "thecrookedhouse.org"
     },
     {
@@ -317,16 +262,10 @@
       "domain": "thestudiovisit.org"
     },
     {
-      "domain": "thetrendylittlegeek.com"
-    },
-    {
       "domain": "thewayofyeshuaministries.org"
     },
     {
       "domain": "transferca.org"
-    },
-    {
-      "domain": "trendylittlegeek.com"
     },
     {
       "domain": "trinitylutheranconcord.org"
@@ -366,9 +305,6 @@
     },
     {
       "domain": "www.nolefturns.org"
-    },
-    {
-      "domain": "www.shebawilliams.com"
     },
     {
       "domain": "www.virginiajusticeconference.com"

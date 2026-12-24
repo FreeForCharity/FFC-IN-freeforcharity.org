@@ -140,9 +140,9 @@ const seriesMetrics = [
 // Reporting-year snapshot metrics from impact.json. `key` must exist in
 // impact.metrics; the gate (value + confidence) decides paste vs pending.
 const snapshotMetrics = [
-  { key: 'organizationsSupported', candidName: 'Nonprofit organizations supported (total)' },
-  { key: 'domainsManaged', candidName: 'Nonprofit domains managed' },
-  { key: 'sitesBuilt', candidName: 'Nonprofit websites built (cumulative)' },
+  { key: 'organizationsSupported', candidName: 'Nonprofits served (year to date)' },
+  { key: 'domainsManaged', candidName: 'Active nonprofit domains managed' },
+  { key: 'liveSites', candidName: 'Live nonprofit websites supported' },
   { key: 'migratedStable', candidName: 'Legacy nonprofit sites migrated to stable hosting' },
   { key: 'costPerCharityUsdPerYear', candidName: 'Program cost per nonprofit per year (USD)' },
   { key: 'textMessagesHandled', candidName: 'Support text threads handled (3-year total)' },
@@ -190,8 +190,7 @@ push(
     `${CANDID_PROFILE.ein})`,
   `- **Current seal:** ${CANDID_PROFILE.sealStatus} (verified ${CANDID_PROFILE.sealVerifiedAt} ` +
     'via the Candid MCP). Candid profiles **expire two years after the last published update**.',
-  `- **Last published:** ${CANDID_PROFILE.lastPublished} — the member/domain series below and ` +
-    'the per-year text metrics were entered on the profile that day.',
+  `- **Last published:** ${CANDID_PROFILE.lastPublished}.`,
   '- **Renewal checklist (per Candid Help):** Bronze/Silver prerequisites (basics + program',
   '  info), Gold (2024-or-2025 financials — a Form 990/990-N upload suffices — plus leader',
   '  demographics), then Platinum: goals & strategies, board demographics, and **at least one',
@@ -225,24 +224,26 @@ for (const m of seriesMetrics) {
 // --- WHMCS membership series (canonical: span-served) -------------------------
 const served = whmcsMembers.served
 const servedYears = Object.keys(served.years).sort()
+const candidBehind = whmcsMembers.candid.publishedAt < served.generatedAt
+push('## Nonprofits served — CANONICAL', '')
+if (candidBehind) {
+  push(
+    `> **Candid needs an update.** It was last edited ${whmcsMembers.candid.publishedAt}; this ` +
+      `series is from ${served.generatedAt}. Overwrite every year on the profile with the values`,
+    '> below, then set `candid.publishedAt` in `whmcs-members.json` to the date you did it.',
+    ''
+  )
+}
 push(
-  '## WHMCS membership series — CANONICAL (ratified + published ' +
-    `${whmcsMembers.candid.publishedAt})`,
+  `Source: ${served.source}. Nonprofits served all-time: ${served.nonprofitClientsAllTime}.`,
   '',
-  `Source: ${served.source}. All-time nonprofit members: ${served.nonprofitClientsAllTime}.`,
+  'Methodology to paste: a nonprofit is served in a year when a service Free For Charity',
+  'delivered, or a domain it registered for the nonprofit, was in force at any time during that',
+  'year. Fraudulent, pending and never-approved orders, accepted applicants still waiting for a',
+  'first service, and for-profit customers are not counted. Computed from dated service records',
+  'by one public, tested script; earlier values were restated the same way in December 2026.',
   '',
-  '**"Nonprofit organizations served" is the profile\'s member series.** Methodology to',
-  'paste with it: counted from dated WHMCS records — a nonprofit is served in year Y when',
-  'a charity service or registered domain was in force during Y (span from registration',
-  'date to next-due/expiry; active services run through today). Derived programmatically',
-  'from the full 2014–present dataset; replaces earlier point-in-time dashboard reads.',
-  'The legacy 2022 value (104) is validated by span-served 99; the legacy 2023 value (221)',
-  'was a 2024 read of the TOTAL client counter and was overwritten with 108. The',
-  'current-year "Domains under mgmt" count additionally includes the domains of',
-  `${served.sitesListOnlyOrgsCurrentYear} organizations that appear only in the sites-list ` +
-    '(legacy estates with no WHMCS record, one domain each).',
-  '',
-  '| Year | Nonprofits served | New members | Cumulative | Domains under mgmt |',
+  '| Year | Nonprofits served | New nonprofits | Cumulative | Charity domains |',
   '| --- | ---: | ---: | ---: | ---: |'
 )
 for (const yr of servedYears) {
@@ -253,14 +254,7 @@ for (const yr of servedYears) {
       `${m.domainsUnderManagement} |`
   )
 }
-push(
-  '',
-  'Superseded series (do NOT paste; kept in `whmcs-members.json` for reconciliation):',
-  'the billing-active series (invoice/order-dated — undercounts free service delivery;',
-  '~85–90% of FFC invoices are $0) and the workflow-214 signup-year × current-status',
-  'client series (current status has no history).',
-  ''
-)
+push('')
 
 push('## Reporting-year snapshot metrics', '')
 push('| Candid metric | Value | Year | Source (paste as methodology) |')
