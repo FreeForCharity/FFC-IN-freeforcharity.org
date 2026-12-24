@@ -508,3 +508,23 @@ the inventory's last commit.
 when a page has an impact count typed into it.
 
 **Social posts** use the values on `/impact/`, with the year or "so far in 2026" beside them.
+
+---
+
+## 16. Charity email providers
+
+`src/data/email-providers.json` feeds the "Charity email" table on `/impact/`.
+`scripts/count-mail-providers.mjs` produces it by looking up the live MX record of every active
+charity domain in `sites-list/sites_list.json` (`FFC-Cloudflare-Automation`).
+
+**Refresh.** The "Count charity email providers" workflow runs on the 1st of each month and on
+demand. Download its `email-providers` artifact, check `domains.csv`, copy `email-providers.json` to
+`src/data/`, and open a pull request.
+
+**Which domains.** Active in WHMCS, minus for-profit sites, subdomains, FFC's own domains, and the
+personal or business domains listed as `NOT_A_CHARITY` in the script. That list is kept by hand,
+because the inventory does not label those domains. Workflow 220 decides ownership from WHMCS client
+records instead, so its total can differ by a few.
+
+**Wording.** An MX record shows where a domain's mail is delivered. It does not show that FFC holds
+admin rights there. Say "charity domains on Microsoft email", not "tenants we administer".

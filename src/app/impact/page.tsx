@@ -2,6 +2,7 @@ import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import BarChart from '@/components/impact/BarChart'
 import whmcsMembers from '@/data/whmcs-members.json'
+import emailProviders from '@/data/email-providers.json'
 import { textMetrics, metric, reportingYear } from '@/data/impact'
 
 export const metadata = pageMetadata({
@@ -145,6 +146,45 @@ export default function ImpactPage() {
           data={domainsSeries}
           source={`Source: dated WHMCS domain registrations, ${served.generatedAt}.`}
         />
+
+        <h2 className={h2}>Charity email</h2>
+        <p className={sectionNote}>
+          Of the {emailProviders.domainsChecked} active charity domains we checked,{' '}
+          {emailProviders.withEmail} are set up to receive email.
+        </p>
+        <table className="mt-4 border-collapse font-[var(--font-lato)] text-[16px]">
+          <caption className="sr-only">Where charity domains receive email</caption>
+          <thead>
+            <tr>
+              {['Email provider', 'Charity domains'].map((heading) => (
+                <th
+                  key={heading}
+                  scope="col"
+                  className="border border-gray-300 px-3 py-1 text-left"
+                >
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Microsoft', emailProviders.microsoft],
+              ['Google', emailProviders.google],
+              ['Another provider', emailProviders.other],
+              ['No email set up', emailProviders.none],
+              ['Could not be checked', emailProviders.lookupFailed],
+            ].map(([label, value]) => (
+              <tr key={label}>
+                <td className="border border-gray-300 px-3 py-1">{label}</td>
+                <td className="border border-gray-300 px-3 py-1">{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="font-[var(--font-lato)] text-[14px] text-[#555] mt-2">
+          Source: the live mail (MX) record of each domain, {emailProviders.checkedAt}.
+        </p>
 
         <h2 className={h2}>New nonprofits served</h2>
         <BarChart
