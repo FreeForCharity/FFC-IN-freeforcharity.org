@@ -48,7 +48,13 @@ export default function TermsOfService() {
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             Our Services are available only to individuals who are at least 18 years old. By using
-            our Services, you represent and warrant that you are at least 18 years of age.
+            our Services, you represent and warrant that you are at least 18 years of age. Texting
+            is the exception: people aged 13 to 17 may text us with a parent’s or guardian’s
+            permission, as our{' '}
+            <Link href="/text-messaging-terms/" className="text-[#0567B1] underline">
+              Text Messaging Terms and Privacy
+            </Link>{' '}
+            explain.
           </p>
 
           {/* Use of Services */}

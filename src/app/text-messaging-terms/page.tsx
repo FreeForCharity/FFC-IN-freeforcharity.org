@@ -173,11 +173,14 @@ export default function TextMessagingTerms() {
             any time.
           </p>
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
-            Who can text with us
+            Age and permission
           </h2>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            You must be at least 18 and be the person who uses the mobile number, or have that
-            person’s permission.
+            Adults can text with us directly. If you are 13 to 17, you may text us with a parent’s
+            or guardian’s permission. We may ask for their name and contact details, and they can
+            ask us to stop at any time. If you are under 13, a parent or guardian must text us for
+            you. Whatever your age, use a mobile number that is yours or that you have permission to
+            use.
           </p>
           <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Changes and contact
