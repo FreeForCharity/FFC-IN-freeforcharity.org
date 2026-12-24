@@ -19,6 +19,11 @@ export const siteRoutes = [
   { route: '/contact-us', name: 'Contact Us' },
   { route: '/donate', name: 'Donate' },
   { route: '/volunteer', name: 'Volunteer' },
+  { route: '/internships/penn-state-ist-495', name: 'Internship: Penn State IST 495' },
+  { route: '/internships/penn-state-cmpsc-495', name: 'Internship: Penn State CMPSC 495' },
+  { route: '/internships/penn-state-comm-495', name: 'Internship: Penn State COMM 495' },
+  { route: '/internships/penn-state-digit-495', name: 'Internship: Penn State DIGIT 495' },
+  { route: '/internships/penn-state-ba-495a', name: 'Internship: Penn State BA 495A' },
   { route: '/volunteer/web-developer', name: 'Volunteer Role: AI-assisted web developer' },
   { route: '/volunteer/microsoft-365-admin', name: 'Volunteer Role: Microsoft 365 administrator' },
   {

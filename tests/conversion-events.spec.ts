@@ -148,6 +148,21 @@ test.describe('Primary conversion events', () => {
       ])
   })
 
+  test('texting from an internship page fires volunteer_apply with the course id', async ({
+    page,
+  }) => {
+    await ready(page, '/internships/penn-state-ist-495/')
+
+    await page.locator('a[href^="sms:"]').first().click({ force: true })
+
+    await expect
+      .poll(async () => (await conversionEvents(page)).map((e) => e.event), { timeout: 8000 })
+      .toContain('volunteer_apply')
+    const apply = (await conversionEvents(page)).find((e) => e.event === 'volunteer_apply')
+    expect(apply?.conversion_id).toBe('internship-ist-495')
+    expect(apply?.conversion_source).toBe('/internships/penn-state-ist-495/')
+  })
+
   test('a non-campaign zeffy.com link does not fire donate_open', async ({ page }) => {
     // /cookie-policy/ links to Zeffy's own legal & privacy page.
     // Classification is destination-based, so a host-only match would

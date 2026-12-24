@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { TRACK_KEYS } from '@/data/application-fields'
+import internshipPages from '@/data/internship-pages.json'
 import { helpPath, helpTopicsForTrack } from '@/data/application-help'
 import { volunteerRolePages, volunteerRolePath } from '@/data/volunteer-role-pages'
 
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...volunteerRolePages.map((page) => ({
       path: volunteerRolePath(page.slug),
       priority: 0.8,
+      changeFrequency: 'monthly' as const,
+    })),
+    // Penn State internship pages (/internships/<slug>/).
+    ...internshipPages.pages.map((page) => ({
+      path: `/internships/${page.slug}`,
+      priority: 0.7,
       changeFrequency: 'monthly' as const,
     })),
     { path: '/domains', priority: 0.8, changeFrequency: 'monthly' as const },

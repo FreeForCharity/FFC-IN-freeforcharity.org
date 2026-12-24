@@ -47,6 +47,8 @@ export interface LandingPageContent {
   applyLabel?: string
   /** Shown under the buttons when the application has its own conditions. */
   applyNote?: string
+  /** What to text and what happens next; defaults to VOLUNTEER_NEXT_STEP. */
+  nextStep?: string
   /** Short facts such as time and skills. */
   facts?: { label: string; value: string }[]
   steps?: { heading: string; items: LandingStep[] }
@@ -121,7 +123,9 @@ function SignUpActions({
           </a>
         ) : null}
       </div>
-      <p className="mt-4 max-w-[640px] text-[15px] leading-[23px]">{VOLUNTEER_NEXT_STEP}</p>
+      <p className="mt-4 max-w-[640px] text-[15px] leading-[23px]">
+        {content.nextStep ?? VOLUNTEER_NEXT_STEP}
+      </p>
       {content.applyNote ? (
         <p className="mt-2 max-w-[640px] text-[15px] leading-[23px]">{content.applyNote}</p>
       ) : null}

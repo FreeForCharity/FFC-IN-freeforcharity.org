@@ -1,0 +1,454 @@
+{
+  "pages": [
+    {
+      "slug": "penn-state-ist-495",
+      "trackingId": "internship-ist-495",
+      "title": "Penn State IST 495 Internship",
+      "description": "Do your Penn State IST 495 internship with Free For Charity: remote, supervised work on AI web development, Microsoft 365, security, data and UX for real nonprofits.",
+      "eyebrow": "Penn State IST 495",
+      "heading": "IST 495 internship: build real technology for real charities",
+      "intro": "Free For Charity gives nonprofits free websites, domains and email. IST students can do supervised, remote project work with us and submit it to the college for IST 495 approval. The college decides whether it counts for credit.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention IST 495 when you apply.",
+      "nextStep": "Text your name, \"IST 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "steps": {
+        "heading": "How to set it up",
+        "items": [
+          {
+            "title": "Text us now",
+            "body": "Send your name, \"IST 495\" and the track you want. We agree on your project, dates and weekly hours."
+          },
+          {
+            "title": "Email IST Career Solutions",
+            "body": "Send careers@ist.psu.edu the organization name and your title, responsibilities tied to your major, start and end dates, weekly and total hours, and the semester or semesters."
+          },
+          {
+            "title": "Complete the IST 495 application",
+            "body": "If your internship is approved, the college emails you the application link. It then emails your supervisor here to verify the internship."
+          },
+          {
+            "title": "The college registers you",
+            "body": "You cannot add IST 495 yourself in LionPATH. The college does it after the supervisor confirms, so leave time before the deadline."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Work that connects to the IST curriculum",
+          "intro": "Pick one main track so your project stays focused and is easy to describe on your approval request.",
+          "items": [
+            "AI-assisted web development: build and maintain charity websites with Next.js, GitHub and AI coding assistants.",
+            "Microsoft 365: set up mailboxes, accounts and multi-factor authentication for small nonprofits.",
+            "Cybersecurity: review account security, domain settings and website protections.",
+            "Data and analytics: measure how charity sites are used, with visitors' consent.",
+            "User experience: test pages for accessibility and make them easier to use."
+          ]
+        },
+        {
+          "heading": "What you finish with",
+          "items": [
+            "Public GitHub contributions you can show an employer.",
+            "Work that a mentor has reviewed before it goes live.",
+            "A log of your hours and projects to support your IST 495 coursework."
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What Penn State requires for IST 495",
+        "intro": "Checked on Penn State's public pages on December 24, 2026. The college's current rules always win.",
+        "items": [
+          "At least 240 hours with one organization, over one or two consecutive semesters. In a single 15-week semester that is about 16 hours a week.",
+          "IST 495 is one credit, and you pay tuition for it.",
+          "The work must relate directly to your major.",
+          "Penn State's page lists January 13, 2027 as the enrollment deadline. The page still labels that date \"Spring 2026\", so confirm it with careers@ist.psu.edu.",
+          "Internships can be part-time or full-time, and in person, hybrid or remote."
+        ],
+        "sources": [
+          {
+            "label": "IST internship approval and registration",
+            "href": "https://ist.psu.edu/current-students/career-solutions/internship-program/approval-and-registration"
+          },
+          {
+            "label": "IST internship FAQs",
+            "href": "https://ist.psu.edu/current-students/career-solutions/internship-program/internship-faqs"
+          },
+          {
+            "label": "IST information for employers",
+            "href": "https://ist.psu.edu/employers/internship-program-employer-information"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Will I definitely get credit?",
+          "answer": "We cannot promise that. The IST Office of Career Solutions approves each internship, and you also have to complete the hours and the Canvas coursework."
+        },
+        {
+          "question": "Is it paid?",
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit."
+        },
+        {
+          "question": "Can I split the 240 hours?",
+          "answer": "Yes, across two consecutive semesters, as long as all the hours are with the same organization."
+        }
+      ]
+    },
+    {
+      "slug": "penn-state-cmpsc-495",
+      "trackingId": "internship-cmpsc-495",
+      "title": "Penn State CMPSC 495 Internship",
+      "description": "Penn State computer science internship with Free For Charity: remote, supervised AI-assisted web development on GitHub for nonprofits. Check CMPSC 495 rules first.",
+      "eyebrow": "Penn State CMPSC 495",
+      "heading": "CMPSC 495 internship: ship code that charities use",
+      "intro": "Work in public GitHub repositories on websites and tools that nonprofits depend on, with a mentor reviewing your pull requests. Your department decides whether the work earns CMPSC 495 credit.",
+      "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "This opens our web developer listing. Mention CMPSC 495 when you apply.",
+      "nextStep": "Text your name, \"CMPSC 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "steps": {
+        "heading": "How to set it up",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Send your name, \"CMPSC 495\" and your campus. We agree on a project, dates and weekly hours."
+          },
+          {
+            "title": "Ask your adviser which course fits",
+            "body": "Campuses handle computer science internships differently, so confirm the course number, hours and how the credit counts before you commit."
+          },
+          {
+            "title": "Get approval before you start",
+            "body": "Send us any form your department needs from a site supervisor."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will work on",
+          "items": [
+            "Charity websites built with Next.js, React, TypeScript and Tailwind CSS.",
+            "AI coding assistants, used with tests and human review.",
+            "Automated tests, accessibility checks and GitHub Actions workflows.",
+            "Fixes and features from our public issue lists."
+          ]
+        },
+        {
+          "heading": "What you finish with",
+          "items": [
+            "Merged pull requests in public repositories.",
+            "Experience with code review, continuous integration and production releases.",
+            "A written record of your hours and projects for your department."
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What Penn State publishes about CMPSC 495",
+        "intro": "Checked on Penn State's public pages on December 24, 2026. We found no public hours requirement for CMPSC 495, so get that number from your department.",
+        "items": [
+          "The University Bulletin lists CMPSC 495 as an internship course worth 1 to 18 credits.",
+          "At University Park, the 2024-2025 computer science handbook says CMPSC 495 cannot be used as a 400-level or technical elective.",
+          "The College of Engineering uses separate ENGR courses for its internships and co-ops. Those expect 20 to 40 hours a week for 12 to 15 weeks in fall or spring, or 10 to 12 weeks in summer.",
+          "At Penn State Behrend, a suggested computer science schedule places CMPSC 495 in the senior fall."
+        ],
+        "sources": [
+          {
+            "label": "University Bulletin: computer science courses",
+            "href": "https://bulletins.psu.edu/university-course-descriptions/undergraduate/cmpsc/"
+          },
+          {
+            "label": "Computer science handbook, 2024-2025 (PDF)",
+            "href": "https://www.eecs.psu.edu/assets/docs/handbooks/CMPSC-handbook-2024-2025.pdf"
+          },
+          {
+            "label": "College of Engineering internship and co-op courses",
+            "href": "https://career.engr.psu.edu/students/intern-coop/courses.aspx"
+          },
+          {
+            "label": "Penn State Behrend internship schedule",
+            "href": "https://behrend.psu.edu/school-of-engineering/resources-for/current-students/csse-internship-schedule"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Will I definitely get credit?",
+          "answer": "We cannot promise that. Your department or college decides, and it may point you to a different course than CMPSC 495."
+        },
+        {
+          "question": "Is it paid?",
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State may charge tuition for the credit."
+        },
+        {
+          "question": "Can I take part without credit?",
+          "answer": "Yes. You can contribute as a volunteer at any time, and your GitHub history is public either way."
+        }
+      ]
+    },
+    {
+      "slug": "penn-state-comm-495",
+      "trackingId": "internship-comm-495",
+      "title": "Penn State COMM 495 Internship",
+      "description": "Penn State COMM 495 internship with Free For Charity: remote, supervised social media, writing and campaign work for a nonprofit that serves other nonprofits.",
+      "eyebrow": "Penn State COMM 495",
+      "heading": "COMM 495 internship: tell the stories of small charities",
+      "intro": "Plan, write and measure social media and web content for a nonprofit that helps other nonprofits get online. The Bellisario College of Communications decides whether it counts for COMM 495 credit.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention COMM 495 when you apply.",
+      "nextStep": "Text your name, \"COMM 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "steps": {
+        "heading": "How to set it up",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Send your name, \"COMM 495\" and the number of credits you want. We agree on goals, start and end dates, and weekly hours."
+          },
+          {
+            "title": "Send the college its paperwork",
+            "body": "Submit the COMM 495 application and your resume to the college. If we are not yet on its list of registered internship sites, it also asks for a prospect form."
+          },
+          {
+            "title": "Wait for approval, then schedule the course",
+            "body": "The college says not to schedule COMM 495 until your internship is secured and you are sure you want the credit."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will work on",
+          "items": [
+            "Social media posts and a content calendar for Free For Charity.",
+            "Volunteer recruiting campaigns.",
+            "Case studies and web copy about charities, published only with their consent.",
+            "AI assistants such as Meta Muse, with a person checking every fact before it is published.",
+            "Simple reports on which posts bring people to the site."
+          ]
+        },
+        {
+          "heading": "What you finish with",
+          "items": [
+            "Published work with your contribution documented.",
+            "Campaign results you can explain in an interview.",
+            "A record of your hours for the college."
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What Penn State requires for COMM 495",
+        "intro": "Checked on Penn State's public pages on December 24, 2026. The college's current rules always win.",
+        "items": [
+          "Each credit is 67 hours: 67 hours for one credit, 134 for two, 201 for three.",
+          "One internship can earn one, two or three credits.",
+          "Students in the college can earn up to six COMM 495 credits in total.",
+          "If you are not a full-time student that semester or summer, you are billed per credit.",
+          "We did not find a published application deadline, so ask the college before the semester starts."
+        ],
+        "sources": [
+          {
+            "label": "Bellisario College internships",
+            "href": "https://www.bellisario.psu.edu/career-services-and-internships/internships"
+          },
+          {
+            "label": "For-credit internship application (COMM 495)",
+            "href": "https://www.bellisario.psu.edu/career-services-and-internships/for-credit-internship-application-comm-495"
+          },
+          {
+            "label": "COMM 495 application form (PDF)",
+            "href": "https://bellisario.psu.edu/assets/uploads/collegeUploads/COMM_495_Application.pdf"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Will I definitely get credit?",
+          "answer": "We cannot promise that. The college reviews each application and decides."
+        },
+        {
+          "question": "Is it paid?",
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit."
+        },
+        {
+          "question": "How many hours a week is three credits?",
+          "answer": "201 hours over a 15-week semester is about 13 to 14 hours a week."
+        }
+      ]
+    },
+    {
+      "slug": "penn-state-digit-495",
+      "trackingId": "internship-digit-495",
+      "title": "Penn State DIGIT 495 Internship",
+      "description": "Penn State Behrend DIGIT 495 internship with Free For Charity: remote, supervised digital design and Canva work for nonprofits, with a public portfolio.",
+      "eyebrow": "Penn State DIGIT 495",
+      "heading": "DIGIT 495 internship: design for charities that need it",
+      "intro": "Create brand kits, graphics and web pages that small nonprofits put to use. DIGIT 495 is the internship course for the Digital Media, Arts, and Technology major at Penn State Behrend, and the program decides whether your work earns credit.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention DIGIT 495 when you apply.",
+      "nextStep": "Text your name, \"DIGIT 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "steps": {
+        "heading": "How to set it up",
+        "items": [
+          {
+            "title": "Text us",
+            "body": "Send your name, \"DIGIT 495\" and a link to any design work you have. Class projects are fine."
+          },
+          {
+            "title": "Agree on a project",
+            "body": "The program grades mainly the academic work tied to your project, so we define the project with you first."
+          },
+          {
+            "title": "Get your program's approval and register",
+            "body": "Register for credit in the same semester you do the internship. Check the current steps with the DIGIT program."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "What you will work on",
+          "items": [
+            "Logos, brand kits and social media templates in Canva.",
+            "Images and layouts for charity websites.",
+            "Accessible design: readable contrast, clear structure and useful image descriptions.",
+            "Page updates on GitHub, if you want to combine design and code."
+          ]
+        },
+        {
+          "heading": "What you finish with",
+          "items": [
+            "A portfolio of work made for real organizations.",
+            "Practice with briefs, feedback and revisions.",
+            "Notes and examples you can use in your weekly and final reports."
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What Penn State publishes about DIGIT 495",
+        "intro": "Checked on public pages on December 24, 2026. The program's detailed guidelines date from 2020-2021, so confirm them with the program before you rely on them.",
+        "items": [
+          "The University Bulletin lists DIGIT 495 as 3 credits.",
+          "Majors take either DIGIT 494 (Senior Project) or DIGIT 495, with a grade of C or better.",
+          "The program's guidelines ask for at least 135 hours for 3 credits.",
+          "They also ask for junior standing, a 2.5 GPA overall and 3.0 in the major, and DIGIT 100, 110, 210 and 400.",
+          "Expect weekly reports to your supervisor, a final report, and midterm and final evaluations from the supervisor."
+        ],
+        "sources": [
+          {
+            "label": "University Bulletin: DIGIT courses",
+            "href": "https://bulletins.psu.edu/university-course-descriptions/undergraduate/digit/"
+          },
+          {
+            "label": "Digital Media, Arts, and Technology degree requirements",
+            "href": "https://bulletins.psu.edu/undergraduate/colleges/behrend/digital-media-arts-technology-ba/"
+          },
+          {
+            "label": "DIGIT internship guidelines",
+            "href": "https://sites.google.com/view/digit-internships/guidelines"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Will I definitely get credit?",
+          "answer": "We cannot promise that. The DIGIT program approves internships and grades the course."
+        },
+        {
+          "question": "Is it paid?",
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State may charge tuition for the credit."
+        },
+        {
+          "question": "Do I need to know how to code?",
+          "answer": "No. You can do the whole project in design tools, or add web work if you want it."
+        }
+      ]
+    },
+    {
+      "slug": "penn-state-ba-495a",
+      "trackingId": "internship-ba-495a",
+      "title": "Penn State BA 495A Internship",
+      "description": "Penn State BA 495A business internship with Free For Charity: remote, supervised operations, project and volunteer management work with measurable results.",
+      "eyebrow": "Penn State BA 495A",
+      "heading": "BA 495A internship: help run a nonprofit that serves nonprofits",
+      "intro": "Take on a business project with deliverables you can measure, such as charity onboarding, volunteer recruiting or process improvement. Your campus's BA 495A coordinator decides whether it is approved for credit.",
+      "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
+      "applyLabel": "Apply on Idealist",
+      "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention BA 495A when you apply.",
+      "nextStep": "Text your name, \"BA 495A\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "steps": {
+        "heading": "How to set it up",
+        "items": [
+          {
+            "title": "Text us early",
+            "body": "Send your name, \"BA 495A\", your campus and the semester you want. We write the project scope and deliverables with you."
+          },
+          {
+            "title": "Submit your proposal",
+            "body": "World Campus students file an Intent to Enroll form, then a proposal. Other campuses have their own forms."
+          },
+          {
+            "title": "Wait for approval before you start",
+            "body": "The coordinator registers World Campus students after approving the proposal. Hours worked before the semester do not count."
+          }
+        ]
+      },
+      "sections": [
+        {
+          "heading": "Projects you could lead",
+          "items": [
+            "Charity onboarding: guide a group of nonprofits from application to launch and shorten the time it takes.",
+            "Volunteer operations: improve how we recruit, place and keep volunteers.",
+            "Process improvement: map a workflow, find the delays and test a fix.",
+            "Impact reporting: turn program data into clear reports for donors."
+          ]
+        },
+        {
+          "heading": "What you finish with",
+          "items": [
+            "A completed project with before-and-after results.",
+            "Experience managing real stakeholders and deadlines.",
+            "Records to support your journals and final presentation or paper."
+          ]
+        }
+      ],
+      "rules": {
+        "heading": "What Penn State requires for BA 495A",
+        "intro": "Checked on Penn State's public pages on December 24, 2026. These are mostly the World Campus rules, and other campuses differ, so check with your own coordinator.",
+        "items": [
+          "150 hours for 3 credits or 300 hours for 6 credits, all within the semester you are registered.",
+          "World Campus proposals are due April 15 for summer, July 15 for fall and November 15 for spring. The spring 2027 date has passed, so plan for summer or fall 2027.",
+          "BA 321, BA 322 and BA 420 come first, plus at least 6 credits of upper-division courses in your degree option.",
+          "Your supervisor sends in a midterm and a final evaluation, and cannot be a family member or close friend.",
+          "Entry-level filing or clerical work and jobs that are mainly sales cold-calling are not approved, and proposals need measurable deliverables."
+        ],
+        "sources": [
+          {
+            "label": "World Campus business internships",
+            "href": "https://student.worldcampus.psu.edu/business-bachelor-science/business-internships"
+          },
+          {
+            "label": "University Bulletin: business administration courses",
+            "href": "https://bulletins.psu.edu/university-course-descriptions/undergraduate/ba/"
+          },
+          {
+            "label": "Penn State Brandywine business internships",
+            "href": "https://www.brandywine.psu.edu/academics/bachelors-degrees/business/internships"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "question": "Will I definitely get credit?",
+          "answer": "We cannot promise that. Your BA 495A coordinator reviews the proposal and decides."
+        },
+        {
+          "question": "Is it paid?",
+          "answer": "No. This is an unpaid volunteer position with a 501(c)(3) nonprofit, and Penn State charges tuition for the credit. World Campus rules allow paid or unpaid internships."
+        },
+        {
+          "question": "Can I start in spring 2027?",
+          "answer": "Not through World Campus, where proposals were due November 15. If you study at another campus, ask your coordinator about its dates."
+        }
+      ]
+    }
+  ]
+}
