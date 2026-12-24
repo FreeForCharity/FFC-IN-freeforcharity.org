@@ -90,7 +90,7 @@ for (const [yr, y] of Object.entries(report.years)) {
     newMembers: y.newNonprofit,
     cumulativeMembers: y.cumulativeNonprofit,
     domainsUnderManagement: y.charityDomains,
-    acceptedNotYetServed: y.onboardingOnly,
+    acceptedApplicationOnly: y.onboardingOnly,
   }
 }
 // Charities with a live site but no dated customer record. The site proves
@@ -103,7 +103,7 @@ write('whmcs-members.json', {
   version: runDate,
   candid: members.candid,
   served: {
-    source: `FFC-Cloudflare-Automation workflow 220 (delivered services only), run ${report.runId} (${runDate})`,
+    source: `FFC-Cloudflare-Automation workflow 220, run ${report.runId} (${runDate})`,
     generatedAt: runDate,
     definition: report.definition,
     nonprofitClientsAllTime: report.totals.nonprofitClientsServed,
@@ -141,7 +141,7 @@ set(
   'organizationsSupported',
   years[ytdYear].servedNonprofits,
   `Nonprofits served in ${ytdYear}`,
-  `Nonprofits with a delivered service, a registered domain or a live site we support during ${ytdYear}, year to date (workflow 220, run ${report.runId})`,
+  `Nonprofits with a delivered service, a registered domain, an accepted application or a live site we support during ${ytdYear}, year to date (workflow 220, run ${report.runId})`,
   runDate
 )
 set(

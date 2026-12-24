@@ -107,8 +107,9 @@ export default function AnnualReport2025() {
           source={`Source: dated WHMCS service records, ${served.generatedAt}.`}
         />
         <p className="font-[var(--font-lato)] text-[17px] leading-[27px] text-[#555]">
-          {y.servedNonprofits} nonprofits had a service we delivered, or a domain we registered for
-          them, in force during {YEAR} — up {y.servedNonprofits - prior.servedNonprofits} (
+          We served {y.servedNonprofits} nonprofits in {YEAR}: each had a service we delivered or a
+          domain we registered in force, or an application we accepted, that year. That is up{' '}
+          {y.servedNonprofits - prior.servedNonprofits} (
           {Math.round(
             ((y.servedNonprofits - prior.servedNonprofits) / prior.servedNonprofits) * 100
           )}

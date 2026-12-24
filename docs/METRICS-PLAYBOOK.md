@@ -478,9 +478,11 @@ gives the people, not the hours.
 
 **Rules.** The public definitions are on `/how-we-count/`. The code that applies them is workflow 220
 in `FFC-Cloudflare-Automation`, whose `docs/runbooks/public-metrics-refresh.md` is the full
-procedure. In short: only **delivered** services to nonprofits count. Fraud, pending and
-never-approved orders, accepted applicants still waiting for a first service, for-profit customers
-and FFC's own domains do not.
+procedure. In short: **delivered** services to nonprofits count, and an
+accepted application counts in the year it was accepted (Clarke, 2026-12-24: accepting it means we
+helped the charity form and formalize). Fraud, pending and never-approved orders, for-profit
+customers and FFC's own domains do not. The report behind the current numbers is committed as
+`docs/metrics/whmcs_served_metrics.json`.
 
 **Refresh.** Run workflow 220, save its JSON, then:
 
