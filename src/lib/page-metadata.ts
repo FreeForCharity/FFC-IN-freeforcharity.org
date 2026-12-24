@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareCardImage } from '@/lib/share-cards'
 
 // Page-level metadata builder (issue #383). Next.js merges metadata shallowly
 // per top-level key, so a page that sets only `title`/`description` inherits
@@ -7,12 +8,6 @@ import type { Metadata } from 'next'
 // so shared links preview correctly. Root layout keeps the site-wide defaults.
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
-const OG_IMAGE = {
-  url: `${basePath}/web-app-manifest-512x512.png`,
-  width: 512,
-  height: 512,
-  alt: 'Free For Charity',
-}
 
 /** Per-page social-card override; `path` is the asset path under public/. */
 export interface PageOgImage {
@@ -32,7 +27,7 @@ export function pageMetadata(input: {
   const { title, description, canonical, noindex, image } = input
   const ogImage = image
     ? { url: `${basePath}${image.path}`, width: image.width, height: image.height, alt: image.alt }
-    : OG_IMAGE
+    : shareCardImage(canonical)
   return {
     title,
     description,

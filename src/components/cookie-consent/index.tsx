@@ -128,6 +128,8 @@ export function scriptString(value: string): string {
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false)
   const [showPreferences, setShowPreferences] = useState(false)
+  // Phone-only: whether the full notice text is open.
+  const [showDetails, setShowDetails] = useState(false)
   const [preferences, setPreferences] = useState<CookiePreferences>({
     necessary: true, // Always true, cannot be changed
     functional: true, // Always true, cannot be changed - includes Zeffy donation forms
@@ -835,53 +837,78 @@ export default function CookieConsent() {
       role="region"
       aria-label="Cookie consent notice"
     >
-      <div className="max-w-7xl mx-auto p-4 sm:p-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 py-2.5 md:p-6">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 md:gap-4">
           <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">We Value Your Privacy</h3>
-            <p className="text-sm text-gray-600 mb-3">
-              We use cookies to improve your experience on our site, analyze traffic, and enable
-              certain features. By clicking &quot;Accept All&quot;, you consent to our use of
-              cookies for analytics and marketing purposes. You can manage your preferences or
-              decline non-essential cookies.
-            </p>
-            {/* Says plainly what happens if the visitor does nothing, rather
+            {/* Below md the notice is a compact bar, so it does not cover the
+                page's main button on a phone. The full text opens on tap. */}
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-base md:text-lg font-bold text-gray-900 md:mb-2">
+                We Value Your Privacy
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowDetails((open) => !open)}
+                aria-expanded={showDetails}
+                aria-controls="cookie-notice-details"
+                className="md:hidden px-2 py-1 text-sm font-semibold text-blue-600 underline"
+              >
+                {showDetails ? 'Hide details' : 'Cookie details'}
+              </button>
+            </div>
+            {showDetails ? null : (
+              <p className="md:hidden text-sm leading-5 text-gray-600">
+                We use cookies for analytics and marketing.
+              </p>
+            )}
+            <div
+              id="cookie-notice-details"
+              className={`${showDetails ? 'block max-h-[45vh] overflow-y-auto pt-1' : 'hidden'} md:block md:max-h-none md:overflow-visible md:pt-0`}
+            >
+              <p className="text-sm text-gray-600 mb-3">
+                We use cookies to improve your experience on our site, analyze traffic, and enable
+                certain features. By clicking &quot;Accept All&quot;, you consent to our use of
+                cookies for analytics and marketing purposes. You can manage your preferences or
+                decline non-essential cookies.
+              </p>
+              {/* Says plainly what happens if the visitor does nothing, rather
                 than implying nothing runs until they click. */}
-            {/* Says what is actually true before a choice. Avoid claiming
+              {/* Says what is actually true before a choice. Avoid claiming
                 marketing "cookies" are off: outside the EEA/UK/CH the
                 Consent Mode default GRANTS ad storage. What is true is
                 that no advertising or screen-recording tag runs at all
                 until the visitor turns it on. */}
-            <p className="text-sm text-gray-600 mb-3">
-              If you make no choice, basic analytics still measures this visit — without cookies and
-              without identifying you in the EEA, the UK, and Switzerland. No screen-recording or
-              advertising tools run at all until you turn them on.
-            </p>
-            <div className="flex items-center gap-4 text-xs text-gray-500">
-              <Link href="/privacy-policy/" className="text-blue-600 underline">
-                Privacy Policy
-              </Link>
-              <Link href="/cookie-policy/" className="text-blue-600 underline">
-                Cookie Policy
-              </Link>
+              <p className="text-sm text-gray-600 mb-3">
+                If you make no choice, basic analytics still measures this visit — without cookies
+                and without identifying you in the EEA, the UK, and Switzerland. No screen-recording
+                or advertising tools run at all until you turn them on.
+              </p>
+              <div className="flex items-center gap-4 text-xs text-gray-500">
+                <Link href="/privacy-policy/" className="text-blue-600 underline">
+                  Privacy Policy
+                </Link>
+                <Link href="/cookie-policy/" className="text-blue-600 underline">
+                  Cookie Policy
+                </Link>
+              </div>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <div className="grid grid-cols-3 md:flex md:flex-row gap-2 w-full md:w-auto">
             <button
               onClick={handleDeclineAll}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+              className="px-2 md:px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
             >
               Decline All
             </button>
             <button
               onClick={handleShowPreferences}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+              className="px-2 md:px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
             >
               Customize
             </button>
             <button
               onClick={handleAcceptAll}
-              className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm whitespace-nowrap"
+              className="px-2 md:px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm whitespace-nowrap"
             >
               Accept All
             </button>

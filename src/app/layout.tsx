@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { shareCardImage } from '@/lib/share-cards'
 import './globals.css'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
@@ -97,21 +98,14 @@ export const metadata: Metadata = {
     siteName: 'Free For Charity',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,
-    images: [
-      {
-        url: `${basePath}/web-app-manifest-512x512.png`,
-        width: 512,
-        height: 512,
-        alt: 'Free For Charity',
-      },
-    ],
+    images: [shareCardImage('/')],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@freeforcharity',
     title: 'Free For Charity | Reduce Costs, Increase Impact',
     description: SOCIAL_DESCRIPTION,
-    images: [`${basePath}/web-app-manifest-512x512.png`],
+    images: [shareCardImage('/').url],
   },
   icons: {
     icon: [
