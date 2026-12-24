@@ -4,41 +4,42 @@ This is the operational companion to the **Volunteer Roles** section on
 `/volunteer` (`src/components/volunteer/Free-For-Charity/index.tsx`). It covers:
 
 1. The role → links matrix (what's live vs. pending)
-2. A ready-to-paste **Idealist posting kit** (exact fields) for all 7 roles
+2. A ready-to-paste **Idealist posting kit** (exact fields) for all 8 roles
 3. The **FFC Admin (ffcadmin.org) supporting docs** to create — including the
    full content for the missing "Volunteer Recruiter & Onboarding Manager" page
    and the cross-links to add
 
 > Roles and details are sourced from the live ffcadmin.org `/volunteer/<role>/`
-> pages and the two live Idealist postings. Where a field wasn't stated on the
+> pages and the live Idealist postings (checked 2026-12-24). Where a field wasn't stated on the
 > source, the **house defaults** in §2 are used and flagged.
 
 ---
 
 ## 1. Role → links matrix
 
-| #   | Role                                         | FFC Admin details                                        | Idealist application                                                                                                                                                                                    | Status                 |
-| --- | -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1   | **Web Developer** ⭐                         | `https://ffcadmin.org/volunteer/web-developer/`          | [Charity Web Developer](https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college)                       | ✅ both live           |
-| 2   | Microsoft 365 Administrator                  | `https://ffcadmin.org/volunteer/microsoft-365-admin/`    | _general board_                                                                                                                                                                                         | ⚠️ needs posting       |
-| 3   | Google Workspace Administrator               | `https://ffcadmin.org/volunteer/google-workspace-admin/` | _general board_                                                                                                                                                                                         | ⚠️ needs posting       |
-| 4   | Data & Analytics                             | `https://ffcadmin.org/volunteer/data-analytics/`         | _general board_                                                                                                                                                                                         | ⚠️ needs posting       |
-| 5   | Canva Designer                               | `https://ffcadmin.org/volunteer/canva-designer/`         | _general board_                                                                                                                                                                                         | ⚠️ needs posting       |
-| 6   | Military Volunteers (MOVSM)                  | `https://ffcadmin.org/volunteer/military-volunteers/`    | _general board_                                                                                                                                                                                         | ⚠️ needs posting       |
-| 7   | **Volunteer Recruiter & Onboarding Manager** | _page pending — see §3_                                  | [Recruiter & Onboarding](https://www.idealist.org/en/volunteer-opportunity/685f715b4d294936898237da5d2649a6-volunteer-recruiter-and-onboarding-manager-state-college-pa-free-for-charity-state-college) | ⚠️ needs ffcadmin page |
+| #   | Role                                         | Role page                                                      | FFC Admin details                                        | Idealist application                                                                                                                                                                                                   | Status                                          |
+| --- | -------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1   | **Web Developer** ⭐                         | `https://freeforcharity.org/volunteer/web-developer/`          | `https://ffcadmin.org/volunteer/web-developer/`          | [Charity Web Developer](https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college)                                      | ✅ live (State College only, no remote posting) |
+| 2   | Microsoft 365 Administrator                  | `https://freeforcharity.org/volunteer/microsoft-365-admin/`    | `https://ffcadmin.org/volunteer/microsoft-365-admin/`    | _general board_                                                                                                                                                                                                        | ⚠️ needs posting                                |
+| 3   | Google Workspace Administrator               | `https://freeforcharity.org/volunteer/google-workspace-admin/` | `https://ffcadmin.org/volunteer/google-workspace-admin/` | _general board_                                                                                                                                                                                                        | ⚠️ needs posting                                |
+| 4   | Data & Analytics                             | `https://freeforcharity.org/volunteer/data-analytics/`         | `https://ffcadmin.org/volunteer/data-analytics/`         | _general board_                                                                                                                                                                                                        | ⚠️ needs posting                                |
+| 5   | Canva Designer                               | `https://freeforcharity.org/volunteer/canva-designer/`         | `https://ffcadmin.org/volunteer/canva-designer/`         | [Figma & Canva Graphic Designer (Work From Home)](https://www.idealist.org/en/volunteer-opportunity/8da3ae3511864b468ce9f573db2665c5-figma-canva-graphic-designer-work-from-home-free-for-charity-state-college)       | ✅ live                                         |
+| 6   | Social Media Volunteer                       | `https://freeforcharity.org/volunteer/social-media/`           | _none_                                                   | [Social Media Manager](https://www.idealist.org/en/volunteer-opportunity/fd1d14d2ecde4501a71c835f3b86a104-social-media-manager-free-for-charity-state-college)                                                         | ✅ live                                         |
+| 7   | **Volunteer Recruiter & Onboarding Manager** | `https://freeforcharity.org/volunteer/recruiter/`              | _page pending — see §3_                                  | [Recruiter & Onboarding (Work From Home)](https://www.idealist.org/en/volunteer-opportunity/986bd4cd8ff24d78b8317626ef822522-volunteer-recruiter-and-onboarding-manager-work-from-home-free-for-charity-state-college) | ✅ live; ffcadmin page pending                  |
+| 8   | Military Volunteers (MOVSM)                  | `https://freeforcharity.org/volunteer/military-volunteers/`    | `https://ffcadmin.org/volunteer/military-volunteers/`    | _general board_                                                                                                                                                                                                        | ⚠️ needs posting                                |
 
 - ⭐ = the headline "most needed" ask (new-model AI web development).
 - **General board:** `https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities`
-- The `/volunteer` cards already point each role at its FFC Admin page (where it
-  exists) and its best available Idealist link. Once postings #2–#6 exist, swap
-  those cards' `idealistUrl` from `IDEALIST_BOARD` to the specific posting URL.
+- The `/volunteer` cards link each role to its role page. The role pages and the
+  cards share one Idealist link per role: `applyUrl` in
+  `src/data/volunteer-role-pages.json` (see §4).
 
 ---
 
 ## 2. Idealist posting kit (exact fields, ready to paste)
 
 Idealist's **volunteer-opportunity** form uses these labels (verbatim from the
-two live FFC postings — note it's "Cause Areas", not "Areas of Focus", and a
+live FFC postings — note it's "Cause Areas", not "Areas of Focus", and a
 split "Time Commitment" / "Commitment Details"):
 
 `Title` · `Recurrence` · `Time Commitment` · `Commitment Details` ·
@@ -129,7 +130,12 @@ split "Time Commitment" / "Commitment Details"):
   https://ffcadmin.org/volunteer/data-analytics/ · Training:
   https://ffcadmin.org/training/data-analytics/
 
-### Posting 5 — Canva Designer
+### Posting 5 — Canva Designer _(live; values to keep/refresh)_
+
+Live as **Figma & Canva Graphic Designer**: remote, about 8 hours a week, 18+
+([work from home](https://www.idealist.org/en/volunteer-opportunity/8da3ae3511864b468ce9f573db2665c5-figma-canva-graphic-designer-work-from-home-free-for-charity-state-college),
+[State College](https://www.idealist.org/en/volunteer-opportunity/c2587f2fe6474c7688171a22556cb57d-figma-canva-graphic-designer-state-college-local-free-for-charity-state-college)).
+The values below are the suggested refresh.
 
 - **Title:** Canva Designer Volunteer
 - **Cause Areas:** Science & Technology; Arts & Culture
@@ -144,7 +150,15 @@ split "Time Commitment" / "Commitment Details"):
   https://ffcadmin.org/volunteer/canva-designer/ · Training:
   https://ffcadmin.org/canva-designer-path/
 
-### Posting 6 — Volunteer Recruiter & Onboarding Manager _(live; values to keep/refresh)_
+### Posting 6 — Social Media Volunteer _(live)_
+
+- **Title:** [Social Media Manager](https://www.idealist.org/en/volunteer-opportunity/fd1d14d2ecde4501a71c835f3b86a104-social-media-manager-free-for-charity-state-college)
+- **Time Commitment:** As able
+- **Age Requirement:** 16 or older
+- **Location:** Remote
+- **Details link to use in the Description:** https://freeforcharity.org/volunteer/social-media/
+
+### Posting 7 — Volunteer Recruiter & Onboarding Manager _(live; values to keep/refresh)_
 
 - **Title:** Volunteer Recruiter and Onboarding Manager (State College PA)
 - **Cause Areas:** Economic Development; Housing & Homelessness; Science & Technology
@@ -159,7 +173,7 @@ split "Time Commitment" / "Commitment Details"):
 - **Languages:** English (posting also offered in Spanish and Portuguese).
 - **Location:** Remote, or the State College, PA office; volunteer must be in the US.
 
-### Posting 7 — Military Volunteers (MOVSM)
+### Posting 8 — Military Volunteers (MOVSM)
 
 - **Title:** Military Volunteers — earn MOVSM recognition
 - **Cause Areas:** Science & Technology; (add Veterans if available)
@@ -218,13 +232,14 @@ intended target. (Canva intentionally uses `/canva-designer-path/`.)
 
 ---
 
-## 4. When the 5 missing Idealist postings go live
+## 4. When a new Idealist posting goes live
 
-After creating postings #2–#6 on Idealist, update the role cards so each links to its
-specific posting instead of the general board:
+Four roles still use the general board: Microsoft 365, Google Workspace, Data &
+Analytics, and Military Volunteers. After creating a posting, edit that role in
+`src/data/volunteer-role-pages.json`:
 
-- In `src/components/volunteer/Free-For-Charity/index.tsx`, change the affected
-  entries in `volunteerRoles[]` from `idealistUrl: IDEALIST_BOARD` to the new
-  posting URL.
-- For the Recruiter card, set `adminPath` to the new ffcadmin page from §3a once it
-  exists (it's `null` today so the card shows only "Apply on Idealist").
+- Set `applyUrl` to the new posting URL.
+- Set `applyLabel` to `Apply on Idealist`.
+- Remove or reword `applyNote`, which tells visitors there is no separate listing.
+
+The role page and its card on `/volunteer/` both pick up the change.

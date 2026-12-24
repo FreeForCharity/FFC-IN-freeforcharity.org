@@ -1,6 +1,7 @@
 import React from 'react'
 import { render } from '@testing-library/react'
 import '@testing-library/jest-dom'
+import { volunteerRolePages } from '@/data/volunteer-role-pages'
 import VolunteerOptions from '@/components/volunteer/Free-For-Charity/index'
 
 // Sign-up order: Text FFC is the primary action everywhere, with an Idealist
@@ -26,5 +27,13 @@ describe('Volunteer sign-up actions', () => {
     const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'))
     expect(hrefs.some((h) => h?.includes('charity-web-developer-state-college'))).toBe(true)
     expect(hrefs.some((h) => h?.includes('volunteer-recruiter-and-onboarding-manager'))).toBe(true)
+  })
+
+  it('links to the landing page of every volunteer role', () => {
+    const { container } = render(<VolunteerOptions />)
+    const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'))
+    for (const { slug } of volunteerRolePages) {
+      expect(hrefs.some((h) => h?.replace(/\/$/, '') === `/volunteer/${slug}`)).toBe(true)
+    }
   })
 })
