@@ -11,7 +11,9 @@ run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 
 #   branch   Copies one finished capture from its artifact to the branch
 #            capture/<domain> of this repository, so it can be read with git.
 #            Uses no secret, no environment and no OneDrive sign-in, and
-#            writes to no other branch.
+#            writes to no other branch. Location and camera details are
+#            removed from photos first. The branch is public, so do not use it
+#            for a site whose pages show a child or other private person.
 #
 # What it can never do:
 #   - Change OneDrive. scripts/site_backup/fetch_backup.py sends GET requests only.
@@ -169,6 +171,14 @@ jobs:
           fi
           gh run download "$CAPTURE_RUN" --repo "$GITHUB_REPOSITORY" --name "capture-$DOMAIN" --dir "$RUNNER_TEMP/capture"
           cd "$RUNNER_TEMP/capture"
+          # Photos can carry the place and camera they were taken with.
+          sudo apt-get install -y -qq libimage-exiftool-perl > /dev/null
+          exiftool -q -r -m -overwrite_original -all= --icc_profile:all -tagsFromFile @ -Orientation \
+            -ext jpg -ext jpeg -ext png -ext webp -ext tif -ext tiff files || true
+          if [ -n "$(exiftool -q -r -m -if '$GPSLatitude or $GPSPosition' -p '$FileName' files)" ]; then
+            echo '::error::A photo still carries a location. Nothing was pushed.'
+            exit 1
+          fi
           git init -q -b "capture/$DOMAIN"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
