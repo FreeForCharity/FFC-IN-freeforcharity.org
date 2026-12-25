@@ -88,20 +88,78 @@ describe('Meta Pixel mirroring', () => {
   const w = window as unknown as { fbq?: jest.Mock }
   afterEach(() => delete w.fbq)
 
-  it('mirrors volunteer and application conversions, and not donations', () => {
+  it('mirrors volunteer, application and donate conversions', () => {
     const { track, events } = loadWith('gtm')
     w.fbq = jest.fn()
     track(events.VOLUNTEER_APPLY, { conversion_destination: 'sms' })
     track(events.SERVICE_APPLICATION_START, { conversion_id: '33' })
-    track(events.DONATE_OPEN)
+    track(events.DONATE_OPEN, { conversion_id: 'general' })
+    track(events.DONATE_FORM_VIEW, { conversion_id: 'general' })
     expect(w.fbq.mock.calls).toEqual([
       ['track', 'Lead', { conversion_destination: 'sms' }],
       ['track', 'CompleteRegistration', { conversion_id: '33' }],
+      ['track', 'InitiateCheckout', { conversion_id: 'general' }],
+      ['track', 'ViewContent', { conversion_id: 'general' }],
     ])
+  })
+
+  it('captures only allowlisted UTMs, sanitised, onto conversions', () => {
+    const { track, events } = loadWith('gtm')
+    w.fbq = jest.fn()
+    window.history.replaceState(
+      {},
+      '',
+      '/volunteer/?utm_source=Facebook&utm_medium=social&utm_campaign=ffc-restart-2027&utm_content=post-01&email=a@b.example'
+    )
+    track(events.VOLUNTEER_APPLY)
+    expect(w.fbq).toHaveBeenCalledWith('track', 'Lead', {
+      utm_source: 'facebook',
+      utm_medium: 'social',
+      utm_campaign: 'ffc-restart-2027',
+      utm_content: 'post-01',
+    })
+    window.history.replaceState({}, '', '/')
   })
 
   it('does nothing when the pixel has not loaded', () => {
     const { track, events } = loadWith('gtm')
     expect(() => track(events.VOLUNTEER_APPLY)).not.toThrow()
+  })
+})
+
+
+describe('Meta ViewContent landing pages', () => {
+  const w = window as unknown as { fbq?: jest.Mock }
+  afterEach(() => delete w.fbq)
+
+  it('fires for role and internship pages, not ordinary pages', () => {
+    loadWith('gtm')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { trackMetaViewContent } = require('@/lib/analytics-events')
+    w.fbq = jest.fn()
+    trackMetaViewContent('/volunteer/web-developer/')
+    trackMetaViewContent('/internships/penn-state-ist-495/')
+    trackMetaViewContent('/about-us/')
+    expect(w.fbq.mock.calls).toEqual([
+      [
+        'track',
+        'ViewContent',
+        expect.objectContaining({ content_category: 'volunteer', content_name: 'web-developer' }),
+      ],
+      [
+        'track',
+        'ViewContent',
+        expect.objectContaining({
+          content_category: 'internships',
+          content_name: 'penn-state-ist-495',
+        }),
+      ],
+    ])
+  })
+
+  it('is a no-op before marketing consent loads the pixel', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { trackMetaViewContent } = require('@/lib/analytics-events')
+    expect(() => trackMetaViewContent('/volunteer/')).not.toThrow()
   })
 })
