@@ -250,14 +250,14 @@ cookie, or event before that choice — and automated browsers are excluded
 like the other tags. **Do not add a Meta tag in GTM as well**: every event
 would count twice.
 
-| Site event / page                | Meta event           | Notes                                  |
-| -------------------------------- | -------------------- | -------------------------------------- |
-| Any page (pixel load + SPA nav)  | `PageView`           | Consent-gated; route changes mirrored  |
-| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent` | `content_category`/`content_name`/`content_ids` = public slug only |
-| `volunteer_apply`                | `Lead`               | Intent: text/Idealist handoff opened   |
-| `service_application_start`      | `CompleteRegistration` | Intent: WHMCS form opened, not submitted |
-| `donate_open`                    | `InitiateCheckout`   | Intent: Zeffy form opened              |
-| `donate_form_view`               | `ViewContent`        | Embedded Zeffy form mounted            |
+| Site event / page                                             | Meta event             | Notes                                                              |
+| ------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------ |
+| Any page (pixel load + SPA nav)                               | `PageView`             | Consent-gated; route changes mirrored                              |
+| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent`          | `content_category`/`content_name`/`content_ids` = public slug only |
+| `volunteer_apply`                                             | `Lead`                 | Intent: text/Idealist handoff opened                               |
+| `service_application_start`                                   | `CompleteRegistration` | Intent: WHMCS form opened, not submitted                           |
+| `donate_open`                                                 | `InitiateCheckout`     | Intent: Zeffy form opened                                          |
+| `donate_form_view`                                            | `ViewContent`          | Embedded Zeffy form mounted                                        |
 
 Parameters are the existing non-identifying conversion fields plus the four
 allowlisted UTMs (`utm_source/medium/campaign/content`, sanitised in
