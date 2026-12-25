@@ -1,0 +1,36 @@
+{
+  "_comment": "Hand-kept exceptions to the live-website rule in scripts/refresh-impact.mjs. `verified`: charity sites whose domain we hold but that run on hosting the inventory cannot identify. The automated check cannot tell a real site from a parked page, so each one was opened first. They still have to answer as Live on every refresh. `notCharities`: sites that are not a charity's own website and never count.",
+  "verified": [
+    {
+      "domain": "craftedraise.org",
+      "organization": "CraftedRaise Foundation",
+      "checked": "2026-12-24"
+    },
+    {
+      "domain": "letsleadwise.org",
+      "organization": "LeadWise Foundation",
+      "checked": "2026-12-24"
+    },
+    {
+      "domain": "phoenixartsandadvocacy.org",
+      "organization": "Phoenix Arts and Advocacy",
+      "checked": "2026-12-24"
+    },
+    {
+      "domain": "tasteandseelocal.org",
+      "organization": "Taste and See Local",
+      "checked": "2026-12-24"
+    },
+    {
+      "domain": "wisdomfinancialministries.org",
+      "organization": "Wisdom Financial Ministries",
+      "checked": "2026-12-24"
+    }
+  ],
+  "notCharities": [
+    {
+      "domain": "technologyadoptionbarriers.org",
+      "reason": "Research survey site"
+    }
+  ]
+}

@@ -239,8 +239,8 @@ push(
   '',
   'Methodology to paste: a nonprofit is served in a year when a service Free For Charity',
   'delivered, or a domain it registered for the nonprofit, was in force at any time during that',
-  'year. Fraudulent, pending and never-approved orders, accepted applicants still waiting for a',
-  'first service, and for-profit customers are not counted. Computed from dated service records',
+  'year, or when Free For Charity accepted its application that year. Fraudulent, pending and',
+  'never-approved orders and for-profit customers are not counted. Computed from dated records',
   'by one public, tested script; earlier values were restated the same way in December 2026.',
   '',
   '| Year | Nonprofits served | New nonprofits | Cumulative | Charity domains |',
@@ -254,7 +254,12 @@ for (const yr of servedYears) {
       `${m.domainsUnderManagement} |`
   )
 }
-push('')
+push(
+  '',
+  `The ${served.ytdYear} value includes ${served.years[served.ytdYear].servedWithoutDatedRecord} charities ` +
+    'with a live website we support and no dated record; earlier years cannot include them.',
+  ''
+)
 
 push('## Reporting-year snapshot metrics', '')
 push('| Candid metric | Value | Year | Source (paste as methodology) |')

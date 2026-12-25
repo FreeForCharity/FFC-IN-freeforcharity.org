@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T22:57:14Z",
+  "runId": "51681742872",
+  "definition": {
+    "served": "Distinct nonprofit clients with a delivered service or registered domain in force at any time during the year, or an application accepted during it",
+    "delivered": "Fraud and pending records never count. A cancelled record counts only when its order was accepted. For-profit clients and FFC-owned domains are excluded",
+    "charityDomains": "Distinct registered domains owned by those nonprofits and in force at any time during the year",
+    "caveat": "WHMCS exposes no termination date, so an ended service is taken to run to its next-due or expiry date"
+  },
+  "totals": {
+    "nonprofitClientsServed": 257,
+    "nonprofitClientsActive": 158,
+    "charityDomainsActive": 116,
+    "charitiesSupportedNow": 182,
+    "siteOnlyThisYear": 24
+  },
+  "serviceRecords": {
+    "counted-onboarding": 164,
+    "counted-service": 176,
+    "counted-supporting": 89,
+    "excluded-for-profit-client": 21,
+    "excluded-for-profit-or-internal-product": 28,
+    "excluded-fraud": 56,
+    "excluded-never-activated": 113,
+    "excluded-pending": 107,
+    "excluded-supporting-product-not-a-known-nonprofit": 13
+  },
+  "years": {
+    "2014": {
+      "servedNonprofit": 1,
+      "onboardingOnly": 0,
+      "newNonprofit": 1,
+      "cumulativeNonprofit": 1,
+      "charityDomains": 1,
+      "billingActive": 1
+    },
+    "2015": {
+      "servedNonprofit": 4,
+      "onboardingOnly": 0,
+      "newNonprofit": 3,
+      "cumulativeNonprofit": 4,
+      "charityDomains": 8,
+      "billingActive": 4
+    },
+    "2016": {
+      "servedNonprofit": 16,
+      "onboardingOnly": 0,
+      "newNonprofit": 12,
+      "cumulativeNonprofit": 16,
+      "charityDomains": 29,
+      "billingActive": 16
+    },
+    "2017": {
+      "servedNonprofit": 48,
+      "onboardingOnly": 3,
+      "newNonprofit": 33,
+      "cumulativeNonprofit": 49,
+      "charityDomains": 55,
+      "billingActive": 47
+    },
+    "2018": {
+      "servedNonprofit": 63,
+      "onboardingOnly": 0,
+      "newNonprofit": 19,
+      "cumulativeNonprofit": 68,
+      "charityDomains": 75,
+      "billingActive": 55
+    },
+    "2019": {
+      "servedNonprofit": 73,
+      "onboardingOnly": 1,
+      "newNonprofit": 14,
+      "cumulativeNonprofit": 82,
+      "charityDomains": 91,
+      "billingActive": 65
+    },
+    "2020": {
+      "servedNonprofit": 85,
+      "onboardingOnly": 6,
+      "newNonprofit": 16,
+      "cumulativeNonprofit": 98,
+      "charityDomains": 88,
+      "billingActive": 77
+    },
+    "2021": {
+      "servedNonprofit": 87,
+      "onboardingOnly": 2,
+      "newNonprofit": 10,
+      "cumulativeNonprofit": 108,
+      "charityDomains": 92,
+      "billingActive": 78
+    },
+    "2022": {
+      "servedNonprofit": 82,
+      "onboardingOnly": 1,
+      "newNonprofit": 2,
+      "cumulativeNonprofit": 110,
+      "charityDomains": 93,
+      "billingActive": 74
+    },
+    "2023": {
+      "servedNonprofit": 90,
+      "onboardingOnly": 2,
+      "newNonprofit": 9,
+      "cumulativeNonprofit": 119,
+      "charityDomains": 93,
+      "billingActive": 76
+    },
+    "2024": {
+      "servedNonprofit": 102,
+      "onboardingOnly": 7,
+      "newNonprofit": 16,
+      "cumulativeNonprofit": 135,
+      "charityDomains": 99,
+      "billingActive": 93
+    },
+    "2025": {
+      "servedNonprofit": 159,
+      "onboardingOnly": 29,
+      "newNonprofit": 65,
+      "cumulativeNonprofit": 200,
+      "charityDomains": 129,
+      "billingActive": 146
+    },
+    "2026": {
+      "servedNonprofit": 182,
+      "onboardingOnly": 43,
+      "newNonprofit": 57,
+      "cumulativeNonprofit": 257,
+      "charityDomains": 121,
+      "billingActive": 170
+    }
+  },
+  "domainRecords": {
+    "delivered": 243,
+    "excluded-ffc-internal": 11,
+    "excluded-for-profit-client": 4,
+    "excluded-fraud": 28,
+    "excluded-never-activated": 35,
+    "excluded-pending": 14
+  },
+  "_comment": "Totals from FFC-Cloudflare-Automation workflow 220. No names or client records. Copied from the tables in the public run log."
+}

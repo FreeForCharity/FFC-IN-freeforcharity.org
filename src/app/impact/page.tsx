@@ -17,7 +17,8 @@ interface ServedYear {
   newMembers: number
   cumulativeMembers: number
   domainsUnderManagement: number
-  acceptedNotYetServed: number
+  acceptedApplicationOnly: number
+  servedWithoutDatedRecord?: number
 }
 
 const served = (
@@ -27,6 +28,7 @@ const served = (
       ytdYear: string
       generatedAt: string
       nonprofitClientsAllTime: number
+      nonprofitsActiveNow: number
     }
     candid: { profileUrl: string; publishedAt: string }
   }
@@ -123,9 +125,15 @@ export default function ImpactPage() {
         <h2 className={h2}>Nonprofits served per year</h2>
         <p className={sectionNote}>
           A nonprofit counts as served in a year when a service we delivered, or a domain we
-          registered for it, was in force during that year. Applications we have accepted but not
-          yet served are not counted. (*{served.ytdYear} is year to date.) Since {servedYears[0]} we
-          have served {served.nonprofitClientsAllTime} nonprofits in all.
+          registered for it, was in force during that year, or when we accepted its application that
+          year. (*{served.ytdYear} is year to date.) We support {served.nonprofitsActiveNow}{' '}
+          charities today. The {served.ytdYear} figure includes{' '}
+          {served.years[served.ytdYear].servedWithoutDatedRecord} charities whose live website we
+          support but whose service has no recorded start date. We cannot place them in earlier
+          years, so part of the rise from {Number(served.ytdYear) - 1} comes from better records. In{' '}
+          {served.ytdYear}, {served.years[served.ytdYear].acceptedApplicationOnly} of the charities
+          count because we accepted their application and helped them form and formalize. They have
+          no website, domain or email service recorded for the year.
         </p>
         <BarChart
           title={`Nonprofits served, ${servedYears[0]}–${served.ytdYear}`}
@@ -191,7 +199,7 @@ export default function ImpactPage() {
           title={`Nonprofits first served that year, last ${newMembersSeries.length} complete years`}
           unit="new nonprofits"
           data={newMembersSeries}
-          source="Source: the start date of each nonprofit's first delivered service in WHMCS."
+          source="Source: the start date of each nonprofit's first delivered service or accepted application in WHMCS."
         />
 
         <h2 className={h2}>Hands-on support, from a full census</h2>

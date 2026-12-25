@@ -5,11 +5,17 @@ import whmcsMembers from '@/data/whmcs-members.json'
 export const metadata = pageMetadata({
   title: 'How We Count What We Report',
   description:
-    'The methodology behind every Free For Charity metric: delivered services from dated records, a full census of support conversations, and the corrections we made to our own history.',
+    'The methodology behind every Free For Charity metric: delivered services and accepted applications from dated records, a full census of support conversations, and the corrections we made to our own history.',
   canonical: '/how-we-count/',
 })
 
-const y2025 = whmcsMembers.served.years['2025']
+const { ytdYear, years } = whmcsMembers.served
+const y2025 = years['2025']
+const ytd = (years as Record<string, typeof y2025>)[ytdYear]
+
+const automation = 'https://github.com/FreeForCharity/FFC-Cloudflare-Automation/blob/main'
+const site = 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/blob/main'
+const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
 
@@ -29,26 +35,38 @@ export default function HowWeCount() {
             same answer. This page states each definition and the honest caveats.
           </p>
 
-          <h2 className={h2}>&ldquo;Nonprofits served&rdquo;: delivered services only</h2>
+          <h2 className={h2}>&ldquo;Nonprofits served&rdquo;</h2>
           <p>
             A nonprofit counts as served in a year when a service we{' '}
             <strong>actually delivered</strong>, or a domain we registered for it, was in force at
             any time during that year. We measure from each record&rsquo;s start date to its end
-            date; active services run through today. These never count:
+            date; active services run through today.
           </p>
+          <p>
+            <strong>Accepted applications.</strong> A nonprofit also counts in the year we accept
+            its application, because working through the application helps a charity form and
+            formalize. It counts in that year only, not in every later year its record stays open.
+            In 2025, {y2025.acceptedApplicationOnly} of the {y2025.servedNonprofits} nonprofits
+            count for this reason alone. In {ytdYear} so far it is {ytd.acceptedApplicationOnly} of{' '}
+            {ytd.servedNonprofits}.
+          </p>
+          <p>These never count:</p>
           <ul>
             <li>orders marked as fraud, and applications still pending;</li>
             <li>signups cancelled before we ever approved them;</li>
-            <li>
-              accepted applicants still waiting for their first service (being accepted is not being
-              served);
-            </li>
             <li>for-profit customers, and Free For Charity&rsquo;s own sites and domains.</li>
           </ul>
           <p>
             We do not count from billing, because our services are free and most invoices are $0.
             Records name no exact end date for a service that stopped, so we use its next-due or
             expiry date.
+          </p>
+
+          <p>
+            <strong>Charities without a dated record.</strong> We build or host websites for some
+            charities that never had a customer record with us. A live website is proof that we
+            serve them now, so they count in the current year. Nothing dates when we started, so
+            they are missing from earlier years, which makes those years a little low.
           </p>
 
           <h2 className={h2}>&ldquo;Charity domains&rdquo;</h2>
@@ -71,9 +89,10 @@ export default function HowWeCount() {
 
           <h2 className={h2}>&ldquo;Live charity websites&rdquo;</h2>
           <p>
-            Nonprofit websites that answered our automated check on the date of the data and that
-            have a Free For Charity site repository. Redirects, sites that were down, for-profit
-            sites and our own sites are left out.
+            Nonprofit websites that answered our automated check on the date of the data and that we
+            support in one of three ways: we keep a site repository for them, we host them, or we
+            hold their domain and have opened the site to confirm it is real. Redirects, sites that
+            were down, for-profit sites and our own sites are left out.
           </p>
 
           <h2 className={h2}>Support and volunteer metrics — a full census</h2>
@@ -100,8 +119,8 @@ export default function HowWeCount() {
           <p>
             <strong>December 2026.</strong> We found that our July 2026 figures counted every signup
             from the day it was ordered, whether or not we ever approved it or delivered anything.
-            They also counted some domains that belonged to for-profit customers. We now count only
-            delivered services to nonprofits, and we recomputed every year since 2014 the same way:
+            They also counted some domains that belonged to for-profit customers. We removed those
+            and recomputed every year since 2014 the same way:
           </p>
           <ul>
             <li>
@@ -119,26 +138,67 @@ export default function HowWeCount() {
             </li>
           </ul>
           <p>
+            For a few hours on December 24, this page and our homepage showed corrected figures that
+            were too low (116 nonprofits served in 2025). They left out hosted charities that had
+            never filed an application form, and charities whose application we had accepted. We now
+            also recognize a charity by the website we maintain for it, and count an accepted
+            application in the year we accepted it.
+          </p>
+          <p>
             <strong>July 2026.</strong> We stopped using dashboard readings taken on different days
             with different methods. The most visible error was the 2023 member count of 221, which
             was a reading of all accounts, taken in 2024.
           </p>
           <p>We chose to publish the smaller, defensible numbers.</p>
 
-          <h2 className={h2}>How we repeat it</h2>
+          <h2 className={h2} id="repeat">
+            How to repeat it
+          </h2>
+          <p>The rules, the code and the totals behind these pages are public:</p>
+          <ol>
+            <li>
+              <strong>Read the records.</strong> A{' '}
+              <a href={`${automation}/scripts/whmcs-served-metrics.ps1`} {...external}>
+                read-only report
+              </a>{' '}
+              goes through our customer system and applies the rules above. Every service we offer
+              is sorted in{' '}
+              <a href={`${automation}/config/metrics-charity-products.json`} {...external}>
+                one public list
+              </a>
+              , and the report stops if it meets one that is not on it.
+            </li>
+            <li>
+              <strong>Save the totals.</strong> The{' '}
+              <a href={`${site}/docs/metrics/whmcs_served_metrics.json`} {...external}>
+                report behind today&rsquo;s numbers
+              </a>{' '}
+              shows what was counted and what was left out, by reason.
+            </li>
+            <li>
+              <strong>Check the websites.</strong> We combine it with our{' '}
+              <a href={`${automation}/sites-list/sites_list.json`} {...external}>
+                public list of sites
+              </a>
+              , which records whether each one answered.
+            </li>
+            <li>
+              <strong>Build the pages.</strong>{' '}
+              <a href={`${site}/scripts/refresh-impact.mjs`} {...external}>
+                One script
+              </a>{' '}
+              turns those files into the counts of nonprofits, domains and websites on this site.
+              Automated tests stop a release if a page and the data disagree.
+            </li>
+          </ol>
           <p>
-            One report reads the dated records and applies the rules above. One script turns its
-            result into the data behind these pages, and automated tests stop a release if a page
-            and the data disagree. We refresh the year-to-date figures monthly and close each year
-            in the first week of January. The{' '}
-            <a
-              href="https://github.com/FreeForCharity/FFC-Cloudflare-Automation/blob/main/docs/runbooks/public-metrics-refresh.md"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              full procedure
-            </a>{' '}
-            and the code are public.
+            Anyone can repeat steps 2 to 4 with the{' '}
+            <a href={`${automation}/docs/runbooks/public-metrics-refresh.md`} {...external}>
+              written procedure
+            </a>
+            . Step 1 needs access to our customer system, which holds private contact details, so
+            outside readers can check its rules and its totals but not run it. We refresh the
+            year-to-date figures monthly and close each year in the first week of January.
           </p>
 
           <h2 className={h2}>Privacy</h2>
