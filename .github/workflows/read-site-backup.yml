@@ -1,0 +1,139 @@
+name: 'Site backup -> static capture (read only)'
+run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 'capture' && format(' {0}', inputs.domain) || '' }}"
+
+# Some old charity sites exist only in the final host backups in OneDrive
+# (1-Backups). This reads those archives so the sites can be rebuilt on GitHub
+# Pages.
+#
+#   inspect  Lists the domains inside every archive in one host folder.
+#   capture  Restores ONE site on this runner, visits it as a stranger would,
+#            and uploads only what a stranger could already see.
+#
+# What it can never do:
+#   - Change OneDrive. scripts/site_backup/fetch_backup.py sends GET requests only.
+#   - Publish a database, wp-config.php, mail, form entries or user records. The
+#     archive is deleted before the upload step, and the artifact is made of page
+#     answers from the restored site, which is searched for its own secrets first.
+#   - Let old plugin code out. The restored site runs in a container network with
+#     no route off the runner, and the OneDrive sign-in is dropped before it starts.
+#
+# The log and artifacts of this repository are public, so the scripts print
+# domain names and counts, and nothing else from a backup.
+#
+# Sign-in: the app-only backup identity described in
+# docs/onedrive-backup-app-only-auth.md. No new secret or permission.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect = list the domains in a host folder; capture = save one public site'
+        required: true
+        type: choice
+        options: [inspect, capture]
+        default: inspect
+      host:
+        description: 'Folder under 1-Backups'
+        required: true
+        type: choice
+        options: ['HostPapa', 'InterServer DirectAdmin/2026-12-06', 'Krystal']
+        default: 'HostPapa'
+      archive:
+        description: 'capture only: archive file name (….tar.gz)'
+        required: false
+        type: string
+      domain:
+        description: 'capture only: the site to save (for example foxtrotenterprises.com)'
+        required: false
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: read-site-backup-${{ inputs.mode }}-${{ inputs.domain }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    name: '${{ inputs.mode }} ${{ inputs.domain || inputs.host }}'
+    runs-on: ubuntu-latest
+    environment: cpanel-apim-deploy
+    timeout-minutes: 90
+    env:
+      HOST: ${{ inputs.host }}
+      ARCHIVE: ${{ inputs.archive }}
+      DOMAIN: ${{ inputs.domain }}
+      DRIVE_BASE: ${{ vars.ONEDRIVE_DRIVE_BASE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 'Azure login (OIDC) — OneDrive backup app'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_ONEDRIVE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: 'List the sites in each archive'
+        if: inputs.mode == 'inspect'
+        run: |
+          set -euo pipefail
+          token() {
+            GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+            echo "::add-mask::$GRAPH_TOKEN"
+            export GRAPH_TOKEN
+          }
+          token
+          python3 scripts/site_backup/fetch_backup.py list "$HOST" > "$RUNNER_TEMP/list.tsv"
+          n=0
+          {
+            echo "## Sites in 1-Backups/$HOST"
+            echo
+            echo '| Domain | Kind | Folder | What is there | Files | PHP |'
+            echo '| --- | --- | --- | --- | --- | --- |'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          while IFS=$'\t' read -r _ name; do
+            n=$((n + 1))
+            token
+            python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$name" |
+              python3 scripts/site_backup/inspect_backup.py > "$RUNNER_TEMP/rows.md" ||
+              echo "| (archive $n could not be read) | | | | | |" >> "$RUNNER_TEMP/rows.md"
+            tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/rows.md"
+          done < "$RUNNER_TEMP/list.tsv"
+          echo "Read $n archives."
+
+      - name: 'Download one archive'
+        if: inputs.mode == 'capture'
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          python3 scripts/site_backup/fetch_backup.py get "$HOST" "$ARCHIVE" "$RUNNER_TEMP/site-backup.tar.gz"
+
+      - name: 'Drop the OneDrive sign-in'
+        if: always()
+        run: |
+          az logout || true
+          az account clear || true
+
+      - name: 'Restore the site offline and save its public pages'
+        if: inputs.mode == 'capture'
+        run: python3 scripts/site_backup/restore_capture.py "$RUNNER_TEMP/site-backup.tar.gz" "$DOMAIN" "$RUNNER_TEMP/capture"
+
+      - name: 'Delete the archive'
+        if: always()
+        run: rm -f "$RUNNER_TEMP/site-backup.tar.gz"
+
+      - name: 'Upload the public pages'
+        if: inputs.mode == 'capture'
+        uses: actions/upload-artifact@v7
+        with:
+          name: capture-${{ inputs.domain }}
+          path: ${{ runner.temp }}/capture
+          if-no-files-found: error
+          retention-days: 7

@@ -59,6 +59,15 @@ run both green; lists/retention against the same folders).
   with `MSYS_NO_PATHCONV=1 gh variable set …` or from a non-MSYS shell.
 - **Outage** monitor (`cpanel-backup-freshness.yml`) remains the safety net.
 
+## Second user of this identity: reading old site backups
+
+`read-site-backup.yml` signs in with the same app to read the final host backups in
+`1-Backups` (HostPapa, InterServer DirectAdmin, Krystal), so that sites which exist only
+there can be rebuilt on GitHub Pages. It only downloads: `scripts/site_backup/fetch_backup.py`
+sends GET requests and nothing else, and reads only the folders on its allow list. The
+database, `wp-config.php`, mail and user records never leave the runner. It is started by
+hand and needs no new secret, permission or federated credential.
+
 ## Retiring the old delegated path (optional cleanup — now safe)
 
 The app-only path is live and validated, so the delegated fallback can go:
