@@ -127,7 +127,6 @@ describe('Meta Pixel mirroring', () => {
   })
 })
 
-
 describe('Meta ViewContent landing pages', () => {
   const w = window as unknown as { fbq?: jest.Mock }
   afterEach(() => delete w.fbq)
