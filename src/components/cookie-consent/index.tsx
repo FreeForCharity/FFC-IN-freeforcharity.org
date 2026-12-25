@@ -13,6 +13,7 @@ import {
   isAutomatedBrowser,
 } from '@/lib/analytics-config'
 import { updateGoogleConsent, type ConsentPreferences } from '@/lib/consent-mode'
+import { trackMetaViewContent } from '@/lib/analytics-events'
 import { useDialogLightDismiss } from '@/lib/useDialogLightDismiss'
 
 // The Window globals (dataLayer, gtag, openCookiePreferences) are declared
@@ -210,6 +211,10 @@ export default function CookieConsent() {
       img.src = `https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`
       fbNoScript.appendChild(img)
       document.body.appendChild(fbNoScript)
+      // fbq queue exists synchronously after the snippet runs, so a
+      // role/course landing page records ViewContent in the same
+      // consent-gated load as PageView.
+      trackMetaViewContent()
     }
   }, [])
 

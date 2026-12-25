@@ -65,6 +65,11 @@ export interface ConversionParams {
   conversion_source?: string
   /** Destination host for handoffs, e.g. 'www.zeffy.com', or 'sms' for a text. */
   conversion_destination?: string
+  /** Allowlisted campaign attribution captured from the landing URL. */
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  utm_content?: string
 }
 
 interface DataLayerEvent {
@@ -99,6 +104,55 @@ declare global {
 const META_PIXEL_EVENTS: Partial<Record<ConversionEvent, string>> = {
   [CONVERSION_EVENTS.VOLUNTEER_APPLY]: 'Lead',
   [CONVERSION_EVENTS.SERVICE_APPLICATION_START]: 'CompleteRegistration',
+  // Opening a Zeffy form is checkout intent, not a completed donation.
+  [CONVERSION_EVENTS.DONATE_OPEN]: 'InitiateCheckout',
+  [CONVERSION_EVENTS.DONATE_FORM_VIEW]: 'ViewContent',
+}
+
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const
+
+/**
+ * Campaign attribution from the current URL, allowlisted and sanitised.
+ * This is the static-site substitute for server-side UTM capture: GA4
+ * already records UTMs at session level, and mirroring the same four
+ * non-identifying values onto conversion/ViewContent events lets Meta
+ * and GA4 event reports attribute a click to its social post even when
+ * consent is granted after landing. Arbitrary query params (which can
+ * carry PII) are never forwarded.
+ */
+export function utmParams(search?: string): ConversionParams {
+  const out: ConversionParams = {}
+  try {
+    const q = new URLSearchParams(search ?? window.location.search)
+    for (const key of UTM_KEYS) {
+      const value = q.get(key)?.trim().toLowerCase()
+      if (value && /^[a-z0-9][a-z0-9._-]{0,79}$/.test(value)) out[key] = value
+    }
+  } catch {
+    // Malformed query string: attribution is optional, conversion is not.
+  }
+  return out
+}
+
+/**
+ * Meta ViewContent for volunteer role / internship landing pages (#626),
+ * the retargeting audiences' seed. No-op until the pixel has loaded,
+ * which requires marketing consent. Parameters are the public page slug
+ * and allowlisted UTMs only — no PII.
+ */
+export function trackMetaViewContent(pathname?: string): void {
+  if (typeof window === 'undefined' || !window.fbq) return
+  const path = (pathname ?? window.location.pathname).toLowerCase()
+  const match = path.match(/^\/(volunteer|internships)\/([a-z0-9-]+)\/?$/)
+  const isVolunteerIndex = /^\/volunteer\/?$/.test(path)
+  if (!match && !isVolunteerIndex) return
+  window.fbq('track', 'ViewContent', {
+    content_category: match ? match[1] : 'volunteer',
+    content_name: match ? match[2] : 'volunteer-index',
+    content_ids: [match ? `${match[1]}/${match[2]}` : 'volunteer'],
+    content_type: 'landing_page',
+    ...utmParams(),
+  })
 }
 
 /**
@@ -116,7 +170,7 @@ export function trackConversion(event: ConversionEvent, params: ConversionParams
 
   // Drop undefined values so GA4 doesn't receive empty parameters.
   const clean: Record<string, string> = {}
-  for (const [key, value] of Object.entries(params)) {
+  for (const [key, value] of Object.entries({ ...utmParams(), ...params })) {
     if (typeof value === 'string' && value.length > 0) clean[key] = value
   }
 
