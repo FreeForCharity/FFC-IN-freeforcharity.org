@@ -68,7 +68,7 @@ export default function BadgePage() {
             {snippet}
           </pre>
           <p>
-            Dark background? Swap the image URL for <code>{DARK}</code>.
+            Dark background? Swap the image URL for <code className="break-all">{DARK}</code>.
           </p>
 
           <h2 className={h2}>Usage terms (short version)</h2>
