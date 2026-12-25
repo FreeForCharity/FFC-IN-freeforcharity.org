@@ -241,11 +241,58 @@ staging or a local server.
 
 ## Meta Pixel
 
-The site loads the pixel itself, after marketing consent, once
-`NEXT_PUBLIC_META_PIXEL_ID` (or the default in `analytics-config.ts`) is set. It
-is unset today, so nothing is sent. `volunteer_apply` is mirrored as `Lead` and
-`service_application_start` as `CompleteRegistration`. **Do not add a Meta tag in
-GTM as well**: every event would count twice.
+Dataset **Free For Charity- Facebook Pixel**, ID `917005535805174`
+(Events Manager, checked 2026-12-24: no integrations, no events in 423 days).
+That ID is now the default in `analytics-config.ts`
+(`NEXT_PUBLIC_META_PIXEL_ID` overrides; `''` disables). The site loads the
+pixel itself **only after marketing consent** — no `fbevents.js` request,
+cookie, or event before that choice — and automated browsers are excluded
+like the other tags. **Do not add a Meta tag in GTM as well**: every event
+would count twice.
+
+| Site event / page                | Meta event           | Notes                                  |
+| -------------------------------- | -------------------- | -------------------------------------- |
+| Any page (pixel load + SPA nav)  | `PageView`           | Consent-gated; route changes mirrored  |
+| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent` | `content_category`/`content_name`/`content_ids` = public slug only |
+| `volunteer_apply`                | `Lead`               | Intent: text/Idealist handoff opened   |
+| `service_application_start`      | `CompleteRegistration` | Intent: WHMCS form opened, not submitted |
+| `donate_open`                    | `InitiateCheckout`   | Intent: Zeffy form opened              |
+| `donate_form_view`               | `ViewContent`        | Embedded Zeffy form mounted            |
+
+Parameters are the existing non-identifying conversion fields plus the four
+allowlisted UTMs (`utm_source/medium/campaign/content`, sanitised in
+`utmParams()`). Arbitrary query parameters are never forwarded, so a link
+carrying an email or token cannot leak it to Meta or GA4 event parameters.
+There is no server-side UTM capture: this is a static export, GA4 records
+UTMs at session level, the Apache short-link redirects preserve the query
+string, and the event-level mirror above covers consent granted after
+landing. Visible social-post text stays clean (`/volunteer/`); UTMs belong
+in the link target / server redirect, per the social rules.
+
+### Remaining operator steps (cannot be done from this repo)
+
+1. **Verify the domain in Meta Business Settings** (Brand safety and
+   suitability → Domains → Add `freeforcharity.org`). Checked 2026-12-24:
+   no domains added. Meta offers DNS TXT or an HTML meta tag
+   (`facebook-domain-verification`); the meta-tag value is issued during
+   that flow and must then be added to `src/app/layout.tsx` metadata in a
+   follow-up PR, or the TXT record added at the DNS host. Domain
+   verification is required for Aggregated Events / prioritised event
+   configuration and to claim the domain against other businesses.
+2. **Test events**: after deploy, Events Manager → dataset
+   `917005535805174` → Test events; open the site, Accept All, visit
+   `/volunteer/` and a role page, click a text/apply/donate CTA; confirm
+   `PageView`, `ViewContent`, `Lead`/`CompleteRegistration`/
+   `InitiateCheckout` arrive once each. Repeat declining marketing:
+   confirm no `fbevents.js` request and no events.
+3. **Audiences** (Events Manager / Ads Manager, no spend authorized):
+   volunteer page visitors (`ViewContent` content_category=volunteer),
+   IST 495 visitors (content_name=penn-state-ist-495), role page visitors.
+4. **GA4 key events are already done** on property `386764754`
+   (2026-07-25, table above). To re-verify or reproduce elsewhere:
+   GA4 Admin → Data display → Key events → mark `volunteer_apply`,
+   `donate_open`, `service_application_start` (once per session). No GA4
+   access was used for this change; the repo record above is the source.
 
 ## Consent model
 
