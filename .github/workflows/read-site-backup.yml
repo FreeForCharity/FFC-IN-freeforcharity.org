@@ -8,6 +8,10 @@ run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 
 #   inspect  Lists the domains inside every archive in one host folder.
 #   capture  Restores ONE site on this runner, visits it as a stranger would,
 #            and uploads only what a stranger could already see.
+#   branch   Copies one finished capture from its artifact to the branch
+#            capture/<domain> of this repository, so it can be read with git.
+#            Uses no secret, no environment and no OneDrive sign-in, and
+#            writes to no other branch.
 #
 # What it can never do:
 #   - Change OneDrive. scripts/site_backup/fetch_backup.py sends GET requests only.
@@ -27,10 +31,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'inspect = list the domains in a host folder; capture = save one public site'
+        description: 'inspect = list the domains in a host folder; capture = save one public site; branch = copy a finished capture to its own branch'
         required: true
         type: choice
-        options: [inspect, capture]
+        options: [inspect, capture, branch]
         default: inspect
       host:
         description: 'Folder under 1-Backups'
@@ -43,7 +47,11 @@ on:
         required: false
         type: string
       domain:
-        description: 'capture only: the site to save (for example foxtrotenterprises.com)'
+        description: 'capture and branch: the site (for example foxtrotenterprises.com)'
+        required: false
+        type: string
+      capture_run_id:
+        description: 'branch only: id of the capture run that saved this site'
         required: false
         type: string
 
@@ -57,6 +65,7 @@ concurrency:
 
 jobs:
   read:
+    if: inputs.mode != 'branch'
     name: '${{ inputs.mode }} ${{ inputs.domain || inputs.host }}'
     runs-on: ubuntu-latest
     environment: cpanel-apim-deploy
@@ -137,3 +146,34 @@ jobs:
           path: ${{ runner.temp }}/capture
           if-no-files-found: error
           retention-days: 7
+
+  to-branch:
+    if: inputs.mode == 'branch'
+    name: 'branch ${{ inputs.domain }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push capture/<domain>
+      actions: read # read the capture run's artifact
+    env:
+      DOMAIN: ${{ inputs.domain }}
+      CAPTURE_RUN: ${{ inputs.capture_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 'Copy the saved public pages to capture/<domain>'
+        run: |
+          set -euo pipefail
+          if ! [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ && "$DOMAIN" != *..* && "$CAPTURE_RUN" =~ ^[0-9]+$ ]]; then
+            echo '::error::Give a plain domain name and the number of the capture run.'
+            exit 1
+          fi
+          gh run download "$CAPTURE_RUN" --repo "$GITHUB_REPOSITORY" --name "capture-$DOMAIN" --dir "$RUNNER_TEMP/capture"
+          cd "$RUNNER_TEMP/capture"
+          git init -q -b "capture/$DOMAIN"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -f
+          git commit -q -m "Public pages of $DOMAIN, saved by run $CAPTURE_RUN"
+          gh auth setup-git
+          git push -q --force "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/capture/$DOMAIN"
+          echo "Copied $(git ls-files | wc -l) files to capture/$DOMAIN"
