@@ -353,6 +353,7 @@ class Site:
                 if p and p not in seen:
                     seen.add(p)
                     queue.append(p)
+        total += self.runtime_files(seen, pages, MAX_BYTES - total)
         status, ctype, _, body = self.fetch("/ffc-page-that-does-not-exist/")
         if status == 404 and "html" in ctype:
             with open(os.path.join(self.out, "files", "404"), "wb") as f:
@@ -362,6 +363,37 @@ class Site:
         with open(os.path.join(self.out, "capture.json"), "w") as f:
             json.dump({"info": self.info, "pages": pages}, f, indent=1)
         return pages
+
+    def runtime_files(self, seen, pages, room):
+        """Sliders, menus and page builders load more scripts, styles and fonts
+        while a page is open, from addresses no page names. Save those too, from
+        the themes and plugins the pages use, marked so the rebuild can leave
+        out the ones it does not need."""
+        used = set()
+        for p in list(seen):
+            m = re.match(r"^/(wp-content/(?:plugins|themes)/[^/]+)/", p)
+            if m:
+                used.add(m[1])
+        added = 0
+        for top in sorted(used):
+            for d, _, names in os.walk(os.path.join(self.docroot, top)):
+                for n in names:
+                    if not re.search(r"\.(js|css|woff2?|ttf|eot)$", n, re.I):
+                        continue
+                    path = "/" + urllib.parse.quote(os.path.relpath(os.path.join(d, n), self.docroot))
+                    if path in seen or SKIP_PATH.search(path):
+                        continue
+                    status, ctype, _, body = self.fetch(path)
+                    if status != 200 or added + len(body) > min(room, 200 * 1024 * 1024):
+                        continue
+                    seen.add(path)
+                    added += len(body)
+                    name = hashlib.sha256(path.encode()).hexdigest()[:20]
+                    with open(os.path.join(self.out, "files", name), "wb") as f:
+                        f.write(body)
+                    pages.append({"path": path, "status": 200, "type": ctype.split(";")[0],
+                                  "file": name, "bytes": len(body), "unlinked": True})
+        return added
 
     def check_no_secrets(self):
         needles = [s.encode() for s in self.secrets]
@@ -396,6 +428,8 @@ def main(argv):
     for p in pages:
         key = "pages" if "html" in p.get("type", "") and p["status"] == 200 else (
             "other files" if p["status"] == 200 else f"status {p['status']}")
+        if p.get("unlinked"):
+            key = "theme and plugin files no page names"
         kinds[key] = kinds.get(key, 0) + 1
     log("Saved: " + ", ".join(f"{v} {k}" for k, v in sorted(kinds.items())))
     log(f"Published on the site: {json.dumps(site.info.get('published', {}))}")
