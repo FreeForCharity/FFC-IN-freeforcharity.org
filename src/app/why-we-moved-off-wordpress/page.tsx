@@ -49,7 +49,7 @@ const protections: Point[] = [
   },
   {
     title: 'WordPress itself',
-    text: 'We installed WordPress for each charity and kept it up to date.',
+    text: 'We installed WordPress for each charity and had a routine for keeping it up to date.',
   },
   {
     title: 'Theme',
@@ -265,8 +265,8 @@ export default function WhyWeMovedOffWordPress() {
           We don&rsquo;t know how the attackers got in. We do know which risk we couldn&rsquo;t
           fully control: plugins and other add-ons. A plugin runs inside the website, so one that is
           out of date or was never checked can open a way past the protection around it. The copies
-          we kept of the old websites mention more than 60 different plugins, some added by us and
-          some by others over the years.
+          we kept of the old websites mention more than 60 different plugins, and we had not chosen
+          all of them ourselves.
         </p>
         <p className={p}>
           WordPress is good software, and many organizations run it safely. But we are a small team
@@ -326,8 +326,8 @@ export default function WhyWeMovedOffWordPress() {
 
         <h2 className={h2}>What your website can do now</h2>
         <p className={p}>
-          These are not simple websites. In December 2026 we read the code of 78 charity websites
-          that had moved, and found all of these in use on at least one of them.
+          These are not simple websites. In December 2026 we read the code of 78 charity websites we
+          run on GitHub Pages, and found all of these in use on at least one of them.
         </p>
         <ul className="mb-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
           {features.map((point) => (
