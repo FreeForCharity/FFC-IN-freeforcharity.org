@@ -340,6 +340,10 @@ class Site:
         found = re.findall(r"url\(\s*['\"]?([^'\")]+)", text)
         found += re.findall(r"@import\s+['\"]([^'\"]+)", text)
         if "html" in ctype:
+            # Page builders keep slideshow pictures and videos in attributes as
+            # escaped JSON (&quot;url&quot;:&quot;...), which is read decoded.
+            settings = html.unescape(" ".join(re.findall(r"""="([^"]*&quot;[^"]*)\"""", text)))
+            found += re.findall(r""""((?:https?:)?\\?/\\?/?[^"\s<>]+?\.[a-z0-9]{2,5}(?:\?[^"\s<>]*)?)\"""", settings, re.I)
             found += re.findall(
                 r"""\s(?:href|src|poster|action|data-[a-z-]*(?:src|image|img|bg|href|url)[a-z-]*)\s*=\s*["']([^"']+)""",
                 text, re.I)
