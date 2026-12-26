@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Restore one site from a cPanel account backup on a throwaway machine, visit it
-the way a stranger would, and save what the server answers.
+Restore one site from a cPanel or Hostinger account backup on a throwaway
+machine, visit it the way a stranger would, and save what the server answers.
 
-  restore_capture.py ARCHIVE DOMAIN OUTDIR
+  restore_capture.py ARCHIVE DOMAIN OUTDIR            cPanel account backup
+  restore_capture.py ARCHIVE DOMAIN OUTDIR DB.sql.gz  Hostinger: the site from
+                                                      hostinger_slim.py + database
 
 What leaves this script is only OUTDIR, which holds the pages, images, styles
 and scripts an anonymous visitor could already load from the public site. The
@@ -16,6 +18,7 @@ plugin code cannot send mail, call home, or see the runner's credentials.
 
 Needs docker and python3. No pip installs.
 """
+import gzip
 import hashlib
 import html
 import http.client
@@ -33,6 +36,7 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from hostinger_slim import TOO_LARGE, wanted  # noqa: E402
 from inspect_backup import domains, norm  # noqa: E402
 
 DB_IMAGE = "mariadb:11"
@@ -104,8 +108,8 @@ def define(cfg, key):
 
 
 class Site:
-    def __init__(self, archive, domain, out):
-        self.domain, self.out = domain, out
+    def __init__(self, archive, domain, out, database=None):
+        self.domain, self.out, self.database = domain, out, database
         self.work = tempfile.mkdtemp(prefix="ffc-restore-")
         os.chmod(self.work, 0o711)
         self.id = "ffc" + secrets.token_hex(4)
@@ -114,7 +118,34 @@ class Site:
         self.archive = archive
 
     # --- unpack -------------------------------------------------------------
+    def unpack_hostinger(self):
+        """The site's folder, and its database from the file beside the archive,
+        which is named <database>.<time>.sql.gz."""
+        folder = f"domains/{self.domain}/public_html"
+        self.docroot = os.path.join(os.path.realpath(self.work), "homedir", folder)
+        with tarfile.open(self.archive, "r:gz") as tar:
+            for m in tar:
+                rel = wanted(m, self.domain)
+                if rel is None:
+                    continue
+                m.name = f"homedir/{folder}/{rel}"
+                m.mode = 0o755 if m.isdir() else 0o644
+                m.uid = m.gid = 0
+                m.uname = m.gname = ""
+                tar.extract(m, self.work, set_attrs=True, numeric_owner=True)
+        if not os.path.isdir(self.docroot):
+            die(f"{self.domain} is not in this backup")
+        os.makedirs(os.path.join(self.work, "mysql"))
+        name = os.path.basename(self.database).split(".", 1)[0]
+        with gzip.open(self.database, "rb") as src, \
+                open(os.path.join(self.work, "mysql", name + ".sql"), "wb") as dst:
+            shutil.copyfileobj(src, dst, 1 << 20)
+        self.php = "8.1"
+        log(f"Site folder: {folder} (Hostinger), PHP {self.php}")
+
     def unpack(self):
+        if self.database:
+            return self.unpack_hostinger()
         with tarfile.open(self.archive, "r:gz") as tar:
             for m in safe_members(tar):
                 tar.extract(m, self.work, set_attrs=True, numeric_owner=True)
@@ -338,9 +369,17 @@ class Site:
             elif status == 200:
                 if b"<?php" in body[:4096]:
                     die("A response contained PHP source, so nothing was kept")
+                if body.startswith(TOO_LARGE):
+                    rec.update(bytes=int(body[len(TOO_LARGE):]), too_large=True)
+                    pages.append(rec)
+                    continue
+                if total + len(body) > MAX_BYTES:
+                    if not self.database or re.search(r"html|css|javascript", ctype):
+                        die("The site is larger than the size limit")
+                    rec.update(bytes=len(body), over_limit=True)
+                    pages.append(rec)
+                    continue
                 total += len(body)
-                if total > MAX_BYTES:
-                    die("The site is larger than the size limit")
                 name = hashlib.sha256(path.encode()).hexdigest()[:20]
                 with open(os.path.join(self.out, "files", name), "wb") as f:
                     f.write(body)
@@ -412,11 +451,11 @@ class Site:
 
 
 def main(argv):
-    if len(argv) != 3:
-        die("usage: restore_capture.py ARCHIVE DOMAIN OUTDIR")
+    if len(argv) not in (3, 4):
+        die("usage: restore_capture.py ARCHIVE DOMAIN OUTDIR [DB.sql.gz]")
     if not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}$", argv[1]):
         die("DOMAIN must be a bare domain name")
-    site = Site(argv[0], argv[1], os.path.abspath(argv[2]))
+    site = Site(argv[0], argv[1], os.path.abspath(argv[2]), *argv[3:])
     try:
         site.unpack()
         site.start()
@@ -428,6 +467,8 @@ def main(argv):
     for p in pages:
         key = "pages" if "html" in p.get("type", "") and p["status"] == 200 else (
             "other files" if p["status"] == 200 else f"status {p['status']}")
+        if p.get("too_large") or p.get("over_limit"):
+            key = "files too large to keep"
         if p.get("unlinked"):
             key = "theme and plugin files no page names"
         kinds[key] = kinds.get(key, 0) + 1

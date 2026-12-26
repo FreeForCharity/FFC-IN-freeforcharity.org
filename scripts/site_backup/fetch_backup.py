@@ -21,8 +21,16 @@ import urllib.request
 GRAPH = "https://graph.microsoft.com/v1.0"
 ROOT = "/1-Backups"
 # Folders this tool may read. Everything else on the drive is out of reach.
-HOSTS = ("HostPapa", "InterServer DirectAdmin/2026-12-06", "Krystal")
+# Hostinger keeps one folder per hosting account, each with one site archive and
+# its databases as separate .sql.gz files.
+HOSTS = (
+    "HostPapa",
+    "InterServer DirectAdmin/2026-12-06",
+    "Krystal",
+    "Hostinger/u278359787",
+)
 FILE_RE = re.compile(r"^[A-Za-z0-9._-]+\.tar\.gz$")
+DB_RE = re.compile(r"^[A-Za-z0-9_-]+\.\d{14}\.sql\.gz$")
 
 
 def die(msg):
@@ -40,7 +48,9 @@ def drive():
 def check(host, name=None):
     if host not in HOSTS:
         die("That host folder is not on the allow list")
-    if name is not None and not FILE_RE.match(name):
+    if name is None or FILE_RE.match(name):
+        return
+    if not (host.startswith("Hostinger/") and DB_RE.match(name)):
         die("That is not a .tar.gz archive name")
 
 

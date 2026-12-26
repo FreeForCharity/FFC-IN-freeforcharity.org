@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Say which sites a cPanel or DirectAdmin account backup holds.
+Say which sites a cPanel, DirectAdmin or Hostinger account backup holds.
 
 Reads a .tar.gz on stdin (or a path) as a stream, so nothing is written to disk.
 Prints domain names, their folder, and what kind of site each one is. It never
@@ -46,6 +46,9 @@ def scan(stream):
                 path = rel[8:]
             elif name.startswith("domains/"):
                 path = name
+            # Hostinger: the same layout, but below the account's home folder.
+            elif re.match(r"^(?:[^/]+/){1,3}domains/[^/]+/public_html/", name):
+                path = name[name.index("domains/"):]
             else:
                 continue
             top = path.rsplit("/", 1)[0] if "/" in path else ""
