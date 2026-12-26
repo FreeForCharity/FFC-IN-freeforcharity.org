@@ -7,7 +7,10 @@ describe('Why We Moved Off WordPress page', () => {
   it('covers what happened, the reasons, the limits, and what the charity keeps', () => {
     render(<WhyWeMovedOffWordPress />)
     for (const name of [
+      'What we did to protect the WordPress websites',
       'What went wrong before',
+      'The website then and now',
+      'What your website can do now',
       'Why GitHub Pages',
       'Why we manage your domain settings',
       /can.t do by itself/,
@@ -24,7 +27,13 @@ describe('Why We Moved Off WordPress page', () => {
     const hrefs = Array.from(container.querySelectorAll('a')).map(
       (a) => a.getAttribute('href') ?? ''
     )
-    for (const path of ['/domains', '/m365-email-guide', '/contact-us', '/help-for-charities']) {
+    for (const path of [
+      '/domains',
+      '/m365-email-guide',
+      '/contact-us',
+      '/help-for-charities',
+      '/website-service-map',
+    ]) {
       expect(hrefs.some((h) => h.startsWith(path))).toBe(true)
     }
   })
