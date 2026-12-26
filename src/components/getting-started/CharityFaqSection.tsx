@@ -82,7 +82,11 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
       <>
         Yes — migrating legacy charity sites to fast, secure static hosting is a core FFC program.
         We rebuild your content on the FFC template, launch it at your domain, and retire the old
-        hosting bill. Start via{' '}
+        hosting bill. Read{' '}
+        <Link href="/why-we-moved-off-wordpress/" className="text-[#0567B1] underline">
+          why we moved off WordPress
+        </Link>
+        , or start via{' '}
         <Link href="/help-for-charities/" className="text-[#0567B1] underline">
           Help for Charities
         </Link>
