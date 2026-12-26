@@ -18,7 +18,9 @@ import urllib.parse
 
 def target(path, ctype):
     path = urllib.parse.unquote(path)
-    if ".." in path.split("/"):
+    # A plugin can link to its own files as "src/../dist/x.css".
+    path = os.path.normpath(path) + ("/" if path.endswith("/") and path != "/" else "")
+    if ".." in path.split("/") or not path.startswith("/"):
         raise SystemExit(f"Unsafe path in capture: {path}")
     if "html" in ctype and not re.search(r"\.html?$", path, re.I):
         path = path.rstrip("/") + "/index.html"
