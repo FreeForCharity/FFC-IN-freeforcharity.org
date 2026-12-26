@@ -42,10 +42,18 @@ on:
         description: 'Folder under 1-Backups'
         required: true
         type: choice
-        options: ['HostPapa', 'InterServer DirectAdmin/2026-12-06', 'Krystal']
+        options:
+          - 'HostPapa'
+          - 'InterServer DirectAdmin/2026-12-06'
+          - 'Krystal'
+          - 'Hostinger/u278359787'
         default: 'HostPapa'
       archive:
         description: 'capture only: archive file name (….tar.gz)'
+        required: false
+        type: string
+      database:
+        description: 'capture from Hostinger only: the database file beside the archive (….sql.gz)'
         required: false
         type: string
       domain:
@@ -75,6 +83,7 @@ jobs:
     env:
       HOST: ${{ inputs.host }}
       ARCHIVE: ${{ inputs.archive }}
+      DATABASE: ${{ inputs.database }}
       DOMAIN: ${{ inputs.domain }}
       DRIVE_BASE: ${{ vars.ONEDRIVE_DRIVE_BASE }}
     steps:
@@ -118,13 +127,28 @@ jobs:
           echo "Read $n archives."
 
       - name: 'Download one archive'
-        if: inputs.mode == 'capture'
+        if: inputs.mode == 'capture' && !startsWith(inputs.host, 'Hostinger/')
         run: |
           set -euo pipefail
           GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
           echo "::add-mask::$GRAPH_TOKEN"
           export GRAPH_TOKEN
           python3 scripts/site_backup/fetch_backup.py get "$HOST" "$ARCHIVE" "$RUNNER_TEMP/site-backup.tar.gz"
+
+      # A Hostinger archive can be larger than the runner's disk, so only the
+      # site's own folder is kept while the download passes through. The restored
+      # copy starts after the download ends and the sign-in is dropped.
+      - name: 'Fetch one Hostinger site and its database'
+        if: inputs.mode == 'capture' && startsWith(inputs.host, 'Hostinger/')
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          mkdir "$RUNNER_TEMP/db"
+          python3 scripts/site_backup/fetch_backup.py get "$HOST" "$DATABASE" "$RUNNER_TEMP/db/$DATABASE"
+          python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$ARCHIVE" |
+            python3 scripts/site_backup/hostinger_slim.py "$DOMAIN" "$RUNNER_TEMP/site-backup.tar.gz"
 
       - name: 'Drop the OneDrive sign-in'
         if: always()
@@ -134,11 +158,15 @@ jobs:
 
       - name: 'Restore the site offline and save its public pages'
         if: inputs.mode == 'capture'
-        run: python3 scripts/site_backup/restore_capture.py "$RUNNER_TEMP/site-backup.tar.gz" "$DOMAIN" "$RUNNER_TEMP/capture"
+        run: |
+          set -euo pipefail
+          db=()
+          case "$HOST" in Hostinger/*) db=("$RUNNER_TEMP/db/$DATABASE") ;; esac
+          python3 scripts/site_backup/restore_capture.py "$RUNNER_TEMP/site-backup.tar.gz" "$DOMAIN" "$RUNNER_TEMP/capture" "${db[@]}"
 
       - name: 'Delete the archive'
         if: always()
-        run: rm -f "$RUNNER_TEMP/site-backup.tar.gz"
+        run: rm -rf "$RUNNER_TEMP/site-backup.tar.gz" "$RUNNER_TEMP/db"
 
       - name: 'Upload the public pages'
         if: inputs.mode == 'capture'
