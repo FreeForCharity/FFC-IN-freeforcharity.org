@@ -76,5 +76,37 @@ foreach ($wpdb->get_col("SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key
     }
 }
 $out['dates']['last_sign_in_still_on_record'] = $login ? gmdate('Y-m-d H:i:s', $login) : null;
+// Signs that something was added by a stranger: counts, and hosts named in content.
+$like = static function ($col, $words) use ($wpdb) {
+    return '(' . implode(' OR ', array_map(static function ($w) use ($col, $wpdb) {
+        return "$col LIKE '%" . esc_sql($wpdb->esc_like($w)) . "%'";
+    }, $words)) . ')';
+};
+$hosts = [];
+foreach ($wpdb->get_col("SELECT post_content FROM {$wpdb->posts} WHERE post_status IN ('publish','draft','private','pending') AND post_type<>'revision'") as $c) {
+    if (preg_match_all('~<(script|iframe|object|embed)\b[^>]*\bsrc=["\']?(?:https?:)?//([^/"\'\s>]+)~i', (string) $c, $m)) {
+        foreach ($m[2] as $i => $h) {
+            $k = strtolower($m[1][$i] . ' ' . $h);
+            $hosts[$k] = ($hosts[$k] ?? 0) + 1;
+        }
+    }
+}
+$spam = ['viagra', 'cialis', 'casino', 'payday loan', 'porn', 'escort', 'betting', 'slot gacor', 'togel', 'replica watch'];
+$out['checks'] = [
+    'outside_scripts_and_frames_in_content' => $hosts,
+    'content_with_spam_words' => (int) $one("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type<>'revision' AND " . $like('post_content', $spam)),
+    'content_with_hidden_programs' => (int) $one("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type<>'revision' AND " . $like('post_content', ['eval(', 'base64_decode', 'fromCharCode', '<?php'])),
+    'settings_with_programs' => $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name NOT LIKE '%transient%' AND " . $like('option_value', ['eval(', 'base64_decode', 'fromCharCode', '<script']) . ' LIMIT 25'),
+    'comments_by_state' => $rows("SELECT comment_approved, COUNT(*) n, MAX(comment_date_gmt) newest FROM {$wpdb->comments} GROUP BY comment_approved"),
+    'accounts' => (int) $one("SELECT COUNT(*) FROM {$wpdb->users}"),
+    'newest_account_made' => $one("SELECT MAX(user_registered) FROM {$wpdb->users}"),
+    'site_address_is_its_own' => strpos((string) $one("SELECT option_value FROM {$wpdb->options} WHERE option_name='siteurl'"), $host) !== false,
+    'anyone_can_register' => (string) $one("SELECT option_value FROM {$wpdb->options} WHERE option_name='users_can_register'"),
+    'active_plugins' => array_values((array) maybe_unserialize($one("SELECT option_value FROM {$wpdb->options} WHERE option_name='active_plugins'"))),
+    'scheduled_jobs' => array_values(array_unique(array_merge(...array_map(static function ($j) {
+        return is_array($j) ? array_keys($j) : [];
+    }, array_values((array) maybe_unserialize($one("SELECT option_value FROM {$wpdb->options} WHERE option_name='cron'"))))))),
+    'defender_tables' => $rows("SELECT table_name t, table_rows n FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name LIKE '%defender%'"),
+];
 $out['urls'] = array_values(array_unique($out['urls']));
 echo "\n===FFC-URLS===\n" . json_encode($out);

@@ -36,6 +36,7 @@ import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import file_check  # noqa: E402
 from hostinger_slim import TOO_LARGE, wanted  # noqa: E402
 from inspect_backup import domains, norm  # noqa: E402
 
@@ -298,6 +299,7 @@ class Site:
             self.info.update(published=data["types"], media_items=data["attachments"], theme=data["theme"],
                              dates=data["dates"])
             self.info["dates"]["database_saved"] = self.dump_time
+            self.checks = data["checks"]
         else:
             for d, _, names in os.walk(self.docroot):
                 for n in names:
@@ -468,6 +470,7 @@ def main(argv):
     site = Site(argv[0], argv[1], os.path.abspath(argv[2]), *argv[3:])
     try:
         site.unpack()
+        file_check.check(site.docroot, log)
         site.start()
         pages = site.crawl()
         site.check_no_secrets()
@@ -484,6 +487,7 @@ def main(argv):
         kinds[key] = kinds.get(key, 0) + 1
     log("Saved: " + ", ".join(f"{v} {k}" for k, v in sorted(kinds.items())))
     log(f"Published on the site: {json.dumps(site.info.get('published', {}))}")
+    log(f"Content check: {json.dumps(getattr(site, 'checks', {}), indent=1)}")
     log(f"Last worked on (UTC): {json.dumps(site.info.get('dates', {}), indent=1)}")
     if not kinds.get("pages"):
         die("No page answered normally")
