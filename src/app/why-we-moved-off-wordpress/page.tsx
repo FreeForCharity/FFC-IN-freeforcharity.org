@@ -326,7 +326,7 @@ export default function WhyWeMovedOffWordPress() {
 
         <h2 className={h2}>What your website can do now</h2>
         <p className={p}>
-          These are not simple websites. In December 2026 we read the code of 78 of the websites we
+          These are not simple websites. In December 2026 we read the code of 79 of the websites we
           run on GitHub Pages, and found all of these in use on at least one of them.
         </p>
         <ul className="mb-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
