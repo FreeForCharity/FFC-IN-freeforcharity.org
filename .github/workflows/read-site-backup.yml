@@ -24,7 +24,8 @@ run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 
 #     no route off the runner, and the OneDrive sign-in is dropped before it starts.
 #
 # The log and artifacts of this repository are public, so the scripts print
-# domain names and counts, and nothing else from a backup.
+# domain names, counts, and the dates the copy was last worked on, with titles
+# only for content that was already public. Nothing else from a backup.
 #
 # Sign-in: the app-only backup identity described in
 # docs/onedrive-backup-app-only-auth.md. No new secret or permission.

@@ -222,6 +222,10 @@ class Site:
             time.sleep(1)
         else:
             die("The database server did not start")
+        # The dump's last line says when it was made ("-- Dump completed on ...").
+        tail = open(dump, "rb").read()[-400:].decode("utf-8", "replace")
+        done = re.search(r"Dump completed on\s+([0-9: -]+)", tail)
+        self.dump_time = done[1].strip() if done else None
         # Dumps name their own database and definers; neither exists here.
         sed = ["sed", "-E", "-e", r"/^(CREATE DATABASE|USE )/d",
                "-e", r"s/DEFINER=`[^`]*`@`[^`]*`//g", dump]
@@ -291,7 +295,9 @@ class Site:
                 die("WordPress loaded but gave no list of pages")
             data = json.loads(text.split("===FFC-URLS===", 1)[1])
             self.seeds = data["urls"]
-            self.info.update(published=data["types"], media_items=data["attachments"], theme=data["theme"])
+            self.info.update(published=data["types"], media_items=data["attachments"], theme=data["theme"],
+                             dates=data["dates"])
+            self.info["dates"]["database_saved"] = self.dump_time
         else:
             for d, _, names in os.walk(self.docroot):
                 for n in names:
@@ -478,6 +484,7 @@ def main(argv):
         kinds[key] = kinds.get(key, 0) + 1
     log("Saved: " + ", ".join(f"{v} {k}" for k, v in sorted(kinds.items())))
     log(f"Published on the site: {json.dumps(site.info.get('published', {}))}")
+    log(f"Last worked on (UTC): {json.dumps(site.info.get('dates', {}), indent=1)}")
     if not kinds.get("pages"):
         die("No page answered normally")
 
