@@ -42,7 +42,11 @@ on:
         description: 'Folder under 1-Backups'
         required: true
         type: choice
-        options: ['HostPapa', 'InterServer DirectAdmin/2026-12-06', 'Krystal', 'Hostinger/u278359787']
+        options:
+          - 'HostPapa'
+          - 'InterServer DirectAdmin/2026-12-06'
+          - 'Krystal'
+          - 'Hostinger/u278359787'
         default: 'HostPapa'
       archive:
         description: 'capture only: archive file name (….tar.gz)'
