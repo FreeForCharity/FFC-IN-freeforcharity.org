@@ -155,6 +155,17 @@ const CF_CHALLENGE_MARKERS = [
   'enable javascript and cookies',
 ]
 
+// The web host's own bot check (Imunify360 on InterServer) is a different page:
+// it answers 200 on every HTML URL, redirects and /hub included, with the title
+// "One moment, please...". It is chosen per client IP, so every check in a run
+// from a challenged CI runner sees it. 3 of 12 runners got it on 2026-12-24,
+// while the other 9 got the real site at the same time (issue #658).
+const HOST_CHALLENGE_TITLE = /<title>\s*one moment, please/i
+
+function isHostChallenge(res) {
+  return HOST_CHALLENGE_TITLE.test((res && res.body) || '')
+}
+
 // True only with POSITIVE evidence of a Cloudflare interstitial — a challenge
 // body marker or a `cf-mitigated: challenge` header. We deliberately do NOT
 // treat a bare 403/415/429/503 as a challenge: a real origin 503 or a
@@ -165,6 +176,7 @@ function isBotChallenge(res) {
   if (!res) return false
   const cfMitigated = (res.headers && res.headers.get && res.headers.get('cf-mitigated')) || ''
   if (/challenge/i.test(cfMitigated)) return true
+  if (isHostChallenge(res)) return true
   const b = (res.body || '').toLowerCase()
   return CF_CHALLENGE_MARKERS.some((m) => b.includes(m))
 }
@@ -449,6 +461,16 @@ function loadCsvRedirects() {
 
 async function main() {
   console.log(`\nSmoke-testing ${BASE_URL}\n`)
+
+  // A challenged runner cannot see the site at all, so its results would mean
+  // nothing either way: status-only checks would pass and the rest would fail.
+  // Skip with a visible warning, as deploy-cpanel.yml does for 403/415/429.
+  if (isHostChallenge(await request('/', { readBody: true }))) {
+    console.log(
+      `::warning::Smoke suite SKIPPED, nothing was verified: the web host served this machine its "One moment, please..." bot check instead of ${BASE_URL}/. Re-run the "Scheduled production smoke" workflow to test from another machine.`
+    )
+    return
+  }
 
   const sitemapPaths = await loadSitemapPaths()
   if (!sitemapPaths) {
