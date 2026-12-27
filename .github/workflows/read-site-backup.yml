@@ -1,5 +1,5 @@
 name: 'Site backup -> static capture (read only)'
-run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 'capture' && format(' {0}', inputs.domain) || '' }}"
+run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ (inputs.mode == 'capture' || inputs.mode == 'traffic') && format(' {0}', inputs.domain) || '' }}"
 
 # Some old charity sites exist only in the final host backups in OneDrive
 # (1-Backups). This reads those archives so the sites can be rebuilt on GitHub
@@ -8,6 +8,9 @@ run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 
 #   inspect  Lists the domains inside every archive in one host folder.
 #   capture  Restores ONE site on this runner, visits it as a stranger would,
 #            and uploads only what a stranger could already see.
+#   traffic  Reads the visitor statistics the old host saved for ONE site and
+#            prints monthly totals. No visitor address, search phrase or
+#            referring link is printed, and nothing is uploaded.
 #   branch   Copies one finished capture from its artifact to the branch
 #            capture/<domain> of this repository, so it can be read with git.
 #            Uses no secret, no environment and no OneDrive sign-in, and
@@ -25,7 +28,8 @@ run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ inputs.mode == 
 #
 # The log and artifacts of this repository are public, so the scripts print
 # domain names, counts, and the dates the copy was last worked on, with titles
-# only for content that was already public. Nothing else from a backup.
+# and page addresses only for content that was already public. Nothing else from
+# a backup.
 #
 # Sign-in: the app-only backup identity described in
 # docs/onedrive-backup-app-only-auth.md. No new secret or permission.
@@ -34,10 +38,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'inspect = list the domains in a host folder; capture = save one public site; branch = copy a finished capture to its own branch'
+        description: 'inspect = list the domains in a host folder; capture = save one public site; traffic = monthly visitor totals of one site; branch = copy a finished capture to its own branch'
         required: true
         type: choice
-        options: [inspect, capture, branch]
+        options: [inspect, capture, traffic, branch]
         default: inspect
       host:
         description: 'Folder under 1-Backups'
@@ -50,7 +54,7 @@ on:
           - 'Hostinger/u278359787'
         default: 'HostPapa'
       archive:
-        description: 'capture only: archive file name (….tar.gz)'
+        description: 'capture and traffic: archive file name (….tar.gz)'
         required: false
         type: string
       database:
@@ -58,7 +62,7 @@ on:
         required: false
         type: string
       domain:
-        description: 'capture and branch: the site (for example foxtrotenterprises.com)'
+        description: 'capture, traffic and branch: the site (for example foxtrotenterprises.com)'
         required: false
         type: string
       capture_run_id:
@@ -126,6 +130,16 @@ jobs:
             tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/rows.md"
           done < "$RUNNER_TEMP/list.tsv"
           echo "Read $n archives."
+
+      - name: 'Read the visitor statistics of one site'
+        if: inputs.mode == 'traffic' && !startsWith(inputs.host, 'Hostinger/')
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$ARCHIVE" |
+            python3 scripts/site_backup/traffic_history.py "$DOMAIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: 'Download one archive'
         if: inputs.mode == 'capture' && !startsWith(inputs.host, 'Hostinger/')

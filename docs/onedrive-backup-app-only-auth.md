@@ -63,7 +63,8 @@ run both green; lists/retention against the same folders).
 
 `read-site-backup.yml` signs in with the same app to read the final host backups in
 `1-Backups` (HostPapa, InterServer DirectAdmin, Krystal and one Hostinger account), so that sites which exist only
-there can be rebuilt on GitHub Pages. It only downloads: `scripts/site_backup/fetch_backup.py`
+there can be rebuilt on GitHub Pages. Its `traffic` mode prints the monthly visitor totals the old
+host saved for one site. It only downloads: `scripts/site_backup/fetch_backup.py`
 sends GET requests and nothing else, and reads only the folders on its allow list. The
 database, `wp-config.php`, mail and user records never leave the runner. It is started by
 hand and needs no new secret, permission or federated credential.
