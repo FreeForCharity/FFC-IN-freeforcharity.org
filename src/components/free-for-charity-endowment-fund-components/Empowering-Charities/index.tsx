@@ -1,6 +1,5 @@
 import React from 'react'
 import Image from 'next/image'
-import ProgressBar from '@/components/ui/ProgressBar'
 import { assetPath } from '@/lib/assetPath'
 import { requireValue, reportingYear } from '@/data/impact'
 
@@ -29,7 +28,7 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Text + Progress Column */}
+          {/* Text Column */}
           <div className="w-full md:w-[57.8%] text-center md:text-left">
             <p
               className="text-[15px] sm:text-[16px] text-[#000000a3] font-[500] leading-[26px] sm:leading-[28px]"
@@ -41,12 +40,6 @@ const Index = () => {
               maintain our current charities and support {requireValue('newCharitiesAnnualTarget')}{' '}
               new charities annually.
             </p>
-
-            <div className="mt-[30px] space-y-[20px] md:space-y-[30px]">
-              <ProgressBar title="Charities Supported" percentage={95} />
-              <ProgressBar title="Projected Growth" percentage={85} />
-              <ProgressBar title="Endowment Utilization" percentage={75} />
-            </div>
           </div>
         </div>
       </section>

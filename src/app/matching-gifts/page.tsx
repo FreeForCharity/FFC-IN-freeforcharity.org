@@ -59,7 +59,7 @@ export default function MatchingGifts() {
               </div>
               <div>
                 <dt className="font-[700] inline">Mailing address: </dt>
-                <dd className="inline">4030 Wake Forest Road, Suite 349, Raleigh, NC</dd>
+                <dd className="inline">4030 Wake Forest Road, Suite 349, Raleigh, NC 27609</dd>
               </div>
               <div>
                 <dt className="font-[700] inline">Website: </dt>
