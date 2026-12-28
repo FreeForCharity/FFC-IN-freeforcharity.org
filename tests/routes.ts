@@ -19,7 +19,7 @@ export const siteRoutes = [
   { route: '/contact-us', name: 'Contact Us' },
   { route: '/donate', name: 'Donate' },
   { route: '/volunteer', name: 'Volunteer' },
-  { route: '/volunteer-office-hours', name: 'FFC AI Volunteer Office Hours' },
+  { route: '/volunteer-office-hours', name: 'Free For Charity.org AI Volunteer Office Hours' },
   { route: '/internships/penn-state-ist-495', name: 'Internship: Penn State IST 495' },
   { route: '/internships/penn-state-cmpsc-495', name: 'Internship: Penn State CMPSC 495' },
   { route: '/internships/penn-state-comm-495', name: 'Internship: Penn State COMM 495' },
