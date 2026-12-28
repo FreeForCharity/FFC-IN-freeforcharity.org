@@ -106,8 +106,10 @@ export default function VolunteerOnboardingGuide() {
 
           <p className="mt-8">
             Stuck on anything — access, tooling, or just &ldquo;what now?&rdquo; —{' '}
-            <Link href="/contact-us/">say so early</Link>. Unblocking volunteers is the fastest
-            charity-serving work we do.
+            <Link href="/contact-us/">say so early</Link>. You can also bring your question to our{' '}
+            <Link href="/volunteer-office-hours/">FFC AI Volunteer Office Hours</Link> every
+            Wednesday, 7:30–8:30 p.m. Eastern. Unblocking volunteers is the fastest charity-serving
+            work we do.
           </p>
         </div>
       </div>
