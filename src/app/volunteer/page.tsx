@@ -24,7 +24,7 @@ const index = () => {
         <p className="text-[18px] leading-[28px]">
           Want live help getting started? Join our{' '}
           <Link href="/volunteer-office-hours/" className="font-bold text-[#1D6E90] underline">
-            FFC AI Volunteer Office Hours
+            Free For Charity.org AI Volunteer Office Hours
           </Link>{' '}
           every Wednesday, 7:30–8:30 p.m. Eastern.
         </p>
