@@ -44,6 +44,26 @@ export default async function InternshipPage({ params }: Params) {
       trackingId={trackingId}
       breadcrumb={{ label: 'Volunteer', href: '/volunteer/' }}
     >
+      <section>
+        <h2 className="mb-4 font-[family-name:var(--font-faustina)] text-[30px] leading-[38px] text-[#1D4F68]">
+          Where you start with us
+        </h2>
+        <p className="text-[17px] leading-[27px] text-[#333]">
+          If your college approves the internship, you join our contributor ladder one step up, at
+          Unpaid Intern. An approved internship already has an agreed project, dates and hours. You
+          earn more access as your work is accepted.{' '}
+          <a
+            href="https://ffcadmin.org/contributor-ladder/#internship-courses"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-[700] text-[#0567B1] underline underline-offset-4"
+          >
+            See the ladder
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </section>
+
       <nav aria-labelledby="other-courses">
         <h2
           id="other-courses"
