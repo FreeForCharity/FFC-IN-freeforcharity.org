@@ -250,14 +250,16 @@ cookie, or event before that choice — and automated browsers are excluded
 like the other tags. **Do not add a Meta tag in GTM as well**: every event
 would count twice.
 
-| Site event / page                                             | Meta event             | Notes                                                              |
-| ------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------ |
-| Any page (pixel load + SPA nav)                               | `PageView`             | Consent-gated; route changes mirrored                              |
-| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent`          | `content_category`/`content_name`/`content_ids` = public slug only |
-| `volunteer_apply`                                             | `Lead`                 | Intent: text/Idealist handoff opened                               |
-| `service_application_start`                                   | `CompleteRegistration` | Intent: WHMCS form opened, not submitted                           |
-| `donate_open`                                                 | `InitiateCheckout`     | Intent: Zeffy form opened                                          |
-| `donate_form_view`                                            | `ViewContent`          | Embedded Zeffy form mounted                                        |
+| Site event / page                                             | Meta event             | Notes                                                                             |
+| ------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------- |
+| Any page (pixel load + SPA nav)                               | `PageView`             | Consent-gated; route changes mirrored                                             |
+| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent`          | `content_category`/`content_name`/`content_ids` = public slug only                |
+| `/volunteer-office-hours/`                                    | `ViewContent`          | `content_category=office-hours`, `content_name=volunteer-office-hours`            |
+| Office-hours text-to-join CTA                                 | `Lead`                 | `volunteer_apply`, `conversion_id=office-hours`; intent only, not RSVP/attendance |
+| `volunteer_apply`                                             | `Lead`                 | Intent: text/Idealist handoff opened                                              |
+| `service_application_start`                                   | `CompleteRegistration` | Intent: WHMCS form opened, not submitted                                          |
+| `donate_open`                                                 | `InitiateCheckout`     | Intent: Zeffy form opened                                                         |
+| `donate_form_view`                                            | `ViewContent`          | Embedded Zeffy form mounted                                                       |
 
 Parameters are the existing non-identifying conversion fields plus the four
 allowlisted UTMs (`utm_source/medium/campaign/content`, sanitised in
@@ -267,7 +269,9 @@ There is no server-side UTM capture: this is a static export, GA4 records
 UTMs at session level, the Apache short-link redirects preserve the query
 string, and the event-level mirror above covers consent granted after
 landing. Visible social-post text stays clean (`/volunteer/`); UTMs belong
-in the link target / server redirect, per the social rules.
+in the link target / server redirect, per the social rules. Facebook
+office-hours links use `utm_source=facebook&utm_medium=organic&utm_campaign=office-hours`
+in the link target (visible text stays the clean `/volunteer-office-hours/`).
 
 ### Remaining operator steps (cannot be done from this repo)
 

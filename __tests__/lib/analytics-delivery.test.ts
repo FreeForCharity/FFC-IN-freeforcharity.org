@@ -121,6 +121,36 @@ describe('Meta Pixel mirroring', () => {
     window.history.replaceState({}, '', '/')
   })
 
+  it('counts office-hours text opens as Lead intent with distinct id', () => {
+    const { track, events } = loadWith('gtm')
+    w.fbq = jest.fn()
+    window.history.replaceState(
+      {},
+      '',
+      '/volunteer-office-hours/?utm_source=facebook&utm_medium=organic&utm_campaign=office-hours'
+    )
+    track(events.VOLUNTEER_APPLY, {
+      conversion_id: 'office-hours',
+      conversion_label: 'Office Hours text-to-join',
+      conversion_destination: 'sms',
+      conversion_source: '/volunteer-office-hours/',
+    })
+    expect(w.fbq.mock.calls).toEqual([
+      [
+        'track',
+        'Lead',
+        expect.objectContaining({
+          conversion_id: 'office-hours',
+          conversion_destination: 'sms',
+          utm_source: 'facebook',
+          utm_medium: 'organic',
+          utm_campaign: 'office-hours',
+        }),
+      ],
+    ])
+    window.history.replaceState({}, '', '/')
+  })
+
   it('does nothing when the pixel has not loaded', () => {
     const { track, events } = loadWith('gtm')
     expect(() => track(events.VOLUNTEER_APPLY)).not.toThrow()
@@ -156,9 +186,39 @@ describe('Meta ViewContent landing pages', () => {
     ])
   })
 
+  it('fires once for office hours with Facebook organic UTM attribution', () => {
+    loadWith('gtm')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { trackMetaViewContent } = require('@/lib/analytics-events')
+    w.fbq = jest.fn()
+    window.history.replaceState(
+      {},
+      '',
+      '/volunteer-office-hours/?utm_source=facebook&utm_medium=organic&utm_campaign=office-hours&email=a@b.example'
+    )
+    trackMetaViewContent('/volunteer-office-hours/')
+    expect(w.fbq.mock.calls).toEqual([
+      [
+        'track',
+        'ViewContent',
+        expect.objectContaining({
+          content_category: 'office-hours',
+          content_name: 'volunteer-office-hours',
+          content_ids: ['volunteer-office-hours'],
+          utm_source: 'facebook',
+          utm_medium: 'organic',
+          utm_campaign: 'office-hours',
+        }),
+      ],
+    ])
+    window.history.replaceState({}, '', '/')
+  })
+
   it('is a no-op before marketing consent loads the pixel', () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { trackMetaViewContent } = require('@/lib/analytics-events')
     expect(() => trackMetaViewContent('/volunteer/')).not.toThrow()
+    expect(() => trackMetaViewContent('/volunteer-office-hours/')).not.toThrow()
+    expect(w.fbq).toBeUndefined()
   })
 })

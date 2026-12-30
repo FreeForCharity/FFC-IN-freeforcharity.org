@@ -145,11 +145,14 @@ export function trackMetaViewContent(pathname?: string): void {
   const path = (pathname ?? window.location.pathname).toLowerCase()
   const match = path.match(/^\/(volunteer|internships)\/([a-z0-9-]+)\/?$/)
   const isVolunteerIndex = /^\/volunteer\/?$/.test(path)
-  if (!match && !isVolunteerIndex) return
+  const isOfficeHours = /^\/volunteer-office-hours\/?$/.test(path)
+  if (!match && !isVolunteerIndex && !isOfficeHours) return
   window.fbq('track', 'ViewContent', {
-    content_category: match ? match[1] : 'volunteer',
-    content_name: match ? match[2] : 'volunteer-index',
-    content_ids: [match ? `${match[1]}/${match[2]}` : 'volunteer'],
+    content_category: isOfficeHours ? 'office-hours' : match ? match[1] : 'volunteer',
+    content_name: isOfficeHours ? 'volunteer-office-hours' : match ? match[2] : 'volunteer-index',
+    content_ids: [
+      isOfficeHours ? 'volunteer-office-hours' : match ? `${match[1]}/${match[2]}` : 'volunteer',
+    ],
     content_type: 'landing_page',
     ...utmParams(),
   })
