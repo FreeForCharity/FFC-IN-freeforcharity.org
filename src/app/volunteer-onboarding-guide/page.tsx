@@ -34,7 +34,11 @@ export default function VolunteerOnboardingGuide() {
           <h2 className={h2}>Week 1 — accounts and the lay of the land</h2>
           <ul>
             <li>
-              <strong>GitHub:</strong> you&rsquo;ll be added to the FreeForCharity organization.
+              <strong>GitHub:</strong> use your own GitHub account. Organization membership and
+              repository access require separate approval. Verified trainees may use a feature branch
+              in the calendar training repository only after its safeguards and their access are
+              confirmed; otherwise use a permitted fork for eligible public tasks, or work locally
+              with a mentor.
               Everything ships through pull requests — nothing lands on <code>main</code> directly.
             </li>
             <li>
@@ -85,10 +89,11 @@ export default function VolunteerOnboardingGuide() {
           <h2 className={h2}>Your guaranteed first task</h2>
           <p>
             Look for issues labeled <strong>good first issue</strong> in the FreeForCharity
-            repositories — they&rsquo;re real, scoped, and reviewed kindly. The{' '}
+            repositories. For AI-agent work, choose an eligible, unclaimed task using the{' '}
+            <a href={ffcAdminUrl('/agentic-os/board/')}>live work board</a>. The{' '}
             <Link href="/contribute/">contribute page</Link> explains the label convention and links
-            to the repos. Ship one small PR in week one, even a documentation fix: the point is to
-            walk the whole path (branch → PR → review → merge) while stakes are low.
+            to the repos. Aim to prepare one small PR in week one, even a documentation fix. An
+            independent maintainer reviews it and decides when it can merge.
           </p>
 
           <h2 className={h2}>Week 2 — take a real slice</h2>
