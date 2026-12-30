@@ -34,18 +34,27 @@ test('volunteer office hours is discoverable and protects joining details', asyn
   )
   await expect(main.locator('a[href*="dialin.teams.cloud.microsoft"]')).toHaveCount(0)
   await expect(main.getByText(/participant consent/)).toBeVisible()
-  await expect(
-    main.getByRole('link', { name: 'Find a task on the live work board' })
-  ).toHaveAttribute('href', 'https://ffcadmin.org/agentic-os/board/')
   await expect(main.getByRole('heading', { name: 'Before you join (optional)' })).toBeVisible()
-  await expect(main.getByRole('link', { name: 'Developer environment setup' })).toHaveAttribute(
-    'href',
-    'https://ffcadmin.org/developer-environment-setup/'
-  )
-  await expect(main.getByRole('link', { name: 'Find your volunteer role' })).toHaveAttribute(
-    'href',
-    'https://ffcadmin.org/get-involved/'
-  )
+  const resources = [
+    ['Find a task on the live work board', 'https://ffcadmin.org/agentic-os/board/'],
+    ['Contribution guidance', '/contribute/'],
+    ['First-two-weeks onboarding guide', '/volunteer-onboarding-guide/'],
+    ['Developer environment setup', 'https://ffcadmin.org/developer-environment-setup/'],
+    ['Find your volunteer role', 'https://ffcadmin.org/get-involved/'],
+    ['Explore training tracks', 'https://ffcadmin.org/training/'],
+    ['See the contributor ladder', 'https://ffcadmin.org/contributor-ladder/'],
+    [
+      'Review website templates and footer standards',
+      'https://ffcadmin.org/guides/website-templates-and-footer-standard/',
+    ],
+  ]
+  for (const [name, href] of resources) {
+    await expect(main.getByRole('link', { name })).toBeVisible()
+    await expect(main.getByRole('link', { name })).toHaveAttribute('href', href)
+  }
+  await expect(
+    main.getByText('Bring your issue link if you found a task.', { exact: false })
+  ).toBeVisible()
 })
 
 test('event landing page keeps RSVP and the agenda usable on phones and desktop', async ({ page }) => {
