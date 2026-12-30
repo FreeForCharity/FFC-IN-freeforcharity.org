@@ -72,7 +72,16 @@ export default function Contribute() {
           <h2 className={h2}>Have your own AI agent?</h2>
           <p>
             Put it to work for small charities. You run it on your own account, you check what it
-            made, and a person here decides what goes in.{' '}
+            made, and a person here decides what goes in. For AI-agent work, choose an eligible,
+            unclaimed task on the{' '}
+            <a
+              href="https://ffcadmin.org/agentic-os/board/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              live work board
+            </a>
+            . Access is not granted automatically.{' '}
             <a
               href="https://ffcadmin.org/bring-your-own-agent/"
               target="_blank"
