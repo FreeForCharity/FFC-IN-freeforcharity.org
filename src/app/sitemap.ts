@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact-us', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/donate', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/volunteer', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/volunteer-office-hours', priority: 0.7, changeFrequency: 'monthly' as const },
     // Volunteer role landing pages (/volunteer/<role>/).
     ...volunteerRolePages.map((page) => ({
       path: volunteerRolePath(page.slug),

@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import React from 'react'
+import Link from 'next/link'
 import HeroSection from '@/components/ui/HeroSection'
 import FreeForCharity from '@/components/volunteer/Free-For-Charity'
 
@@ -19,6 +20,15 @@ const index = () => {
         heroImg="/Images/volunteer-hero.webp"
         imageContainerWidth="w-[100%]"
       />
+      <div className="ffc-container py-6 text-center font-[var(--font-lato)]">
+        <p className="text-[18px] leading-[28px]">
+          Want live help getting started? Join our{' '}
+          <Link href="/volunteer-office-hours/" className="font-bold text-[#1D6E90] underline">
+            Free For Charity.org AI Volunteer Office Hours
+          </Link>{' '}
+          every Wednesday, 7:30–8:30 p.m. Eastern.
+        </p>
+      </div>
       <FreeForCharity />
     </div>
   )

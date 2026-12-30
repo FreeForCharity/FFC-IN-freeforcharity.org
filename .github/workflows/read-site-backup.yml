@@ -1,0 +1,232 @@
+name: 'Site backup -> static capture (read only)'
+run-name: "Site backup: ${{ inputs.mode }} ${{ inputs.host }}${{ (inputs.mode == 'capture' || inputs.mode == 'traffic') && format(' {0}', inputs.domain) || '' }}"
+
+# Some old charity sites exist only in the final host backups in OneDrive
+# (1-Backups). This reads those archives so the sites can be rebuilt on GitHub
+# Pages.
+#
+#   inspect  Lists the domains inside every archive in one host folder.
+#   capture  Restores ONE site on this runner, visits it as a stranger would,
+#            and uploads only what a stranger could already see.
+#   traffic  Reads the visitor statistics the old host saved for ONE site and
+#            prints monthly totals. No visitor address, search phrase or
+#            referring link is printed, and nothing is uploaded.
+#   branch   Copies one finished capture from its artifact to the branch
+#            capture/<domain> of this repository, so it can be read with git.
+#            Uses no secret, no environment and no OneDrive sign-in, and
+#            writes to no other branch. Location and camera details are
+#            removed from photos first. The branch is public, so do not use it
+#            for a site whose pages show a child or other private person.
+#
+# What it can never do:
+#   - Change OneDrive. scripts/site_backup/fetch_backup.py sends GET requests only.
+#   - Publish a database, wp-config.php, mail, form entries or user records. The
+#     archive is deleted before the upload step, and the artifact is made of page
+#     answers from the restored site, which is searched for its own secrets first.
+#   - Let old plugin code out. The restored site runs in a container network with
+#     no route off the runner, and the OneDrive sign-in is dropped before it starts.
+#
+# The log and artifacts of this repository are public, so the scripts print
+# domain names, counts, and the dates the copy was last worked on, with titles
+# and page addresses only for content that was already public. Nothing else from
+# a backup.
+#
+# Sign-in: the app-only backup identity described in
+# docs/onedrive-backup-app-only-auth.md. No new secret or permission.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect = list the domains in a host folder; capture = save one public site; traffic = monthly visitor totals of one site; branch = copy a finished capture to its own branch'
+        required: true
+        type: choice
+        options: [inspect, capture, traffic, branch]
+        default: inspect
+      host:
+        description: 'Folder under 1-Backups'
+        required: true
+        type: choice
+        options:
+          - 'HostPapa'
+          - 'InterServer DirectAdmin/2026-12-06'
+          - 'Krystal'
+          - 'Hostinger/u278359787'
+        default: 'HostPapa'
+      archive:
+        description: 'capture and traffic: archive file name (….tar.gz)'
+        required: false
+        type: string
+      database:
+        description: 'capture from Hostinger only: the database file beside the archive (….sql.gz)'
+        required: false
+        type: string
+      domain:
+        description: 'capture, traffic and branch: the site (for example foxtrotenterprises.com)'
+        required: false
+        type: string
+      capture_run_id:
+        description: 'branch only: id of the capture run that saved this site'
+        required: false
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: read-site-backup-${{ inputs.mode }}-${{ inputs.domain }}
+  cancel-in-progress: false
+
+jobs:
+  read:
+    if: inputs.mode != 'branch'
+    name: '${{ inputs.mode }} ${{ inputs.domain || inputs.host }}'
+    runs-on: ubuntu-latest
+    environment: cpanel-apim-deploy
+    timeout-minutes: 90
+    env:
+      HOST: ${{ inputs.host }}
+      ARCHIVE: ${{ inputs.archive }}
+      DATABASE: ${{ inputs.database }}
+      DOMAIN: ${{ inputs.domain }}
+      DRIVE_BASE: ${{ vars.ONEDRIVE_DRIVE_BASE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 'Azure login (OIDC) — OneDrive backup app'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_ONEDRIVE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: 'List the sites in each archive'
+        if: inputs.mode == 'inspect'
+        run: |
+          set -euo pipefail
+          token() {
+            GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+            echo "::add-mask::$GRAPH_TOKEN"
+            export GRAPH_TOKEN
+          }
+          token
+          python3 scripts/site_backup/fetch_backup.py list "$HOST" > "$RUNNER_TEMP/list.tsv"
+          n=0
+          {
+            echo "## Sites in 1-Backups/$HOST"
+            echo
+            echo '| Domain | Kind | Folder | What is there | Files | PHP |'
+            echo '| --- | --- | --- | --- | --- | --- |'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          while IFS=$'\t' read -r _ name; do
+            n=$((n + 1))
+            token
+            python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$name" |
+              python3 scripts/site_backup/inspect_backup.py > "$RUNNER_TEMP/rows.md" ||
+              echo "| (archive $n could not be read) | | | | | |" >> "$RUNNER_TEMP/rows.md"
+            tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/rows.md"
+          done < "$RUNNER_TEMP/list.tsv"
+          echo "Read $n archives."
+
+      - name: 'Read the visitor statistics of one site'
+        if: inputs.mode == 'traffic' && !startsWith(inputs.host, 'Hostinger/')
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$ARCHIVE" |
+            python3 scripts/site_backup/traffic_history.py "$DOMAIN" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 'Download one archive'
+        if: inputs.mode == 'capture' && !startsWith(inputs.host, 'Hostinger/')
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          python3 scripts/site_backup/fetch_backup.py get "$HOST" "$ARCHIVE" "$RUNNER_TEMP/site-backup.tar.gz"
+
+      # A Hostinger archive can be larger than the runner's disk, so only the
+      # site's own folder is kept while the download passes through. The restored
+      # copy starts after the download ends and the sign-in is dropped.
+      - name: 'Fetch one Hostinger site and its database'
+        if: inputs.mode == 'capture' && startsWith(inputs.host, 'Hostinger/')
+        run: |
+          set -euo pipefail
+          GRAPH_TOKEN=$(az account get-access-token --resource https://graph.microsoft.com --query accessToken -o tsv)
+          echo "::add-mask::$GRAPH_TOKEN"
+          export GRAPH_TOKEN
+          mkdir "$RUNNER_TEMP/db"
+          python3 scripts/site_backup/fetch_backup.py get "$HOST" "$DATABASE" "$RUNNER_TEMP/db/$DATABASE"
+          python3 scripts/site_backup/fetch_backup.py stream "$HOST" "$ARCHIVE" |
+            python3 scripts/site_backup/hostinger_slim.py "$DOMAIN" "$RUNNER_TEMP/site-backup.tar.gz"
+
+      - name: 'Drop the OneDrive sign-in'
+        if: always()
+        run: |
+          az logout || true
+          az account clear || true
+
+      - name: 'Restore the site offline and save its public pages'
+        if: inputs.mode == 'capture'
+        run: |
+          set -euo pipefail
+          db=()
+          case "$HOST" in Hostinger/*) db=("$RUNNER_TEMP/db/$DATABASE") ;; esac
+          python3 scripts/site_backup/restore_capture.py "$RUNNER_TEMP/site-backup.tar.gz" "$DOMAIN" "$RUNNER_TEMP/capture" "${db[@]}"
+
+      - name: 'Delete the archive'
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/site-backup.tar.gz" "$RUNNER_TEMP/db"
+
+      - name: 'Upload the public pages'
+        if: inputs.mode == 'capture'
+        uses: actions/upload-artifact@v7
+        with:
+          name: capture-${{ inputs.domain }}
+          path: ${{ runner.temp }}/capture
+          if-no-files-found: error
+          retention-days: 7
+
+  to-branch:
+    if: inputs.mode == 'branch'
+    name: 'branch ${{ inputs.domain }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push capture/<domain>
+      actions: read # read the capture run's artifact
+    env:
+      DOMAIN: ${{ inputs.domain }}
+      CAPTURE_RUN: ${{ inputs.capture_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 'Copy the saved public pages to capture/<domain>'
+        run: |
+          set -euo pipefail
+          if ! [[ "$DOMAIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ && "$DOMAIN" != *..* && "$CAPTURE_RUN" =~ ^[0-9]+$ ]]; then
+            echo '::error::Give a plain domain name and the number of the capture run.'
+            exit 1
+          fi
+          gh run download "$CAPTURE_RUN" --repo "$GITHUB_REPOSITORY" --name "capture-$DOMAIN" --dir "$RUNNER_TEMP/capture"
+          cd "$RUNNER_TEMP/capture"
+          # Photos can carry the place and camera they were taken with.
+          sudo apt-get install -y -qq libimage-exiftool-perl > /dev/null
+          exiftool -q -r -m -overwrite_original -all= --icc_profile:all -tagsFromFile @ -Orientation \
+            -ext jpg -ext jpeg -ext png -ext webp -ext tif -ext tiff files || true
+          if [ -n "$(exiftool -q -r -m -if '$GPSLatitude or $GPSPosition' -p '$FileName' files)" ]; then
+            echo '::error::A photo still carries a location. Nothing was pushed.'
+            exit 1
+          fi
+          git init -q -b "capture/$DOMAIN"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -f
+          git commit -q -m "Public pages of $DOMAIN, saved by run $CAPTURE_RUN"
+          gh auth setup-git
+          git push -q --force "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/capture/$DOMAIN"
+          echo "Copied $(git ls-files | wc -l) files to capture/$DOMAIN"
