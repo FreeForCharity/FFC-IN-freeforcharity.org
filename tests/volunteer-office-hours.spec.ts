@@ -57,7 +57,9 @@ test('volunteer office hours is discoverable and protects joining details', asyn
   ).toBeVisible()
 })
 
-test('event landing page keeps RSVP and the agenda usable on phones and desktop', async ({ page }) => {
+test('event landing page keeps RSVP and the agenda usable on phones and desktop', async ({
+  page,
+}) => {
   for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/volunteer-office-hours/')
