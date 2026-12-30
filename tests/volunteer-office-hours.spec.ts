@@ -32,6 +32,14 @@ test('volunteer office hours is discoverable and protects joining details', asyn
     'href',
     /^sms:\+\d+/
   )
+  await expect(main.getByRole('link', { name: /Text Free For Charity:/ })).toHaveAttribute(
+    'data-ffc-conversion-id',
+    'office-hours'
+  )
+  await expect(main.getByRole('link', { name: /Text Free For Charity:/ })).toHaveAttribute(
+    'data-ffc-conversion-label',
+    'Office Hours text for access/questions'
+  )
   await expect(main.locator('a[href*="dialin.teams.cloud.microsoft"]')).toHaveCount(0)
   await expect(main.getByText(/participant consent/)).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Before you join (optional)' })).toBeVisible()

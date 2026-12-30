@@ -131,10 +131,11 @@ export const CROSS_DOMAIN_DOMAINS = [
   'www.zeffy.com',
 ]
 
-// No Meta Pixel configured yet — stays empty until an operator sets the
-// env var (or adds a default here once a real ID exists). Empty = the
-// corresponding loader is a no-op.
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ''
+// Free For Charity dataset/pixel (Events Manager, verified 2026-12-24).
+// Public ID, like the GA4/GTM IDs above. Loading stays consent-gated in
+// cookie-consent: this default alone fires nothing. Set the env var to
+// '' to disable on staging.
+export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '917005535805174'
 
 /**
  * Escape hatch so the Playwright suite can still exercise tag loading.

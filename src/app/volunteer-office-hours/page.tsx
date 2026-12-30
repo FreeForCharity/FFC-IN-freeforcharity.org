@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { pageMetadata } from '@/lib/page-metadata'
 import { FFC_TEXT_NUMBER, ffcSmsHref } from '@/data/charity-terms'
 import { ffcAdminUrl } from '@/data/admin-links'
+import { CONVERSION_EVENTS, conversionAttrs } from '@/lib/analytics-events'
 
 export const metadata = pageMetadata({
   title: 'Free For Charity.org AI Volunteer Office Hours',
@@ -147,7 +148,14 @@ export default function VolunteerOfficeHours() {
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#333]">
                 Questions or trouble joining?{' '}
-                <a href={officeHoursSms} className={linkStyle}>
+                <a
+                  href={officeHoursSms}
+                  {...conversionAttrs(CONVERSION_EVENTS.VOLUNTEER_APPLY, {
+                    conversion_id: 'office-hours',
+                    conversion_label: 'Office Hours text for access/questions',
+                  })}
+                  className={linkStyle}
+                >
                   Text Free For Charity: {FFC_TEXT_NUMBER}
                 </a>{' '}
                 or use our{' '}
