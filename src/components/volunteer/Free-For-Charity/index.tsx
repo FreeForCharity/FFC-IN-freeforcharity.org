@@ -95,7 +95,7 @@ const TextToJoin = ({ compact = false }: { compact?: boolean }) =>
   compact ? (
     <a
       href={FFC_SMS_HREF}
-      className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#b35000] hover:underline"
+      className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#b35000] underline underline-offset-4"
       data-font="lato-font"
     >
       <span>Text FFC to get started</span>
@@ -135,7 +135,7 @@ const IdealistLink = ({
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex items-center gap-[6px] text-[14px] font-[500] underline-offset-4 hover:underline ${className}`}
+    className={`inline-flex items-center gap-[6px] text-[14px] font-[500] underline underline-offset-4 ${className}`}
     data-font="lato-font"
   >
     <span>{label}</span>
@@ -164,7 +164,7 @@ const Index = () => {
       <div className="flex flex-wrap gap-x-[20px] gap-y-[8px]">
         <Link
           href={volunteerRolePath(role.slug)}
-          className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+          className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] underline underline-offset-4"
           data-font="lato-font"
         >
           <span>Role details</span>
@@ -176,7 +176,7 @@ const Index = () => {
             href={ffcAdminUrl(role.trainingPath)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+            className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] underline underline-offset-4"
             data-font="lato-font"
           >
             <span>Free training</span>
@@ -251,11 +251,17 @@ const Index = () => {
               <li>
                 Open a pull request, and a mentor reviews it.{' '}
                 <Link href="/contribute/" className="underline underline-offset-4">
-                  See how it works
+                  Read the contribution guide
                 </Link>
                 .
               </li>
             </ol>
+            <Link
+              href="/volunteer-onboarding-guide/"
+              className="mb-4 self-start font-bold underline underline-offset-4"
+            >
+              Follow your first-two-weeks onboarding guide
+            </Link>
             <a
               href={FFC_SMS_HREF}
               className="inline-block self-start rounded-[10px] bg-white px-[24px] py-[10px] text-[16px] font-[700] text-[#2A6682] transition-opacity hover:opacity-90"
@@ -356,7 +362,7 @@ const Index = () => {
             <IdealistLink href={idealistUrlFor('web-developer')} className="text-white" />
             <Link
               href={volunteerRolePath('web-developer')}
-              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline underline-offset-4"
               data-font="lato-font"
             >
               <span>Web developer role details</span>
@@ -366,7 +372,7 @@ const Index = () => {
               href={ffcAdminUrl(adminLinks['web-developer-training'].newModel)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline underline-offset-4"
               data-font="lato-font"
             >
               <span>Free web developer training</span>
@@ -377,7 +383,7 @@ const Index = () => {
               href={ffcAdminUrl(adminLinks['developer-environment-setup'].newModel)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-[8px] text-[16px] font-[600] text-white underline underline-offset-4"
               data-font="lato-font"
             >
               <span>Set up your AI dev environment</span>
@@ -431,7 +437,7 @@ const Index = () => {
             <li key={page.slug}>
               <Link
                 href={`/internships/${page.slug}/`}
-                className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] hover:underline"
+                className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#1D6E90] underline underline-offset-4"
                 data-font="lato-font"
               >
                 <span>{page.eyebrow}</span>
@@ -480,7 +486,7 @@ const Index = () => {
               href={ffcAdminUrl('/continuing-education/')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#9a3412] hover:underline"
+              className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#9a3412] underline underline-offset-4"
               data-font="lato-font"
             >
               <span>See the credits you can earn</span>
@@ -503,7 +509,7 @@ const Index = () => {
               href={ffcAdminUrl(adminLinks['contributor-ladder'].newModel)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#9a3412] hover:underline"
+              className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#9a3412] underline underline-offset-4"
               data-font="lato-font"
             >
               <span>See the contributor ladder</span>
@@ -527,7 +533,7 @@ const Index = () => {
           <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">
             <Link
               href="/volunteer-quiz/"
-              className="text-[18px] font-[700] text-[#1D6E90] hover:underline"
+              className="text-[18px] font-[700] text-[#1D6E90] underline underline-offset-4"
             >
               Not sure which role? Take the 2-minute quiz &rarr;
             </Link>
@@ -535,7 +541,7 @@ const Index = () => {
           <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">
             <Link
               href="/volunteer-onboarding-guide/"
-              className="text-[18px] font-[700] text-[#1D6E90] hover:underline"
+              className="text-[18px] font-[700] text-[#1D6E90] underline underline-offset-4"
             >
               Your first two weeks: the onboarding guide &rarr;
             </Link>
@@ -574,7 +580,7 @@ const Index = () => {
           </p>
           <p className="text-[18px] font-[500] leading-[27px] mb-[5.82%]" data-font="lato-font">
             In addition to financial support, Free For Charity also needs community support through{' '}
-            <Link href="/volunteer/" className="text-[#0567B1]">
+            <Link href="/volunteer/" className="text-[#0567B1] underline underline-offset-4">
               skilled volunteers
             </Link>{' '}
             and gifts in kind (such as services or products sold by your business). Take a look at
