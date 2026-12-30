@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Free For Charity//AI Volunteer Office Hours//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+DTSTART:20070311T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20071104T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ai-volunteer-office-hours@freeforcharity.org
+DTSTAMP:20261230T234600Z
+DTSTART;TZID=America/New_York:20261230T193000
+DTEND;TZID=America/New_York:20261230T203000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Free For Charity.org AI Volunteer Office Hours
+DESCRIPTION:Weekly virtual volunteer office hours. Event details:\nhttps://
+ freeforcharity.org/volunteer-office-hours/\nJoin on Microsoft Teams:\nhttp
+ s://teams.microsoft.com/meet/2605411840326313?p=GPc1Je3rbxjd6Mh460\nFacebo
+ ok RSVP (optional):\nhttps://www.facebook.com/events/1525150543046908/
+URL:https://freeforcharity.org/volunteer-office-hours/
+LOCATION:Online (Microsoft Teams)
+END:VEVENT
+END:VCALENDAR
