@@ -59,6 +59,11 @@ const SOCIAL_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://freeforcharity.org'),
+  verification: {
+    other: {
+      'facebook-domain-verification': 'q9wx5hd21bwdrz6odl3c4ceq8d6dmt',
+    },
+  },
   title: {
     default: 'Free For Charity | Reduce Costs, Increase Impact',
     template: '%s | Free For Charity',
