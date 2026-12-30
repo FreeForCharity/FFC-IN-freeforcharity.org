@@ -49,9 +49,10 @@ export default async function InternshipPage({ params }: Params) {
           Where you start with us
         </h2>
         <p className="text-[17px] leading-[27px] text-[#333]">
-          If your college approves the internship, you join our contributor ladder one step up, at
-          Unpaid Intern. An approved internship already has an agreed project, dates and hours. You
-          earn more access as your work is accepted.{' '}
+          Under the proposed course-intern pathway, if your college approves the internship and
+          Free For Charity confirms your entry, you may start one step up at Unpaid Intern. An
+          approved internship has an agreed project, dates and hours. Repository access is approved
+          separately.{' '}
           <a
             href="https://ffcadmin.org/contributor-ladder/#internship-courses"
             target="_blank"
