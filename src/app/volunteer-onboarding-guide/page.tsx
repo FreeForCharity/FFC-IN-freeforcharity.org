@@ -35,11 +35,11 @@ export default function VolunteerOnboardingGuide() {
           <ul>
             <li>
               <strong>GitHub:</strong> use your own GitHub account. Organization membership and
-              repository access require separate approval. Verified trainees may use a feature branch
-              in the calendar training repository only after its safeguards and their access are
-              confirmed; otherwise use a permitted fork for eligible public tasks, or work locally
-              with a mentor.
-              Everything ships through pull requests — nothing lands on <code>main</code> directly.
+              repository access require separate approval. Verified trainees may use a feature
+              branch in the calendar training repository only after its safeguards and their access
+              are confirmed; otherwise use a permitted fork for eligible public tasks, or work
+              locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
+              <code>main</code> directly.
             </li>
             <li>
               <strong>The repo landscape:</strong> the main site (freeforcharity.org), the charity{' '}
