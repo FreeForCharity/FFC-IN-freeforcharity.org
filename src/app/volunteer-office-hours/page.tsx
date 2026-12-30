@@ -142,8 +142,8 @@ export default function VolunteerOfficeHours() {
                 </a>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#333]">
-                A Facebook account may be required to RSVP. You do not need to RSVP on Facebook
-                to join the Teams meeting.
+                A Facebook account may be required to RSVP. You do not need to RSVP on Facebook to
+                join the Teams meeting.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#333]">
                 Questions or trouble joining?{' '}
@@ -261,9 +261,8 @@ export default function VolunteerOfficeHours() {
               Keep charity information safe
             </h2>
             <p className="mt-3 leading-relaxed">
-              We work in reviewable branches and pull requests, not directly on the main branch.
-              Use your own accounts and never share credentials or private charity or donor
-              information.
+              We work in reviewable branches and pull requests, not directly on the main branch. Use
+              your own accounts and never share credentials or private charity or donor information.
             </p>
             <p className="mt-3 leading-relaxed">
               Teams is configured to record sessions automatically, with transcription and Copilot
