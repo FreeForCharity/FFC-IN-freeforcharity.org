@@ -82,7 +82,10 @@ export default function VolunteerOfficeHours() {
           <p>Use these existing Free For Charity resources to prepare:</p>
           <ul className="list-disc pl-6">
             <li>
-              <Link href="/contribute/">Find your first GitHub task</Link>
+              <a href={ffcAdminUrl('/agentic-os/board/')}>Find a task on the live work board</a>
+            </li>
+            <li>
+              <Link href="/contribute/">Contribution guidance</Link>
             </li>
             <li>
               <Link href="/volunteer-onboarding-guide/">First-two-weeks onboarding guide</Link>
@@ -122,8 +125,8 @@ export default function VolunteerOfficeHours() {
             your own accounts and never share credentials or private charity or donor information.
           </p>
           <p>
-            Teams is configured to record and transcribe sessions for follow-up, with Copilot and
-            Facilitator enabled. Recording and transcription require participant consent. Private
+            Teams is configured to record sessions automatically, with transcription and Copilot
+            enabled for follow-up. Recording and transcription require participant consent. Private
             meeting notes and raw transcripts are not published publicly.
           </p>
         </div>
