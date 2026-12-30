@@ -1,11 +1,13 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import {
   classifyConversionHref,
   isConversionEvent,
   NOT_A_CONVERSION,
   trackConversion,
+  trackMetaViewContent,
   type ConversionParams,
 } from '@/lib/analytics-events'
 
@@ -26,6 +28,25 @@ import {
  * pattern for the WHMCS apply links and produces no `click` event.
  */
 export default function ConversionTracking() {
+  const pathname = usePathname()
+  const firstPath = useRef<string | null>(null)
+
+  // Client-side navigation does not reload the pixel snippet, so mirror
+  // PageView (and role/course ViewContent) for route changes. The first
+  // path is skipped: cookie-consent already fired PageView when it
+  // loaded the pixel after marketing consent. No fbq = no consent = no-op.
+  useEffect(() => {
+    if (!pathname) return
+    if (firstPath.current === null) {
+      firstPath.current = pathname
+      return
+    }
+    if (firstPath.current === pathname) return
+    firstPath.current = pathname
+    window.fbq?.('track', 'PageView')
+    trackMetaViewContent(pathname)
+  }, [pathname])
+
   useEffect(() => {
     const handler = (rawEvent: Event) => {
       // Normalise to an Element before walking up. In practice mouse

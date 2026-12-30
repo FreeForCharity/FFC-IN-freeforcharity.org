@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { pageMetadata } from '@/lib/page-metadata'
 import { FFC_TEXT_NUMBER, ffcSmsHref } from '@/data/charity-terms'
 import { ffcAdminUrl } from '@/data/admin-links'
+import { CONVERSION_EVENTS, conversionAttrs } from '@/lib/analytics-events'
 
 export const metadata = pageMetadata({
   title: 'Free For Charity.org AI Volunteer Office Hours',
@@ -47,6 +48,10 @@ export default function VolunteerOfficeHours() {
               Every Wednesday, starting <time dateTime="2026-12-30">December 30, 2026</time>.
             </p>
             <a
+              {...conversionAttrs(CONVERSION_EVENTS.VOLUNTEER_APPLY, {
+                conversion_id: 'office-hours',
+                conversion_label: 'Office Hours text-to-join',
+              })}
               href={officeHoursSms}
               className="inline-block px-6 py-3 bg-[#0056B3] text-white font-bold rounded-md hover:bg-[#004494] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056B3]"
             >
