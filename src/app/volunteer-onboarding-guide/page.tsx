@@ -10,17 +10,18 @@ export const metadata = pageMetadata({
   canonical: '/volunteer-onboarding-guide/',
 })
 
-const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
+const h2 =
+  'font-[family-name:var(--font-faustina)] text-[26px] leading-[34px] text-[#1D4F68] mt-10 mb-4 md:text-[32px] md:leading-[40px]'
 
 export default function VolunteerOnboardingGuide() {
   return (
-    <div className="ffc-container py-16">
+    <div className="ffc-container pt-[112px] pb-16 md:pt-[144px]">
       <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-8">
+        <h1 className="font-[family-name:var(--font-faustina)] text-[34px] leading-[42px] text-[#1D4F68] mb-6 md:text-[48px] md:leading-[60px]">
           Your First Two Weeks as an FFC Technical Volunteer
         </h1>
 
-        <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
+        <div className="font-sans text-[18px] leading-[28px] text-[#333] space-y-4 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:text-[#0567B1] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:pl-1">
           <p>
             Welcome! Your most motivated weeks are your first ones, so this guide gets you from
             &ldquo;accepted&rdquo; to &ldquo;shipped something for a real charity&rdquo; fast. It
@@ -31,8 +32,26 @@ export default function VolunteerOnboardingGuide() {
             cover what to learn along the way.
           </p>
 
+          <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">
+            <p className="font-bold text-[#1D4F68]">Ready for your first task?</p>
+            <p className="mt-2">
+              Find an eligible task, review the contribution rules, or bring a question to a mentor.
+            </p>
+            <ul className="mt-3 space-y-2 pl-6">
+              <li>
+                <a href={ffcAdminUrl('/agentic-os/board/')}>Browse the live work board</a>
+              </li>
+              <li>
+                <Link href="/contribute/">Learn how to contribute on GitHub</Link>
+              </li>
+              <li>
+                <Link href="/volunteer-office-hours/">Join weekly volunteer office hours</Link>
+              </li>
+            </ul>
+          </div>
+
           <h2 className={h2}>Week 1 — accounts and the lay of the land</h2>
-          <ul>
+          <ul className="space-y-3 pl-6">
             <li>
               <strong>GitHub:</strong> use your own GitHub account. Organization membership and
               repository access require separate approval. Verified trainees may use a feature
@@ -56,11 +75,12 @@ export default function VolunteerOnboardingGuide() {
 
           <AdminGuideLink
             href={ffcAdminUrl('/developer-environment-setup/')}
+            label="Developer environment setup on FFC Admin"
             description="Tooling setup (VS Code, Claude Desktop, Codex, Antigravity), the training tracks, and the contributor ladder are maintained on FFC Admin — the operational source of truth:"
           />
 
           <h2 className={h2}>How a charity site actually goes live</h2>
-          <ol>
+          <ol className="space-y-3 pl-6">
             <li>A charity finishes validation and onboarding (a PM owns this).</li>
             <li>The template repo is instantiated for the charity.</li>
             <li>You customize content, imagery, and branding via PRs.</li>
@@ -72,7 +92,7 @@ export default function VolunteerOnboardingGuide() {
           </ol>
 
           <h2 className={h2}>Communication norms</h2>
-          <ul>
+          <ul className="space-y-3 pl-6">
             <li>
               Work coordination happens in GitHub issues — decisions belong in writing, on the
               issue.
@@ -97,12 +117,12 @@ export default function VolunteerOnboardingGuide() {
           </p>
 
           <h2 className={h2}>Week 2 — take a real slice</h2>
-          <ul>
+          <ul className="space-y-3 pl-6">
             <li>Pair with the volunteer who onboarded you on one charity task end-to-end.</li>
             <li>
               Pick your track: webmaster, M365 admin, PM (see{' '}
-              <Link href="/volunteer-roles/">roles</Link>) — and tell us, so training (including
-              sponsored certification exams) points the right way.
+              <Link href="/volunteer-roles/">volunteer roles</Link>) — and tell us, so training
+              (including sponsored certification exams) points the right way.
             </li>
             <li>
               Add yourself where volunteers are credited, if you wish — recognition is opt-in.
@@ -111,7 +131,8 @@ export default function VolunteerOnboardingGuide() {
 
           <p className="mt-8">
             Stuck on anything — access, tooling, or just &ldquo;what now?&rdquo; —{' '}
-            <Link href="/contact-us/">say so early</Link>. You can also bring your question to our{' '}
+            <Link href="/contact-us/">contact us for help</Link>. You can also bring your question
+            to our{' '}
             <Link href="/volunteer-office-hours/">
               Free For Charity.org AI Volunteer Office Hours
             </Link>{' '}
