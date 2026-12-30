@@ -233,8 +233,14 @@ export default function VolunteerOfficeHours() {
                   <ul className="mt-3 space-y-3">
                     {group.links.map((resource) => (
                       <li key={resource.href}>
-                        <Link href={resource.href} className={linkStyle}>
-                          {resource.label}
+                        <Link
+                          href={resource.href}
+                          className={`${linkStyle} flex items-start gap-2 rounded-md py-1`}
+                        >
+                          <span className="min-w-0 flex-1">{resource.label}</span>
+                          <span aria-hidden="true" className="shrink-0">
+                            →
+                          </span>
                         </Link>
                       </li>
                     ))}
