@@ -134,8 +134,12 @@ export const CROSS_DOMAIN_DOMAINS = [
 // Free For Charity dataset/pixel (Events Manager, verified 2026-12-24).
 // Public ID, like the GA4/GTM IDs above. Loading stays consent-gated in
 // cookie-consent: this default alone fires nothing. Set the env var to
-// '' to disable on staging.
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '917005535805174'
+// 'disabled' to disable on staging. An empty env var (unset GitHub secret
+// in deploy) must fall back to the default, not silently disable.
+export const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID === 'disabled'
+    ? ''
+    : process.env.NEXT_PUBLIC_META_PIXEL_ID || '917005535805174'
 
 /**
  * Escape hatch so the Playwright suite can still exercise tag loading.
