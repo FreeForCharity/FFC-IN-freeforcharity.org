@@ -8,7 +8,8 @@ export const metadata = pageMetadata({
   canonical: '/contribute/',
 })
 
-const h2 = 'font-[var(--font-faustina)] text-[32px] leading-[40px] mt-8 mb-4'
+const h2 =
+  'font-[family-name:var(--font-faustina)] text-[26px] leading-[34px] text-[#1D4F68] mt-10 mb-4 md:text-[32px] md:leading-[40px]'
 
 const repos = [
   {
@@ -35,13 +36,13 @@ const repos = [
 
 export default function Contribute() {
   return (
-    <div className="ffc-container py-16">
+    <div className="ffc-container pt-[112px] pb-16 md:pt-[144px]">
       <div className="max-w-4xl mx-auto">
-        <h1 className="font-[var(--font-faustina)] text-[48px] leading-[60px] mb-8">
+        <h1 className="font-[family-name:var(--font-faustina)] text-[34px] leading-[42px] text-[#1D4F68] mb-6 md:text-[48px] md:leading-[60px]">
           Contribute on GitHub — Help Charities With a Pull Request
         </h1>
 
-        <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px]">
+        <div className="font-sans text-[18px] leading-[28px] text-[#333] space-y-4 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:text-[#0567B1] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:pl-1">
           <p>
             Everything Free For Charity builds is open source. If you can open a pull request, you
             can help a nonprofit <em>today</em> — no application form, no meeting, no minimum
@@ -50,12 +51,32 @@ export default function Contribute() {
             certifications), but the door in is just… a PR.
           </p>
 
+          <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">
+            <p className="font-bold text-[#1D4F68]">Start here</p>
+            <ul className="mt-3 space-y-2 pl-6">
+              <li>
+                <a href="https://ffcadmin.org/agentic-os/board/">Browse the live work board</a> for
+                an eligible, unclaimed task.
+              </li>
+              <li>
+                <Link href="/volunteer-onboarding-guide/">
+                  Read the first-two-weeks onboarding guide
+                </Link>{' '}
+                if you are new.
+              </li>
+              <li>
+                <Link href="/volunteer-office-hours/">Join weekly volunteer office hours</Link> for
+                help with access, AI setup or PR review.
+              </li>
+            </ul>
+          </div>
+
           <h2 className={h2}>Where to contribute</h2>
-          <ul>
+          <ul className="space-y-3 pl-6">
             {repos.map((repo) => (
               <li key={repo.name}>
                 <a href={repo.href} target="_blank" rel="noopener noreferrer">
-                  <strong>{repo.name}</strong>
+                  <strong className="break-all">{repo.name}</strong>
                 </a>{' '}
                 — {repo.what}
               </li>
@@ -93,7 +114,7 @@ export default function Contribute() {
           </p>
 
           <h2 className={h2}>The house rules (reviewers will check these)</h2>
-          <ul>
+          <ul className="space-y-3 pl-6">
             <li>
               <strong>Conventional Commits:</strong> <code>feat:</code>, <code>fix:</code>,{' '}
               <code>docs:</code>, <code>test:</code>, <code>chore:</code> prefixes on commit
