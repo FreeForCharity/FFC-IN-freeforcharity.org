@@ -20,6 +20,12 @@ describe.each(internshipPages.pages)('/internships/$slug/', (page) => {
     expect(text).toHaveAttribute('href', ffcSmsHref(page.textMessage))
 
     expect(container.querySelectorAll('a[href*="/internships/"]')).toHaveLength(4)
+    expect(screen.getByText(/Under the proposed course-intern pathway/)).toBeInTheDocument()
+    expect(screen.getByText(/Repository access is approved separately/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /See the ladder/ })).toHaveAttribute(
+      'href',
+      'https://ffcadmin.org/contributor-ladder/#internship-courses'
+    )
     expect(await axe(container)).toHaveNoViolations()
   })
 
