@@ -239,64 +239,76 @@ the page, and its Apply button records `service_application_start`. They are
 Apache redirects in `public/.htaccess`, so they do not work on GitHub Pages
 staging or a local server.
 
-## Meta Pixel
+## Meta Pixel (via GTM only)
 
-Dataset **Free For Charity- Facebook Pixel**, ID `917005535805174`
-(Events Manager, checked 2026-12-24: no integrations, no events in 423 days).
-That ID is now the default in `analytics-config.ts`
-(`NEXT_PUBLIC_META_PIXEL_ID` overrides; `''` disables). The site loads the
-pixel itself **only after marketing consent** — no `fbevents.js` request,
-cookie, or event before that choice — and automated browsers are excluded
-like the other tags. **Do not add a Meta tag in GTM as well**: every event
-would count twice.
+Dataset **Free For Charity- Facebook Pixel**, ID `917005535805174`.
+Since 2026-12-30 the pixel is loaded **only by Google Tag Manager**:
+container **GTM-NJ4DXH9 Version 3** on freeforcharity.org and
+**GTM-WMZH965Q Version 5** on ffcadmin.org, official Meta Pixel template,
+Constant variable `Meta Pixel ID`, every Meta tag gated on additional
+consent `ad_storage`. Code must not load `fbevents.js`, call `fbq`, or
+carry a pixel ID — GTM + code would double-count every event, silently.
+This repo's job is the dataLayer contract below; GTM Preview and Events
+Manager Test Events are the live evidence (container config is not in git,
+so this table is the reviewable contract it must match).
 
-| Site event / page                                             | Meta event             | Notes                                                                             |
-| ------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------- |
-| Any page (pixel load + SPA nav)                               | `PageView`             | Consent-gated; route changes mirrored                                             |
-| `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer/` | `ViewContent`          | `content_category`/`content_name`/`content_ids` = public slug only                |
-| `/volunteer-office-hours/`                                    | `ViewContent`          | `content_category=office-hours`, `content_name=volunteer-office-hours`            |
-| Office-hours text-to-join CTA                                 | `Lead`                 | `volunteer_apply`, `conversion_id=office-hours`; intent only, not RSVP/attendance |
-| `volunteer_apply`                                             | `Lead`                 | Intent: text/Idealist handoff opened                                              |
-| `service_application_start`                                   | `CompleteRegistration` | Intent: WHMCS form opened, not submitted                                          |
-| `donate_open`                                                 | `InitiateCheckout`     | Intent: Zeffy form opened                                                         |
-| `donate_form_view`                                            | `ViewContent`          | Embedded Zeffy form mounted                                                       |
+Consent flow: cookie-consent queues the gtag Consent Mode update, then
+pushes `{event: 'consent_update', marketing_consent: 'granted'|'denied', …}`
+exactly in that order. GTM Meta PageView/ViewContent tags trigger on
+`consent_update` with `marketing_consent = granted` (plus `ad_storage`
+additional-consent check), once per page load. Declined/undecided
+marketing consent = no Meta events. Do not rename the event or fields.
 
-Parameters are the existing non-identifying conversion fields plus the four
-allowlisted UTMs (`utm_source/medium/campaign/content`, sanitised in
-`utmParams()`). Arbitrary query parameters are never forwarded, so a link
-carrying an email or token cannot leak it to Meta or GA4 event parameters.
-There is no server-side UTM capture: this is a static export, GA4 records
-UTMs at session level, the Apache short-link redirects preserve the query
-string, and the event-level mirror above covers consent granted after
-landing. Visible social-post text stays clean (`/volunteer/`); UTMs belong
-in the link target / server redirect, per the social rules. Facebook
-office-hours links use `utm_source=facebook&utm_medium=organic&utm_campaign=office-hours`
-in the link target (visible text stays the clean `/volunteer-office-hours/`).
+| dataLayer / page signal                              | GTM Meta event                                | Notes                                                                                                    |
+| ---------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `consent_update` (marketing granted), any page       | `PageView`                                    | Once per page load, ad_storage-gated                                                                     |
+| `consent_update` + Page Path matches landing regex   | `ViewContent`                                 | `/volunteer/`, `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer-office-hours/`                |
+| `virtual_page_view` `{page_path}` (SPA route change) | `PageView` (+ `ViewContent` on landing paths) | **GTM follow-up required** — see below                                                                   |
+| `volunteer_apply`                                    | `Lead`                                        | Intent: text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
+| `service_application_start`                          | `CompleteRegistration`                        | Intent: WHMCS form opened, not submitted                                                                 |
+| `donate_open`                                        | `InitiateCheckout`                            | Intent: Zeffy form opened                                                                                |
+| `donate_form_view`                                   | `ViewContent`                                 | Embedded Zeffy form mounted                                                                              |
 
-### Remaining operator steps (cannot be done from this repo)
+Conversion pushes carry `conversion_id`/`conversion_source`/
+`conversion_label`/`conversion_destination` plus the four allowlisted
+UTMs (`utm_source/medium/campaign/content`, sanitised in `utmParams()`).
+Arbitrary query parameters are never forwarded, so a link carrying an
+email or token cannot leak it to Meta or GA4. Visible social-post text
+stays clean (`/volunteer/`); Facebook office-hours links use
+`utm_source=facebook&utm_medium=organic&utm_campaign=office-hours` in
+the link target only.
 
-1. **Verify the domain in Meta Business Settings** (Brand safety and
-   suitability → Domains → Add `freeforcharity.org`). Checked 2026-12-24:
-   no domains added. Meta offers DNS TXT or an HTML meta tag
-   (`facebook-domain-verification`); the meta-tag value is issued during
-   that flow and must then be added to `src/app/layout.tsx` metadata in a
-   follow-up PR, or the TXT record added at the DNS host. Domain
-   verification is required for Aggregated Events / prioritised event
-   configuration and to claim the domain against other businesses.
-2. **Test events**: after deploy, Events Manager → dataset
-   `917005535805174` → Test events; open the site, Accept All, visit
-   `/volunteer/` and a role page, click a text/apply/donate CTA; confirm
-   `PageView`, `ViewContent`, `Lead`/`CompleteRegistration`/
-   `InitiateCheckout` arrive once each. Repeat declining marketing:
-   confirm no `fbevents.js` request and no events.
-3. **Audiences** (Events Manager / Ads Manager, no spend authorized):
-   volunteer page visitors (`ViewContent` content_category=volunteer),
-   IST 495 visitors (content_name=penn-state-ist-495), role page visitors.
-4. **GA4 key events are already done** on property `386764754`
-   (2026-07-25, table above). To re-verify or reproduce elsewhere:
-   GA4 Admin → Data display → Key events → mark `volunteer_apply`,
-   `donate_open`, `service_application_start` (once per session). No GA4
-   access was used for this change; the repo record above is the source.
+### GTM follow-up: virtual_page_view trigger
+
+Code pushes `{event: 'virtual_page_view', page_path}` on SPA route
+changes (not first load). Until GTM adds triggers for it, route changes
+after the initial load fire no Meta PageView/ViewContent. In
+GTM-NJ4DXH9 add: Custom Event trigger `CE - virtual_page_view` →
+Meta Pixel PageView tag (ad_storage additional consent, once per event);
+and the same trigger with `page_path` matching the landing regex →
+Meta Pixel ViewContent Landing tag. Verify in Preview that a route
+change fires each once and first load does not double-fire.
+
+### Verification checklist (Preview + Test Events)
+
+1. GTM Preview on `/volunteer-office-hours/?utm_source=facebook&utm_medium=organic&utm_campaign=office-hours`:
+   decline marketing → Meta tags blocked, no `fbevents.js` events;
+   Accept All → PageView + ViewContent fire once each.
+2. Click text/apply/donate CTAs → Lead / CompleteRegistration /
+   InitiateCheckout once each, with conversion_id/UTMs, no PII params.
+3. Events Manager → dataset `917005535805174` → Test events: confirm
+   the same events arrive once each from freeforcharity.org (and
+   PageView from ffcadmin.org). No duplicate PageView = code pixel gone.
+4. SPA navigate `/` → `/volunteer/` → role page: after the
+   virtual_page_view GTM trigger is added, PageView per route,
+   ViewContent on landing routes, once each.
+5. Audiences (no spend authorized): volunteer/office-hours visitors,
+   IST 495 visitors, role-page visitors.
+6. GA4 key events already marked on property `386764754` (2026-07-25):
+   `volunteer_apply`, `donate_open`, `service_application_start`.
+
+Domains freeforcharity.org and ffcadmin.org were both Verified in Meta
+Business Settings on 2026-12-30 via Cloudflare DNS TXT.
 
 ## Consent model
 

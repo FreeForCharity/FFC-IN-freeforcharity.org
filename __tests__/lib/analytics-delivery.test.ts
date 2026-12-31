@@ -84,26 +84,28 @@ describe('GA4 delivery mode', () => {
   })
 })
 
-describe('Meta Pixel mirroring', () => {
+describe('Meta Pixel via GTM contract (no code fbq)', () => {
   const w = window as unknown as { fbq?: jest.Mock }
   afterEach(() => delete w.fbq)
 
-  it('mirrors volunteer, application and donate conversions', () => {
+  it('pushes conversion events to dataLayer for GTM Meta tags, never calls fbq', () => {
     const { track, events } = loadWith('gtm')
     w.fbq = jest.fn()
     track(events.VOLUNTEER_APPLY, { conversion_destination: 'sms' })
     track(events.SERVICE_APPLICATION_START, { conversion_id: '33' })
     track(events.DONATE_OPEN, { conversion_id: 'general' })
     track(events.DONATE_FORM_VIEW, { conversion_id: 'general' })
-    expect(w.fbq.mock.calls).toEqual([
-      ['track', 'Lead', { conversion_destination: 'sms' }],
-      ['track', 'CompleteRegistration', { conversion_id: '33' }],
-      ['track', 'InitiateCheckout', { conversion_id: 'general' }],
-      ['track', 'ViewContent', { conversion_id: 'general' }],
+    // GTM maps these to Lead / CompleteRegistration / InitiateCheckout / ViewContent.
+    expect(dataLayerEvents()).toEqual([
+      { event: 'volunteer_apply', conversion_destination: 'sms' },
+      { event: 'service_application_start', conversion_id: '33' },
+      { event: 'donate_open', conversion_id: 'general' },
+      { event: 'donate_form_view', conversion_id: 'general' },
     ])
+    expect(w.fbq).not.toHaveBeenCalled()
   })
 
-  it('captures only allowlisted UTMs, sanitised, onto conversions', () => {
+  it('captures only allowlisted UTMs, sanitised, onto the dataLayer push', () => {
     const { track, events } = loadWith('gtm')
     w.fbq = jest.fn()
     window.history.replaceState(
@@ -112,18 +114,21 @@ describe('Meta Pixel mirroring', () => {
       '/volunteer/?utm_source=Facebook&utm_medium=social&utm_campaign=ffc-restart-2027&utm_content=post-01&email=a@b.example'
     )
     track(events.VOLUNTEER_APPLY)
-    expect(w.fbq).toHaveBeenCalledWith('track', 'Lead', {
-      utm_source: 'facebook',
-      utm_medium: 'social',
-      utm_campaign: 'ffc-restart-2027',
-      utm_content: 'post-01',
-    })
+    expect(dataLayerEvents()).toEqual([
+      {
+        event: 'volunteer_apply',
+        utm_source: 'facebook',
+        utm_medium: 'social',
+        utm_campaign: 'ffc-restart-2027',
+        utm_content: 'post-01',
+      },
+    ])
+    expect(w.fbq).not.toHaveBeenCalled()
     window.history.replaceState({}, '', '/')
   })
 
   it('counts office-hours text opens as Lead intent with distinct id', () => {
     const { track, events } = loadWith('gtm')
-    w.fbq = jest.fn()
     window.history.replaceState(
       {},
       '',
@@ -135,90 +140,41 @@ describe('Meta Pixel mirroring', () => {
       conversion_destination: 'sms',
       conversion_source: '/volunteer-office-hours/',
     })
-    expect(w.fbq.mock.calls).toEqual([
-      [
-        'track',
-        'Lead',
-        expect.objectContaining({
-          conversion_id: 'office-hours',
-          conversion_destination: 'sms',
-          utm_source: 'facebook',
-          utm_medium: 'organic',
-          utm_campaign: 'office-hours',
-        }),
-      ],
+    expect(dataLayerEvents()).toEqual([
+      expect.objectContaining({
+        event: 'volunteer_apply',
+        conversion_id: 'office-hours',
+        conversion_destination: 'sms',
+        utm_source: 'facebook',
+        utm_medium: 'organic',
+        utm_campaign: 'office-hours',
+      }),
     ])
     window.history.replaceState({}, '', '/')
   })
 
-  it('does nothing when the pixel has not loaded', () => {
+  it('does not throw when GTM/pixel has not loaded', () => {
     const { track, events } = loadWith('gtm')
     expect(() => track(events.VOLUNTEER_APPLY)).not.toThrow()
-  })
-})
-
-describe('Meta ViewContent landing pages', () => {
-  const w = window as unknown as { fbq?: jest.Mock }
-  afterEach(() => delete w.fbq)
-
-  it('fires for role and internship pages, not ordinary pages', () => {
-    loadWith('gtm')
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { trackMetaViewContent } = require('@/lib/analytics-events')
-    w.fbq = jest.fn()
-    trackMetaViewContent('/volunteer/web-developer/')
-    trackMetaViewContent('/internships/penn-state-ist-495/')
-    trackMetaViewContent('/about-us/')
-    expect(w.fbq.mock.calls).toEqual([
-      [
-        'track',
-        'ViewContent',
-        expect.objectContaining({ content_category: 'volunteer', content_name: 'web-developer' }),
-      ],
-      [
-        'track',
-        'ViewContent',
-        expect.objectContaining({
-          content_category: 'internships',
-          content_name: 'penn-state-ist-495',
-        }),
-      ],
-    ])
-  })
-
-  it('fires once for office hours with Facebook organic UTM attribution', () => {
-    loadWith('gtm')
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { trackMetaViewContent } = require('@/lib/analytics-events')
-    w.fbq = jest.fn()
-    window.history.replaceState(
-      {},
-      '',
-      '/volunteer-office-hours/?utm_source=facebook&utm_medium=organic&utm_campaign=office-hours&email=a@b.example'
-    )
-    trackMetaViewContent('/volunteer-office-hours/')
-    expect(w.fbq.mock.calls).toEqual([
-      [
-        'track',
-        'ViewContent',
-        expect.objectContaining({
-          content_category: 'office-hours',
-          content_name: 'volunteer-office-hours',
-          content_ids: ['volunteer-office-hours'],
-          utm_source: 'facebook',
-          utm_medium: 'organic',
-          utm_campaign: 'office-hours',
-        }),
-      ],
-    ])
-    window.history.replaceState({}, '', '/')
-  })
-
-  it('is a no-op before marketing consent loads the pixel', () => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { trackMetaViewContent } = require('@/lib/analytics-events')
-    expect(() => trackMetaViewContent('/volunteer/')).not.toThrow()
-    expect(() => trackMetaViewContent('/volunteer-office-hours/')).not.toThrow()
     expect(w.fbq).toBeUndefined()
+  })
+
+  it('pushes virtual_page_view for SPA route changes, never fbq PageView', () => {
+    loadWith('gtm')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { trackVirtualPageView } = require('@/lib/analytics-events')
+    w.fbq = jest.fn()
+    trackVirtualPageView('/volunteer/web-developer/')
+    expect(dataLayerEvents()).toEqual([
+      { event: 'virtual_page_view', page_path: '/volunteer/web-developer/' },
+    ])
+    expect(w.fbq).not.toHaveBeenCalled()
+  })
+
+  it('exports no code-side Meta ViewContent/fbq mirroring', () => {
+    loadWith('gtm')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const mod = require('@/lib/analytics-events')
+    expect(mod.trackMetaViewContent).toBeUndefined()
   })
 })

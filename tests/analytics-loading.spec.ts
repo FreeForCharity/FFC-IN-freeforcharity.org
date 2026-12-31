@@ -32,7 +32,8 @@ import {
  * Google protocol and neither speaks it:
  *   - Microsoft Clarity (session recording) needs EXPLICIT analytics
  *     consent — there is no cookieless mode to degrade to.
- *   - The Meta Pixel stays fully gated on marketing consent.
+ *   - The Meta Pixel is loaded by GTM, gated there on ad_storage
+ *     (marketing consent); code must never inject fbevents.js.
  */
 
 // Count <script> elements whose src OR inline text references a marker.
@@ -220,8 +221,9 @@ test.describe('Analytics + widget loading', () => {
     expect(last.ad_user_data).toBe('denied')
     expect(last.ad_personalization).toBe('denied')
 
-    // The Meta Pixel is the one tag with no cookieless fallback, so it
-    // must stay off entirely without marketing consent.
+    // The Meta Pixel (GTM-loaded, ad_storage-gated) has no cookieless
+    // fallback, so it must stay off entirely without marketing consent,
+    // and code must never inject it directly.
     expect(await scriptCount(page, 'fbevents.js')).toBe(0)
   })
 

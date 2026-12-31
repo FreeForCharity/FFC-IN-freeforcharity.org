@@ -7,7 +7,7 @@ import {
   isConversionEvent,
   NOT_A_CONVERSION,
   trackConversion,
-  trackMetaViewContent,
+  trackVirtualPageView,
   type ConversionParams,
 } from '@/lib/analytics-events'
 
@@ -31,10 +31,12 @@ export default function ConversionTracking() {
   const pathname = usePathname()
   const firstPath = useRef<string | null>(null)
 
-  // Client-side navigation does not reload the pixel snippet, so mirror
-  // PageView (and role/course ViewContent) for route changes. The first
-  // path is skipped: cookie-consent already fired PageView when it
-  // loaded the pixel after marketing consent. No fbq = no consent = no-op.
+  // Client-side navigation does not reload GTM, whose Meta PageView /
+  // ViewContent tags fire on consent_update once per page load. Push a
+  // virtual_page_view dataLayer event for route changes so GTM can fire
+  // them per route (trigger addition documented in
+  // docs/CONVERSION-TRACKING.md). The first path is skipped: the initial
+  // load is already covered by consent_update. Never call fbq here.
   useEffect(() => {
     if (!pathname) return
     if (firstPath.current === null) {
@@ -43,8 +45,7 @@ export default function ConversionTracking() {
     }
     if (firstPath.current === pathname) return
     firstPath.current = pathname
-    window.fbq?.('track', 'PageView')
-    trackMetaViewContent(pathname)
+    trackVirtualPageView(pathname)
   }, [pathname])
 
   useEffect(() => {

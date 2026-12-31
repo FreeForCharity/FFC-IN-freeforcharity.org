@@ -131,11 +131,9 @@ export const CROSS_DOMAIN_DOMAINS = [
   'www.zeffy.com',
 ]
 
-// Free For Charity dataset/pixel (Events Manager, verified 2026-12-24).
-// Public ID, like the GA4/GTM IDs above. Loading stays consent-gated in
-// cookie-consent: this default alone fires nothing. Set the env var to
-// '' to disable on staging.
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '917005535805174'
+// Meta Pixel dataset 917005535805174 is configured in GTM
+// (GTM-NJ4DXH9, Constant variable "Meta Pixel ID"), not in code.
+// Do not re-add a code-side pixel ID/loader: GTM + code double-counts.
 
 /**
  * Escape hatch so the Playwright suite can still exercise tag loading.

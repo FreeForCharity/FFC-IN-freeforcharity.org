@@ -89,24 +89,8 @@ declare global {
     // straight into dataLayer as an arguments object).
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     gtag?: (...args: any[]) => void
-    // Defined only once the Meta Pixel has loaded, which requires marketing
-    // consent and a configured META_PIXEL_ID (see cookie-consent).
-    fbq?: (...args: unknown[]) => void
     openCookiePreferences?: () => void
   }
-}
-
-/**
- * Meta Pixel standard event mirrored for each conversion (issue #626).
- * Like the GA4 events these record intent: CompleteRegistration means the
- * application form was opened, not that it was submitted.
- */
-const META_PIXEL_EVENTS: Partial<Record<ConversionEvent, string>> = {
-  [CONVERSION_EVENTS.VOLUNTEER_APPLY]: 'Lead',
-  [CONVERSION_EVENTS.SERVICE_APPLICATION_START]: 'CompleteRegistration',
-  // Opening a Zeffy form is checkout intent, not a completed donation.
-  [CONVERSION_EVENTS.DONATE_OPEN]: 'InitiateCheckout',
-  [CONVERSION_EVENTS.DONATE_FORM_VIEW]: 'ViewContent',
 }
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const
@@ -115,7 +99,7 @@ const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as 
  * Campaign attribution from the current URL, allowlisted and sanitised.
  * This is the static-site substitute for server-side UTM capture: GA4
  * already records UTMs at session level, and mirroring the same four
- * non-identifying values onto conversion/ViewContent events lets Meta
+ * non-identifying values onto conversion events lets Meta (via GTM)
  * and GA4 event reports attribute a click to its social post even when
  * consent is granted after landing. Arbitrary query params (which can
  * carry PII) are never forwarded.
@@ -135,27 +119,20 @@ export function utmParams(search?: string): ConversionParams {
 }
 
 /**
- * Meta ViewContent for volunteer role / internship landing pages (#626),
- * the retargeting audiences' seed. No-op until the pixel has loaded,
- * which requires marketing consent. Parameters are the public page slug
- * and allowlisted UTMs only — no PII.
+ * SPA route-change signal for GTM. GTM's Meta PageView/ViewContent tags
+ * fire on the `consent_update` event once per page load; a client-side
+ * navigation does not reload GTM, so without this push route changes
+ * would be invisible to Meta. Code must NOT call fbq directly — GTM
+ * (GTM-NJ4DXH9) owns the pixel, and both paths firing would double-count.
+ * GTM follow-up: add a Custom Event trigger on `virtual_page_view`
+ * (page_path matches the ViewContent landing regex where applicable)
+ * firing the Meta PageView (and ViewContent Landing) tags, still gated
+ * on ad_storage. See docs/CONVERSION-TRACKING.md.
  */
-export function trackMetaViewContent(pathname?: string): void {
-  if (typeof window === 'undefined' || !window.fbq) return
-  const path = (pathname ?? window.location.pathname).toLowerCase()
-  const match = path.match(/^\/(volunteer|internships)\/([a-z0-9-]+)\/?$/)
-  const isVolunteerIndex = /^\/volunteer\/?$/.test(path)
-  const isOfficeHours = /^\/volunteer-office-hours\/?$/.test(path)
-  if (!match && !isVolunteerIndex && !isOfficeHours) return
-  window.fbq('track', 'ViewContent', {
-    content_category: isOfficeHours ? 'office-hours' : match ? match[1] : 'volunteer',
-    content_name: isOfficeHours ? 'volunteer-office-hours' : match ? match[2] : 'volunteer-index',
-    content_ids: [
-      isOfficeHours ? 'volunteer-office-hours' : match ? `${match[1]}/${match[2]}` : 'volunteer',
-    ],
-    content_type: 'landing_page',
-    ...utmParams(),
-  })
+export function trackVirtualPageView(pagePath: string): void {
+  if (typeof window === 'undefined') return
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({ event: 'virtual_page_view', page_path: pagePath })
 }
 
 /**
@@ -192,11 +169,10 @@ export function trackConversion(event: ConversionEvent, params: ConversionParams
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event, ...clean })
 
-  // No-op unless the visitor has granted marketing consent: nothing else
-  // loads the pixel. Do not also add a Meta tag in GTM, which would count
-  // every event twice.
-  const metaEvent = META_PIXEL_EVENTS[event]
-  if (metaEvent) window.fbq?.('track', metaEvent, clean)
+  // Meta events are NOT mirrored here. GTM's Meta Pixel tags trigger on
+  // these same dataLayer event names (volunteer_apply -> Lead, etc.) and
+  // are gated on ad_storage consent in the container. Calling fbq from
+  // code as well would count every event twice.
 }
 
 /**
