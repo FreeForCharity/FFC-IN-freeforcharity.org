@@ -5,9 +5,9 @@ const index = () => {
   return (
     <div className="bg-[#fcfcfc]">
       <div className="w-[90%] max-w-[90%] mx-auto py-[2%] items-center text-center">
-        <h1 className="text-[#b35000] text-[28px] font-[700] mb-[15px] mt-[40px]">
+        <h2 className="text-[#b35000] text-[28px] font-[700] mb-[15px] mt-[40px]">
           Empower Your Charity with Cutting-Edge Technology
-        </h1>
+        </h2>
         <p className="text-[18px] font-[500] color-black text-left" data-font="lato-font">
           At Free For Charity, we believe that every non-profit deserves a powerful digital
           presence. That’s why we offer a comprehensive, modern tech stack to 501(c)(3)
@@ -16,9 +16,9 @@ const index = () => {
         </p>
       </div>
       <div className="w-[90%] max-w-[90%] mx-auto py-[2%] items-center text-center">
-        <h1 className="text-[#b35000] text-[28px] font-[700] mb-[15px]">
+        <h2 className="text-[#b35000] text-[28px] font-[700] mb-[15px]">
           Our Tech Stack: Your Gateway to Digital Excellence
-        </h1>
+        </h2>
         <p className="text-[18px] font-[500] color-black text-left" data-font="lato-font">
           By choosing Free For Charity, you’re agreeing to adopt our carefully curated tech stack:
         </p>
