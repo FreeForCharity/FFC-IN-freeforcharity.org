@@ -141,10 +141,22 @@ export default function VolunteerOfficeHours() {
                 >
                   RSVP on Facebook
                 </a>
+                <a
+                  href="/volunteer-office-hours.ics"
+                  download="volunteer-office-hours.ics"
+                  className="rounded-md border-2 border-[#2A6682] px-5 py-3 text-center font-bold text-[#1D4F68] hover:bg-[#F3F8FA] focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  Add to my calendar (.ics)
+                </a>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#333]">
                 A Facebook account may be required to RSVP. You do not need to RSVP on Facebook to
                 join the Teams meeting.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#333]">
+                Download the recurring event and import it into Outlook, Apple Calendar, Google
+                Calendar, or another calendar app. This adds a personal calendar reminder; it does
+                not RSVP for you.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#333]">
                 Questions or trouble joining?{' '}

@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test'
+
+test('attendees can download a recurring local-time calendar event', async ({ page, request }) => {
+  await page.goto('/volunteer-office-hours/')
+  const download = page.getByRole('link', { name: 'Add to my calendar (.ics)' })
+  await expect(download).toBeVisible()
+  await expect(download).toHaveAttribute('href', '/volunteer-office-hours.ics')
+  await expect(download).toHaveAttribute('download', 'volunteer-office-hours.ics')
+  const response = await request.get('/volunteer-office-hours.ics')
+  expect(response.ok()).toBe(true)
+  const raw = await response.text()
+  expect(raw.endsWith('\r\n')).toBe(true)
+  expect(raw.replace(/\r\n/g, '')).not.toContain('\n')
+  expect(raw.split('\r\n').every((line) => Buffer.byteLength(line) <= 75)).toBe(true)
+  const calendar = raw.replace(/\r\n[ \t]/g, '')
+  expect(calendar).toContain('METHOD:PUBLISH')
+  expect(calendar.match(/BEGIN:VEVENT/g)).toHaveLength(1)
+  expect(calendar).toContain('DTSTART;TZID=America/New_York:20261230T193000')
+  expect(calendar).toContain('DTEND;TZID=America/New_York:20261230T203000')
+  expect(calendar).toContain('RRULE:FREQ=WEEKLY;BYDAY=WE\r\n')
+  expect(calendar).toContain('TZID:America/New_York')
+  expect(calendar).toContain('TZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400')
+  expect(calendar).toContain('TZOFFSETFROM:-0400\r\nTZOFFSETTO:-0500')
+  expect(calendar).toContain('RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU')
+  expect(calendar).toContain('RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU')
+  expect(calendar).toContain('SUMMARY:Free For Charity.org AI Volunteer Office Hours')
+  expect(calendar).toContain(
+    'https://teams.microsoft.com/meet/2605411840326313?p=GPc1Je3rbxjd6Mh460'
+  )
+  expect(calendar).toContain('URL:https://freeforcharity.org/volunteer-office-hours/')
+  expect(calendar).not.toMatch(/(?:ATTENDEE|ORGANIZER|UNTIL|COUNT)[:=;]/)
+})
