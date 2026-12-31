@@ -19,6 +19,7 @@ function loadWith(delivery: string | undefined): {
   track: typeof import('@/lib/analytics-events').trackConversion
   events: typeof import('@/lib/analytics-events').CONVERSION_EVENTS
   gtag: GtagMock
+  mod: typeof import('@/lib/analytics-events')
 } {
   const previous = process.env.NEXT_PUBLIC_GA_DELIVERY
   if (delivery === undefined) delete process.env.NEXT_PUBLIC_GA_DELIVERY
@@ -40,7 +41,7 @@ function loadWith(delivery: string | undefined): {
   if (previous === undefined) delete process.env.NEXT_PUBLIC_GA_DELIVERY
   else process.env.NEXT_PUBLIC_GA_DELIVERY = previous
 
-  return { track: mod.trackConversion, events: mod.CONVERSION_EVENTS, gtag }
+  return { track: mod.trackConversion, events: mod.CONVERSION_EVENTS, gtag, mod }
 }
 
 function dataLayerEvents(): { event?: string }[] {
@@ -176,5 +177,42 @@ describe('Meta Pixel via GTM contract (no code fbq)', () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require('@/lib/analytics-events')
     expect(mod.trackMetaViewContent).toBeUndefined()
+  })
+})
+
+describe('donate checkout + purchase contract', () => {
+  it('classifies every Zeffy donate CTA shape as donate_open once', () => {
+    const { track, events, mod } = loadWith('gtm')
+    for (const href of [
+      'https://www.zeffy.com/en-US/donation-form/free-for-charity-endowment-fund',
+      'https://www.zeffy.com/embed/donation-form/free-for-charity-endowment-fund?modal=true',
+      'https://www.zeffy.com/ticketing/free-for-charity-annual-gala',
+    ]) {
+      expect(mod.classifyConversionHref(href)?.event).toBe('donate_open')
+      expect(mod.classifyConversionHref(href)?.params.conversion_id).toBeTruthy()
+    }
+    expect(mod.classifyConversionHref('https://www.zeffy.com/')).toBeNull()
+    track(events.DONATE_OPEN, { conversion_id: 'general', conversion_source: '/donate/' })
+    expect(dataLayerEvents()).toEqual([
+      { event: 'donate_open', conversion_id: 'general', conversion_source: '/donate/' },
+    ])
+  })
+
+  it('purchase pushes sanitized value/currency only, no PII', () => {
+    const { mod } = loadWith('gtm')
+    mod.trackPurchase('?value=50.00&currency=usd&email=a@b.example&utm_source=facebook')
+    expect(dataLayerEvents()).toEqual([
+      {
+        event: 'purchase',
+        conversion_id: 'donate-thank-you',
+        conversion_source: '/donate/thank-you/',
+        currency: 'USD',
+        value: 50,
+        utm_source: 'facebook',
+      },
+    ])
+    mod.trackPurchase('?value=-5&currency=US')
+    expect(dataLayerEvents()[1]).toMatchObject({ event: 'purchase', currency: 'USD' })
+    expect(dataLayerEvents()[1]).not.toHaveProperty('value')
   })
 })
