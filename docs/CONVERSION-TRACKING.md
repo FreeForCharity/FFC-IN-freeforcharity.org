@@ -267,7 +267,7 @@ marketing consent = no Meta events. Do not rename the event or fields.
 | `volunteer_apply`                                    | `Lead`                                        | Intent: text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
 | `service_application_start`                          | `CompleteRegistration`                        | Intent: WHMCS form opened, not submitted                                                                 |
 | `donate_open`                                        | `InitiateCheckout`                            | Intent: Zeffy form opened                                                                                |
-| `purchase`                                           | `Purchase`                                    | `/donate/thank-you/` return after Zeffy gift; sanitized value/currency query only |
+| `purchase`                                           | `Purchase`                                    | `/donate/thank-you/` return after Zeffy gift; sanitized value/currency query only                        |
 | `donate_form_view`                                   | `ViewContent`                                 | Embedded Zeffy form mounted                                                                              |
 
 Conversion pushes carry `conversion_id`/`conversion_source`/
