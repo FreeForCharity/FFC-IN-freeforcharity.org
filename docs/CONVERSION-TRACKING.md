@@ -259,15 +259,15 @@ exactly in that order. GTM Meta PageView/ViewContent tags trigger on
 additional-consent check), once per page load. Declined/undecided
 marketing consent = no Meta events. Do not rename the event or fields.
 
-| dataLayer / page signal                                       | GTM Meta event         | Notes                                                                             |
-| ------------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------- |
-| `consent_update` (marketing granted), any page                | `PageView`             | Once per page load, ad_storage-gated                                              |
-| `consent_update` + Page Path matches landing regex            | `ViewContent`          | `/volunteer/`, `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer-office-hours/` |
-| `virtual_page_view` `{page_path}` (SPA route change)          | `PageView` (+ `ViewContent` on landing paths) | **GTM follow-up required** — see below                       |
-| `volunteer_apply`                                             | `Lead`                 | Intent: text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
-| `service_application_start`                                   | `CompleteRegistration` | Intent: WHMCS form opened, not submitted                                          |
-| `donate_open`                                                 | `InitiateCheckout`     | Intent: Zeffy form opened                                                         |
-| `donate_form_view`                                            | `ViewContent`          | Embedded Zeffy form mounted                                                       |
+| dataLayer / page signal                              | GTM Meta event                                | Notes                                                                                                    |
+| ---------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `consent_update` (marketing granted), any page       | `PageView`                                    | Once per page load, ad_storage-gated                                                                     |
+| `consent_update` + Page Path matches landing regex   | `ViewContent`                                 | `/volunteer/`, `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer-office-hours/`                |
+| `virtual_page_view` `{page_path}` (SPA route change) | `PageView` (+ `ViewContent` on landing paths) | **GTM follow-up required** — see below                                                                   |
+| `volunteer_apply`                                    | `Lead`                                        | Intent: text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
+| `service_application_start`                          | `CompleteRegistration`                        | Intent: WHMCS form opened, not submitted                                                                 |
+| `donate_open`                                        | `InitiateCheckout`                            | Intent: Zeffy form opened                                                                                |
+| `donate_form_view`                                   | `ViewContent`                                 | Embedded Zeffy form mounted                                                                              |
 
 Conversion pushes carry `conversion_id`/`conversion_source`/
 `conversion_label`/`conversion_destination` plus the four allowlisted
