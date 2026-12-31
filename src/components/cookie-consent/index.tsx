@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import {
   GA_MEASUREMENT_ID,
-  META_PIXEL_ID,
   CLARITY_PROJECT_ID,
   GTM_CONTAINER_ID,
   TAWK_TO_PROPERTY,
@@ -13,7 +12,6 @@ import {
   isAutomatedBrowser,
 } from '@/lib/analytics-config'
 import { updateGoogleConsent, type ConsentPreferences } from '@/lib/consent-mode'
-import { trackMetaViewContent } from '@/lib/analytics-events'
 import { useDialogLightDismiss } from '@/lib/useDialogLightDismiss'
 
 // The Window globals (dataLayer, gtag, openCookiePreferences) are declared
@@ -185,39 +183,6 @@ export default function CookieConsent() {
     }
   }, [])
 
-  const loadMetaPixel = useCallback(() => {
-    if (!META_PIXEL_ID) return
-    if (typeof window !== 'undefined' && !document.querySelector('script[src*="fbevents.js"]')) {
-      const fbScript = document.createElement('script')
-      fbScript.textContent = `
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', ${scriptString(META_PIXEL_ID)});
-        fbq('track', 'PageView');
-      `
-      document.head.appendChild(fbScript)
-
-      const fbNoScript = document.createElement('noscript')
-      const img = document.createElement('img')
-      img.height = 1
-      img.width = 1
-      img.style.display = 'none'
-      img.src = `https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`
-      fbNoScript.appendChild(img)
-      document.body.appendChild(fbNoScript)
-      // fbq queue exists synchronously after the snippet runs, so a
-      // role/course landing page records ViewContent in the same
-      // consent-gated load as PageView.
-      trackMetaViewContent()
-    }
-  }, [])
-
   const loadGoogleTagManager = useCallback(() => {
     if (!GTM_CONTAINER_ID) return
     if (
@@ -319,9 +284,10 @@ export default function CookieConsent() {
    *   - Microsoft Clarity records session replays and sets _clck/_clsk.
    *     It requires EXPLICIT analytics consent — not merely the absence
    *     of a decline.
-   *   - The Meta Pixel stays gated on marketing consent for the same
-   *     reason — loading it unconsented is a real disclosure, not a
-   *     modelled one.
+   *   - The Meta Pixel is loaded by GTM, gated there on ad_storage
+   *     (marketing consent) for the same reason — loading it unconsented
+   *     is a real disclosure, not a modelled one. This file must not
+   *     load or call fbq; GTM + code would double-count every event.
    *
    * The permissive default is scoped to what Google's own rules sanction,
    * and Clarity is not Google's: Consent Mode gives it no cookieless
@@ -470,13 +436,9 @@ export default function CookieConsent() {
       if (!prefs.marketing) {
         deleteMarketingCookies()
       }
-      // A pixel loaded earlier in this visit stays on the page, so tell it
-      // directly. Without this, conversions after a withdrawal would still
-      // reach Meta until the next page load.
-      if (typeof window !== 'undefined') {
-        window.fbq?.('consent', prefs.marketing ? 'grant' : 'revoke')
-      }
-
+      // No fbq consent call here: GTM owns the Meta Pixel and gates its
+      // tags on ad_storage, which updateGoogleConsent + the consent_update
+      // push below update. Code loading/calling the pixel would double-count.
       // Tell the Google tags what the visitor actually chose. This must
       // happen before (or alongside) loading them: for an EEA/UK/CH
       // visitor it is what lifts the regional denied-by-default state,
@@ -505,12 +467,8 @@ export default function CookieConsent() {
       // ID, which would leave trackConversion() still emitting events
       // with nothing configured to receive them.
       loadDefaultTags(prefs.analytics)
-
-      if (prefs.marketing && !isAutomatedBrowser()) {
-        loadMetaPixel()
-      }
     },
-    [deleteAnalyticsCookies, deleteMarketingCookies, loadDefaultTags, loadMetaPixel, stopClarity]
+    [deleteAnalyticsCookies, deleteMarketingCookies, loadDefaultTags, stopClarity]
   )
 
   // Apply the visitor's stored choice, or the permissive default if they
