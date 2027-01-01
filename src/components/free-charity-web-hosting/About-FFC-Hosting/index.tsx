@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
@@ -40,7 +41,11 @@ const index = () => {
             Today we deliver each charity a free, professionally built website—a fast, secure GitHub
             Pages static site built with AI development agents (Claude and GitHub Copilot)—plus free
             .org domains and Microsoft 365. WordPress hosting remains available as a labeled legacy
-            option for existing sites.
+            option for existing sites. Read{' '}
+            <Link href="/why-we-moved-off-wordpress/" className="text-[#0567B1] underline">
+              why we moved off WordPress
+            </Link>
+            .
           </p>
           <div className="mt-[20px] max-w-[560px] mx-auto">
             <AdminGuideLink

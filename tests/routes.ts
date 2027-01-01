@@ -150,6 +150,8 @@ export const siteRoutes = [
   { route: '/accessibility-statement', name: 'Accessibility Statement' },
   { route: '/publicity-consent-policy', name: 'Publicity & Story Consent Policy' },
   { route: '/why-website-first', name: 'Why Website First' },
+  { route: '/why-we-moved-off-wordpress', name: 'Why We Moved Off WordPress' },
+  { route: '/website-service-map', name: 'Website Service Map' },
   { route: '/website-templates', name: 'Website Templates' },
   { route: '/getting-started-checklist', name: 'Getting Started Checklist' },
   { route: '/m365-email-guide', name: 'M365 Email Guide' },

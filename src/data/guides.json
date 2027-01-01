@@ -17,6 +17,20 @@
       "minutes": 4
     },
     {
+      "href": "/why-we-moved-off-wordpress/",
+      "title": "Why we moved charity websites off WordPress",
+      "promise": "How we protected the WordPress websites, what went wrong anyway, what your website runs on now, and what stays yours.",
+      "group": "Getting started",
+      "minutes": 8
+    },
+    {
+      "href": "/website-service-map/",
+      "title": "Which service runs each part of your website",
+      "promise": "The free, low-cost and paid choices for donations, stores, newsletters and more, which one we recommend, and when another one suits you better.",
+      "group": "Getting started",
+      "minutes": 9
+    },
+    {
       "href": "/website-templates/",
       "title": "Website templates & the FFC footer, explained",
       "promise": "Which of the two templates fits your charity, and why every item in the FFC footer — Candid link, donate pathway, policies, consent — earns its place.",

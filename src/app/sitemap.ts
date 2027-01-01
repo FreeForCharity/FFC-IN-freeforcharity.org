@@ -117,6 +117,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/accessibility-statement', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/publicity-consent-policy', priority: 0.3, changeFrequency: 'yearly' as const },
     { path: '/why-website-first', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/why-we-moved-off-wordpress', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/website-service-map', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/website-templates', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/getting-started-checklist', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/m365-email-guide', priority: 0.7, changeFrequency: 'monthly' as const },

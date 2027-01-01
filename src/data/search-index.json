@@ -512,9 +512,21 @@
       "type": "page"
     },
     {
+      "title": "Which Service Runs Each Part of Your Website",
+      "description": "The free, low-cost and paid choices for charity donations, stores, tickets, newsletters, forms and email, which one Free For Charity recommends, and when another one suits you better.",
+      "href": "/website-service-map/",
+      "type": "page"
+    },
+    {
       "title": "Website Templates & the FFC Footer, Explained",
       "description": "Which of the two open-source FFC templates fits your charity, every feature they ship, and why each item in the FFC footer exists — from the Candid profile link grant seekers rely on to the donation pathway, policy pages, and consent banner.",
       "href": "/website-templates/",
+      "type": "page"
+    },
+    {
+      "title": "Why We Moved Charity Websites Off WordPress",
+      "description": "Why Free For Charity now runs charity websites on GitHub Pages and manages their domain settings in Cloudflare: what went wrong before, what changes for your charity, and what stays yours.",
+      "href": "/why-we-moved-off-wordpress/",
       "type": "page"
     },
     {
