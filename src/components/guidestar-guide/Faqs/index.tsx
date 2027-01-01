@@ -9,12 +9,12 @@ const index = () => {
     <div className="w-full">
       <div className="w-[90%] mx-auto py-[40px] ">
         <div className="pt-[26px] w-full max-w-[90%] sm:max-w-[90%] mx-auto">
-          <h1
+          <h2
             className="text-[25px] md:text-[30px] font-[500] text-[#333] pb-[1em]"
             data-font="aria-font"
           >
             1. Achieving Gold or Platinum Seal of Transparency
-          </h1>
+          </h2>
           <AccordianBold number="1" title=" Claim Your Nonprofit Profile">
             <ul className="list-disc list-inside space-y-1 pb-[1em]">
               <li>
@@ -262,12 +262,12 @@ const index = () => {
         </div>
 
         <div className="pt-[26px] max-w-[90%] sm:max-w-[90%] mx-auto">
-          <h1
+          <h2
             className="text-[25px] md:text-[30px] font-[500] text-[#333] pb-[1em]"
             data-font="aria-font"
           >
             2. Preparing to share your profile with Free For Charity
-          </h1>
+          </h2>
           <p className="text-[14px] font-[500] text-[#666] mb-[30px]" data-font="aria-font">
             Once you have published, open the <strong>Benefits</strong> page — the{' '}
             <strong>Seal benefits</strong> button in the editor’s top bar, next to “Save draft” and
