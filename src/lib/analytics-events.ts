@@ -41,6 +41,8 @@ export const CONVERSION_EVENTS = {
   VOLUNTEER_APPLY: 'volunteer_apply',
   /** Charity opened a WHMCS onboarding/service application form. */
   SERVICE_APPLICATION_START: 'service_application_start',
+  /** Donor returned to /donate/thank-you/ after completing a Zeffy gift. */
+  PURCHASE: 'purchase',
 } as const
 
 export type ConversionEvent = (typeof CONVERSION_EVENTS)[keyof typeof CONVERSION_EVENTS]
@@ -145,6 +147,39 @@ export function trackVirtualPageView(pagePath: string): void {
  * navigation they were triggered by — which matters for the WHMCS apply
  * links, since those replace the page rather than opening a new tab.
  */
+/** Sanitised purchase params from thank-you query (value/currency only). */
+export function purchaseParams(search?: string): { value?: number; currency: string } {
+  let value: number | undefined
+  let currency = 'USD'
+  try {
+    const q = new URLSearchParams(search ?? window.location.search)
+    const raw = q.get('value') ?? q.get('amount')
+    if (raw && /^\d{1,7}(\.\d{1,2})?$/.test(raw.trim())) {
+      const n = Number(raw)
+      if (n > 0 && n <= 1000000) value = n
+    }
+    const c = q.get('currency')?.trim().toUpperCase()
+    if (c && /^[A-Z]{3}$/.test(c)) currency = c
+  } catch {}
+  return value === undefined ? { currency } : { value, currency }
+}
+
+/** Push purchase once for GTM Meta Purchase + GA4. No PII from query. */
+export function trackPurchase(search?: string): void {
+  if (typeof window === 'undefined') return
+  const params = purchaseParams(search)
+  if (GA_DELIVERY === 'direct') window.gtag?.('event', 'purchase', params)
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({
+    event: 'purchase',
+    conversion_id: 'donate-thank-you',
+    conversion_source: '/donate/thank-you/',
+    currency: params.currency,
+    ...(params.value === undefined ? {} : { value: params.value }),
+    ...utmParams(search),
+  })
+}
+
 export function trackConversion(event: ConversionEvent, params: ConversionParams = {}): void {
   if (typeof window === 'undefined') return
 
