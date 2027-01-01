@@ -69,6 +69,15 @@ RewriteRule ^apply/?$ /help-for-charities/ [R=302,L,QSA]
 RewriteRule ^apply/501c3/?$ /501c3/ [R=302,L,QSA]
 RewriteRule ^apply/pre-?501c3/?$ /pre501c3/ [R=302,L,QSA]
 
+# Short tech stack addresses to say on the phone or paste into an email:
+# /techstack/donations opens /techstack/#donations. Both spellings work
+# (techstack and tech-stack). The ids match src/data/tech-stack.ts, and
+# __tests__/app/techstack.test.tsx fails if the two drift apart.
+# 302 so a type can be renamed; NE keeps the # unescaped; QSD because a
+# query string would land after the # and break the jump.
+RewriteRule ^tech-?stack/(donations|forms|email|social|calendar|volunteers|ai|trust|statistics|accounting|security|website)/?$ /techstack/#$1 [R=302,L,NE,QSD]
+RewriteRule ^tech-stack(/.*)?$ /techstack/ [R=302,L,QSA]
+
 # Content consolidation
 RewriteRule ^podio-sponsorship-program/?$ /help-for-charities/ [R=301,L]
 RewriteRule ^what-is-the-cost/?$ /help-for-charities/ [R=301,L]

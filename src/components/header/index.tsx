@@ -37,7 +37,7 @@ const menuItems: MenuItem[] = [
       { label: 'Pre-501(c)(3) Application', path: '/pre501c3' },
       { label: 'GuideStar Profile Setup Guide', path: '/guidestar-guide' },
       {
-        label: 'Tech Stack: How Your Free For Charity Website Is Built',
+        label: 'Tech Stack: The Tools We Recommend',
         path: '/techstack',
       },
       {

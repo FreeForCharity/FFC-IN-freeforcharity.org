@@ -410,8 +410,8 @@
       "type": "page"
     },
     {
-      "title": "Tech Stack",
-      "description": "The Free For Charity tech stack: free GitHub Pages static-site hosting, Next.js, AI-built sites (Claude and GitHub Copilot), GitHub Actions CI/CD, Cloudflare, and Microsoft 365—with the legacy WordPress architecture retained for existing sites.",
+      "title": "Tech Stack: The Tools We Recommend for Charities",
+      "description": "The tech stack Free For Charity recommends, sorted by type: donations, forms, email, newsletters, calendars, volunteers, AI assistants, accounting, passwords and websites, with our pick, the cost and a guide for each.",
       "href": "/techstack/",
       "type": "page"
     },
