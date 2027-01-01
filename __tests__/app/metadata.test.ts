@@ -38,10 +38,6 @@ const pages = [
     name: 'Service & Consultant Directory',
   },
   {
-    path: 'charity-and-nonprofit-technology-directory/page',
-    name: 'Technology Directory',
-  },
-  {
     path: 'charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/page',
     name: 'Charity Validation Guide',
   },
@@ -55,7 +51,6 @@ const pages = [
     path: 'free-for-charity-ffc-web-developer-training-guide/page',
     name: 'Web Developer Training Guide',
   },
-  { path: 'free-for-charitys-tools-for-success/page', name: 'Tools for Success' },
   { path: 'online-impacts-onboarding-guide/page', name: 'Online Impacts Charities' },
   { path: 'website-templates/page', name: 'Website Templates' },
 ]

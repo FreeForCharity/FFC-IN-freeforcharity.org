@@ -50,12 +50,6 @@
       "type": "page"
     },
     {
-      "title": "Charity and Nonprofit Technology Directory",
-      "description": "Explore free and open source technology tools for nonprofit organizations. Find solutions for static-site web hosting, AI-assisted development, office automation, CRM, and more.",
-      "href": "/charity-and-nonprofit-technology-directory/",
-      "type": "page"
-    },
-    {
       "title": "Charity Profiles",
       "description": "Free For Charity's profile pages at independent charity-profile and giving platforms: verify our 501(c)(3) status, give through your workplace or donor-advised fund, or volunteer.",
       "href": "/charity-profiles/",
@@ -257,12 +251,6 @@
       "title": "Web Developer Training Guide",
       "description": "FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.",
       "href": "/free-for-charity-ffc-web-developer-training-guide/",
-      "type": "page"
-    },
-    {
-      "title": "Tools for Success",
-      "description": "Free productivity, educational, and business tools curated by Free For Charity to help nonprofits and volunteers succeed.",
-      "href": "/free-for-charitys-tools-for-success/",
       "type": "page"
     },
     {

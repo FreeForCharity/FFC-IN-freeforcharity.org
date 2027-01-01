@@ -155,41 +155,6 @@ body {
   }
 }
 
-/* Scroll reveal (see src/components/ui/Reveal.tsx, replaces framer-motion's
-   whileInView). Content is only hidden once script has marked it, and the
-   component never marks it under reduced motion. */
-[data-reveal='hidden'] {
-  opacity: 0;
-  transform: scale(0.8);
-}
-@keyframes revealIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal='shown'] {
-    animation: revealIn 0.6s ease-out both;
-  }
-}
-/* Never print content that is waiting to be revealed as blank. */
-@media print {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-}
-
 /* Utilities aligned to Figma */
 .ffc-container {
   max-width: var(--container);

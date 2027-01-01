@@ -76,6 +76,9 @@ RewriteRule ^donor-dashboard/?$ /donate/ [R=301,L]
 RewriteRule ^submit-information/?$ /contact-us/ [R=301,L]
 # choosing-your-org-domain guide merged into the /domains "Check your .org" section
 RewriteRule ^choosing-your-org-domain/?$ /domains/ [R=301,L]
+# Tools for Success and the Technology Directory folded into the tech stack page
+RewriteRule ^free-for-charitys-tools-for-success/?$ /techstack/ [R=301,L]
+RewriteRule ^charity-and-nonprofit-technology-directory/?$ /techstack/ [R=301,L]
 # Standalone eligibility wizard retired: eligibility now happens on-page via the
 # "Help me choose" guide on the funnel pages; apply lives on Help for Charities.
 RewriteRule ^eligibility-check/?$ /help-for-charities/ [R=301,L]
@@ -109,7 +112,7 @@ RewriteRule ^volunteer/sign-up/?$ /volunteer/ [R=301,L]
 RewriteRule ^volunteer-or-donate-to-free-for-charity/?$ /volunteer/ [R=301,L]
 RewriteRule ^escalation-runbook/?$ https://ffcadmin.org/legacy-wordpress-administration/wordpress-escalation-runbook/ [R=301,L]
 RewriteRule ^help-for-charities/charity-nonprofit-service-consultant-directory/?$ /charity-and-nonprofit-service-and-consultant-directory/ [R=301,L]
-RewriteRule ^help-for-charities/charity-nonprofit-technology-directory/?$ /charity-and-nonprofit-technology-directory/ [R=301,L]
+RewriteRule ^help-for-charities/charity-nonprofit-technology-directory/?$ /techstack/ [R=301,L]
 # Any other retired WP child page of Help for Charities. The -f/-d guards
 # keep DirectoryIndex sub-requests (help-for-charities/index.html) and any
 # future real child route from being caught.

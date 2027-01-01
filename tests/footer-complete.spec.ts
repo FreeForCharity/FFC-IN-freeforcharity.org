@@ -65,10 +65,7 @@ test.describe('Footer - Column 2: Quick Links', () => {
       { text: 'Edit My Site', href: 'https://ffcadmin.org/site-owner/' },
       { text: 'Service Status', href: '/status/' },
       { text: 'Workforce Development', href: '/workforce-development/' },
-      {
-        text: 'Charity Technology Directory',
-        href: '/charity-and-nonprofit-technology-directory/',
-      },
+      { text: 'Tech Stack', href: '/techstack/' },
       {
         text: 'Service & Consultant Directory',
         href: '/charity-and-nonprofit-service-and-consultant-directory/',

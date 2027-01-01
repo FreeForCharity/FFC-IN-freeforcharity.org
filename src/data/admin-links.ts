@@ -71,10 +71,6 @@ export const adminLinks = {
   'workforce-development': {
     newModel: '/training/',
   },
-  'tools-for-success': {
-    newModel: '/guides/',
-    legacy: '/legacy-wordpress-administration/wordpress-tools-for-success/',
-  },
   'online-impacts-onboarding': {
     newModel: '/site-owner/',
     legacy: '/legacy-wordpress-administration/wordpress-online-impacts-onboarding/',

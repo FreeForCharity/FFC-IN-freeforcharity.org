@@ -93,10 +93,6 @@ const menuItems: MenuItem[] = [
     dropdownItems: [
       { label: 'Free For Charity Domains', path: '/domains' },
       {
-        label: 'Free For Charity’s Tools for Success',
-        path: '/free-for-charitys-tools-for-success',
-      },
-      {
         label: 'Free Charity Web Hosting',
         path: '/free-charity-web-hosting',
       },

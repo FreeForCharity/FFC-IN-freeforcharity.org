@@ -186,8 +186,8 @@ imported from the shared `routes.ts` module.
 **Pages Audited:**
 Homepage, About Us, Contact Us, Donate, Volunteer, Domains, Free Charity Web Hosting,
 Help for Charities, Blog, Consulting, Free Training Programs, Workforce Development,
-Service & Consultant Directory, Technology Directory, Case Studies, 501c3, Pre-501c3,
-Endowment Fund, GuideStar Guide, Tools for Success, Service Delivery Stages, Web
+Service & Consultant Directory, Case Studies, 501c3, Pre-501c3,
+Endowment Fund, GuideStar Guide, Service Delivery Stages, Web
 Developer Training Guide, Volunteer Proving Ground, Charity Validation Guide, Online
 Impacts Onboarding Guide, Tech Stack, Donation Policy, FFC Donation Policy, Privacy
 Policy, Terms of Service, Cookie Policy, Vulnerability Disclosure Policy, Security

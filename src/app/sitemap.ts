@@ -46,11 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
     },
     {
-      path: '/charity-and-nonprofit-technology-directory',
-      priority: 0.7,
-      changeFrequency: 'monthly' as const,
-    },
-    {
       path: '/partner-and-sister-organizations',
       priority: 0.7,
       changeFrequency: 'monthly' as const,
@@ -76,11 +71,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
     },
     { path: '/guidestar-guide', priority: 0.6, changeFrequency: 'monthly' as const },
-    {
-      path: '/free-for-charitys-tools-for-success',
-      priority: 0.6,
-      changeFrequency: 'monthly' as const,
-    },
     {
       path: '/free-for-charity-ffc-web-developer-training-guide',
       priority: 0.5,

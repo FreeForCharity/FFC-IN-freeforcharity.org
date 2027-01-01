@@ -35,7 +35,6 @@ test.describe('Post-Deploy Smoke Tests', () => {
       '/domains',
       '/free-charity-web-hosting',
       '/free-for-charity-endowment-fund',
-      '/free-for-charitys-tools-for-success',
       '/501c3',
       '/volunteer',
       '/consulting',
