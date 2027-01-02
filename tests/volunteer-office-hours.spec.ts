@@ -6,7 +6,9 @@ test('volunteer office hours is discoverable and protects joining details', asyn
   for (const route of ['/volunteer/', '/volunteer-onboarding-guide/']) {
     await page.goto(route)
     if (route === '/volunteer-onboarding-guide/') {
-      await expect(page.locator('main').getByText(/access require separate approval/)).toBeVisible()
+      await expect(
+        page.locator('main').getByText(/change a site: that needs separate approval/)
+      ).toBeVisible()
     }
     await expect(page.locator('main').getByRole('link', { name: title })).toHaveAttribute(
       'href',
