@@ -135,7 +135,7 @@ const index = () => {
                 data-font="raleway-font"
                 className="italic text-[23px] font-[500] leading-[46px] break-all"
               >
-                https://freeforcharity.org/hub
+                Free For Charity Hub
               </a>
             </div>
           </div>
