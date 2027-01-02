@@ -35,8 +35,18 @@ describe('Tech stack page', () => {
 
   it('says plainly when a pick has no guide yet', () => {
     render(<TechStack />)
-    const forms = screen.getByRole('region', { name: 'Forms' })
+    const forms = screen.getByRole('region', { name: 'Contact, forms and chat' })
     expect(within(forms).getAllByText(/we don’t have a guide yet/i).length).toBeGreaterThan(0)
+  })
+
+  it('sends people to an AI assistant for every change to their website', () => {
+    const { container } = render(<TechStack />)
+    const asks = techTypes.flatMap((type) => type.needs).filter((need) => need.askAi)
+    expect(asks.length).toBeGreaterThan(0)
+    for (const need of asks) expect(container).toHaveTextContent(need.askAi!)
+    expect(screen.getAllByRole('link', { name: 'Choose an AI assistant' })).toHaveLength(
+      asks.length
+    )
   })
 
   it('has no axe violations', async () => {

@@ -49,8 +49,8 @@ const toolList = {
   },
   givebutter: {
     name: 'Givebutter',
-    cost: 'No platform fee if donors can tip, or 3% if you turn tips off. Card fees are 2.9% + $0.30.',
-    checked: 'December 2026',
+    cost: 'No fees if donors can tip. With tips off, it costs 3% plus card fees of 2.9% + $0.30.',
+    checked: 'January 2027',
     guides: [],
   },
   eventbrite: {
@@ -61,7 +61,7 @@ const toolList = {
   },
   square: {
     name: 'Square',
-    cost: 'The free plan charges 3.3% + $0.30 for each online payment.',
+    cost: 'The free plan charges 3.3% + $0.30 online and 2.6% + $0.15 in person.',
     checked: 'December 2026',
     guides: [],
   },
@@ -73,7 +73,7 @@ const toolList = {
   },
   bloomerang: {
     name: 'Bloomerang',
-    cost: 'From $40 a month for fundraising and $125 a month for donor records, billed yearly. Its volunteer product starts at $119 a month.',
+    cost: 'From $40 a month for fundraising and $125 a month for donor records, billed yearly. Its volunteer product starts at $119 a month, also billed yearly.',
     checked: 'December 2026',
     guides: [],
   },
@@ -94,13 +94,37 @@ const toolList = {
   },
   jotform: {
     name: 'Jotform',
-    cost: 'Free for 5 forms and 100 answers a month. Bronze is $39 a month, with 50% off for nonprofits.',
-    checked: 'December 2026',
+    cost: 'Free for 5 forms and 100 answers a month. Bronze is $39 a month, with 50% off for nonprofits. Free uploads stop at 100 MB in total, and signatures at 10 a month.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  'tawk-to': {
+    name: 'Tawk.to',
+    cost: 'Free, with no limit on chats or on people answering. The free plan also writes about 33 AI replies a month. More AI starts at $29 a month.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  livechat: {
+    name: 'LiveChat for Nonprofits',
+    cost: 'Free for up to 20 people answering, if LiveChat accepts your application.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  salesiq: {
+    name: 'Zoho SalesIQ',
+    cost: 'Free for 3 people answering and 100 chats a month.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  'copilot-studio': {
+    name: 'Microsoft Copilot Studio',
+    cost: '$200 a month for a pack of 25,000 credits, or about $0.02 for each AI answer through Microsoft Azure. The free trial can’t go on a website.',
+    checked: 'October 2026',
     guides: [],
   },
   'microsoft-365': {
     name: 'Microsoft 365 Business Basic',
-    cost: 'Free for up to 300 people at eligible nonprofits.',
+    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers need a paid plan.',
     checked: 'October 2026',
     guides: [
       admin('Set up your charity', 'microsoft-365-organization'),
@@ -110,8 +134,8 @@ const toolList = {
   },
   'google-workspace': {
     name: 'Google Workspace for Nonprofits',
-    cost: 'Free for up to 2,000 people at eligible nonprofits.',
-    checked: 'November 2026',
+    cost: 'Free at eligible nonprofits, volunteers included. New accounts start with up to 300 people.',
+    checked: 'December 2026',
     guides: [
       admin('Set up your charity', 'google-workspace-organization'),
       admin('Sign in for the first time', 'google-workspace'),
@@ -128,7 +152,7 @@ const toolList = {
   },
   teams: {
     name: 'Microsoft Teams',
-    cost: 'Comes with Microsoft 365. A free personal account is enough to join our calls.',
+    cost: 'Comes with Microsoft 365. People you invite can join from a link with no account.',
     guides: [
       admin('Set up your charity', 'microsoft-teams-organization'),
       admin('Set up your own', 'microsoft-teams'),
@@ -136,7 +160,8 @@ const toolList = {
   },
   'google-voice': {
     name: 'Google Voice',
-    cost: 'A personal number is free in the United States.',
+    cost: 'Voice Starter is $10 a month for one person. Google says its free plan is for personal use.',
+    checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
   mailchimp: {
@@ -190,6 +215,12 @@ const toolList = {
     cost: 'No cost.',
     guides: [],
   },
+  sociablekit: {
+    name: 'SociableKit',
+    cost: 'Free for one widget and 2,000 views a month, with its name on it. Someone has to refresh it by hand. Pro is $10 a month.',
+    checked: 'January 2027',
+    guides: [],
+  },
   bookings: {
     name: 'Microsoft Bookings',
     cost: 'Comes with Microsoft 365 Business Basic.',
@@ -207,7 +238,7 @@ const toolList = {
   },
   signupgenius: {
     name: 'SignUpGenius',
-    cost: 'Free with ads.',
+    cost: 'Free with ads and no text reminders. Plans without ads start at $11.99 a month.',
     checked: 'December 2026',
     guides: [],
   },
@@ -222,7 +253,7 @@ const toolList = {
   },
   claude: {
     name: 'Claude Pro',
-    cost: '$20 a month, or $200 for a year. There is also a free plan with lower limits.',
+    cost: '$20 a month, or $200 for a year. There is also a free plan with lower limits. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more.',
     checked: 'January 2027',
     guides: [
       { label: 'Set up Claude', href: ffcAdminUrl('/developer-environment-setup/claude-desktop/') },
@@ -230,12 +261,13 @@ const toolList = {
   },
   codex: {
     name: 'ChatGPT and Codex',
-    cost: 'Use the plan you already have.',
+    cost: 'The free plan has limited Codex. Plus is $20 a month.',
+    checked: 'December 2026',
     guides: [{ label: 'Set up Codex', href: ffcAdminUrl('/developer-environment-setup/codex/') }],
   },
   gemini: {
     name: 'Gemini and Google Antigravity',
-    cost: 'Use the plan you already have.',
+    cost: 'The Gemini app comes with Google Workspace for Nonprofits. Antigravity has a free plan, but it needs a personal Google account.',
     guides: [
       admin('Start with Gemini', 'ai-assistant'),
       {
@@ -246,7 +278,7 @@ const toolList = {
   },
   copilot: {
     name: 'GitHub Copilot',
-    cost: 'Use the plan you already have.',
+    cost: 'Free for one person, with monthly limits. There is no nonprofit price for the paid plans.',
     guides: [
       {
         label: 'Set up Copilot in VS Code',
@@ -312,7 +344,7 @@ const toolList = {
   },
   wave: {
     name: 'Wave',
-    cost: 'The Starter plan is free. Taking card payments costs 2.9% + $0.60 each.',
+    cost: 'The Starter plan is free. Taking card payments costs 2.9% + $0.60 each, or 3.4% + $0.60 for American Express.',
     checked: 'January 2027',
     guides: [],
   },
@@ -331,8 +363,8 @@ const toolList = {
     guides: [admin('Set up your own', 'password-manager'), admin('Set up Chrome', 'chrome')],
   },
   'edge-password-manager': {
-    name: 'Microsoft Edge’s password manager',
-    cost: 'Comes with Edge and a Microsoft account.',
+    name: 'Microsoft Password Manager, in Edge',
+    cost: 'Comes with Edge and a personal Microsoft account, not your charity’s.',
     guides: [admin('Set up your own', 'password-manager'), admin('Set up Edge', 'edge')],
   },
   'google-authenticator': {
@@ -356,7 +388,11 @@ const toolList = {
     checked: 'October 2026',
     guides: [
       admin('Create a GitHub account', 'github-account'),
-      { label: 'Edit your website', href: ffcAdminUrl('/site-owner/') },
+      { label: 'Change your website with an AI assistant', href: ffcAdminUrl('/site-owner/') },
+      {
+        label: 'Requests to copy for common changes',
+        href: ffcAdminUrl('/site-owner/common-edits/'),
+      },
       { label: 'Our website templates', href: '/website-templates/' },
     ],
   },
@@ -385,6 +421,13 @@ export interface Need {
   others?: { tool: ToolId; when: string }[]
   /** Something we haven't settled or tested. Shown as not recommended yet. */
   notYet?: string
+  /**
+   * What to ask an AI assistant for, when this need changes the website. FFC is
+   * AI agent first: never tell people to edit website files by hand.
+   */
+  askAi?: string
+  /** What FFC used before, and why we changed. Only from our own records. */
+  before?: string
 }
 
 export interface TechType {
@@ -407,11 +450,12 @@ export const techTypes: TechType[] = [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, and the whole gift reaches your charity.',
+        why: 'One free account covers them all, and the whole gift reaches your charity. You need a bank account in the charity’s name, and one leader has to show ID.',
+        askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         others: [
           {
             tool: 'give-lively',
-            when: 'You want people to give by text, or a live total on a screen at an event.',
+            when: 'You are a 501(c)(3) and want people to give by text message.',
           },
           { tool: 'givebutter', when: 'You already use it and it works for you.' },
           {
@@ -420,7 +464,7 @@ export const techTypes: TechType[] = [
           },
           {
             tool: 'square',
-            when: 'You also sell in person and want one stock list for both.',
+            when: 'You often sell in person and need a card reader or a register.',
           },
           {
             tool: 'shopify',
@@ -438,18 +482,21 @@ export const techTypes: TechType[] = [
   },
   {
     id: 'forms',
-    title: 'Forms',
+    title: 'Contact, forms and chat',
     intro: 'Every form needs a purpose. Start with what you want the person to ask or tell you.',
     needs: [
       {
         need: 'Let people contact you',
         pick: ['email-form'],
         why: 'The message goes straight from their email to yours, and there is no extra account to look after. Show your email address as text beside it, for people with no email app set up.',
+        askAi:
+          'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write.',
       },
       {
-        need: 'Collect answers you need to keep, such as an application or a request for help',
+        need: 'Collect answers you need to keep, such as a grant application or a request for help',
         pick: ['microsoft-forms'],
-        why: 'It keeps every answer in one list, in the account your charity already has.',
+        why: 'It keeps every answer in one list, in the account your charity already has. Ask only for what you need. People outside your charity can’t attach files.',
+        askAi: 'Add a button that opens our Microsoft Form. Here is its link.',
         others: [
           { tool: 'google-forms', when: 'Your charity’s email is with Google.' },
           {
@@ -462,6 +509,28 @@ export const techTypes: TechType[] = [
           },
         ],
       },
+      {
+        need: 'Chat with visitors on your website',
+        pick: ['tawk-to'],
+        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer, and show the hours. Turn on the setting that takes it offline when nobody is signed in, because it stays online without it.',
+        askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
+        others: [
+          {
+            tool: 'salesiq',
+            when: 'You get only a few chats and want it to go offline by itself.',
+          },
+          {
+            tool: 'livechat',
+            when: 'You are not a religious group, and you can show its banner or link on your home page.',
+          },
+          {
+            tool: 'copilot-studio',
+            when: 'You have a Microsoft administrator and a budget for an AI helper. It answers from your own pages, but a person can’t join the chat without another paid product.',
+          },
+        ],
+        before:
+          'Microsoft’s QnA bot, for several years. It was harder to set up, and Microsoft discontinued it. Copilot Studio is the tool Microsoft offers now.',
+      },
     ],
     avoid: [
       {
@@ -472,21 +541,26 @@ export const techTypes: TechType[] = [
         what: 'An outside form service just for contact',
         why: 'it adds another account between you and the person writing.',
       },
+      {
+        what: 'A chat box nobody answers',
+        why: 'people expect a reply within minutes. An email address and a phone number serve them better.',
+      },
     ],
   },
   {
     id: 'email',
     title: 'Email, files, meetings and phone',
-    intro: 'One question decides your email: does your charity already run on Google?',
+    intro:
+      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs.',
     needs: [
       {
         need: 'Email at your own domain',
         pick: ['microsoft-365'],
-        why: 'If you don’t already run on Google, start here. More of the charities we help use it than any other email.',
+        why: 'Start here if only your board and paid staff need mailboxes. It comes with Outlook, Word and Excel on the web.',
         others: [
           {
             tool: 'google-workspace',
-            when: 'Your charity already runs on Gmail and Google Docs.',
+            when: 'You already run on Gmail, or other volunteers need free mailboxes too.',
           },
         ],
       },
@@ -498,12 +572,12 @@ export const techTypes: TechType[] = [
       {
         need: 'Meet online',
         pick: ['teams'],
-        why: 'It is what we use for our own calls with charities.',
+        why: 'It comes with Microsoft 365, and we use it for our own calls with charities. If your email is with Google, use Google Meet, which comes with it.',
       },
       {
         need: 'A public phone number',
         pick: ['google-voice'],
-        why: 'It rings the phone you already carry and gives the charity a number of its own.',
+        why: 'It rings the phone you already carry, so you don’t have to publish your own number.',
       },
     ],
     avoid: [
@@ -520,11 +594,12 @@ export const techTypes: TechType[] = [
       {
         need: 'Send newsletters',
         pick: ['zeffy'],
-        why: 'It writes to your donors and supporters without copying lists between tools. You may need to link your charity’s bank account first.',
+        why: 'It writes to your donors and supporters without copying lists between tools. Link your charity’s bank account and verify your email first.',
+        askAi: 'Add our Zeffy newsletter sign-up to the website. Here is its link.',
         others: [
           {
             tool: 'mailchimp',
-            when: 'You already use it, or you need more design choices and automatic email series.',
+            when: 'You already use it, or you will pay for more automatic emails than Zeffy sends.',
           },
         ],
       },
@@ -536,13 +611,14 @@ export const techTypes: TechType[] = [
       {
         need: 'Post news',
         pick: ['facebook', 'linkedin'],
-        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses.',
+        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Start with the one you can keep up.',
         others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
       },
       {
         need: 'Show a video or a map on your website',
         pick: ['youtube', 'google-maps'],
         why: 'Both can sit on your page, and visitors already know them.',
+        askAi: 'Show this video on our home page, and a map of our address on the contact page.',
       },
     ],
     avoid: [
@@ -559,13 +635,22 @@ export const techTypes: TechType[] = [
       {
         need: 'Show your events on your website',
         pick: ['google-calendar'],
-        why: 'You change the calendar once and the website shows it.',
+        why: 'You change the calendar once and the website shows it. The calendar has to be public, so leave out private names, phone numbers and home addresses.',
+        askAi: 'Show our public Google Calendar on the events page. Here is its link.',
+        others: [{ tool: 'sociablekit', when: 'Your events are already on your Facebook Page.' }],
       },
       {
         need: 'Let people book a time',
         pick: ['bookings'],
-        why: 'It is part of the free Microsoft email plan.',
-        others: [{ tool: 'square', when: 'You charge for appointments.' }],
+        why: 'It is part of Microsoft 365 Business Basic, and visitors don’t need an account. It can’t take payments.',
+        askAi: 'Add a button that opens our booking page. Here is its link.',
+        others: [
+          {
+            tool: 'google-calendar',
+            when: 'Your charity’s email is with Google. It has its own booking page.',
+          },
+          { tool: 'square', when: 'You charge for appointments.' },
+        ],
       },
     ],
   },
@@ -588,11 +673,13 @@ export const techTypes: TechType[] = [
         need: 'Take volunteer applications',
         pick: ['zeffy'],
         why: 'It has a volunteer form with roles and questions, and keeps people with your other supporters.',
+        askAi: 'Add our Zeffy volunteer form to the volunteer page. Here is its link.',
       },
       {
         need: 'Fill shifts, meals and supplies',
         pick: ['signupgenius'],
         why: 'People choose their own slot from one shared list.',
+        askAi: 'Add a button that opens our SignUpGenius list. Here is its link.',
         others: [
           {
             tool: 'bloomerang',
@@ -610,12 +697,13 @@ export const techTypes: TechType[] = [
   {
     id: 'ai',
     title: 'AI assistants',
-    intro: 'One question decides: do you already pay for one? If so, keep it.',
+    intro:
+      'We work AI agent first: you ask for a change to your website, the assistant makes it, and you read it and approve it. One question decides which to use: do you already pay for one? If so, keep it.',
     needs: [
       {
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
-        why: 'If you have none yet, it is the easiest start for working on an FFC website.',
+        why: 'If you have none yet, start here, because our website guides are written for it. Try the free plan first.',
         others: [
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
           { tool: 'gemini', when: 'You already use Google’s AI.' },
@@ -628,35 +716,40 @@ export const techTypes: TechType[] = [
     avoid: [
       {
         what: 'Paid AI seats for the whole charity at the start',
-        why: 'personal plans are enough until your team outgrows them.',
+        why: 'start with one or two people, and check the nonprofit price first.',
+      },
+      {
+        what: 'Editing website files by hand',
+        why: 'ask your AI assistant for the change instead. You don’t need to know any code.',
       },
     ],
   },
   {
     id: 'trust',
     title: 'Trust and nonprofit discounts',
-    intro: 'Do these in order. Each one makes the next easier.',
+    intro: 'Start with Candid and Goodstack. Do the other two when you need them.',
     steps: true,
     needs: [
       {
         need: 'Show donors and funders who you are',
         pick: ['candid'],
         why: 'Funders look there, and it gives you a seal for your website.',
+        askAi: 'Add our Candid seal to the footer. Here is the code from our Candid profile.',
       },
       {
-        need: 'Unlock QuickBooks, Microsoft and Adobe discounts',
-        pick: ['techsoup'],
-        why: 'It confirms your nonprofit status once, and those companies accept it.',
-      },
-      {
-        need: 'Unlock Canva and Google offers',
+        need: 'Unlock Google, Microsoft, Canva and Adobe offers',
         pick: ['goodstack'],
-        why: 'Canva and Google use it to confirm your nonprofit status.',
+        why: 'These companies use it to confirm your nonprofit status. You still apply to each one.',
+      },
+      {
+        need: 'Get QuickBooks and other software at a discount',
+        pick: ['techsoup'],
+        why: 'QuickBooks costs $80 a year there. Microsoft no longer uses TechSoup to confirm your status.',
       },
       {
         need: 'Get free search ads',
         pick: ['google-for-nonprofits'],
-        why: 'The ads can bring people to your website at no cost.',
+        why: 'The ads are free, but someone has to look after them every month to keep them.',
       },
     ],
     avoid: [
@@ -675,12 +768,13 @@ export const techTypes: TechType[] = [
       {
         need: 'Hold all of your website’s tracking in one place',
         pick: ['google-tag-manager'],
-        why: 'You can add or change the next three without changing the website.',
+        why: 'You can add or change the next three without changing the website. Anyone who can publish in it can add code to your website, so keep that to one or two people.',
+        askAi: 'Add our Google Tag Manager container to the website. Here is its ID.',
       },
       {
         need: 'See how many people visit and what they read',
         pick: ['google-analytics'],
-        why: 'It gives you numbers to show a board or a funder.',
+        why: 'It gives you numbers to show a board or a funder. Google requires a privacy policy on your website that says you use it.',
       },
       {
         need: 'See what people search for to find you',
@@ -690,7 +784,7 @@ export const techTypes: TechType[] = [
       {
         need: 'See where people click and get stuck',
         pick: ['microsoft-clarity'],
-        why: 'It shows the button nobody finds. Add it once the first three are working.',
+        why: 'It shows the button nobody finds. Add it once the first three are working, and not on a website for people under 18.',
       },
     ],
   },
@@ -701,26 +795,31 @@ export const techTypes: TechType[] = [
       {
         need: 'Keep your charity’s books',
         pick: ['quickbooks'],
-        why: 'It tracks each fund, connects to your bank, and has a low nonprofit price.',
-        others: [{ tool: 'wave', when: 'You are very small and can’t pay for software yet.' }],
+        why: 'You can track each fund with its classes, it connects to your bank, and it has a low nonprofit price.',
+        others: [
+          {
+            tool: 'wave',
+            when: 'You are very small, can’t pay yet, and can type in each payment.',
+          },
+        ],
       },
     ],
     avoid: [
       {
         what: 'Buying QuickBooks directly',
-        why: 'get it through TechSoup for the nonprofit price.',
+        why: 'get it through TechSoup for the nonprofit price. An account you already pay for can’t switch to it.',
       },
     ],
   },
   {
     id: 'security',
     title: 'Passwords and account safety',
-    intro: 'Do all three. Together they stop most break-ins.',
+    intro: 'Do all three. If you can do only one today, add sign-in codes.',
     needs: [
       {
         need: 'Save passwords and share them safely',
         pick: ['lastpass'],
-        why: 'It works in every browser and on every phone, and lets a team share a login. Protect it with a long master password you use nowhere else, and with sign-in codes.',
+        why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. Protect it with a long master password you use nowhere else, and with sign-in codes.',
         others: [
           {
             tool: 'google-password-manager',
@@ -732,13 +831,13 @@ export const techTypes: TechType[] = [
       {
         need: 'Add a sign-in code to every account',
         pick: ['google-authenticator'],
-        why: 'A stolen password is not enough to get in. Save the recovery codes in your password manager.',
+        why: 'A stolen password is not enough to get in. Turn on its backup, and save the recovery codes in your password manager.',
         others: [{ tool: 'microsoft-authenticator', when: 'You sign in to Microsoft 365.' }],
       },
       {
         need: 'Sign in without a password where a site offers it',
         pick: ['passkeys'],
-        why: 'You use your fingerprint, face or PIN, and a fake website can’t steal it.',
+        why: 'You use your fingerprint, face or PIN, and a fake website can’t steal it. A work account may need your admin to turn it on.',
       },
     ],
     avoid: [
@@ -748,19 +847,21 @@ export const techTypes: TechType[] = [
       },
       {
         what: 'Sign-in codes by text message',
-        why: 'use an app whenever the site allows it.',
+        why: 'use an app whenever the site allows it. Microsoft 365 starts to end its own text codes on February 1, 2027.',
       },
     ],
   },
   {
     id: 'website',
     title: 'Your website and domain',
-    intro: 'We set these up for the charities we support, and they work together.',
+    intro:
+      'We set these up for the charities we support, and they work together. To change your website, ask an AI assistant.',
     needs: [
       {
         need: 'Run your website and its address',
         pick: ['github-pages', 'cloudflare'],
-        why: 'There is no hosting bill and no server to look after. GitHub holds the website, and Cloudflare connects your domain to it.',
+        why: 'There is no hosting bill and no server to look after. GitHub holds the website, and Cloudflare connects your domain to it. The website’s files are public, so never put private papers there.',
+        askAi: 'Update our phone number on every page, and show me the change before it goes live.',
       },
     ],
     avoid: [

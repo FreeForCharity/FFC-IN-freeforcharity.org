@@ -93,6 +93,19 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
             </div>
           </div>
         ))}
+        {item.askAi ? (
+          <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
+            <p>
+              <strong>Put it on your website:</strong> ask your AI assistant, &ldquo;{item.askAi}
+              &rdquo;
+            </p>
+            <p>
+              <a href="#ai" className={link}>
+                Choose an AI assistant
+              </a>
+            </p>
+          </div>
+        ) : null}
       </div>
 
       {item.others ? (
@@ -112,6 +125,12 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
             ))}
           </ul>
         </div>
+      ) : null}
+
+      {item.before ? (
+        <p className="mt-4 text-[16px] leading-[26px]">
+          <strong>What we used before:</strong> {item.before}
+        </p>
       ) : null}
 
       {item.notYet ? (
@@ -168,6 +187,13 @@ export default function TechStack() {
         <p className="mb-4">
           These are the tools we recommend for running a small charity, sorted by what you need to
           do. Our pick comes first. If you already have something that works, keep it.
+        </p>
+        <p className="mb-4">
+          To add one to your website, open the account yourself, then ask{' '}
+          <a href="#ai" className={link}>
+            an AI assistant
+          </a>{' '}
+          to do the rest. You don&rsquo;t need to edit any files.
         </p>
 
         <nav aria-label="Types of tools" className="rounded-lg border border-gray-300 p-4 md:p-5">
