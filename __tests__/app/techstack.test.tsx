@@ -168,8 +168,6 @@ describe('Tech stack data', () => {
       const help = /^\/(501c3|pre501c3)\/help\/([a-z0-9-]+)\/$/.exec(guide.href)
       if (help) {
         expect(helpTopicApplies(help[2], help[1] as '501c3' | 'pre501c3')).toBe(true)
-      } else if (guide.href.startsWith('/downloads/')) {
-        expect(existsSync(join(root, 'public', guide.href))).toBe(true)
       } else if (guide.href.startsWith('/')) {
         expect(existsSync(join(root, 'src', 'app', guide.href, 'page.tsx'))).toBe(true)
       } else {

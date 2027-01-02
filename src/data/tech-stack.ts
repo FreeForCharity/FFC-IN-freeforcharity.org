@@ -30,12 +30,6 @@ const admin = (label: string, slug: string): Guide => ({
   href: ffcAdminUrl(`/guides/${slug}/`),
 })
 
-/** Our own spreadsheet. scripts/build-bookkeeping-template.py makes it. */
-const bookkeepingTemplate: Guide = {
-  label: 'Download our template',
-  href: '/downloads/ffc-bookkeeping-template.xlsx',
-}
-
 const toolList = {
   zeffy: {
     name: 'Zeffy',
@@ -577,12 +571,12 @@ const toolList = {
   'google-sheets': {
     name: 'Google Sheets',
     cost: 'Comes with a Google account.',
-    guides: [bookkeepingTemplate, admin('Keep your books in it', 'bookkeeping-spreadsheet')],
+    guides: [admin('Get our template', 'bookkeeping-spreadsheet')],
   },
   excel: {
     name: 'Microsoft Excel',
     cost: 'The web version comes with Microsoft 365 Business Basic.',
-    guides: [bookkeepingTemplate, admin('Keep your books in it', 'bookkeeping-spreadsheet')],
+    guides: [admin('Get our template', 'bookkeeping-spreadsheet')],
   },
   quickbooks: {
     name: 'QuickBooks Online',
@@ -1739,11 +1733,11 @@ export const techTypes: TechType[] = [
         either: true,
         why: 'Use our spreadsheet from the first gift. Type in each payment once. It adds up your totals, and it lays out your payments the way QuickBooks Online asks for them, so you don’t type them again when you move.',
         know: [
-          'It works in both. For Google, upload the file to your charity’s Google Drive and open it with Sheets.',
-          'Give each payment a category and a fund. A fund is money given for one purpose, such as a building.',
+          'The guide has the file and the steps. It works in both. For Google, upload it to your charity’s Google Drive and open it with Sheets.',
+          'Sort each payment under an account, such as Donations or Travel, and note the program it was for.',
           'Keep the receipts in your charity’s own folder, by year.',
-          'Moving money between checking and savings is one row. Choose Checking as the bank account and Savings as the category.',
-          'When you move, bring in either the journal entries or the bank file for the same months, never both. Otherwise every payment counts twice.',
+
+          'When you move, don’t also let QuickBooks pull the same months from your bank. Otherwise every payment counts twice.',
         ],
       },
       {

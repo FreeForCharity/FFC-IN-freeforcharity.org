@@ -30,7 +30,6 @@ function GuideLink({ guide, tool }: { guide: Guide; tool: string }) {
       href={guide.href}
       className={link}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      {...(guide.href.startsWith('/downloads/') ? { download: '' } : {})}
     >
       {guide.label}
       <span className="sr-only">

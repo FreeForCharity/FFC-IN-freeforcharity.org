@@ -18,8 +18,8 @@ const dollars = (amount: number) => `$${amount}`
 /** Opens the pick's own guide, or its section here when it has none. */
 function PickLink({ id, type }: { id: ToolId; type: TechType }) {
   const { name, guides } = tools[id]
-  const guide = guides.find(({ href }) => !href.startsWith('/downloads/'))
-  const href = guide?.href ?? `#${type.id}`
+  const guide = guides[0]
+  const href = guide ? guide.href : `#${type.id}`
   const external = href.startsWith('http')
   return (
     <SmartLink
