@@ -20,7 +20,9 @@ const Getting501c3: React.FC = () => (
       <li>
         <strong>Incorporate as a nonprofit in your state.</strong> You file articles of
         incorporation with your state, usually through the Secretary of State. The exact legal name
-        on that filing is what goes in the application’s legal name field.
+        on that filing is what goes in the application’s legal name field. If you’d rather have it
+        filed for you, we recommend Northwest Registered Agent. See{' '}
+        <Link href="/techstack/#legal">what it costs and when to use something else</Link>.
       </li>
       <li>
         <strong>Get an EIN from the IRS.</strong> It is free and takes minutes online:{' '}

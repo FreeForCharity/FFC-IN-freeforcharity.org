@@ -107,6 +107,46 @@ export default function Irs990nFilingGuide() {
               you lost it. Donors can deduct gifts they made before your name went on the list.
             </li>
           </ul>
+          <h2 className={h2}>Your state’s filings</h2>
+          <p>
+            Your state has its own rules, and your 990-N doesn’t cover them. Find your state’s
+            offices on the{' '}
+            <a
+              href="https://www.irs.gov/charities-non-profits/state-links"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              IRS list of state links
+            </a>
+            , then check these two:
+          </p>
+          <ul>
+            <li>
+              <strong>The yearly report.</strong> Many states want one from a nonprofit corporation,
+              and can close it if you don’t file. Pennsylvania’s is due June 30 and is free for
+              nonprofits. We use and recommend <strong>Northwest Registered Agent</strong>, which
+              takes your legal mail for $125 a year in each state. It can also file this report for
+              $100 plus the state’s fee, and signing up turns that on. You can cancel that part at
+              any time and file it yourself. Prices checked January 2027.
+            </li>
+            <li>
+              <strong>Registering to ask for donations.</strong> About 40 states have laws on this,
+              and you usually register before you start. Some leave out small charities. Your
+              state’s charity office can tell you.
+            </li>
+          </ul>
+          <h2 className={h2}>When your leader changes</h2>
+          <p>
+            Tell the IRS within 60 days on{' '}
+            <a
+              href="https://www.irs.gov/forms-pubs/about-form-8822-b"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Form 8822-B
+            </a>{' '}
+            when the person named on your EIN changes. It is free.
+          </p>
           <h2 className={h2}>Why FFC cares</h2>
           <p>
             Your <Link href="/guidestar-guide/">Candid seal</Link>,{' '}

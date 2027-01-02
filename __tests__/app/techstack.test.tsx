@@ -4,6 +4,7 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { axe } from '../utils/axe'
 import TechStack from '@/app/techstack/page'
+import { helpTopicApplies } from '@/data/application-help'
 import { techTypes, toolIndex, tools } from '@/data/tech-stack'
 
 const root = join(__dirname, '..', '..')
@@ -27,7 +28,17 @@ describe('Tech stack page', () => {
     const needs = techTypes.flatMap((type) => type.needs)
     const proposed = needs.filter((need) => need.proposed)
     expect(screen.queryAllByText('Our suggestion, not final yet')).toHaveLength(proposed.length)
-    expect(screen.getAllByText(/^★?\s*Our pick$/)).toHaveLength(needs.length - proposed.length)
+    const onlyPlace = needs.filter((need) => need.onlyPlace)
+    expect(screen.queryAllByText('Where to do it')).toHaveLength(onlyPlace.length)
+    expect(screen.getAllByText(/^★?\s*Our pick$/)).toHaveLength(
+      needs.length - proposed.length - onlyPlace.length
+    )
+  })
+
+  it('never calls the same need both a suggestion and the only place to go', () => {
+    for (const need of techTypes.flatMap((type) => type.needs)) {
+      expect(Boolean(need.proposed && need.onlyPlace)).toBe(false)
+    }
   })
 
   it('links every type from the top of the page', () => {
@@ -84,7 +95,10 @@ describe('Tech stack data', () => {
 
   it('links only to pages that exist on this site, or to FFC Admin', () => {
     for (const guide of Object.values(tools).flatMap((tool) => tool.guides)) {
-      if (guide.href.startsWith('/')) {
+      const help = /^\/(501c3|pre501c3)\/help\/([a-z0-9-]+)\/$/.exec(guide.href)
+      if (help) {
+        expect(helpTopicApplies(help[2], help[1] as '501c3' | 'pre501c3')).toBe(true)
+      } else if (guide.href.startsWith('/')) {
         expect(existsSync(join(root, 'src', 'app', guide.href, 'page.tsx'))).toBe(true)
       } else {
         expect(guide.href).toMatch(/^https:\/\/ffcadmin\.org\/[a-z0-9/-]+\/$/)

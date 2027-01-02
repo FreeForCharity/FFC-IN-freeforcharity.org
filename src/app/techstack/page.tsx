@@ -85,7 +85,9 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
 
       <div className="mt-3 rounded-lg border-2 border-[#2A6682] bg-[#F2F8FB] p-4 md:p-5">
         <p className="text-[15px] font-[700] text-[#1F4E64]">
-          {item.proposed ? (
+          {item.onlyPlace ? (
+            'Where to do it'
+          ) : item.proposed ? (
             'Our suggestion, not final yet'
           ) : (
             <>

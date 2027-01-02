@@ -107,7 +107,7 @@ const projects: Project[] = [
       {
         title: 'Northwest Registered Agent',
         forYou:
-          'Stay compliant with state requirements — registered-agent service, nonprofit incorporation, and your initial IRS charity application.',
+          'Stay compliant with state requirements — registered-agent service, nonprofit incorporation and your yearly state report.',
         forUs:
           'We help charities meet legal requirements and train volunteers on formation and IRS filings.',
       },

@@ -411,6 +411,62 @@ const toolList = {
     cost: 'No cost.',
     guides: [admin('Set it up', 'microsoft-clarity')],
   },
+  'irs-990n': {
+    name: 'IRS Form 990-N, the e-Postcard',
+    cost: 'Free. It takes a few minutes online.',
+    guides: [{ label: 'Full filing guide', href: '/irs-990n-filing-guide/' }],
+  },
+  'irs-ein': {
+    name: 'The IRS, on irs.gov',
+    cost: 'Free.',
+    guides: [{ label: 'Steps to 501(c)(3) status', href: '/pre501c3/help/getting-501c3/' }],
+  },
+  'irs-1023': {
+    name: 'IRS Form 1023-EZ or Form 1023',
+    cost: '$275 for Form 1023-EZ, or $600 for Form 1023, paid to the IRS.',
+    checked: 'January 2027',
+    guides: [{ label: 'Steps to 501(c)(3) status', href: '/pre501c3/help/getting-501c3/' }],
+  },
+  northwest: {
+    name: 'Northwest Registered Agent',
+    cost: '$125 a year for each state. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
+    checked: 'January 2027',
+    guides: [
+      { label: 'Your state’s filings', href: '/irs-990n-filing-guide/' },
+      { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
+    ],
+  },
+  'ups-store': {
+    name: 'A mailbox at The UPS Store',
+    cost: 'Each store sets its own price.',
+    guides: [{ label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' }],
+  },
+  'usps-po-box': {
+    name: 'A PO box at the post office',
+    cost: 'The smallest size costs $31 to $170 for six months, depending on the post office.',
+    checked: 'January 2027',
+    guides: [{ label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' }],
+  },
+  'shared-room': {
+    name: 'A room at a library, church or community center',
+    cost: 'Each place sets its own price. Ask for its nonprofit rate.',
+    guides: [],
+  },
+  'rented-office': {
+    name: 'A rented office',
+    cost: 'Rent every month, and often utilities and insurance too.',
+    guides: [],
+  },
+  'state-business-office': {
+    name: 'Your state’s business office',
+    cost: 'Each state sets its own fee. Pennsylvania charges nonprofits nothing for the yearly report.',
+    guides: [{ label: 'Find your state’s office', href: '/irs-990n-filing-guide/' }],
+  },
+  'state-charity-office': {
+    name: 'Your state’s charity office',
+    cost: 'Each state sets its own fee.',
+    guides: [{ label: 'Find your state’s office', href: '/irs-990n-filing-guide/' }],
+  },
   quickbooks: {
     name: 'QuickBooks Online',
     cost: '$80 a year through TechSoup for the Plus plan, with up to five people. It is for 501(c)(3) charities with a budget under $10 million.',
@@ -500,6 +556,8 @@ export interface Need {
    * that it isn't final, in place of the star.
    */
   proposed?: boolean
+  /** True when there is only one place to do it, so there is nothing to pick. */
+  onlyPlace?: boolean
   /** Other tools, each only for the job it does better. */
   others?: {
     tool: ToolId
@@ -961,6 +1019,134 @@ export const techTypes: TechType[] = [
       {
         what: 'Paying full price for software',
         why: 'check TechSoup and Goodstack for a nonprofit offer first.',
+      },
+    ],
+  },
+  {
+    id: 'legal',
+    title: 'Legal services and entity management',
+    intro:
+      'This covers forming your charity, keeping it in good standing and giving it an address. The first three are one-time jobs. After that, put the yearly dates on your charity’s calendar.',
+    needs: [
+      {
+        need: 'Form your nonprofit with your state',
+        pick: ['northwest'],
+        why: 'It files the papers that create your nonprofit corporation, and takes your legal and state mail after that. It also keeps a board member’s home address off the public record. It is what we use ourselves.',
+        others: [
+          {
+            tool: 'state-business-office',
+            when: 'You would rather fill in the forms yourself and pay only the state’s fee.',
+          },
+        ],
+        know: ['We can help you set this up. Ask us on our contact page.'],
+      },
+      {
+        need: 'Get your charity’s tax number (EIN)',
+        pick: ['irs-ein'],
+        onlyPlace: true,
+        why: 'You need it for a bank account, for Zeffy and for your IRS application. Form your nonprofit with the state first. Then it takes minutes on irs.gov.',
+        know: [
+          'The IRS asks for the Social Security number or ITIN of the leader in charge. Type it only on irs.gov.',
+          'When that leader changes, tell the IRS within 60 days on Form 8822-B. It is free.',
+        ],
+      },
+      {
+        need: 'Ask the IRS for 501(c)(3) status',
+        pick: ['irs-1023'],
+        onlyPlace: true,
+        why: 'Once you are approved, donors can deduct their gifts, and you can apply for the nonprofit offers from Google and Microsoft. Many small charities can use the short form. The checklist in its instructions tells you.',
+        know: [
+          'Northwest’s website doesn’t offer to file this one, so plan to file it yourself.',
+          'You can apply to us for a website while you wait.',
+        ],
+      },
+      {
+        need: 'Tell the IRS each year that your charity is still active',
+        pick: ['irs-990n'],
+        onlyPlace: true,
+        why: 'File it every year if you normally take in $50,000 or less. It is due May 15 if your year ends in December. Miss it three years in a row and the IRS ends your tax-exempt status automatically.',
+        know: [
+          'If you normally take in more than $50,000, you file Form 990-EZ or Form 990 instead. Ask a bookkeeper or tax professional to help.',
+          'If the IRS hasn’t approved you yet, you still file. An officer calls the IRS at 877-829-5500 first. Churches don’t have to file.',
+        ],
+      },
+      {
+        need: 'Stay in good standing with your state',
+        pick: ['northwest'],
+        why: 'Your state expects your nonprofit to keep a registered agent, and many states also want a yearly report. Northwest does both.',
+        others: [
+          {
+            tool: 'state-business-office',
+            when: 'Someone in your charity has an address in the state, can take legal mail there on workdays, and will file the report.',
+            know: ['The name and address you give become public.'],
+          },
+        ],
+        know: [
+          'Signing up for the registered agent also signs you up for the yearly report. Northwest charges your card about 90 days before the state’s deadline. You can cancel that part at any time and file the report yourself.',
+          'We can set you up under our own Northwest account, and you pay the yearly fee. Ask us on our contact page.',
+        ],
+      },
+      {
+        need: 'Register to ask for donations',
+        pick: ['state-charity-office'],
+        onlyPlace: true,
+        why: 'About 40 states have laws on asking the public for donations, and you usually register before you start. Begin with your own state. We can help you with the steps.',
+        know: [
+          'Some states leave out small charities. Pennsylvania does if you receive $25,000 or less a year and pay nobody to ask for donations.',
+        ],
+      },
+      {
+        need: 'Get a mailing address that isn’t someone’s home',
+        pick: ['northwest'],
+        why: 'The registered agent service comes with a street address you can use on state records, on your website and on your application to us. It scans up to 10 pieces of regular mail a year for you.',
+        others: [
+          {
+            tool: 'ups-store',
+            when: 'You want to pick up letters and packages yourself, close to home.',
+            know: [
+              'You get a real street address with a box number, and it takes deliveries from every carrier.',
+            ],
+          },
+          {
+            tool: 'usps-po-box',
+            when: 'You only need letters, such as checks from donors.',
+            know: [
+              'UPS and FedEx can’t deliver to it, and some states won’t accept one on official filings.',
+              'It doesn’t go in your website’s footer.',
+            ],
+          },
+        ],
+        know: [
+          'Northwest’s website doesn’t say what happens to checks or packages. Ask before you tell donors to mail a check there.',
+          'If you get more mail, Northwest has plans in 25 states. In January 2027, 15 scans cost $49 a year, and 20 scans with an office lease cost $99.',
+          'Your website always shows your city and state. A street address is optional. Never use a volunteer’s home.',
+        ],
+      },
+      {
+        need: 'Find a place to meet or work',
+        pick: ['shared-room'],
+        proposed: true,
+        why: 'Most small charities don’t need an office. Borrow a room when you need one, and meet online the rest of the time.',
+        others: [
+          {
+            tool: 'rented-office',
+            when: 'You see people there every week, or you store goods.',
+            know: [
+              'Before anyone signs, have your board approve it. Read how long the lease runs, what it costs to leave early and what insurance it asks for.',
+              'Sign in the charity’s name, not your own.',
+            ],
+          },
+        ],
+      },
+    ],
+    avoid: [
+      {
+        what: 'Paying a website for an EIN',
+        why: 'the IRS gives you one free.',
+      },
+      {
+        what: 'Paying because a letter or text says a filing is urgent',
+        why: 'many of these come from companies, not the government. Check the date and the fee on the IRS website or your state’s website first.',
       },
     ],
   },

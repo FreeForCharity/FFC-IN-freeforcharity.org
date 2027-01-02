@@ -52,12 +52,12 @@ const index = () => {
           </AccordionItem>
 
           <AccordionItem number="4" title=" State and Local Nonprofit Establishment Support">
-            The State and Local Nonprofit Establishment Support Product, powered by Northwest
-            Registered Agent. With our state-level nonprofit corporation setup, you can set up your
-            initial documents and register with the state of your founding. We also help with
-            setting up your nonprofit’s charitable solicitation registration at the state level. We
-            understand the unique needs of nonprofits and are dedicated to helping you navigate the
-            complex process of establishment.
+            We recommend Northwest Registered Agent for this. It files your nonprofit’s first
+            documents with your state, takes your legal mail, and can file your yearly state report.
+            We can help you get started, and we also help with setting up your nonprofit’s
+            charitable solicitation registration at the state level. We understand the unique needs
+            of nonprofits and are dedicated to helping you navigate the complex process of
+            establishment.
           </AccordionItem>
 
           <AccordionItem number="5" title=" Charity Banking Services Consultation">
@@ -71,10 +71,9 @@ const index = () => {
           <AccordionItem number="6" title=" Federal 501c3 Nonprofit Establishment Support">
             Setting up your Federal 501c3 Nonprofit Establishment is now easier than ever. At Free
             For Charity, we provide comprehensive assistance in obtaining your IRS Direct EIN Number
-            and 501c3 Tax Exempt 1023 Application. Powered by Northwest Registered Agent, our team
-            of talented professionals will guide you through the entire process, ensuring a seamless
-            and successful application. Take advantage of our expertise and let us help you make a
-            difference.
+            and 501c3 Tax Exempt 1023 Application. Our team of talented professionals will guide you
+            through the entire process, ensuring a seamless and successful application. Take
+            advantage of our expertise and let us help you make a difference.
           </AccordionItem>
 
           <AccordionItem number="7" title=" Charity Donation Processing Consultation">

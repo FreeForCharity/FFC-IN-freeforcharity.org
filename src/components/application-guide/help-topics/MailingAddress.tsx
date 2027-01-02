@@ -47,8 +47,12 @@ const MailingAddress: React.FC = () => (
     <p>
       We recommend <strong>Northwest Registered Agent</strong> for its privacy practices, flat
       pricing and responsive mail scanning. It is a recommendation, not a requirement: any
-      registered agent service is fine. As of 2026, Northwest’s registered-agent service is free for
-      the first year, then about $125 a year per state.
+      registered agent service is fine. In January 2027 it cost $125 a year for each state, with the
+      first year included if Northwest sets up your nonprofit. Signing up also turns on its yearly
+      state report filing, for $100 plus the state’s fee. You can cancel that part at any time and
+      file the report yourself. The service also scans up to 10 pieces of regular mail a year. Its
+      website doesn’t say what happens to checks or packages, so ask before you tell donors to mail
+      a check there.
     </p>
     <p>
       FFC can set your charity up under our central Northwest account so renewals and mail routing

@@ -75,7 +75,7 @@ RewriteRule ^apply/pre-?501c3/?$ /pre501c3/ [R=302,L,QSA]
 # __tests__/app/techstack.test.tsx fails if the two drift apart.
 # 302 so a type can be renamed; NE keeps the # unescaped; QSD because a
 # query string would land after the # and break the jump.
-RewriteRule ^tech-?stack/(donations|forms|email|social|calendar|volunteers|ai|trust|statistics|accounting|security|website)/?$ /techstack/#$1 [R=302,L,NE,QSD]
+RewriteRule ^tech-?stack/(donations|forms|email|social|calendar|volunteers|ai|trust|legal|statistics|accounting|security|website)/?$ /techstack/#$1 [R=302,L,NE,QSD]
 RewriteRule ^tech-stack(/.*)?$ /techstack/ [R=302,L,QSA]
 
 # Content consolidation
