@@ -63,7 +63,8 @@ describe('Tech stack page', () => {
       screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
     ).getAllByRole('row')
     techTypes.forEach((type, i) => {
-      const [heading, picks] = [rows[2 * i + 1], rows[2 * i + 2]]
+      const heading = rows.filter((row) => row.querySelector('th[scope="rowgroup"]'))[i]
+      const picks = rows[rows.indexOf(heading) + 1]
       expect(within(heading).getByRole('link', { name: type.short })).toHaveAttribute(
         'href',
         `#${type.id}`
@@ -91,8 +92,16 @@ describe('Tech stack page', () => {
     const table = screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
     for (const { title, yearly } of techTypes) {
       const differs = typeof yearly.before === 'number' && yearly.before !== yearly.after
-      if (differs && !yearly.license) throw new Error(`No license named for ${title}`)
+      if (differs && !yearly.license && !yearly.parts) throw new Error(`No license for ${title}`)
       if (yearly.license) expect(table).toHaveTextContent(yearly.license)
+      for (const { license, before, after } of yearly.parts ?? []) {
+        const line = screen.getByRole('row', { name: new RegExp(`^${license}`) })
+        expect(line).toHaveTextContent(`${license}${shown(before)}${shown(after)}`)
+      }
+      if (yearly.parts) {
+        expect(yearly.before).toBe(yearly.parts.reduce((sum, part) => sum + part.before, 0))
+        expect(yearly.after).toBe(yearly.parts.reduce((sum, part) => sum + part.after, 0))
+      }
     }
   })
 

@@ -43,6 +43,7 @@ function PickLink({ id, type }: { id: ToolId; type: TechType }) {
 function PicksAndCosts() {
   const cell = 'border-t border-[#C9DCE5] pt-2 align-top'
   const money = `${cell} pl-2 text-right tabular-nums`
+  const note = 'block text-[14px] leading-[20px] text-gray-700'
   const amount = (cost: YearlyCost) => (
     <span className={typeof cost === 'number' ? '' : 'text-[14px]'}>{dollars(cost)}</span>
   )
@@ -83,7 +84,10 @@ function PicksAndCosts() {
               <td className={money}>{amount(type.yearly.after)}</td>
             </tr>
             <tr>
-              <td colSpan={3} className="pb-2 leading-[28px]">
+              <td
+                colSpan={3}
+                className={type.yearly.parts ? 'leading-[28px]' : 'pb-2 leading-[28px]'}
+              >
                 {type.top.map((group, i) => (
                   <Fragment key={group[0]}>
                     {i > 0 ? <span>, </span> : null}
@@ -100,13 +104,31 @@ function PicksAndCosts() {
                     {type.yearly.license}.
                   </span>
                 ) : null}
-                {type.yearly.note ? (
-                  <span className="block text-[14px] leading-[20px] text-gray-700">
-                    {type.yearly.note}
-                  </span>
+                {type.yearly.note && !type.yearly.parts ? (
+                  <span className={note}>{type.yearly.note}</span>
                 ) : null}
               </td>
             </tr>
+            {type.yearly.parts?.map(({ license, before, after }) => (
+              <tr key={license} className="text-[14px] leading-[20px]">
+                <th scope="row" className="pt-1 pl-3 text-left align-top font-[700]">
+                  {license}
+                </th>
+                <td className="pt-1 pl-2 text-right align-top text-gray-700 tabular-nums">
+                  {dollars(before)}
+                </td>
+                <td className="pt-1 pl-2 text-right align-top text-gray-700 tabular-nums">
+                  {dollars(after)}
+                </td>
+              </tr>
+            ))}
+            {type.yearly.note && type.yearly.parts ? (
+              <tr>
+                <td colSpan={3} className="pt-1 pb-2">
+                  <span className={note}>{type.yearly.note}</span>
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         ))}
         <tfoot>

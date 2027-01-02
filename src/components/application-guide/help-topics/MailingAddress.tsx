@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import Ext from './Ext'
 
 const MailingAddress: React.FC = () => (
   <>
@@ -35,9 +36,20 @@ const MailingAddress: React.FC = () => (
         <strong>A real office address</strong>, if you have one.
       </li>
       <li>
+        <strong>A mail scanning plan with an office lease.</strong> Our pick is Northwest’s, for $99
+        a year, and we suggest every charity plans on that cost. It opens and scans your mail, and
+        gives you an office address with its own suite number, in{' '}
+        <Ext href="https://www.northwestregisteredagent.com/business-address/virtual-office">
+          25 states
+        </Ext>
+        . If yours isn’t one of them, such as Pennsylvania, put the $99 toward a local mailbox or
+        office.
+      </li>
+      <li>
         <strong>A registered agent service.</strong> Our pick for your legal address, and only for
-        legal filings. The service scans your legal and state mail and sends the scans to you. Keep
-        it off your website, and don’t have checks or packages sent there.
+        legal filings. It is a different address from the office lease above. The service scans your
+        legal and state mail and sends the scans to you. Keep it off your website, and don’t have
+        checks or packages sent there.
       </li>
     </ul>
 

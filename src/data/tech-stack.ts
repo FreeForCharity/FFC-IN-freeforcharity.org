@@ -537,6 +537,18 @@ const toolList = {
       { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
     ],
   },
+  'northwest-office': {
+    name: 'Northwest mail scanning and office address',
+    cost: '$99 a year for 20 scans and an office lease, in 25 states. It is a separate plan from the registered agent.',
+    checked: 'January 2027',
+    guides: [
+      {
+        label: 'See the states',
+        href: 'https://www.northwestregisteredagent.com/business-address/virtual-office',
+      },
+      { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
+    ],
+  },
   'ups-store': {
     name: 'A mailbox at The UPS Store',
     cost: 'Each store sets its own price.',
@@ -747,6 +759,8 @@ export interface TechType {
     after: YearlyCost
     /** The exact license or licenses that both prices are for. */
     license?: string
+    /** Several licenses, each with its own line. They add up to the two prices. */
+    parts?: { license: string; before: number; after: number }[]
     note?: string
   }
   /** A strong warning, with the rules behind it. */
@@ -1181,9 +1195,19 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 523,
       after: 221,
-      license:
-        'Google Workspace Business Standard for two people, billed monthly, and one Google Voice Starter line',
-      note: 'The seats are $403, then $101. The phone line is $120 both ways, and it is one line for the whole charity, not one for each person. With Microsoft 365 Business Standard, billed yearly, two seats are $336, then $84.',
+      parts: [
+        {
+          license: 'Google Workspace Business Standard for two people, billed monthly',
+          before: 403,
+          after: 101,
+        },
+        {
+          license: 'Google Voice Starter, one line for the whole charity',
+          before: 120,
+          after: 120,
+        },
+      ],
+      note: 'With Microsoft 365 Business Standard, billed yearly, two seats are $336, then $84.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
@@ -1562,12 +1586,16 @@ export const techTypes: TechType[] = [
     id: 'legal',
     title: 'Legal services and entity management',
     short: 'Legal and entity management',
-    top: [['northwest'], ['wells-fargo'], ['trustlaw']],
+    top: [['northwest'], ['northwest-office'], ['wells-fargo'], ['trustlaw']],
     yearly: {
-      before: 225,
-      after: 170,
-      license: 'Northwest registered agent in one state, and its yearly state report filing',
-      note: 'An estimate: the registered agent is $125 a year from Northwest, or $70 through us, before and after approval. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      before: 324,
+      after: 269,
+      parts: [
+        { license: 'Northwest registered agent, one state', before: 125, after: 70 },
+        { license: 'Northwest 20 scans and office lease', before: 99, after: 99 },
+        { license: 'Northwest yearly state report filing', before: 100, after: 100 },
+      ],
+      note: 'These are estimates. The registered agent is $70 through us, before and after approval. The office is in 25 states. In any other state, put the $99 toward a local mailbox or office. Your state adds its own fee to the report. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -1677,14 +1705,22 @@ export const techTypes: TechType[] = [
       {
         need: 'Give your charity a legal address',
         pick: ['northwest'],
-        why: 'Use Northwest’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it can keep a board member’s home off the public record. Don’t have checks or packages sent there. Northwest scans mail and charges extra to send the paper on to you, and its terms say that packages are generally refused.',
+        why: 'Use the registered agent’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it can keep a board member’s home off the public record. Everyday mail goes to your office address, which is the next step.',
         know: [
-          'You have 50 days to ask for a piece of mail before it is shredded.',
-          'Ask donors to give through Zeffy, so there are fewer checks to mail.',
           'It scans only a few pieces of regular mail a year. Some of its pages say ten and some say five. After that, you pay for each one.',
-          'Your website always shows your city and state, and that is enough. Never use a volunteer’s home.',
-          'If you need a street address on your website, rent one. Northwest does it in 25 states for $49 a year, or $99 with an office lease. It isn’t a room to meet in.',
-          'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
+        ],
+      },
+      {
+        need: 'Have your mail opened, and get an office address',
+        pick: ['northwest-office'],
+        why: 'Northwest opens and scans the mail your charity is sent, so nothing waits in someone’s home. In 25 states, this plan also gives you an office address with its own suite number. Use it for your mail and on your website. It is a different address from the registered agent’s, which is only for legal filings.',
+        know: [
+          'Plan on $99 a year, even if you end up with a local mailbox or office. If your state isn’t on Northwest’s list, such as Pennsylvania, put the $99 toward one.',
+          'You fill in a post office form, number 1583, so that Northwest may open your mail.',
+          'Don’t have checks or packages sent there. Northwest charges extra to send the paper on to you, and its terms say that packages are generally refused. Ask donors to give through Zeffy.',
+          'You have 50 days to ask for a piece of mail before it is shredded.',
+          'It isn’t a room to work in every day. Use the address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
+          'Your website always shows your city and state, and that is enough if you have no office. Never use a volunteer’s home.',
         ],
         backups: [
           {
