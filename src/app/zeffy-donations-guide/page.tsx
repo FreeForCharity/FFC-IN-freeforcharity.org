@@ -49,8 +49,9 @@ export default function ZeffyDonationsGuide() {
             </li>
             <li>
               Verify your nonprofit: your EIN, the charity&rsquo;s bank account, and one
-              leader&rsquo;s photo ID, selfie and last four Social Security digits. It usually takes
-              1 to 3 days.
+              leader&rsquo;s photo ID, selfie and last four Social Security digits. Zeffy also asks
+              for a website. No website yet? Give your charity&rsquo;s public Facebook Page. It
+              usually takes 1 to 3 days.
             </li>
             <li>
               Create your first form: a simple donation form with suggested amounts, monthly giving

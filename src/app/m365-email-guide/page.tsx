@@ -99,8 +99,9 @@ export default function M365EmailGuide() {
           <h2 className={h2}>Step 5 — Create mailboxes and turn on MFA</h2>
           <ul>
             <li>
-              Create a mailbox per person, plus shared addresses like <em>info@</em> and{' '}
-              <em>donations@</em> (shared mailboxes are free and don&rsquo;t use a license).
+              Create a mailbox for each board member and paid staff member, plus shared addresses
+              like <em>info@</em> and <em>donations@</em> (shared mailboxes are free and don&rsquo;t
+              use a license).
             </li>
             <li>
               Turn on <strong>multi-factor authentication for every account</strong> before you do

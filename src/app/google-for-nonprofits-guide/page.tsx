@@ -70,9 +70,9 @@ export default function GoogleForNonprofitsGuide() {
             </li>
             <li>
               Verify your nonprofit through Google&rsquo;s validation partner,{' '}
-              <strong>Goodstack</strong> — if you registered there already, this is quick
-              (you&rsquo;ll need your EIN). Sign in with an address the charity controls. If you
-              want Google for your email, don&rsquo;t set up Microsoft email first.
+              <strong>Goodstack</strong> — you&rsquo;ll need your EIN. Sign in with an address the
+              charity controls. If you want Google for your email, don&rsquo;t set up Microsoft
+              email first.
             </li>
             <li>
               Google says most requests are reviewed in 2 to 14 business days. Turning on Ad Grants
