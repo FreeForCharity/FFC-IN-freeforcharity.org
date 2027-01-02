@@ -23,6 +23,11 @@ const GuidestarCandid: React.FC = () => (
       </Ext>{' '}
       lists exactly what each seal needs.
     </p>
+    <p>
+      <strong>A brand-new charity doesn’t have to wait.</strong> If no money has come in or gone out
+      yet, report 0 for your finances. New charities have reached Gold that way. Once money has
+      moved, report the real figures.
+    </p>
 
     <h2>Claim your profile</h2>
     <ol>
