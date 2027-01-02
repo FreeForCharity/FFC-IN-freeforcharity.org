@@ -49,9 +49,9 @@ export default function CharitySecurityGuide() {
           <h2 className={h2}>2. Use a password manager — and stop sharing passwords by text</h2>
           <ul>
             <li>
-              One strong, unique password per site, generated and remembered by the manager
-              (Bitwarden has a free tier that fits most charities; 1Password offers nonprofit
-              discounts).
+              One strong, unique password per site, generated and remembered by the manager (we
+              recommend LastPass, which can share logins with your team; for one person, the manager
+              built into Chrome or Edge works too).
             </li>
             <li>
               Shared accounts (the <em>info@</em> mailbox, social media) go in a shared vault — not

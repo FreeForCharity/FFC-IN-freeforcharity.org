@@ -178,7 +178,6 @@ const sectionComponents: [string, string][] = [
   ['home/SupportFreeforCharity', '../../src/components/home/SupportFreeforCharity/index'],
   ['home/Testimonials', '../../src/components/home/Testimonials/index'],
   ['pre501c3-components/Faqs', '../../src/components/pre501c3-components/Faqs/index'],
-  ['techstack-components/Hero', '../../src/components/techstack-components/Hero/index'],
   ['volunteer/Free-For-Charity', '../../src/components/volunteer/Free-For-Charity/index'],
 ]
 

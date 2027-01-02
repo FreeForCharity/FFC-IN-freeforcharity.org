@@ -1,16 +1,293 @@
 import { pageMetadata } from '@/lib/page-metadata'
-import React from 'react'
-import Hero from '@/components/techstack-components/Hero'
+import SmartLink from '@/components/ui/SmartLink'
+import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
+import {
+  techTypes,
+  toolIndex,
+  tools,
+  type Guide,
+  type Need,
+  type TechType,
+  type ToolId,
+} from '@/data/tech-stack'
 
 export const metadata = pageMetadata({
-  title: 'Tech Stack',
+  title: 'Tech Stack: The Tools We Recommend for Charities',
   description:
-    'The Free For Charity tech stack: free GitHub Pages static-site hosting, Next.js, AI-built sites (Claude and GitHub Copilot), GitHub Actions CI/CD, Cloudflare, and Microsoft 365—with the legacy WordPress architecture retained for existing sites.',
+    'The tech stack Free For Charity recommends, sorted by type: donations, forms, email, newsletters, calendars, volunteers, AI assistants, accounting, passwords and websites, with our pick, the cost and a guide for each.',
   canonical: '/techstack/',
 })
 
-const index = () => {
-  return <Hero />
+const h2 = 'font-[var(--font-faustina)] text-[30px] leading-[38px]'
+const h3 = 'font-[700] text-[20px] leading-[28px]'
+const link = 'text-[#0567B1] underline'
+
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+
+function GuideLink({ guide, tool }: { guide: Guide; tool: string }) {
+  const external = !guide.href.startsWith('/')
+  return (
+    <SmartLink
+      href={guide.href}
+      className={link}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      {guide.label}
+      <span className="sr-only">
+        : {tool}
+        {external ? ' (opens FFC Admin in a new tab)' : ''}
+      </span>
+    </SmartLink>
+  )
 }
 
-export default index
+function Cost({ id }: { id: ToolId }) {
+  const { cost, checked } = tools[id]
+  return (
+    <>
+      {cost}
+      {checked ? <span className="text-gray-600"> (checked {checked})</span> : null}
+    </>
+  )
+}
+
+function Guides({ id }: { id: ToolId }) {
+  const { name, guides } = tools[id]
+  if (guides.length === 0) return <>We don&rsquo;t have a guide yet. Ask us and we&rsquo;ll help.</>
+  return (
+    <ul className="inline">
+      {guides.map((guide, i) => (
+        <li key={guide.href} className="inline">
+          {i > 0 ? <span aria-hidden="true"> · </span> : null}
+          <GuideLink guide={guide} tool={name} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function NeedBlock({ item, step }: { item: Need; step?: number }) {
+  return (
+    <div className="mt-6">
+      <h3 className={h3}>
+        {step ? `${step}. ` : ''}
+        {item.need}
+      </h3>
+
+      <div className="mt-3 rounded-lg border-2 border-[#2A6682] bg-[#F2F8FB] p-4 md:p-5">
+        <p className="text-[15px] font-[700] text-[#1F4E64]">
+          <span aria-hidden="true">★ </span>Our pick
+        </p>
+        <p className="mt-1 text-[22px] leading-[30px] font-[700]">
+          {item.pick.map((id) => tools[id].name).join(' and ')}
+        </p>
+        <p className="mt-2">{item.why}</p>
+        {item.pick.map((id) => (
+          <div key={id} className="mt-3 text-[16px] leading-[26px]">
+            {item.pick.length > 1 ? <p className="font-[700]">{tools[id].name}</p> : null}
+            <p>
+              <strong>Cost:</strong> <Cost id={id} />
+            </p>
+            <div>
+              <strong>Guides:</strong> <Guides id={id} />
+            </div>
+          </div>
+        ))}
+        {item.askAi ? (
+          <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
+            <p>
+              <strong>Put it on your website:</strong> ask your AI assistant, &ldquo;{item.askAi}
+              &rdquo;
+            </p>
+            <p>
+              <a href="#ai" className={link}>
+                Choose an AI assistant
+              </a>
+            </p>
+          </div>
+        ) : null}
+      </div>
+
+      {item.others ? (
+        <div className="mt-4">
+          <p className="font-[700]">When to use something else:</p>
+          <ul className="mt-2 space-y-3 text-[16px] leading-[26px]">
+            {item.others.map(({ tool, when }) => (
+              <li key={tool} className="border-l-4 border-gray-300 pl-4">
+                <p>
+                  <strong>{tools[tool].name}</strong> if {lowerFirst(when)}
+                </p>
+                <p className="text-gray-700">
+                  <Cost id={tool} />
+                </p>
+                {tools[tool].guides.length > 0 ? <Guides id={tool} /> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {item.before ? (
+        <p className="mt-4 text-[16px] leading-[26px]">
+          <strong>What we used before:</strong> {item.before}
+        </p>
+      ) : null}
+
+      {item.notYet ? (
+        <p className="mt-4 rounded-lg bg-[#FBF3EA] p-4 text-[16px] leading-[26px]">
+          <strong>Not recommended yet:</strong> {lowerFirst(item.notYet)}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+function TypeSection({ type }: { type: TechType }) {
+  return (
+    <section
+      id={type.id}
+      aria-labelledby={`${type.id}-title`}
+      className="scroll-mt-32 border-t border-gray-300 pt-8 mt-10"
+    >
+      <h2 id={`${type.id}-title`} className={h2}>
+        {type.title}
+      </h2>
+      <p className="text-[15px] text-gray-600 break-words">
+        freeforcharity.org/techstack/{type.id}
+      </p>
+      {type.intro ? <p className="mt-3">{type.intro}</p> : null}
+
+      {type.needs.map((item, i) => (
+        <NeedBlock key={item.need} item={item} step={type.steps ? i + 1 : undefined} />
+      ))}
+
+      {type.avoid ? (
+        <div className="mt-6">
+          <h3 className={h3}>What we don&rsquo;t recommend</h3>
+          <ul className="mt-2 list-disc pl-6 space-y-2 text-[16px] leading-[26px]">
+            {type.avoid.map(({ what, why }) => (
+              <li key={what}>
+                <strong>{what}:</strong> {why}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  )
+}
+
+export default function TechStack() {
+  return (
+    <div className="ffc-container py-16">
+      <div className="max-w-3xl mx-auto font-[var(--font-lato)] text-[18px] leading-[28px]">
+        <h1 className="font-[var(--font-faustina)] text-[36px] leading-[46px] md:text-[48px] md:leading-[60px] mb-6">
+          The Free For Charity tech stack
+        </h1>
+        <p className="mb-4">
+          These are the tools we recommend for running a small charity, sorted by what you need to
+          do. Our pick comes first. If you already have something that works, keep it.
+        </p>
+        <p className="mb-4">
+          To add one to your website, open the account yourself, then ask{' '}
+          <a href="#ai" className={link}>
+            an AI assistant
+          </a>{' '}
+          to do the rest. You don&rsquo;t need to edit any files.
+        </p>
+
+        <nav aria-label="Types of tools" className="rounded-lg border border-gray-300 p-4 md:p-5">
+          <p className="font-[700]">What do you need?</p>
+          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+            {techTypes.map((type) => (
+              <li key={type.id}>
+                <a href={`#${type.id}`} className={`${link} inline-block py-1.5`}>
+                  {type.title}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="#a-to-z" className={`${link} inline-block py-1.5`}>
+                Every tool, A to Z
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        {techTypes.map((type) => (
+          <TypeSection key={type.id} type={type} />
+        ))}
+
+        <section
+          id="a-to-z"
+          aria-labelledby="a-to-z-title"
+          className="scroll-mt-32 border-t border-gray-300 pt-8 mt-10"
+        >
+          <h2 id="a-to-z-title" className={h2}>
+            Every tool, A to Z
+          </h2>
+          <ul className="mt-4 space-y-2 text-[16px] leading-[26px]">
+            {toolIndex.map((tool) => (
+              <li key={tool.id}>
+                <strong>{tool.name}:</strong>{' '}
+                {tool.types.map((type, i) => (
+                  <span key={type.id}>
+                    {i > 0 ? ', ' : ''}
+                    <a href={`#${type.id}`} className={link}>
+                      {lowerFirst(type.title)}
+                    </a>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="about-list-title" className="border-t border-gray-300 pt-8 mt-10">
+          <h2 id="about-list-title" className={h2}>
+            About this list
+          </h2>
+          <p className="mt-3">
+            We read each price with a date on the company&rsquo;s own website in that month. Prices
+            are for the United States and they change, so check before you sign up.
+          </p>
+          <p className="mt-3">
+            We use Zeffy for our own fundraising. GitHub gives us its paid Team plan at no charge,
+            and we use Microsoft&rsquo;s offers for nonprofits. The choice of tool is always yours,
+            and so is the account.
+          </p>
+          <p className="mt-3">
+            Want to see how we build and run charity websites?{' '}
+            <SmartLink
+              href={ffcAdminUrl(adminLinks.techstack.newModel)}
+              className={link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read how FFC runs its own systems
+              <span className="sr-only"> (opens FFC Admin in a new tab)</span>
+            </SmartLink>
+            . If your website is still on WordPress,{' '}
+            <SmartLink
+              href={ffcAdminUrl(adminLinks.techstack.legacy)}
+              className={link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              this page covers the older setup
+              <span className="sr-only"> (opens FFC Admin in a new tab)</span>
+            </SmartLink>
+            .
+          </p>
+          <p className="mt-3">
+            Not sure what fits?{' '}
+            <SmartLink href="/contact-us/" className={link}>
+              Contact us
+            </SmartLink>{' '}
+            and tell us what you want to do.
+          </p>
+        </section>
+      </div>
+    </div>
+  )
+}
