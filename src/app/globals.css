@@ -196,7 +196,7 @@ body {
   .prose ol:not([class]):not(:where(.not-prose, .not-prose *)) {
     list-style-type: decimal;
   }
-  .prose :where(ul, ol):not([class]) > li + li {
+  .prose :where(ul, ol):not([class]):not(:where(.not-prose, .not-prose *)) > li + li {
     margin-block-start: 0.5em;
   }
   .prose a:not([class]):not(:where(.not-prose, .not-prose *)) {
