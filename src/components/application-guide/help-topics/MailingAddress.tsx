@@ -64,10 +64,10 @@ const MailingAddress: React.FC = () => (
       packages are generally refused.
     </p>
     <p>
-      An approved 501(c)(3) can get it through us for $70 a year instead of $125, under our central
-      Northwest account, so renewals and mail routing are handled consistently. Prefer to hold your
-      own account? That works too, at Northwest’s price. Either way, ask us through our{' '}
-      <Link href="/contact-us/">contact page</Link>.
+      Your charity can get it through us for $70 a year instead of $125, before or after IRS
+      approval, under our central Northwest account, so renewals and mail routing are handled
+      consistently. Prefer to hold your own account? That works too, at Northwest’s price. Either
+      way, ask us through our <Link href="/contact-us/">contact page</Link>.
     </p>
 
     <h2>Registering in more than one state</h2>

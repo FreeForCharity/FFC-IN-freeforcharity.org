@@ -1567,7 +1567,7 @@ export const techTypes: TechType[] = [
       before: 225,
       after: 170,
       license: 'Northwest registered agent in one state, and its yearly state report filing',
-      note: 'The registered agent is $125 a year from Northwest, or $70 through us. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      note: 'The registered agent is $125 a year from Northwest, or $70 through us, before and after approval. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -1662,7 +1662,7 @@ export const techTypes: TechType[] = [
         ],
         know: [
           'Signing up for the registered agent also signs you up for the yearly report. Northwest charges your card about 90 days before the state’s deadline. You can cancel that part at any time and file the report yourself.',
-          'Are you an approved 501(c)(3)? Get it through us for $70 a year instead of $125. Ask us on our contact page before you sign up with Northwest yourself.',
+          'Get it through us for $70 a year instead of $125, before or after IRS approval. Ask us on our contact page before you sign up with Northwest yourself.',
         ],
       },
       {
@@ -2036,8 +2036,11 @@ export const techTypes: TechType[] = [
   },
 ]
 
-/** What a charity skips until approval, because our free spreadsheet does the job. */
-export const waitsForApproval = 1680
+/**
+ * What comes off the public price before approval: QuickBooks, because our free
+ * spreadsheet does the job, and $55 for the registered agent through us.
+ */
+export const savedBeforeApproval = 1680 + 55
 
 const dollarsOf = (cost: YearlyCost) => (typeof cost === 'number' ? cost : 0)
 

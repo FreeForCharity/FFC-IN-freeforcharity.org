@@ -4,8 +4,8 @@ import {
   specialists,
   suites,
   techTypes,
+  savedBeforeApproval,
   tools,
-  waitsForApproval,
   yearlyTotal,
   type TechType,
   type ToolId,
@@ -125,10 +125,10 @@ function PicksAndCosts() {
       </table>
       <p className="mt-3 text-[15px] leading-[22px]">
         <strong>
-          Before IRS approval you pay {dollars(yearlyTotal.before - waitsForApproval)}
+          Before IRS approval you pay {dollars(yearlyTotal.before - savedBeforeApproval)}
         </strong>{' '}
-        a year, not the full public price, because our free spreadsheet does your books until you
-        can get QuickBooks. All of these are estimates.
+        a year, not the full public price. Our free spreadsheet does your books until you can get
+        QuickBooks, and the registered agent is $70 through us. All of these are estimates.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
         <strong>Always two people:</strong> we require two people with the same license and the same
