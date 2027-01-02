@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest import mock
 
 sys.dont_write_bytecode = True
@@ -167,6 +168,43 @@ class Bundles(unittest.TestCase):
             back = os.path.join(d, "back")
             subprocess.run(["git", "clone", "-q", "--mirror", made["path"], back], check=True)
             self.assertEqual(job.refs_of(back), job.refs_of(source))
+
+    def test_large_files_come_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            source, work = os.path.join(d, "source"), os.path.join(d, "work")
+            os.makedirs(source), os.makedirs(work)
+            self.git(source, "init", "-b", "main")
+            self.git(source, "lfs", "install", "--local")
+            self.git(source, "lfs", "track", "*.mp4")
+            for text in ("first version", "second version"):
+                with open(os.path.join(source, "film.mp4"), "w") as f:
+                    f.write(text)
+                self.git(source, "add", ".")
+                self.git(source, "commit", "-m", text)
+            zipped, back = os.path.join(d, "large.zip"), os.path.join(d, "back")
+            made = job.bundle({"clone_url": "file://" + source}, None, work)
+            mirror = os.path.join(work, "mirror")
+            self.assertEqual(job.large_files(mirror, None, zipped), 2)
+            # The steps in READ ME.txt.
+            skip = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}
+            subprocess.run(["git", "clone", "-q", made["path"], back], check=True, env=skip)
+            with open(os.path.join(back, "film.mp4")) as f:
+                self.assertIn("git-lfs", f.read())
+            with zipfile.ZipFile(zipped) as z:
+                z.extractall(os.path.join(back, ".git", "lfs", "objects"))
+            self.git(back, "lfs", "checkout")
+            with open(os.path.join(back, "film.mp4")) as f:
+                self.assertEqual(f.read(), "second version")
+
+            shutil.rmtree(os.path.join(source, ".git", "lfs"))
+            shutil.rmtree(os.path.join(mirror, "lfs"))
+            with self.assertRaises(clouds.Problem):
+                job.large_files(mirror, None, zipped)
+
+    def test_no_large_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.git(d, "init", "--bare", "-b", "main")
+            self.assertEqual(job.large_files(d, None, os.path.join(d, "x.zip")), 0)
 
 
 RECORDS = [

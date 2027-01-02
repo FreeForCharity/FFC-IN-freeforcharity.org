@@ -9,11 +9,11 @@ charity's site and domain records would still be there. WHMCS has its own nightl
 
 Everything sits in `1-Backups/Weekly copy of sites and domains`.
 
-| Folder          | What it holds                                                                                                                                                          | Kept                                      |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `Sites/<date>/` | One `.bundle` file per repository, with every branch and the full history. `github-data.zip` with issues, pull requests, comments and settings. `copy.json`, the list. | The last 4, then one a month for 6 months |
-| `Domains/`      | `domains-<date>.zip`, with a `.zone` file and a `.json` file per domain, in both of FFC's Cloudflare accounts                                                          | One year                                  |
-| `Tag Manager/`  | `tag-manager-<date>.zip`, the newest export from the hub's workflow 504                                                                                                | One year                                  |
+| Folder          | What it holds                                                                                                                                                                                                                                    | Kept                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| `Sites/<date>/` | One `.bundle` file per repository, with every branch and the full history. A `.large-files.zip` beside it where a site keeps large files in Git LFS. `github-data.zip` with issues, pull requests, comments and settings. `copy.json`, the list. | The last 4, then one a month for 6 months |
+| `Domains/`      | `domains-<date>.zip`, with a `.zone` file and a `.json` file per domain, in both of FFC's Cloudflare accounts                                                                                                                                    | One year                                  |
+| `Tag Manager/`  | `tag-manager-<date>.zip`, the newest export from the hub's workflow 504                                                                                                                                                                          | One year                                  |
 
 Not in it: the values of keys and passwords (they live in the key vault), repository wikis and
 discussions, WHMCS, and Zeffy.
@@ -22,8 +22,10 @@ discussions, WHMCS, and Zeffy.
 
 1. Open the newest folder in `Sites` and download that site's `.bundle` file.
 2. Turn it back into a repository: `git clone FFC-EX-example.org.bundle my-site`
-3. Push it to a new repository, on GitHub or another host, and run the site's normal build.
-4. Check the pages, then point the domain at the new address.
+3. If there is a `.large-files.zip` with the same name, unzip it into `my-site/.git/lfs/objects`
+   and run `git lfs checkout` in `my-site`.
+4. Push it to a new repository, on GitHub or another host, and run the site's normal build.
+5. Check the pages, then point the domain at the new address.
 
 ## Restore a domain
 
