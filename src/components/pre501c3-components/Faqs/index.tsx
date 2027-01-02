@@ -96,6 +96,12 @@ const index = () => {
                 approved
               </li>
               <li>
+                Temporary forwarding, once your domain is live: mail sent to
+                info@yourcharityname.org reaches your free Gmail or Outlook.com address. Your
+                replies still come from that free address. This is only for groups waiting on the
+                IRS. Once you are approved, you must apply for Microsoft or Google nonprofit email.
+              </li>
+              <li>
                 Your charity website on GitHub Pages (a fast, secure static site), which also helps
                 with your IRS application
               </li>

@@ -67,7 +67,9 @@ const AfterYouApply: React.FC<AfterYouApplyProps> = ({ track, children }) => (
           <p className={pClass}>
             Charity email comes only after the IRS approves your 501(c)(3). Until then, use a free
             yourcharityname@gmail.com or yourcharityname@outlook.com address, owned by the
-            organization rather than one person.
+            organization rather than one person. Once your domain is live, we can forward
+            info@yourcharityname.org to it for now. That is temporary: once you are approved, you
+            must apply for Microsoft or Google nonprofit email.
           </p>
         )}
       </div>

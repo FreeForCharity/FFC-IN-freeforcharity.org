@@ -935,6 +935,7 @@ export const techTypes: TechType[] = [
           },
         ],
         know: [
+          'Still waiting for the IRS? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
