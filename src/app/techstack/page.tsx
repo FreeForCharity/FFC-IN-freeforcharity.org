@@ -122,7 +122,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
                 {tools[tool].guides.length > 0 ? <Guides id={tool} /> : null}
                 {know ? (
                   <>
-                    <p className="mt-2 font-[700]">Before you sign up:</p>
+                    <p className="mt-2 font-[700]">Good to know:</p>
                     <ul className="list-disc pl-6">
                       {know.map((fact) => (
                         <li key={fact}>{fact}</li>
@@ -136,15 +136,20 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         </div>
       ) : null}
 
+      {item.know ? (
+        <div className="mt-4">
+          <p className="font-[700]">Good to know:</p>
+          <ul className="mt-2 list-disc pl-6 space-y-2 text-[16px] leading-[26px]">
+            {item.know.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {item.before ? (
         <p className="mt-4 text-[16px] leading-[26px]">
           <strong>What we used before:</strong> {item.before}
-        </p>
-      ) : null}
-
-      {item.notYet ? (
-        <p className="mt-4 rounded-lg bg-[#FBF3EA] p-4 text-[16px] leading-[26px]">
-          <strong>Not recommended yet:</strong> {item.notYet}
         </p>
       ) : null}
     </div>
