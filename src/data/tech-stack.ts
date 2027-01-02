@@ -879,7 +879,13 @@ export const techTypes: TechType[] = [
         ],
         others: [
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
-          { tool: 'gemini', when: 'You already use Google’s AI.' },
+          {
+            tool: 'gemini',
+            when: 'You already use Google’s AI.',
+            know: [
+              'The Gemini app can’t change your website. Google Antigravity can, on a computer.',
+            ],
+          },
           {
             tool: 'copilot',
             when: 'You are happy working in a code editor and want a free plan. Changing your website from its web page or your phone needs a paid plan, from $10 a month.',
