@@ -241,13 +241,17 @@ function Warning({ id, title, text, rules, close }: NonNullable<TechType['warnin
       ))}
       <p className="mt-4 font-[700]">Some of the rules, and who they bind:</p>
       <ul className="mt-2 list-disc space-y-2 pl-6 text-[16px] leading-[26px]">
-        {rules.map(({ name, rule, source, href }) => (
+        {rules.map(({ name, rule, sources }) => (
           <li key={name}>
-            <strong>{name}:</strong> {rule}{' '}
-            <SmartLink href={href} className={link} target="_blank" rel="noopener noreferrer">
-              {source}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </SmartLink>
+            <strong>{name}:</strong> {rule}
+            {sources.map(({ label, href }) => (
+              <span key={href} className="block">
+                <SmartLink href={href} className={link} target="_blank" rel="noopener noreferrer">
+                  {label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </SmartLink>
+              </span>
+            ))}
           </li>
         ))}
       </ul>
@@ -326,8 +330,8 @@ export default function TechStack() {
               <strong>Copy the lines that say &ldquo;Ask your AI agent&rdquo;.</strong> They are for
               websites we built. Start with your website&rsquo;s name on GitHub, such as &ldquo;In
               FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End with &ldquo;Show me the change, then
-              open a pull request. Don&rsquo;t merge it.&rdquo; You read it and press Merge
-              yourself.
+              open a pull request. Don&rsquo;t merge it.&rdquo; A pull request is a change that
+              waits for your yes. You read it on GitHub and press Merge yourself.
             </li>
             <li>
               <strong>Already use something else?</strong>{' '}
@@ -393,7 +397,7 @@ export default function TechStack() {
           <p className="mt-3">
             We use Zeffy for our own fundraising. GitHub gives us its paid Team plan at no charge,
             and we use Microsoft&rsquo;s offers for nonprofits. Your accounts belong to your
-            charity.
+            charity. The one exception is Northwest, if you ask us to set it up under our account.
           </p>
           <p className="mt-3">
             Want to see how we build and run charity websites?{' '}

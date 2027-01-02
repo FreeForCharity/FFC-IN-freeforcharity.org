@@ -46,7 +46,8 @@ function PicksAndCosts() {
         Our pick for each job, and its yearly cost
       </h3>
       <p className="mt-1 text-[15px] leading-[22px]">
-        Press a tool to set it up. The costs are for two people who run a charity with our picks.
+        Press a tool to set it up. The costs are for an ordinary year, with two people running the
+        charity. Offers for approved charities start once the IRS approves you.
       </p>
       <table aria-labelledby="picks-title" className="mt-3 w-full text-[16px] leading-[24px]">
         <thead>
@@ -115,8 +116,8 @@ function PicksAndCosts() {
         included.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
-        <strong>To spend less:</strong> Meta Muse is a free agent, LastPass is free for one person,
-        and you can publish a phone number you already have.
+        <strong>To spend less:</strong> use Meta Muse as your agent. LastPass is free for one
+        person, and you can publish a phone number you already have.
       </p>
     </div>
   )
@@ -210,7 +211,7 @@ function SuiteCards() {
     'inline-block rounded-full border border-[#2A6682] bg-[#F2F8FB] px-3 py-1 text-[14px] leading-[20px] text-[#1F4E64]'
   return (
     <div>
-      <h3 className={h3}>Everything one account gives you</h3>
+      <h3 className={h3}>What each one covers</h3>
       <div className="mt-3 space-y-4">
         <div className={panel}>
           <h4 className="text-[18px] leading-[26px] font-[700]">AI agent</h4>

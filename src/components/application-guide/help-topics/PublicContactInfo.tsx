@@ -92,7 +92,7 @@ const PublicContactInfo: React.FC<{ track: Track }> = ({ track }) => (
     <h3>Location: city and state, plus an optional street address</h3>
     <p>
       Your footer always shows your city and state. If you give a public street address on the
-      application, we add it too. Use an office, commercial mailbox or registered-agent address,
+      application, we add it too. Use an office, a commercial mailbox or a rented office address,
       never a volunteer’s home. Many charities have no public office, so the street address is
       optional. For help choosing one, see{' '}
       <Link href={`/${track}/help/mailing-address/`}>choosing a mailing address</Link>.

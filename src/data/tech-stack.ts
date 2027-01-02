@@ -722,7 +722,7 @@ export interface TechType {
     id: string
     title: string
     text: string[]
-    rules: { name: string; rule: string; source: string; href: string }[]
+    rules: { name: string; rule: string; sources: { label: string; href: string }[] }[]
     close: string
   }
   /** What we recommend against, and why. */
@@ -734,11 +734,11 @@ export const techTypes: TechType[] = [
     id: 'ai',
     title: 'AI agents',
     short: 'AI agent',
-    top: [['claude']],
+    top: [['claude'], ['muse']],
     yearly: {
       before: 240,
       after: 192,
-      note: 'Claude Pro for one person, then the nonprofit price for two.',
+      note: 'Claude Pro for one person, then the nonprofit price for two. Meta Muse is free.',
     },
     intro:
       'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words, it does the work, and you read it and approve it.',
@@ -853,7 +853,7 @@ export const techTypes: TechType[] = [
           {
             tool: 'givebutter',
             giveUp:
-              'It is free only while it can ask your donors for a tip. With tips off, it takes 3% plus card fees. It is the one we would move you to if Zeffy ever closed.',
+              'It is free only while it can ask your donors for a tip. With tips off, it takes 3% plus card fees. ',
           },
           {
             tool: 'eventbrite',
@@ -898,7 +898,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 0,
       after: 0,
-      note: 'Free at a Candid partner location, or for a year if your Gold seal earns it. Bought outright, it is $1,199 a year.',
+      note: 'Free in person at a Candid partner location. At home it is $1,199 a year, unless your Gold seal earns you a free year.',
     },
     aiHelps:
       'Drafts applications from your mission plan, and keeps the list of what is due and when.',
@@ -935,10 +935,7 @@ export const techTypes: TechType[] = [
     id: 'forms',
     title: 'Contact, forms, signing and chat',
     short: 'Forms, signing and chat',
-    top: [
-      ['google-forms', 'microsoft-forms'],
-      ['google-esignature', 'boldsign'],
-    ],
+    top: [['google-forms', 'microsoft-forms'], ['google-esignature', 'boldsign'], ['tawk-to']],
     yearly: {
       before: 0,
       after: 0,
@@ -978,7 +975,7 @@ export const techTypes: TechType[] = [
         need: 'Get documents signed',
         pick: ['google-esignature', 'boldsign'],
         either: true,
-        why: 'Use Google’s own signing if your email is with Google and you pay for Business Standard for the person who sends. It works inside Google Docs and Drive, so there is no extra account. Otherwise use BoldSign, which is free for one sender. Either way, people can sign from a phone or computer.',
+        why: 'Use Google’s own signing if your email is with Google and you pay for Business Standard for the person who sends. It works inside Google Docs and Drive, so there is no extra account. Otherwise use BoldSign, which is free for one sender. With BoldSign, people sign from a phone or computer and don’t need an account.',
         know: [
           'Is your email with Microsoft? Its own signing costs $2 for each request and needs an Azure account, so use BoldSign.',
           'For BoldSign, apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
@@ -1043,7 +1040,7 @@ export const techTypes: TechType[] = [
   {
     id: 'intake',
     title: 'Mission intake',
-    short: 'Requests for help',
+    short: 'Mission intake',
     top: [['google-forms', 'microsoft-forms'], ['monday']],
     yearly: { before: 0, after: 0 },
     aiHelps:
@@ -1087,8 +1084,9 @@ export const techTypes: TechType[] = [
         ],
         know: [
           'Can’t get approved? Use your Google or Microsoft form. In Google’s, people sign in to a Google account to attach a file. In Microsoft’s, people outside your charity can’t attach files, so ask them to email their papers to you.',
-          'The free seats need approval. Open an account, then send monday.com’s nonprofit form with your IRS letter. It says the answer usually takes 2 to 3 days.',
-          'It turns away some nonprofits, such as schools, hospitals, political groups and fraternal societies.',
+          'The free seats need approval. Open an account, then send monday.com’s nonprofit form with your IRS letter. Goodstack checks it first, and then it takes 2 to 3 days.',
+          'It turns away some nonprofits, such as schools, hospitals, political groups and fraternal societies. Its pages disagree about churches, so a church should ask first.',
+          'You confirm your nonprofit status again every year. If you miss it, monday.com charges the full price.',
           'Don’t use the free seats for medical records. They aren’t covered by monday.com’s health privacy (HIPAA) agreement.',
           'We take our own applications through WHMCS. It was made for web hosting companies, so it suits us and few other charities.',
         ],
@@ -1120,7 +1118,12 @@ export const techTypes: TechType[] = [
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
     short: 'Email, files and meetings',
-    top: [['google-workspace', 'microsoft-365'], ['google-voice']],
+    top: [
+      ['google-workspace', 'microsoft-365'],
+      ['google-meet', 'teams'],
+      ['github-issues'],
+      ['google-voice'],
+    ],
     yearly: {
       before: 120,
       after: 120,
@@ -1202,7 +1205,14 @@ export const techTypes: TechType[] = [
     id: 'social',
     title: 'Newsletters, design and social media',
     short: 'News, design and video',
-    top: [['zeffy'], ['canva'], ['facebook'], ['linkedin'], ['youtube']],
+    top: [
+      ['zeffy'],
+      ['canva'],
+      ['facebook'],
+      ['linkedin'],
+      ['google-vids', 'clipchamp'],
+      ['youtube'],
+    ],
     yearly: { before: 0, after: 0 },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
@@ -1243,7 +1253,7 @@ export const techTypes: TechType[] = [
           'Write three short posts for our charity’s Facebook and LinkedIn Pages about OUR NEWS. Ask me for any fact you need, and don’t make anything up. Keep each one under 80 words.',
         askAiAnywhere: true,
         know: [
-          'Scheduling isn’t in Canva’s ordinary free plan. It comes with Canva for Nonprofits, which is free once the IRS approves you.',
+          'Scheduling isn’t in Canva’s ordinary free plan. It comes with Canva for Nonprofits, which is free once the IRS approves you. Until then, post by hand, or schedule Facebook posts with Meta Business Suite, which is free.',
           'Canva can schedule to Facebook Pages, LinkedIn Pages and Instagram, among others. It can’t post to a personal Facebook profile.',
           'On your Canva team, only administrators and brand designers can schedule.',
           'For Instagram, you need an Instagram Business account and a computer, not a phone.',
@@ -1254,7 +1264,6 @@ export const techTypes: TechType[] = [
             tool: 'meta-business-suite',
             giveUp:
               'It schedules to Facebook and Instagram only, so you would post to LinkedIn yourself.',
-            know: ['It is free, and it is fine to use while you wait for the IRS.'],
           },
         ],
         before:
@@ -1294,7 +1303,7 @@ export const techTypes: TechType[] = [
     id: 'calendar',
     title: 'Calendar and appointments',
     short: 'Calendar and bookings',
-    top: [['google-calendar', 'bookings']],
+    top: [['google-calendar', 'outlook-calendar'], ['bookings']],
     yearly: { before: 0, after: 0 },
     aiHelps: 'Updates your events page and takes down what has passed.',
     needs: [
@@ -1408,11 +1417,11 @@ export const techTypes: TechType[] = [
     aiHelps:
       'Gets your answers ready for each application, and adds your Candid seal to the website.',
     intro:
-      'All of these need the IRS to approve you first. We require two of them from every 501(c)(3): Candid’s Gold seal, and TechSoup, because that is how you get QuickBooks.',
+      'Most of these need the IRS to approve you first. We require two of them from every 501(c)(3): Candid’s Gold seal, and TechSoup, because that is how you get QuickBooks.',
     steps: true,
     needs: [
       {
-        need: 'Get confirmed once, and get your AI agent for $8',
+        need: 'Get your AI agent for $8 a person',
         pick: ['goodstack'],
         why: 'Start here. Goodstack checks your nonprofit status for Claude’s $8 price, and for Google, Microsoft, Canva and Adobe. You still apply to each one.',
       },
@@ -1451,12 +1460,12 @@ export const techTypes: TechType[] = [
   {
     id: 'legal',
     title: 'Legal services and entity management',
-    short: 'Legal and yearly filings',
-    top: [['northwest']],
+    short: 'Legal and entity management',
+    top: [['northwest'], ['wells-fargo'], ['trustlaw']],
     yearly: {
       before: 225,
       after: 225,
-      note: 'Northwest’s legal address, $125, and your yearly state report, $100. Your state’s own fee is extra.',
+      note: 'Northwest’s legal address, $125, and your yearly state report, $100, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -1466,7 +1475,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Form your nonprofit with your state',
         pick: ['northwest'],
-        why: 'It files the papers that create your nonprofit corporation, and takes your legal and state mail after that. It also keeps a board member’s home address off the public record. It is what we use ourselves.',
+        why: 'It files the papers that create your nonprofit corporation, and takes your legal and state mail after that. It can also keep a board member’s home address off the public record. It is what we use ourselves.',
         backups: [
           {
             tool: 'state-business-office',
@@ -1566,11 +1575,11 @@ export const techTypes: TechType[] = [
       {
         need: 'Give your charity a legal address',
         pick: ['northwest'],
-        why: 'Use Northwest’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it keeps every board member’s home off the public record. Don’t have checks or packages sent there. Northwest scans mail and charges extra to send the paper on to you, and its terms say that packages are generally refused.',
+        why: 'Use Northwest’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it can keep a board member’s home off the public record. Don’t have checks or packages sent there. Northwest scans mail and charges extra to send the paper on to you, and its terms say that packages are generally refused.',
         know: [
           'You have 50 days to ask for a piece of mail before it is shredded.',
           'Ask donors to give through Zeffy, so there are fewer checks to mail.',
-          'It scans up to 10 pieces of regular mail a year. After that, each one costs $15.',
+          'It scans only a few pieces of regular mail a year. Some of its pages say ten and some say five. After that, you pay for each one.',
           'Your website always shows your city and state, and that is enough. Never use a volunteer’s home.',
           'If you need a street address on your website, rent one. Northwest does it in 25 states for $49 a year, or $99 with an office lease. It isn’t a room to meet in.',
           'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
@@ -1639,7 +1648,7 @@ export const techTypes: TechType[] = [
     yearly: { before: 0, after: 0 },
     aiHelps: 'Reads your reports, tells you what they mean, and fixes the page that people leave.',
     intro:
-      'These five work together, and each adds something the others don’t. Set them up in this order.',
+      'All five are our picks, and each adds something the others don’t. Set up the first four in this order. Then add the Meta Pixel to them.',
     steps: true,
     needs: [
       {
@@ -1699,6 +1708,7 @@ export const techTypes: TechType[] = [
           'It works in both. For Google, upload the file to your charity’s Google Drive and open it with Sheets.',
           'Give each payment a category and a fund. A fund is money given for one purpose, such as a building.',
           'Keep the receipts in your charity’s own folder, by year.',
+          'Moving money between checking and savings is one row. Choose Checking as the bank account and Savings as the category.',
           'When you move, bring in either the journal entries or the bank file for the same months, never both. Otherwise every payment counts twice.',
         ],
       },
@@ -1726,7 +1736,7 @@ export const techTypes: TechType[] = [
     id: 'security',
     title: 'Passwords and account safety',
     short: 'Passwords',
-    top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator']],
+    top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator'], ['passkeys']],
     yearly: { before: 102, after: 102, note: 'LastPass Teams for two people. It is free for one.' },
     aiHelps:
       'Writes your sign-in checklist and tells you which accounts still need a code. Never give it a password.',
@@ -1778,7 +1788,7 @@ export const techTypes: TechType[] = [
     title: 'Your website and domain',
     short: 'Website and domain',
     top: [['github-pages'], ['cloudflare']],
-    yearly: { before: 0, after: 0, note: 'We pay for your .org.' },
+    yearly: { before: 0, after: 0, note: 'If we build your website, we pay for your .org.' },
     aiHelps:
       'Builds your pages, makes every change, and records on GitHub what changed, when and why.',
     intro:
@@ -1825,7 +1835,7 @@ export const techTypes: TechType[] = [
             giveUp:
               'We don’t recommend it. On the free plan, Vercel can shut an app down without notice, and can use what you put there to train AI.',
             know: [
-              'Its free plan is for non-commercial use, and Vercel’s support has confirmed to us that nonprofits can use it. Its written terms don’t name nonprofits, so ask first if your app would take payments.',
+              'Its free plan is for non-commercial use, and Vercel’s support has confirmed to us that nonprofits can use it. Its written terms don’t name nonprofits, so ask first if your app would take payments or sell tickets.',
             ],
           },
         ],
@@ -1835,37 +1845,67 @@ export const techTypes: TechType[] = [
       id: 'apps',
       title: 'Why we don’t support apps',
       text: [
-        'An app that people type into stores what they type, and your charity becomes responsible for it. If that information gets out, you can owe letters to every person affected, reports to your state and sometimes to the federal government, and the cost of putting it right. A small charity can lose everything that way.',
+        'An app that people type into stores what they type, and your charity becomes responsible for it. An app that breaks, or that nobody looks after once its builder leaves, can lose those records for good. If the information gets out, you can owe letters to every person affected, reports to your state and sometimes to the federal government, and the cost of putting it right. A small charity can lose everything that way.',
         'The risk is highest if you work with children, or if you hold names and addresses, ID numbers, payment details or medical information. The companies behind the tools on this page have people whose whole job is to keep that information safe. You don’t.',
       ],
       rules: [
         {
           name: 'Personal information',
           rule: 'Every state has a law on telling people when their information gets out, and many of them cover nonprofits. In Pennsylvania you tell each person without unreasonable delay. If more than 500 people there are affected, you tell the Attorney General at the same time. If Social Security, bank account or driver’s license numbers got out, you also pay for a year of credit monitoring.',
-          source: 'FTC guide to data breaches',
-          href: 'https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business',
+          sources: [
+            {
+              label: 'FTC guide to data breaches',
+              href: 'https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business',
+            },
+            {
+              label: 'Pennsylvania’s rules',
+              href: 'https://www.attorneygeneral.gov/report-a-data-breach/bpina/',
+            },
+          ],
         },
         {
-          name: 'Medical information',
-          rule: 'HIPAA covers most clinics and health plans, and the companies that handle records for them. They have at most 60 days to tell each person, and they report to the federal health department. Other health apps, a nonprofit’s included, can fall under the FTC’s Health Breach Notification Rule. Breaking that one can cost up to $53,088 for each violation.',
-          source: 'FTC page on the health rule',
-          href: 'https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0',
+          name: 'Medical records',
+          rule: 'HIPAA covers health plans, and clinics and other providers that send bills or insurance claims electronically. They must tell each person within 60 days and report to the federal health department. A company that handles records for them must tell them.',
+          sources: [
+            {
+              label: 'Federal health department on HIPAA breaches',
+              href: 'https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html',
+            },
+          ],
+        },
+        {
+          name: 'Health apps',
+          rule: 'An app that keeps people’s health information can fall under the FTC’s Health Breach Notification Rule even when HIPAA doesn’t apply, and that includes a nonprofit’s app. You have at most 60 days to tell each person, and you report to the FTC. Breaking the rule can cost up to $53,088 for each violation.',
+          sources: [
+            {
+              label: 'FTC page on the health rule',
+              href: 'https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0',
+            },
+          ],
         },
         {
           name: 'Children',
           rule: 'The federal children’s privacy law, COPPA, covers websites and apps that collect information from children under 13. Most nonprofits are outside it, but the FTC asks them to protect children the same way, and your state’s laws still apply.',
-          source: 'FTC answers on COPPA',
-          href: 'https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions',
+          sources: [
+            {
+              label: 'FTC answers on COPPA',
+              href: 'https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions',
+            },
+          ],
         },
         {
           name: 'Payment cards',
           rule: 'The card companies’ own security standard, PCI DSS, applies to anyone who takes card payments. It isn’t a law, but it comes with your right to take cards. Zeffy’s own checkout keeps card numbers away from you.',
-          source: 'PCI Security Standards Council',
-          href: 'https://www.pcisecuritystandards.org/',
+          sources: [
+            {
+              label: 'PCI Security Standards Council',
+              href: 'https://www.pcisecuritystandards.org/',
+            },
+          ],
         },
       ],
       close:
-        'This is general information, not legal advice. The rules that apply depend on your state and your work, so ask a lawyer. TrustLaw, under Legal services, can find you one for free.',
+        'This is general information, not legal advice. The rules that apply depend on your state and your work, so ask a lawyer. TrustLaw, under Legal services, may be able to match you with one for free.',
     },
     avoid: [
       {
@@ -1946,7 +1986,7 @@ export const suites: Suite[] = [
       { what: 'Email at your domain', type: 'email' },
       { what: 'Files (Drive)', type: 'email' },
       { what: 'Video calls (Meet)', type: 'email' },
-      { what: 'Phone number (Voice, paid)', type: 'email' },
+      { what: 'Phone number (Voice, paid, on a personal account)', type: 'email' },
       { what: 'Forms', type: 'forms' },
       { what: 'Signing (paid plan)', type: 'forms' },
       { what: 'Request for help form', type: 'intake' },
@@ -1989,7 +2029,7 @@ export const suites: Suite[] = [
       { what: 'Request for help form', type: 'intake' },
       { what: 'Events calendar', type: 'calendar' },
       { what: 'Booking page', type: 'calendar' },
-      { what: 'Video maker (Clipchamp)', type: 'social' },
+      { what: 'Video maker (Clipchamp, on a personal account)', type: 'social' },
       { what: '$2,000 a year in cloud credits (Azure)', type: 'website', helps: true },
       { what: 'Up to 75% off other plans', type: 'trust' },
       { what: 'Core documents folder', type: 'legal', helps: true },

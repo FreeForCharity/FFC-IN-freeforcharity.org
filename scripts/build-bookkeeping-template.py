@@ -80,6 +80,11 @@ def header(sheet, row, names, widths=None):
             sheet.column_dimensions[cell.column_letter].width = widths[i - 1]
 
 
+def at(column, row):
+    """A Ledger cell by its place, so the link survives when someone deletes a row."""
+    return f"INDEX(Ledger!${column}:${column},{row})"
+
+
 def put(sheet, ref, value, fmt=None, bold=False, fill=None):
     cell = sheet[ref]
     cell.value = value
@@ -102,7 +107,8 @@ def start_here(sheet):
         ("2. Pick a category and a fund from the lists. Add your own on the Categories and Funds sheets.", False),
         ("3. Look at the Check column. If it says anything, fix that row.", False),
         ("4. Keep the receipt in your charity's own folder, by year.", False),
-        ("5. Delete the four example rows before you start. Start a new copy every January.", False),
+        ("5. Moving money between checking and savings is one row. Bank account is Checking, and the category is Savings.", False),
+        ("6. Delete the four example rows before you start. Start a new copy every January.", False),
         ("Keep donors' names and addresses in Zeffy, not here.", False),
         ("", False),
         ("Every month", True),
@@ -145,7 +151,8 @@ def ledger(sheet):
             f'IF(SUM(F{r}:G{r})<=0,"Use an amount above zero",'
             f"IF(COUNTIF(Categories!$A$2:$A${ACCOUNT_ROWS + 1},C{r})=0,\"Pick a category from the list\","
             f"IF(COUNTIF(Funds!$A$2:$A${FUND_ROWS + 1},D{r})=0,\"Pick a fund from the list\","
-            f'IF(E{r}="","Add the bank account","")))))))',
+            f'IF(E{r}="","Add the bank account",'
+            f'IF(E{r}=C{r},"Pick a different category",""))))))))',
         )
     for ref, formula in (
         (f"C2:C{LAST}", f"Categories!$A$2:$A${ACCOUNT_ROWS + 1}"),
@@ -173,7 +180,8 @@ def totals(sheet):
     header(sheet, 1, ["Bank account", "Balance now"], [34, 16, 16, 16])
     for r, name in ((2, "=Categories!A2"), (3, "=Categories!A3")):
         put(sheet, f"A{r}", name)
-        put(sheet, f"B{r}", f"=SUMIFS({span('F')},{span('E')},A{r})-SUMIFS({span('G')},{span('E')},A{r})", MONEY)
+        put(sheet, f"B{r}", f"=SUMIFS({span('F')},{span('E')},A{r})-SUMIFS({span('G')},{span('E')},A{r})"
+            f"+SUMIFS({span('G')},{span('C')},A{r})-SUMIFS({span('F')},{span('C')},A{r})", MONEY)
     put(sheet, "A4", "All money", bold=True)
     put(sheet, "B4", "=SUM(B2:B3)", MONEY, bold=True)
     put(sheet, "A5", "Rows to fix on the Ledger sheet")
@@ -196,7 +204,12 @@ def totals(sheet):
         r, source = first + i, i + 2
         put(sheet, f"F{r}", f'=IF(Funds!A{source}="","",Funds!A{source})')
         for col, money in (("G", "F"), ("H", "G")):
-            put(sheet, f"{col}{r}", f'=IF($F{r}="","",SUMIFS({span(money)},{span("D")},$F{r}))', MONEY)
+            # Money moved between the charity's own accounts is not in or out of a fund.
+            moved = "".join(
+                f'-SUMIFS({span(money)},{span("D")},$F{r},{span("C")},$A${own})' for own in (2, 3)
+            )
+            total = f'SUMIFS({span(money)},{span("D")},$F{r})'
+            put(sheet, f"{col}{r}", f'=IF($F{r}="","",{total}{moved})', MONEY)
         put(sheet, f"I{r}", f'=IF($F{r}="","",G{r}-H{r})', MONEY)
 
 
@@ -224,36 +237,36 @@ def journal(sheet):
     sheet.freeze_panes = "A2"
     for i in range(ROWS):
         source = i + 2
-        ready = f'AND(COUNT(Ledger!A{source})=1,Ledger!I{source}="")'
-        for side in (0, 1):
+        day, text, category, fund, bank, money_in, money_out, check = (at(c, source) for c in "ABCDEFGI")
+        ready = f'AND(COUNT({day})=1,{check}="")'
+        # Money in: debit the bank. Money out: credit the bank.
+        for side, (account, debit, credit) in enumerate(
+            ((bank, money_in, money_out), (category, money_out, money_in))
+        ):
             r = 2 + i * 2 + side
-            bank = side == 0
-            # Money in: debit the bank. Money out: credit the bank.
-            debit, credit = ("F", "G") if bank else ("G", "F")
-            account = "E" if bank else "C"
-            show = lambda value, r=r: f'=IF({ready},{value},"")'  # noqa: E731
-            put(sheet, f"A{r}", show(source - 1), "0")
-            put(sheet, f"B{r}", show(f'TEXT(Ledger!A{source},"mm/dd/yyyy")'))
-            put(sheet, f"C{r}", show(f"Ledger!{account}{source}"))
-            put(sheet, f"D{r}", show(f'Ledger!B{source}&""'))
-            for col, money in (("E", debit), ("F", credit)):
-                put(
-                    sheet,
-                    f"{col}{r}",
-                    show(f'IF(Ledger!{money}{source}="","",ROUND(Ledger!{money}{source},2))'),
-                    "0.00",
-                )
-            put(sheet, f"G{r}", show(f"Ledger!D{source}"))
+            values = {
+                "A": source - 1,
+                "B": f'TEXT({day},"mm/dd/yyyy")',
+                "C": account,
+                "D": f'{text}&""',
+                "E": f'IF({debit}="","",ROUND({debit},2))',
+                "F": f'IF({credit}="","",ROUND({credit},2))',
+                "G": fund,
+            }
+            for col, value in values.items():
+                fmt = "0" if col == "A" else "0.00" if col in "EF" else None
+                put(sheet, f"{col}{r}", f'=IF({ready},{value},"")', fmt)
 
 
 def bank_file(sheet):
     header(sheet, 1, ["Date", "Description", "Amount"], [13, 46, 13])
     sheet.freeze_panes = "A2"
     for r in range(2, LAST + 1):
-        ready = f'AND(COUNT(Ledger!A{r})=1,Ledger!I{r}="",Ledger!E{r}=Categories!$A$2,Ledger!C{r}<>"{OPENING}")'
-        put(sheet, f"A{r}", f'=IF({ready},TEXT(Ledger!A{r},"mm/dd/yyyy"),"")')
-        put(sheet, f"B{r}", f'=IF({ready},Ledger!B{r}&"","")')
-        put(sheet, f"C{r}", f'=IF({ready},ROUND(SUM(Ledger!F{r})-SUM(Ledger!G{r}),2),"")', "0.00")
+        day, text, category, bank, money_in, money_out, check = (at(c, r) for c in "ABCEFGI")
+        ready = f'AND(COUNT({day})=1,{check}="",{bank}=Categories!$A$2,{category}<>"{OPENING}")'
+        put(sheet, f"A{r}", f'=IF({ready},TEXT({day},"mm/dd/yyyy"),"")')
+        put(sheet, f"B{r}", f'=IF({ready},{text}&"","")')
+        put(sheet, f"C{r}", f'=IF({ready},ROUND(SUM({money_in})-SUM({money_out}),2),"")', "0.00")
 
 
 def main():
