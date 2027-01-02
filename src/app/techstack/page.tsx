@@ -352,10 +352,10 @@ export default function TechStack() {
             <li>
               <strong>In the browser on your computer:</strong> these are for work outside GitHub,
               such as a form, a booking page or a discount. Connect your agent to Chrome or Edge on
-              your own computer. Claude does this with its browser extension, on a paid plan. It
-              matters because many secure sites block an agent that uses its own. You sign in
-              yourself, and you do anything that pays, signs or agrees to terms. Change the words in
-              capitals first.
+              your own computer. Claude does this with its browser extension, on a paid plan. Many
+              secure sites block an agent that works from its own computer. You sign in yourself,
+              and you do anything that pays, signs or agrees to terms. Change the words in capitals
+              first.
             </li>
             <li>
               <strong>Already use something else?</strong>{' '}
