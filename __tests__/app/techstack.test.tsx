@@ -5,9 +5,19 @@ import { render, screen, within } from '@testing-library/react'
 import { axe } from '../utils/axe'
 import TechStack from '@/app/techstack/page'
 import { helpTopicApplies } from '@/data/application-help'
-import { specialists, suites, techTypes, toolIndex, tools, yearlyTotal } from '@/data/tech-stack'
+import {
+  specialists,
+  suites,
+  techTypes,
+  toolIndex,
+  tools,
+  yearlyTotal,
+  type YearlyCost,
+} from '@/data/tech-stack'
 
 const root = join(__dirname, '..', '..')
+const shown = (cost: YearlyCost) =>
+  typeof cost === 'number' ? `$${cost.toLocaleString('en-US')}` : cost
 
 describe('Tech stack page', () => {
   it('shows our pick and its cost under every need', () => {
@@ -58,7 +68,7 @@ describe('Tech stack page', () => {
         'href',
         `#${type.id}`
       )
-      expect(heading).toHaveTextContent(`$${type.yearly.before}$${type.yearly.after}`)
+      expect(heading).toHaveTextContent(`${shown(type.yearly.before)}${shown(type.yearly.after)}`)
       for (const id of type.top.flat()) {
         expect(
           within(picks).getAllByRole('link', { name: new RegExp(`^${tools[id].name}`) })
@@ -66,8 +76,14 @@ describe('Tech stack page', () => {
       }
     })
     expect(rows[rows.length - 1]).toHaveTextContent(
-      `Total for a year$${yearlyTotal.before}$${yearlyTotal.after}`
+      `Total for a year${shown(yearlyTotal.before)}${shown(yearlyTotal.after)}`
     )
+  })
+
+  it('never shows a tool that needs IRS approval as free before it', () => {
+    for (const id of ['donations', 'grants', 'trust']) {
+      expect(techTypes.find((type) => type.id === id)?.yearly.before).toBe('N/A')
+    }
   })
 
   it('leads with our picks and keeps every backup folded away', () => {

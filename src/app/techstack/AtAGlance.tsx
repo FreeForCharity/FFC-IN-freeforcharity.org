@@ -8,12 +8,14 @@ import {
   yearlyTotal,
   type TechType,
   type ToolId,
+  type YearlyCost,
 } from '@/data/tech-stack'
 
 const link = 'text-[#0567B1] underline'
 const h3 = 'font-[700] text-[20px] leading-[28px]'
 const panel = 'rounded-lg border border-[#2A6682] bg-white p-4'
-const dollars = (amount: number) => `$${amount}`
+const dollars = (amount: YearlyCost) =>
+  typeof amount === 'number' ? `$${amount.toLocaleString('en-US')}` : amount
 
 /** Opens the pick's own guide, or its section here when it has none. */
 function PickLink({ id, type }: { id: ToolId; type: TechType }) {
@@ -39,15 +41,19 @@ function PickLink({ id, type }: { id: ToolId; type: TechType }) {
 /** Each type, our pick with a link to set it up, and what it costs in a year. */
 function PicksAndCosts() {
   const cell = 'border-t border-[#C9DCE5] pt-2 align-top'
-  const money = `${cell} pl-3 text-right tabular-nums`
+  const money = `${cell} pl-2 text-right tabular-nums`
+  const amount = (cost: YearlyCost) => (
+    <span className={typeof cost === 'number' ? '' : 'text-[14px]'}>{dollars(cost)}</span>
+  )
   return (
     <div className={panel}>
       <h3 id="picks-title" className={h3}>
         Our pick for each job, and its yearly cost
       </h3>
       <p className="mt-1 text-[15px] leading-[22px]">
-        Press a tool to set it up. The costs are for an ordinary year, with two people running the
-        charity. Offers for approved charities start once the IRS approves you.
+        Press a tool to set it up. Both columns are for an ordinary year with two people, at the
+        public price before IRS approval. <strong>N/A</strong> means you can&rsquo;t have it yet.{' '}
+        <strong>Included</strong> means it comes with your Google or Microsoft seats.
       </p>
       <table aria-labelledby="picks-title" className="mt-3 w-full text-[16px] leading-[24px]">
         <thead>
@@ -71,8 +77,8 @@ function PicksAndCosts() {
                   {type.short}
                 </a>
               </th>
-              <td className={money}>{dollars(type.yearly.before)}</td>
-              <td className={money}>{dollars(type.yearly.after)}</td>
+              <td className={money}>{amount(type.yearly.before)}</td>
+              <td className={money}>{amount(type.yearly.after)}</td>
             </tr>
             <tr>
               <td colSpan={3} className="pb-2 leading-[28px]">
@@ -111,13 +117,18 @@ function PicksAndCosts() {
         </tfoot>
       </table>
       <p className="mt-3 text-[15px] leading-[22px]">
+        <strong>Always two people:</strong> we require two people with the same license and the same
+        admin rights on your AI agent, your Google or Microsoft account, and your password manager.
+        If one is locked out, the other gets them back in.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
         <strong>Once only:</strong> {tools['irs-1023'].cost} Forming your nonprofit through
         Northwest costs $39 plus your state&rsquo;s fee, and your first year of its legal address is
         included.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
-        <strong>To spend less:</strong> use Meta Muse as your agent. LastPass is free for one
-        person, and you can publish a phone number you already have.
+        <strong>To spend less:</strong> use Meta Muse, which is free for both people, and publish a
+        phone number you already have.
       </p>
     </div>
   )

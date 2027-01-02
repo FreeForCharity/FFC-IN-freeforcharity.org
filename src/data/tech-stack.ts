@@ -142,7 +142,7 @@ const toolList = {
   },
   'microsoft-365': {
     name: 'Microsoft 365 Business Basic',
-    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers can join as guests without a mailbox, or need a paid plan: $2.50 a month each for a small mailbox on the web and phone (the F3 plan), or $3.50 for Business Standard, billed yearly.',
+    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Before approval it is $7 a person each month, billed yearly. Other volunteers can join as guests without a mailbox, or need a paid plan: $2.50 a month each for a small mailbox on the web and phone (the F3 plan), or $3.50 for Business Standard, billed yearly.',
     checked: 'January 2027',
     guides: [
       admin('Set up your charity', 'microsoft-365-organization'),
@@ -152,7 +152,7 @@ const toolList = {
   },
   'google-workspace': {
     name: 'Google Workspace for Nonprofits',
-    cost: 'Free at eligible nonprofits, volunteers included. You join Google for Nonprofits first. New accounts start with up to 300 people.',
+    cost: 'Free at eligible nonprofits, volunteers included. Before approval, Business Starter is $7 a person each month, billed yearly. You join Google for Nonprofits first. New accounts start with up to 300 people.',
     checked: 'December 2026',
     guides: [
       admin('Set up your charity', 'google-workspace-organization'),
@@ -162,13 +162,13 @@ const toolList = {
   },
   'google-business-standard': {
     name: 'Google Workspace Business Standard',
-    cost: '$4.20 a month for one person, billed monthly. Everyone else keeps the free plan.',
+    cost: '$4.20 a month for each person, billed monthly, so about $101 a year for two. Everyone else keeps the free plan.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'google-workspace-organization')],
   },
   'microsoft-business-standard': {
     name: 'Microsoft 365 Business Standard',
-    cost: '$3.50 a month for one person, billed yearly, so $42. Everyone else keeps the free plan.',
+    cost: '$3.50 a month for each person, billed yearly, so $84 a year for two. Everyone else keeps the free plan.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'microsoft-365-organization')],
   },
@@ -230,7 +230,7 @@ const toolList = {
   },
   'google-esignature': {
     name: 'Google Workspace eSignature',
-    cost: 'Comes with your main contact’s paid Google seat, $4.20 a month. It isn’t in the free nonprofit plan.',
+    cost: 'Comes with the two paid Google seats, at $4.20 a month each. It isn’t in the free nonprofit plan.',
     checked: 'January 2027',
     guides: [admin('Get documents signed', 'sign-documents')],
   },
@@ -306,7 +306,7 @@ const toolList = {
   },
   clipchamp: {
     name: 'Microsoft Clipchamp',
-    cost: 'The free version saves in full HD with no watermark. It needs a personal Microsoft account. The work version comes with the paid Microsoft seat we recommend for your main contact.',
+    cost: 'The free version saves in full HD with no watermark. It needs a personal Microsoft account. The work version comes with the paid Microsoft seats.',
     checked: 'January 2027',
     guides: [admin('Make a video and show it', 'video-and-maps')],
   },
@@ -385,7 +385,7 @@ const toolList = {
   },
   claude: {
     name: 'Claude',
-    cost: 'Claude Pro is $20 a month for one person. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
+    cost: 'Claude Pro is $20 a month for one person, or $200 a year. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
     checked: 'January 2027',
     guides: [admin('Set up Claude', 'claude')],
   },
@@ -595,7 +595,7 @@ const toolList = {
   },
   lastpass: {
     name: 'LastPass',
-    cost: 'Free for one person on one type of device, computer or phone. LastPass Teams is $4.25 a person each month, billed yearly.',
+    cost: 'LastPass Teams is $4.25 a person each month, billed yearly, so $102 a year for two.',
     checked: 'January 2027',
     guides: [
       admin('Share passwords with your team', 'lastpass-organization'),
@@ -713,6 +713,13 @@ export interface Need {
   before?: string
 }
 
+/**
+ * Dollars in a year, for two people where a tool is paid by the person. `N/A`
+ * means a charity can't have it yet, and `Included` means that the Google or
+ * Microsoft seats bring it.
+ */
+export type YearlyCost = number | 'N/A' | 'Included'
+
 export interface TechType {
   /** Also the short address: freeforcharity.org/techstack/<id>. */
   id: string
@@ -728,7 +735,7 @@ export interface TechType {
   /** The picks that the box names. Picks that a charity chooses between go together. */
   top: ToolId[][]
   /** What the picks cost in a year, in dollars, before and after IRS approval. */
-  yearly: { before: number; after: number; note?: string }
+  yearly: { before: YearlyCost; after: YearlyCost; note?: string }
   /** A strong warning, with the rules behind it. */
   warning?: {
     id: string
@@ -748,9 +755,9 @@ export const techTypes: TechType[] = [
     short: 'AI agent',
     top: [['claude'], ['muse']],
     yearly: {
-      before: 240,
+      before: 400,
       after: 192,
-      note: 'Claude Pro for one person, then the nonprofit price for two. Meta Muse is free.',
+      note: 'Claude for two people. That is $200 each on Claude Pro, paid yearly, then $96 each at the nonprofit price.',
     },
     intro:
       'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words. It does the work, tests it and shows you, and it goes live when you say yes.',
@@ -758,9 +765,10 @@ export const techTypes: TechType[] = [
       {
         need: 'Get an AI agent before anything else',
         pick: ['claude'],
-        why: 'Pay for one. The $20 plan, or the $8 nonprofit price, is the best money a small charity can spend on tools. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
+        why: 'Pay for one. It is the best money a small charity can spend on tools, and we require it for two people. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
         know: [
-          'The $8 price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first. Until the IRS approves you, use the $20 plan.',
+          'Before IRS approval, two people each get Claude Pro, at $20 a month or $200 a year.',
+          'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first.',
           'To change a website we built for you, accept our GitHub invitation to its files. You don’t need to join our GitHub organization unless you also volunteer.',
 
           'Google’s and Microsoft’s free nonprofit plans come with an AI helper for letters and summaries, Gemini and Copilot Chat. Use them, but they don’t replace an agent that can change your website.',
@@ -786,7 +794,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Start free if you can’t pay yet',
         pick: ['muse'],
-        why: 'It is one of the few free agents that can change your website. Its free plan connects to GitHub and can use a web browser, and it works from a phone.',
+        why: 'It is one of the few free agents that can change your website. Set it up for two people too. Its free plan connects to GitHub and can use a web browser, and it works from a phone.',
         know: [
           'You must be 18 or older, and you sign in with a Meta account.',
           'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
@@ -817,14 +825,18 @@ export const techTypes: TechType[] = [
     title: 'Donations and sales',
     short: 'Donations and sales',
     top: [['zeffy']],
-    yearly: { before: 0, after: 0 },
+    yearly: {
+      before: 'N/A',
+      after: 0,
+      note: 'Wait for IRS approval before you ask for donations. Zeffy is free after that.',
+    },
     aiHelps:
       'Puts your donation, ticket and shop forms on the website, checks that they still work, and drafts your thank-you letters.',
     needs: [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, the whole gift reaches your charity, and it can email your donors their receipts. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and nonprofits that aren’t a 501(c)(3) can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
+        why: 'One free account covers them all, the whole gift reaches your charity, and it can email your donors their receipts. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. Wait for your IRS approval before you ask for donations.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         know: [
           'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
@@ -897,7 +909,6 @@ export const techTypes: TechType[] = [
           'A receipt for money shows your charity’s name, the amount, the date and whether the donor got anything in return.',
           'Did a gift come by check, cash, Zelle, Cash App or Venmo? In Zeffy, open Payments, press Add payment, choose Add manually, and tick the tax receipt and email boxes.',
           'Open every payment account in the charity’s name, never in a person’s.',
-          'Until the IRS approves you as a 501(c)(3), thank your donors, but don’t call the gift tax-deductible.',
         ],
       },
     ],
@@ -908,9 +919,9 @@ export const techTypes: TechType[] = [
     short: 'Grants',
     top: [['candid-premium']],
     yearly: {
-      before: 0,
+      before: 'N/A',
       after: 0,
-      note: 'Free in person at a Candid partner location. At home it is $1,199 a year, unless your Gold seal earns you a free year.',
+      note: 'Most funders give only to an approved 501(c)(3). After that, search free in person at a Candid partner location. At home it is $1,199 a year, unless your Gold seal earns you a free year.',
     },
     aiHelps:
       'Drafts applications from your mission plan, and keeps the list of what is due and when.',
@@ -951,7 +962,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 0,
       after: 0,
-      note: 'Google’s signing comes with the paid seat under Email. BoldSign is free.',
+      note: 'The forms come with your Google or Microsoft seats. BoldSign and Tawk.to are free, and BoldSign has a smaller free plan before approval.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -971,7 +982,6 @@ export const techTypes: TechType[] = [
         why: 'Use the one that comes with your charity’s email. Both keep every answer in one list, in an account your charity already has. Ask only for what you need.',
         askAi: 'Add a button that opens our form. Here is its link.',
         know: [
-          'If the IRS hasn’t approved you yet, use Google Forms with a free Google account made for the charity.',
           'Use Zeffy for volunteer applications and newsletter sign-ups, so those people stay with your other supporters.',
           'In Google Forms, people sign in to a Google account before they can attach a file. In Microsoft Forms, people outside your charity can’t attach files at all.',
         ],
@@ -987,7 +997,7 @@ export const techTypes: TechType[] = [
         need: 'Get documents signed',
         pick: ['google-esignature', 'boldsign'],
         either: true,
-        why: 'Your email decides it. With Google, your main contact’s paid seat already includes signing, right inside Docs and Drive. With Microsoft, use BoldSign, because no Microsoft nonprofit plan includes signing. BoldSign is free for one sender, and people sign from a phone or computer with no account.',
+        why: 'Your email decides it. With Google, the two paid seats already include signing, right inside Docs and Drive. With Microsoft, use BoldSign, because no Microsoft nonprofit plan includes signing. BoldSign is free for one sender, and people sign from a phone or computer with no account.',
         know: [
           'For BoldSign, apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
           'Still waiting on the IRS? Use BoldSign’s ordinary free plan. It allows 25 a month from an address at your own domain, or 5 from a personal address such as Gmail. You can apply for the nonprofit plan once your letter comes.',
@@ -1058,7 +1068,11 @@ export const techTypes: TechType[] = [
     title: 'Mission intake',
     short: 'Mission intake',
     top: [['google-forms', 'microsoft-forms'], ['monday']],
-    yearly: { before: 0, after: 0 },
+    yearly: {
+      before: 'Included',
+      after: 'Included',
+      note: 'The forms come with your Google or Microsoft seats. monday.com is free for 10 people, but only after IRS approval.',
+    },
     aiHelps:
       'Builds your Get help page, and updates who qualifies, what to bring and when you answer.',
     intro:
@@ -1142,33 +1156,35 @@ export const techTypes: TechType[] = [
       ['google-voice'],
     ],
     yearly: {
-      before: 120,
-      after: 170,
-      note: 'Google Voice for a public phone number, $120, and one paid seat for your main contact, $50 with Google or $42 with Microsoft. The rest is free. Until the IRS approves you, use a free Gmail or Outlook.com address.',
+      before: 288,
+      after: 221,
+      note: 'Two Google or Microsoft seats, and $120 for Google Voice. Each seat is $84 at the public price. After approval it is about $50 with Google or $42 with Microsoft, and everyone else is free.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
-      'Free email at your own domain needs IRS approval as a 501(c)(3). Until then, use a free Gmail or Outlook.com address made for the charity. After that, Google and Microsoft are equal first choices. Pick one, and it brings your files, forms, calendar and meetings with it. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
+      'Google and Microsoft are equal first choices. Two people need a paid seat from the start, at the public price until the IRS approves you. Everyone else is free after that. Pick one, and it brings your files, forms, calendar and meetings with it. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
     needs: [
       {
         need: 'Email at your own domain',
         pick: ['google-workspace', 'microsoft-365'],
         either: true,
-        why: 'Both are free for a 501(c)(3). Google gives every volunteer a mailbox. Microsoft gives one to paid staff and unpaid leaders, such as your board, and charges for other volunteers. Microsoft also brings $2,000 a year in Azure cloud credits. If your team already knows one of them, pick that one.',
+        why: 'After IRS approval, both are free for everyone but your two paid seats. Google gives every volunteer a mailbox. Microsoft gives one to paid staff and unpaid leaders, such as your board, and charges for other volunteers. Microsoft also brings $2,000 a year in Azure cloud credits. If your team already knows one of them, pick that one.',
         know: [
-          'Still waiting for the IRS? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
+          'Before IRS approval, buy two seats at the public price: Google Workspace Business Starter or Microsoft 365 Business Basic. Both are $7 a month for each person, billed yearly.',
+          'Can’t pay for them yet? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Nobody else can get in if you are locked out. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
       {
-        need: 'Give your main contact one paid seat',
+        need: 'After approval, keep two people on a paid seat',
         pick: ['google-business-standard', 'microsoft-business-standard'],
         either: true,
-        why: 'Every charity should have at least one, for the person who speaks for it. Buy it from the company your email is with, and keep everyone else on the free plan. Google’s seat adds document signing and 2 TB of storage. Microsoft’s adds Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
+        why: 'We require two: your main contact and a backup, with the same license and the same full admin rights. If one is locked out, the other gets them back in. Buy both from the company your email is with, and keep everyone else on the free plan. Google’s seats add document signing and 2 TB of storage. Microsoft’s add Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
         know: [
           'These are nonprofit prices, so wait until the IRS and then Google or Microsoft have approved you.',
           'With Google, choose “Some users” when you upgrade. If you upgrade everyone, the free plan ends.',
-          'With Microsoft, buy one Business Standard license at the nonprofit price and give it to that person.',
+          'With Microsoft, buy two Business Standard licenses at the nonprofit price and give one to each person.',
+          'Make both people admins. Google calls it a super admin, and Microsoft calls it a global administrator. Turn on sign-in codes for both first.',
         ],
       },
       {
@@ -1241,7 +1257,11 @@ export const techTypes: TechType[] = [
       ['google-vids', 'clipchamp'],
       ['youtube'],
     ],
-    yearly: { before: 0, after: 0 },
+    yearly: {
+      before: 0,
+      after: 0,
+      note: 'Canva’s ordinary plan is free before approval, and Canva for Nonprofits after it. Zeffy’s newsletters come with your donations account.',
+    },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
       {
@@ -1332,7 +1352,11 @@ export const techTypes: TechType[] = [
     title: 'Calendar and appointments',
     short: 'Calendar and bookings',
     top: [['google-calendar', 'outlook-calendar'], ['bookings']],
-    yearly: { before: 0, after: 0 },
+    yearly: {
+      before: 'Included',
+      after: 'Included',
+      note: 'Comes with your Google or Microsoft seats.',
+    },
     aiHelps: 'Updates your events page and takes down what has passed.',
     needs: [
       {
@@ -1441,7 +1465,11 @@ export const techTypes: TechType[] = [
       ['candid'],
       ['techsoup'],
     ],
-    yearly: { before: 0, after: 0 },
+    yearly: {
+      before: 'N/A',
+      after: 0,
+      note: 'The discounts start once the IRS approves you.',
+    },
     aiHelps:
       'Gets your answers ready for each application, and adds your Candid seal to the website.',
     intro:
@@ -1720,9 +1748,9 @@ export const techTypes: TechType[] = [
     short: 'Accounting',
     top: [['google-sheets', 'excel'], ['quickbooks']],
     yearly: {
-      before: 0,
+      before: 'Included',
       after: 80,
-      note: 'The spreadsheet is free. QuickBooks comes after IRS approval.',
+      note: 'Google Sheets or Excel comes with your seats. QuickBooks at this price starts after approval.',
     },
     aiHelps:
       'Sorts payments into categories, looks for mistakes, and drafts the treasurer’s report. Take out donors’ names first.',
@@ -1765,7 +1793,7 @@ export const techTypes: TechType[] = [
     title: 'Passwords and account safety',
     short: 'Passwords',
     top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator'], ['passkeys']],
-    yearly: { before: 102, after: 102, note: 'LastPass Teams for two people. It is free for one.' },
+    yearly: { before: 102, after: 102, note: 'LastPass Teams for two people, $51 each.' },
     aiHelps:
       'Writes your sign-in checklist and tells you which accounts still need a code. Never give it a password.',
     intro: 'You need all three. They protect different things.',
@@ -1773,7 +1801,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Save passwords and share them safely',
         pick: ['lastpass'],
-        why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. Protect it with a long master password you use nowhere else, and with sign-in codes.',
+        why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. We require it for two people with the same admin rights, so one can get the other back in. Each protects it with a long master password they use nowhere else, and with sign-in codes.',
         backups: [
           {
             tool: 'google-password-manager',
@@ -1952,9 +1980,14 @@ export const techTypes: TechType[] = [
   },
 ]
 
+const dollarsOf = (cost: YearlyCost) => (typeof cost === 'number' ? cost : 0)
+
 /** What the picks cost in a year, all together. */
 export const yearlyTotal = techTypes.reduce(
-  (sum, { yearly }) => ({ before: sum.before + yearly.before, after: sum.after + yearly.after }),
+  (sum, { yearly }) => ({
+    before: sum.before + dollarsOf(yearly.before),
+    after: sum.after + dollarsOf(yearly.after),
+  }),
   { before: 0, after: 0 }
 )
 
@@ -1991,7 +2024,7 @@ export const suites: Suite[] = [
   },
   {
     name: 'Google for Nonprofits',
-    intro: 'Free for a 501(c)(3). Use its email or Microsoft’s, not both.',
+    intro: 'Free for a 501(c)(3), plus two paid seats. Use its email or Microsoft’s, not both.',
     tools: [
       'google-for-nonprofits',
       'google-workspace',
@@ -2017,7 +2050,7 @@ export const suites: Suite[] = [
       { what: 'Video calls (Meet)', type: 'email' },
       { what: 'Phone number (Voice, paid, on a personal account)', type: 'email' },
       { what: 'Forms', type: 'forms' },
-      { what: 'Signing (with the paid seat)', type: 'forms' },
+      { what: 'Signing (with a paid seat)', type: 'forms' },
       { what: 'Request for help form', type: 'intake' },
       { what: 'Events calendar', type: 'calendar' },
       { what: 'Booking page', type: 'calendar' },
@@ -2034,7 +2067,7 @@ export const suites: Suite[] = [
   },
   {
     name: 'Microsoft for Nonprofits',
-    intro: 'Free for a 501(c)(3). Use its email or Google’s, not both.',
+    intro: 'Free for a 501(c)(3), plus two paid seats. Use its email or Google’s, not both.',
     tools: [
       'microsoft-nonprofits',
       'microsoft-365',
@@ -2055,12 +2088,12 @@ export const suites: Suite[] = [
       { what: 'Files (OneDrive)', type: 'email' },
       { what: 'Video calls (Teams)', type: 'email' },
       { what: 'Word and Excel on the web', type: 'email' },
-      { what: 'Word and Excel on your computer (with the paid seat)', type: 'email' },
+      { what: 'Word and Excel on your computer (with a paid seat)', type: 'email' },
       { what: 'Forms', type: 'forms' },
       { what: 'Request for help form', type: 'intake' },
       { what: 'Events calendar', type: 'calendar' },
       { what: 'Booking page', type: 'calendar' },
-      { what: 'Video maker (Clipchamp, with the paid seat)', type: 'social' },
+      { what: 'Video maker (Clipchamp, with a paid seat)', type: 'social' },
       { what: '$2,000 a year in cloud credits (Azure)', type: 'website', helps: true },
       { what: 'Up to 75% off other plans', type: 'trust' },
       { what: 'Core documents folder', type: 'legal', helps: true },
