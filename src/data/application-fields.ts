@@ -539,9 +539,9 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
   },
   {
     id: 'techsoup-email',
-    title: 'TechSoup and email provider (pre-501(c)(3))',
+    title: 'TechSoup and email provider',
     fields: [
-      { slug: 'techsoup', label: 'Have you been approved by TechSoup.org?', r33: '-', r16: 'R' },
+      { slug: 'techsoup', label: 'Have you been approved by TechSoup.org?', r33: 'R', r16: 'R' },
       {
         slug: 'has-email-provider',
         label: 'Do you have a business email provider?',
@@ -550,12 +550,20 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       },
       { slug: 'email-provider', label: 'If yes, who is your email provider?', r33: '-', r16: 'R' },
     ],
-    why: 'Tells us which discounted tools you can use now and what email setup to plan.',
-    how: 'Answer as things stand today.',
+    why: {
+      '501c3':
+        'Every 501(c)(3) needs to be validated on TechSoup, because that is how you get QuickBooks, our accounting software.',
+      pre501c3: 'Tells us which discounted tools you can use now and what email setup to plan.',
+    },
+    how: {
+      '501c3':
+        'Answer as things stand today. Choose No if TechSoup has not approved you yet. TechSoup does not accept 501(c)(19) veterans organizations, so choose No if you are one.',
+      pre501c3: 'Answer as things stand today.',
+    },
     links: [
       'https://ffcadmin.org/guides/techsoup/',
-      '/m365-email-guide/',
-      '/google-for-nonprofits-guide/',
+      { href: '/m365-email-guide/', only: 'pre501c3' },
+      { href: '/google-for-nonprofits-guide/', only: 'pre501c3' },
     ],
   },
   {

@@ -103,8 +103,8 @@ export default function GettingStartedChecklist() {
             </Item>
             <Item>
               501(c)(3) track: registered with TechSoup and validated, because that is how you get
-              QuickBooks. The application doesn’t ask for it, but we require it. Pre-501(c)(3)
-              groups do this once the IRS approves them.{' '}
+              QuickBooks. The application asks whether you have been approved. Pre-501(c)(3) groups
+              do this once the IRS approves them.{' '}
               <a href="https://ffcadmin.org/guides/techsoup/">TechSoup guide</a>
             </Item>
             <Item>
