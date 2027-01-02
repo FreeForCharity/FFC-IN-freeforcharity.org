@@ -19,7 +19,9 @@ Run logs here are public, so this prints counts only. The name of anything that 
 goes in copy.json on OneDrive. How to restore: docs/WEEKLY-COPY.md.
 """
 import collections
+import concurrent.futures
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -39,6 +41,7 @@ MADE_BY = "ffc-weekly-copy"
 GB = 1e9
 ROOM_FOR_COPIES = 10
 SPARE = 50 * GB
+AT_ONCE = 4  # repositories copied side by side. One at a time took well over an hour.
 
 KEEP_WEEKLY, KEEP_MONTHLY = 4, 6
 KEEP_RECORDS_DAYS = 365
@@ -59,8 +62,10 @@ Made by GitHub Actions in FreeForCharity/FFC-IN-freeforcharity.org, every Sunday
 RESTORE A WEBSITE
 1. Open the newest folder in Sites and download that site's .bundle file.
 2. Run:  git clone FILE.bundle my-site
-3. Put it in a new repository, run the site's normal build and check the pages.
-4. Point the domain at the new address.
+3. If there is a .large-files.zip with the same name, unzip it into my-site/.git/lfs/objects
+   and run:  git lfs checkout
+4. Put it in a new repository, run the site's normal build and check the pages.
+5. Point the domain at the new address.
 
 RESTORE A DOMAIN
 1. Open the newest zip in Domains and take that domain's .zone file.
@@ -188,22 +193,40 @@ def bundle(repo, key, work):
     heads = [x for x in git(["bundle", "list-heads", out]).split(b"\n") if x and not x.endswith(b" HEAD")]
     if sorted(heads) != refs:
         raise Problem("a repository's file does not hold every branch")
-    try:
-        attributes = git(["-C", mirror, "show", "HEAD:.gitattributes"])
-    except Problem:
-        attributes = b""
-    return {"path": out, "branches_and_tags": len(refs), "uses_lfs": b"filter=lfs" in attributes}
+    return {"path": out, "branches_and_tags": len(refs)}
+
+
+def large_files(mirror, key, out):
+    """Git LFS keeps large files outside the repository, so its .bundle holds only their
+    names. Puts every version of them in one zip. Returns how many there are."""
+    wanted = {x.split()[0].decode() for x in git(["-C", mirror, "lfs", "ls-files", "--all", "--long"]).splitlines()}
+    if not wanted:
+        return 0
+    git(["-C", mirror, "lfs", "fetch", "--all"], key)
+    found = {}
+    for root, _, names in os.walk(os.path.join(mirror, "lfs", "objects")):
+        found.update({n: os.path.join(root, n) for n in names})
+    if not wanted <= found.keys():
+        raise Problem("a large file is missing")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
+        for name, path in sorted(found.items()):
+            with open(path, "rb") as f:
+                if hashlib.file_digest(f, "sha256").hexdigest() != name:
+                    raise Problem("a large file is damaged")
+            z.write(path, f"{name[:2]}/{name[2:4]}/{name}")
+    return len(found)
 
 
 def slim(value):
-    """GitHub repeats whole repository records and dozens of links in every pull request."""
+    """GitHub repeats whole repository records and dozens of links in every pull request. It
+    also hands out a short-lived clone token with a private repository, which must not be kept."""
     if isinstance(value, list):
         return [slim(v) for v in value]
     if not isinstance(value, dict):
         return value
     out = {}
     for k, v in value.items():
-        if k in ("_links", "node_id", "gravatar_id") or (k.endswith("_url") and k != "html_url"):
+        if k in ("_links", "node_id", "gravatar_id", "temp_clone_token") or (k.endswith("_url") and k != "html_url"):
             continue
         out[k] = v.get("full_name") if k == "repo" and isinstance(v, dict) else slim(v)
     return out
@@ -472,25 +495,36 @@ def run():
         except (Problem, IndexError):
             failed.append({"what": "Tag Manager export"})
 
-    empty, total = 0, 0
-    for n, repo in enumerate(repos, 1):
+    def copy_repository(repo):
         with tempfile.TemporaryDirectory() as work:
             try:
                 made = bundle(repo, github_key, work)
                 if made is None:
-                    empty += 1
-                    files[repo["name"]] = {"empty": True}
-                else:
-                    stored = store(f"{folder}/{repo['name']}.bundle", made.pop("path"))
-                    files[repo["name"]] = {**stored, **made}
-                    total += stored["size"]
-                    counts["repositories"] += 1
-                    if made["uses_lfs"]:
-                        failed.append({"repository": repo["name"], "what": "large files (LFS)"})
+                    return repo["name"], {"empty": True}
+                large = os.path.join(work, "large.zip")
+                number = large_files(os.path.join(work, "mirror"), github_key, large)
+                if number:
+                    zipped = store(f"{folder}/{repo['name']}.large-files.zip", large)
+                    made["large_files"] = {"number": number, **zipped}
+                stored = store(f"{folder}/{repo['name']}.bundle", made.pop("path"))
+                return repo["name"], {**stored, **made}
             except (Problem, subprocess.TimeoutExpired):
-                failed.append({"repository": repo["name"], "what": "files and history"})
-        if n % 25 == 0 or n == len(repos):
-            log(f"Repositories: {n} of {len(repos)} done, {total / GB:.1f} GB.")
+                return repo["name"], None
+
+    empty, total = 0, 0
+    with concurrent.futures.ThreadPoolExecutor(AT_ONCE) as pool:
+        for n, (name, made) in enumerate(pool.map(copy_repository, repos), 1):
+            if made is None:
+                failed.append({"repository": name, "what": "files and history"})
+            else:
+                files[name] = made
+                if made.get("empty"):
+                    empty += 1
+                else:
+                    counts["repositories"] += 1
+                    total += made["size"] + made.get("large_files", {}).get("size", 0)
+            if n % 25 == 0 or n == len(repos):
+                log(f"Repositories: {n} of {len(repos)} done, {total / GB:.1f} GB.")
 
     with tempfile.TemporaryDirectory() as work:
         path = os.path.join(work, "github-data.zip")
@@ -503,6 +537,8 @@ def run():
     for name, f in files.items():
         if not f.get("empty") and there.get(name + ".bundle") != f["size"]:
             failed.append({"repository": name, "what": "not on OneDrive after upload"})
+        if "large_files" in f and there.get(name + ".large-files.zip") != f["large_files"]["size"]:
+            failed.append({"repository": name, "what": "large files not on OneDrive after upload"})
     if counts["repositories"] + empty != len(repos) or counts["domains"] != len(zones):
         failed.append({"what": "the number copied is not the number that exist"})
 
