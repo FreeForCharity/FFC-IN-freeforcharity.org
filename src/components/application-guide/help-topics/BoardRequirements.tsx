@@ -23,6 +23,10 @@ const BoardRequirements: React.FC<{ track: Track }> = ({ track }) => (
         to show who is building the organization.
       </p>
     )}
+    <p>
+      We keep these names on your charity’s record with us. If one leader leaves or loses access, we
+      know who else can speak for your charity.
+    </p>
 
     <h2>What the IRS expects</h2>
     <p>
