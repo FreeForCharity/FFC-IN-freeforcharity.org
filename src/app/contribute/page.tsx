@@ -15,7 +15,7 @@ const repos = [
   {
     name: 'FFC-IN-freeforcharity.org',
     href: 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org',
-    what: 'This website — content, components, accessibility, tests. The friendliest place to start.',
+    what: 'This website — content, components, accessibility, tests. ',
   },
   {
     name: 'FFC-IN-FFC_Single_Page_Template',
@@ -86,9 +86,17 @@ export default function Contribute() {
 
           <h2 className={h2}>Finding a first task</h2>
           <p>
-            Issues labeled <strong>good first issue</strong> are scoped, self-contained, and
-            reviewed kindly. Comment &ldquo;I&rsquo;ll take this&rdquo; on the issue before you
-            start so nobody duplicates your work.
+            Start on our practice site,{' '}
+            <a
+              href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Make a Calendar Invite
+            </a>
+            , with an issue labeled <strong>good first issue</strong>. Before you start, comment
+            &ldquo;CLAIM: your GitHub name with your agent, and the time in UTC&rdquo;, so nobody
+            duplicates your work.
           </p>
 
           <h2 className={h2}>Have your own AI agent?</h2>
