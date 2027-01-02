@@ -118,7 +118,7 @@ const toolList = {
   },
   'copilot-studio': {
     name: 'Microsoft Copilot Studio',
-    cost: '$200 a month for a pack of 25,000 credits, or about $0.02 for each AI answer through Microsoft Azure. The free trial can’t go on a website.',
+    cost: '$200 a month for a pack of 25,000 credits, or from about $0.02 for each AI answer through Microsoft Azure. Advanced models cost far more. The free trial can’t go on a website.',
     checked: 'October 2026',
     guides: [],
   },
@@ -134,7 +134,7 @@ const toolList = {
   },
   'google-workspace': {
     name: 'Google Workspace for Nonprofits',
-    cost: 'Free at eligible nonprofits, volunteers included. New accounts start with up to 300 people.',
+    cost: 'Free at eligible nonprofits, volunteers included. You join Google for Nonprofits first. New accounts start with up to 300 people.',
     checked: 'December 2026',
     guides: [
       admin('Set up your charity', 'google-workspace-organization'),
@@ -624,7 +624,7 @@ export const techTypes: TechType[] = [
     avoid: [
       {
         what: 'One shared login for a social account',
-        why: 'add each person as an admin instead, so you can remove one without locking out the rest.',
+        why: 'give each person their own access instead, with two or three trusted admins. Then you can remove one without locking out the rest.',
       },
     ],
   },
@@ -647,7 +647,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'google-calendar',
-            when: 'Your charity’s email is with Google. It has its own booking page, which can take payments too.',
+            when: 'Your charity’s email is with Google. It has its own booking page.',
           },
           { tool: 'square', when: 'You charge for appointments.' },
         ],
@@ -726,7 +726,7 @@ export const techTypes: TechType[] = [
   {
     id: 'trust',
     title: 'Trust and nonprofit discounts',
-    intro: 'Start with Candid and Goodstack. Do the other two when you need them.',
+    intro: 'Start with Candid and Goodstack. Do the other two when you need what they offer.',
     steps: true,
     needs: [
       {
@@ -746,7 +746,7 @@ export const techTypes: TechType[] = [
         why: 'QuickBooks costs $80 a year there. Microsoft no longer uses TechSoup to confirm your status.',
       },
       {
-        need: 'Get free search ads',
+        need: 'Get Google’s free email and search ads',
         pick: ['google-for-nonprofits'],
         why: 'The ads are free, but someone has to look after them every month to keep them.',
       },
@@ -783,7 +783,7 @@ export const techTypes: TechType[] = [
       {
         need: 'See where people click and get stuck',
         pick: ['microsoft-clarity'],
-        why: 'It shows the button nobody finds. Add it once the first three are working, and not on a website for people under 18.',
+        why: 'It shows the button nobody finds. Add it once the first three are working, and name it in your privacy policy. Don’t use it on a website for people under 18.',
       },
     ],
   },
@@ -830,8 +830,13 @@ export const techTypes: TechType[] = [
       {
         need: 'Add a sign-in code to every account',
         pick: ['google-authenticator'],
-        why: 'A stolen password is not enough to get in. Turn on its backup, and save the recovery codes in your password manager.',
-        others: [{ tool: 'microsoft-authenticator', when: 'You sign in to Microsoft 365.' }],
+        why: 'A stolen password is not enough to get in. Turn on its backup, and save the recovery codes in your password manager. Print the codes for your email and the password manager itself, and keep them somewhere safe.',
+        others: [
+          {
+            tool: 'microsoft-authenticator',
+            when: 'You sign in to Microsoft 365. Its backup leaves out work accounts, so set up a new phone before you give up the old one.',
+          },
+        ],
       },
       {
         need: 'Sign in without a password where a site offers it',

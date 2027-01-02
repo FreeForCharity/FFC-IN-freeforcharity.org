@@ -188,7 +188,8 @@ export default function TechStack() {
           do. Our pick comes first. If you already have something that works, keep it.
         </p>
         <p className="mb-4">
-          To add one to your website, open the account yourself, then ask{' '}
+          To add one to your website, open the account with your charity&rsquo;s email address, then
+          ask{' '}
           <a href="#ai" className={link}>
             an AI assistant
           </a>{' '}
