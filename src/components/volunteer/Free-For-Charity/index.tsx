@@ -289,9 +289,7 @@ const Index = () => {
               For the person a charity has chosen to look after the website we built for it.
             </p>
             <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
-              <li>
-                Join our GitHub organization, and accept the invitation to the site&rsquo;s files.
-              </li>
+              <li>Accept your GitHub invitation as the site&rsquo;s maintainer.</li>
               <li>Set up your AI assistant.</li>
               <li>Describe the change you want, check it, and publish it.</li>
             </ol>

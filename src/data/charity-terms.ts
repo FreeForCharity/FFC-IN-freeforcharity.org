@@ -36,9 +36,9 @@ export const SUPPORT_SENTENCE = `Already applied? Open a ticket in your client a
 /** The short escalation form. */
 export const SUPPORT_ESCALATION_SENTENCE = `No reply after 3 days, or something urgent? Text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
 
-/** Say this wherever a page mentions the maintainer's GitHub invitations. */
+/** Say this wherever a page mentions the maintainer's GitHub invitation. */
 export const GITHUB_INVITE_SENTENCE =
-  'GitHub, not us, sends two invitations: one to join our GitHub organization, because we give access by group, and one to your website’s repository. Sign in to GitHub first, and accept both within 7 days.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 /** Step-by-step help for accepting the GitHub invitation. */
 /** FFC Admin's site-owner hub: where a charity's volunteers edit their website. */
 export const SITE_OWNER_URL = 'https://ffcadmin.org/site-owner/'

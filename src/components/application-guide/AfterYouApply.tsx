@@ -33,7 +33,7 @@ const AfterYouApply: React.FC<AfterYouApplyProps> = ({ track, children }) => (
         <h3 className={h3Class}>Your website</h3>
         <p className={pClass}>
           A volunteer builds your site from the content on your application; there is nothing else
-          to send. Your maintainer accepts two GitHub invitations, and if you didn’t include a logo
+          to send. Your maintainer accepts the GitHub invitation, and if you didn’t include a logo
           link, uploads your logo through the first “Add your logo” GitHub issue.{' '}
           {GITHUB_INVITE_SENTENCE}{' '}
           <a

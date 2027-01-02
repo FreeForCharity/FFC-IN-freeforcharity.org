@@ -61,7 +61,7 @@ export const journeyStages: JourneyStage[] = [
     name: '2. Website — built and proven first',
     gateNote:
       'Your validated live site is the funding gate: it unlocks the domain purchase in stage 3.',
-    youDo: `Nothing extra to submit: your application already included your website content. Review the preview link we email you and approve it (or tell us what to change). Your maintainer accepts two GitHub invitations and, if you didn’t include a logo link, uploads your logo through the first “Add your logo” issue. ${GITHUB_INVITE_SENTENCE}`,
+    youDo: `Nothing extra to submit: your application already included your website content. Review the preview link we email you and approve it (or tell us what to change). Your maintainer accepts the GitHub invitation and, if you didn’t include a logo link, uploads your logo through the first “Add your logo” issue. ${GITHUB_INVITE_SENTENCE}`,
     ffcDoes:
       'Right after approval, a volunteer builds your site from the FFC template (fast, secure static hosting) using the content in your application, with the full FFC footer generated from your validated application data. Your site goes live on its free GitHub Pages address — no custom domain yet — and we email you a preview link.',
     duration: 'Typically 2–6 weeks, mostly depending on how complete your application is',
@@ -70,7 +70,7 @@ export const journeyStages: JourneyStage[] = [
         href: 'https://ffcadmin.org/sites-list/',
         label: 'How FFC delivers services',
       },
-      { href: ACCEPT_INVITATION_URL, label: 'How to accept the GitHub invitations' },
+      { href: ACCEPT_INVITATION_URL, label: 'How to accept the GitHub invitation' },
     ],
   },
   {
@@ -151,9 +151,9 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     time: 'Typically 2–6 weeks, mostly depending on how complete your application is',
   },
   {
-    title: 'Your maintainer accepts two GitHub invitations',
+    title: 'Your maintainer accepts the GitHub invitation',
     who: 'You',
-    detail: `We invite your maintainer's GitHub account to our organization and to your site's repository. ${GITHUB_INVITE_SENTENCE}`,
+    detail: `We invite your maintainer's GitHub account to your site's repository. ${GITHUB_INVITE_SENTENCE}`,
     time: 'Within 7 days of the invitation',
   },
   {
