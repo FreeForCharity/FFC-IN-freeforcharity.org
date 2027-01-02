@@ -67,7 +67,7 @@ const toolList = {
   },
   donorbox: {
     name: 'Donorbox',
-    cost: 'No monthly fee on the Standard plan. It takes 2.95% of each gift, on top of the card fees.',
+    cost: 'No monthly fee on the Standard plan. It takes 2.95% of each gift, or 3.95% for events and memberships, on top of the card fees.',
     checked: 'January 2027',
     guides: [],
   },
@@ -202,7 +202,7 @@ const toolList = {
   },
   boldsign: {
     name: 'BoldSign',
-    cost: 'Free at verified nonprofits for one person sending up to 50 documents a month. Each extra sender is $5 a month.',
+    cost: 'Free at verified nonprofits for one person sending up to 50 signature requests a month. Each extra sender is $5 a month.',
     checked: 'January 2027',
     guides: [],
   },
@@ -551,7 +551,7 @@ export const techTypes: TechType[] = [
             when: 'You already use it for something Zeffy doesn’t have, such as PayPal inside the form, giving by text, or gifts in other currencies.',
             know: [
               'If you use it only for a simple donation form, Zeffy does that with no fee.',
-              'Monthly gifts can’t be moved to Zeffy. Each donor has to start again there.',
+              'Monthly gifts can’t be moved to Zeffy. Each donor has to start again there, so keep the Donorbox account open until they have.',
             ],
           },
           { tool: 'givebutter', when: 'You already use it and it works for you.' },
@@ -587,7 +587,7 @@ export const techTypes: TechType[] = [
         pick: ['email-form'],
         why: 'The message goes straight from their email to yours, and there is no extra account to look after. Show your email address as text beside it, for people with no email app set up.',
         askAi:
-          'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write.',
+          'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write. Show our address as text, and add a button that copies the message.',
       },
       {
         need: 'Collect answers you need to keep, such as a grant application or a request for help',
@@ -610,20 +610,21 @@ export const techTypes: TechType[] = [
         need: 'Get documents signed',
         pick: ['docusign'],
         proposed: true,
-        why: 'It suits a charity that signs a few papers. Signing what other people send you stays free, and most people already know it.',
+        why: 'It suits a charity that signs a few papers a year. Signing what other people send you stays free, and most people already know it. If you send more than a few for others to sign, use BoldSign, below.',
+        know: ['Some papers still need ink or a notary. Ask whoever will receive it.'],
         others: [
           {
             tool: 'boldsign',
             when: 'You often send documents for other people to sign.',
             know: [
               'You send it proof of your nonprofit status, such as your IRS letter. Until it approves you, you can send 25 a month from a charity email address.',
-              'It may ask for a card, and charges it only if you add more senders.',
+              'Expect to enter a card. It is charged only if you add more senders.',
               'Save signed copies in your own OneDrive or Google Drive.',
             ],
           },
           {
             tool: 'jotform',
-            when: 'Many people sign the same form, such as an event waiver, or you already use it.',
+            when: 'Many people sign the same form, such as an event waiver. The free plan stops at 10 signed a month, so check the number first.',
           },
           {
             tool: 'google-workspace',
@@ -696,10 +697,11 @@ export const techTypes: TechType[] = [
         pick: ['planner'],
         proposed: true,
         why: 'It comes with the email you already have, so there is nothing more to buy. Volunteers can join as guests. They get no email when you give them a task, so tell them yourself.',
+        know: ['Don’t put names or details of the people you serve on a list that guests can see.'],
         others: [
           {
             tool: 'google-workspace',
-            when: 'Your charity’s email is with Google. Assign tasks inside a Google Doc or a Chat space, or keep one shared Google Sheet.',
+            when: 'Your charity’s email is with Google. Keep one shared Google Sheet, or assign tasks inside a Google Doc to people with an account at your charity.',
           },
           {
             tool: 'trello',
@@ -707,7 +709,7 @@ export const techTypes: TechType[] = [
           },
           {
             tool: 'monday',
-            when: 'You have outgrown Planner and can renew your nonprofit status with it every year.',
+            when: 'You have outgrown Planner and can renew your nonprofit status with it every year. It doesn’t accept every kind of group, so check first.',
           },
         ],
       },
@@ -844,9 +846,9 @@ export const techTypes: TechType[] = [
           { tool: 'checkr', when: 'You also check paid staff.' },
         ],
         know: [
-          'Ask the person for written permission before any check, and give them a copy before you act on what it says.',
+          'Tell the person in a separate written notice, and get their written permission, before any check. Before you turn someone down because of it, give them a copy and time to answer.',
           'A cheap “instant” search misses records. Ask which county courts are included.',
-          'Keep reports out of shared folders, and destroy them once you have decided.',
+          'Keep reports where only one or two people can open them. For paid staff, US rules say to keep hiring records for at least a year. Ask the company how long to keep a volunteer’s, then destroy them securely.',
         ],
       },
     ],
@@ -864,6 +866,9 @@ export const techTypes: TechType[] = [
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
         why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you can’t pay yet, use Meta Muse, below.',
+        know: [
+          'To change your website with any of these, you first join our GitHub organization, because we give access by group. Ask us for the invitation.',
+        ],
         others: [
           {
             tool: 'muse',
