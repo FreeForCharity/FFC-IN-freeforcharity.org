@@ -1567,7 +1567,7 @@ export const techTypes: TechType[] = [
       before: 225,
       after: 170,
       license: 'Northwest registered agent in one state, and its yearly state report filing',
-      note: 'The registered agent is $125 a year from Northwest, or $70 through us, before and after approval. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      note: 'An estimate: the registered agent is $125 a year from Northwest, or $70 through us, before and after approval. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
