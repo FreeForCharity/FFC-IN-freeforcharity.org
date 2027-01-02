@@ -76,7 +76,13 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
 
       <div className="mt-3 rounded-lg border-2 border-[#2A6682] bg-[#F2F8FB] p-4 md:p-5">
         <p className="text-[15px] font-[700] text-[#1F4E64]">
-          <span aria-hidden="true">★ </span>Our pick
+          {item.proposed ? (
+            'Our suggestion, not final yet'
+          ) : (
+            <>
+              <span aria-hidden="true">★ </span>Our pick
+            </>
+          )}
         </p>
         <p className="mt-1 text-[22px] leading-[30px] font-[700]">
           {item.pick.map((id) => tools[id].name).join(' and ')}
@@ -122,7 +128,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
                 {tools[tool].guides.length > 0 ? <Guides id={tool} /> : null}
                 {know ? (
                   <>
-                    <p className="mt-2 font-[700]">Before you sign up:</p>
+                    <p className="mt-2 font-[700]">Good to know:</p>
                     <ul className="list-disc pl-6">
                       {know.map((fact) => (
                         <li key={fact}>{fact}</li>
@@ -131,6 +137,17 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
                   </>
                 ) : null}
               </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {item.know ? (
+        <div className="mt-4">
+          <p className="font-[700]">Good to know:</p>
+          <ul className="mt-2 list-disc pl-6 space-y-2 text-[16px] leading-[26px]">
+            {item.know.map((fact) => (
+              <li key={fact}>{fact}</li>
             ))}
           </ul>
         </div>

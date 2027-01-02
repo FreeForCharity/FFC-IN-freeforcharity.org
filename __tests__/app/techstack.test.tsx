@@ -22,6 +22,14 @@ describe('Tech stack page', () => {
     }
   })
 
+  it('marks a pick that isn’t settled as a suggestion, without the star', () => {
+    render(<TechStack />)
+    const needs = techTypes.flatMap((type) => type.needs)
+    const proposed = needs.filter((need) => need.proposed)
+    expect(screen.queryAllByText('Our suggestion, not final yet')).toHaveLength(proposed.length)
+    expect(screen.getAllByText(/^★?\s*Our pick$/)).toHaveLength(needs.length - proposed.length)
+  })
+
   it('links every type from the top of the page', () => {
     render(<TechStack />)
     const nav = screen.getByRole('navigation', { name: 'Types of tools' })
@@ -35,7 +43,7 @@ describe('Tech stack page', () => {
 
   it('says plainly when a pick has no guide yet', () => {
     render(<TechStack />)
-    const forms = screen.getByRole('region', { name: 'Contact, forms and chat' })
+    const forms = screen.getByRole('region', { name: 'Contact, forms, signing and chat' })
     expect(within(forms).getAllByText(/we don’t have a guide yet/i).length).toBeGreaterThan(0)
   })
 
