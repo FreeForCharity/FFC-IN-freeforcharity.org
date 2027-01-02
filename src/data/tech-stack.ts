@@ -577,6 +577,24 @@ const toolList = {
       { label: 'How we handle domains', href: '/domains/' },
     ],
   },
+  azure: {
+    name: 'Microsoft Azure',
+    cost: '$2,000 in credits each year at a nonprofit that Microsoft has approved. You renew it yourself every year. When the credits run out or the year ends, Microsoft charges the card on the account.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  aws: {
+    name: 'Amazon Web Services',
+    cost: '$1,000 in credits that last 12 months, for a $95 fee through TechSoup. When they run out or expire, Amazon charges the card on the account.',
+    checked: 'December 2026',
+    guides: [],
+  },
+  vercel: {
+    name: 'Vercel',
+    cost: 'The Hobby plan is free, and its terms allow only personal or non-commercial use. Pro is $20 a month for each person who builds.',
+    checked: 'January 2027',
+    guides: [],
+  },
 } satisfies Record<string, Tool>
 
 export type ToolId = keyof typeof toolList
@@ -811,7 +829,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
+        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
         others: [
           {
@@ -839,6 +857,10 @@ export const techTypes: TechType[] = [
       {
         what: 'An outside form service just for contact',
         why: 'it adds another account between you and the person writing.',
+      },
+      {
+        what: 'A chat box nobody answers',
+        why: 'people expect a reply within minutes. An email address and a phone number serve them better.',
       },
     ],
   },
@@ -998,6 +1020,12 @@ export const techTypes: TechType[] = [
           'Microsoft’s nonprofit application doesn’t accept a Google Voice number. Give it an ordinary phone number.',
           'It isn’t made for texting a whole list.',
         ],
+      },
+    ],
+    avoid: [
+      {
+        what: 'Running Microsoft and Google email together',
+        why: 'mail and files end up split between two places. Pick one for the whole charity.',
       },
     ],
   },
@@ -1194,6 +1222,14 @@ export const techTypes: TechType[] = [
       {
         what: 'Editing website files by hand',
         why: 'ask your AI assistant for the change instead. You don’t need to know any code.',
+      },
+      {
+        what: 'Letting your AI assistant build you an app',
+        why: 'it is usually a shortcut that turns out badly. Tell it what you need to get done, and ask which tool on this page does it. See “Run an app, only when no tool will do” under Your website and domain.',
+      },
+      {
+        what: 'Paid AI seats for the whole charity at the start',
+        why: 'start with one or two people, and check the nonprofit price first.',
       },
     ],
   },
@@ -1539,8 +1575,34 @@ export const techTypes: TechType[] = [
           'Shops, bookings, member sign-ins and monthly gifts don’t move with a website. Tell us which you use, so we can agree what replaces each one.',
         ],
       },
+      {
+        need: 'Run an app, only when no tool will do',
+        pick: ['azure', 'aws'],
+        either: true,
+        why: 'You almost never need this. Look through this page first, because a ready-made tool is safer and someone else keeps it running. If you truly need an app, credits for nonprofits are the cheapest way to run one.',
+        know: [
+          'An app is yours to look after. You have to keep it safe, fix it when it breaks, and protect whatever people type into it.',
+          'If your AI assistant offers to build one, ask it which ready-made tool does the same job. The app is usually a shortcut.',
+          'Our free hosting is for web pages, so it can’t run an app. We can link to one from your website.',
+          'Set a spending alert on the first day, and put the date the credits end on your calendar.',
+        ],
+        others: [
+          {
+            tool: 'vercel',
+            when: 'The app is small, and neither set of credits fits.',
+            know: [
+              'Its terms don’t say whether a charity counts as non-commercial. Ask Vercel before you rely on the free plan.',
+              'On the free plan, Vercel can shut an app down without notice, and can use what you put there to train AI.',
+            ],
+          },
+        ],
+      },
     ],
     avoid: [
+      {
+        what: 'Building an app',
+        why: 'the risk is high, and a tool on this page almost always meets the need better. In 99 cases out of 100, you don’t need one.',
+      },
       {
         what: 'A new WordPress website',
         why: 'it needs constant updates to stay safe, so we build new sites without it.',
