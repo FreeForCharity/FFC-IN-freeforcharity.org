@@ -13,6 +13,8 @@ name: 'cPanel upload and backup outage monitor'
 #   * backups being made: the newest archive names in that listing.
 #   * backups being copied: the last successful OneDrive sync, not counting dry runs.
 #   * after an outage: that the last production deploy went out.
+#   * in a second issue (label `weekly-copy`): that the Sunday copy of sites and domains, and
+#     its restore test, ran and worked. See docs/WEEKLY-COPY.md.
 #
 # GREEN DOES NOT MEAN HEALTHY. An outage that is recorded in the issue leaves this run
 # green. Red means the monitor itself could not do its job. Workflow 740 in
@@ -27,6 +29,8 @@ on:
     workflows:
       - 'cPanel Softaculous backups -> OneDrive'
       - 'Deploy to InterServer cPanel (production)'
+      - 'Weekly copy of sites and domains -> OneDrive'
+      - 'Restore test of the weekly copy'
     types: [completed]
     branches: [main]
   workflow_dispatch:

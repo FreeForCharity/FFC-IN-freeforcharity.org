@@ -4,11 +4,15 @@ import assert from 'node:assert/strict'
 import net from 'node:net'
 import { test } from 'node:test'
 import {
+  COPY_LABEL,
   LABEL,
   MARKER,
+  WEEKLY_COPY,
   evaluate,
+  evaluateCopy,
   newestArchives,
   probeUploadPath,
+  readJobHistory,
   readPendingDeploy,
   readSyncHistory,
   run,
@@ -341,6 +345,68 @@ test('a pull request that quotes the marker is never touched', async () => {
   const runs = [syncRun('2026-12-17T06:16:00Z', 'success')]
   await step(github, '2026-12-17T08:23:00Z', up('2026-12-17', '2026-12-11'), runs)
   assert.deepEqual(github.calls, [])
+})
+
+const copyRun = (iso, conclusion, title = 'Weekly copy of sites and domains -> OneDrive') => ({
+  ...syncRun(iso, conclusion, title),
+  html_url: 'https://github.com/o/r/actions/runs/3',
+})
+
+test('the weekly copy has an issue of its own, from the first failure to recovery', async () => {
+  const github = fakeGithub()
+  const copies = [copyRun('2027-01-03T08:40:00Z', 'success')]
+  const tests = [copyRun('2027-01-02T13:41:00Z', 'success', 'Restore test')]
+  const look = (iso) =>
+    syncIssue({
+      github,
+      owner: 'o',
+      repo: 'r',
+      now: at(iso),
+      runUrl: 'u',
+      assignee: 'someone',
+      dryRun: false,
+      kind: WEEKLY_COPY,
+      verdict: evaluateCopy({
+        now: at(iso),
+        copy: readJobHistory(copies),
+        restore: readJobHistory(tests),
+      }),
+    })
+  assert.equal((await look('2027-01-10T08:23:00Z')).action, 'none')
+
+  // The next Sunday's run fails. A check that copies nothing must not hide that.
+  copies.push(copyRun('2027-01-10T08:30:00Z', 'failure'))
+  copies.push(
+    copyRun(
+      '2027-01-10T09:00:00Z',
+      'success',
+      'Weekly copy of sites and domains -> OneDrive (check only)'
+    )
+  )
+  const opened = await look('2027-01-10T09:05:00Z')
+  assert.equal(opened.action, 'opened')
+  assert.match(opened.title, /Backup: the weekly copy of sites and domains failed/)
+  const created = github.calls.find((c) => c.name === 'create')
+  assert.deepEqual(created.labels, [COPY_LABEL, 'incident'])
+  assert.deepEqual(created.assignees, ['someone'])
+
+  copies.push(copyRun('2027-01-10T11:00:00Z', 'success'))
+  assert.equal((await look('2027-01-10T11:05:00Z')).action, 'closed')
+
+  // A Sunday with no run at all.
+  assert.match((await look('2027-01-19T08:23:00Z')).title, /was missed/)
+})
+
+test('a failed or overdue restore test is a problem', () => {
+  const copy = { lastSuccess: at('2027-01-03T08:40:00Z'), failedRun: null }
+  const keys = (restore, now = '2027-01-04T00:00:00Z') =>
+    evaluateCopy({ now: at(now), copy, restore }).problems.map((p) => p.key)
+  const good = at('2027-01-02T13:41:00Z')
+  assert.deepEqual(keys({ lastSuccess: good, failedRun: null }), [])
+  assert.deepEqual(keys({ lastSuccess: good, failedRun: 'u' }), ['restore-failed'])
+  assert.deepEqual(keys({ lastSuccess: at('2026-09-01T00:00:00Z'), failedRun: null }), [
+    'restore-missed',
+  ])
 })
 
 test('a dry run writes nothing', async () => {

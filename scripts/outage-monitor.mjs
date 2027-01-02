@@ -15,6 +15,9 @@
 // When something is wrong it opens an issue ASSIGNED to a person, because an issue
 // opened by the Actions bot with no assignee and no mention emails nobody.
 //
+// It also watches the weekly copy of FFC's sites and domains (weekly-copy.yml) and its restore
+// test, in a second issue of their own, because those have nothing to do with the host.
+//
 // This repo is public. Never log or publish the host, the account, curl's own error
 // text or an IP address: only the fixed sentences below.
 
@@ -24,11 +27,18 @@ export const LABEL = 'hosting-outage'
 export const MARKER = '<!-- hosting-outage-monitor -->'
 export const SYNC_WORKFLOW = 'cpanel-softaculous-backup-sync.yml'
 export const DEPLOY_WORKFLOW = 'deploy-cpanel.yml'
+export const COPY_WORKFLOW = 'weekly-copy.yml'
+export const RESTORE_WORKFLOW = 'weekly-copy-restore-test.yml'
+export const COPY_LABEL = 'weekly-copy'
+export const COPY_MARKER = '<!-- weekly-copy-monitor -->'
 
 const HOUR = 3600 * 1000
 const DAY = 24 * HOUR
 // The sync runs daily, so 30 hours means one run was missed or failed.
 export const MAX_SYNC_AGE_HOURS = 30
+// The copy runs every Sunday and its restore test every three months, each with a little slack.
+export const MAX_COPY_AGE_DAYS = 8
+export const MAX_RESTORE_AGE_DAYS = 100
 // Softaculous stamps names in the server's own time (US Eastern) and this reads them as
 // UTC, so an archive looks about 5 hours older than it is. The limits allow for that.
 export const ARCHIVE_LIMIT_HOURS = { whmcs: 32, wp: 192 }
@@ -152,8 +162,8 @@ export function newestArchives(files) {
 // Run history
 // ---------------------------------------------------------------------------
 
-/** A dry run copies nothing, so its success says nothing about the backups. */
-const isDryRun = (run) => /\(dry run\)/i.test(run.display_title || '')
+/** A dry run or a check copies nothing, so its success says nothing about the backups. */
+const isDryRun = (run) => /\((dry run|check only)\)/i.test(run.display_title || '')
 
 export function readSyncHistory(runs) {
   const good = runs.filter((r) => r.conclusion === 'success' && !isDryRun(r))
@@ -169,6 +179,18 @@ export function readPendingDeploy(runs) {
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0]
   if (!decided || decided.conclusion === 'success') return null
   return { sha: decided.head_sha.slice(0, 8), url: decided.html_url }
+}
+
+/** For a job that copies or tests: its last success, and its newest run if that one failed. */
+export function readJobHistory(runs) {
+  const real = runs.filter((r) => !isDryRun(r))
+  const newest = real
+    .filter((r) => ['success', 'failure', 'timed_out', 'cancelled'].includes(r.conclusion))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0]
+  return {
+    ...readSyncHistory(real),
+    failedRun: newest && newest.conclusion !== 'success' ? newest.html_url : null,
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -208,6 +230,36 @@ export function evaluate({ now, probe, sync, pendingDeploy }) {
     })
   }
   return { problems, pendingDeploy, untested: !probe }
+}
+
+/** The weekly copy of sites and domains: did it work, is it recent, can it be restored? */
+export function evaluateCopy({ now, copy, restore }) {
+  const problems = []
+  const last = (at) => (at ? `The last good one was ${minute(at)}.` : 'There is no good one yet.')
+  const check = (key, name, { lastSuccess, failedRun }, maxDays, titles) => {
+    if (failedRun) {
+      problems.push({
+        key: `${key}-failed`,
+        title: titles.failed,
+        detail: `**${name}:** the newest run failed: ${failedRun} ${last(lastSuccess)}`,
+      })
+    } else if (!lastSuccess || now - lastSuccess > maxDays * DAY) {
+      problems.push({
+        key: `${key}-missed`,
+        title: titles.missed,
+        detail: `**${name}:** no run in the last ${maxDays} days. ${last(lastSuccess)}`,
+      })
+    }
+  }
+  check('copy', 'Weekly copy', copy, MAX_COPY_AGE_DAYS, {
+    failed: 'the weekly copy of sites and domains failed',
+    missed: 'the weekly copy of sites and domains was missed',
+  })
+  check('restore', 'Restore test', restore, MAX_RESTORE_AGE_DAYS, {
+    failed: 'the restore test of the weekly copy failed',
+    missed: 'the restore test of the weekly copy was missed',
+  })
+  return { problems, pendingDeploy: null, untested: false }
 }
 
 // ---------------------------------------------------------------------------
@@ -265,32 +317,82 @@ export function renderIssue(verdict, { now, runUrl }) {
   }
 }
 
-/** Create, update or close the one outage issue. Returns what it did, for the run log. */
-export async function syncIssue({ github, owner, repo, verdict, now, runUrl, assignee, dryRun }) {
+export function renderCopyIssue(verdict, { now, runUrl }) {
+  return {
+    title: `🚨 Backup: ${verdict.problems[0].title} (found ${day(now)})`,
+    body: [
+      COPY_MARKER,
+      '## The weekly copy of sites and domains needs a look',
+      '',
+      bullets(verdict),
+      '',
+      `Found ${minute(now)} by this check: ${runUrl}`,
+      '',
+      '## What to do',
+      '',
+      '1. Open the failed run. Its last line says what went wrong. Names are never shown there: `copy.json` in the newest folder on OneDrive has them.',
+      '2. Run **Weekly copy of sites and domains -> OneDrive** again with `run`, or **Restore test of the weekly copy**.',
+      '',
+      'Nothing live is affected, and older copies stay on OneDrive. This issue closes itself after the next good run. How it all works: `docs/WEEKLY-COPY.md`.',
+      '',
+      '_Opened automatically by `.github/workflows/cpanel-backup-freshness.yml`._',
+      stamp(stateOf(verdict), now),
+    ].join('\n'),
+  }
+}
+
+/** The two issues this monitor keeps. Each has its own label, marker and words. */
+export const HOSTING = {
+  label: LABEL,
+  labelText: 'Uploads to, or backups from, the hosting server are failing',
+  marker: MARKER,
+  render: renderIssue,
+  recovered: 'uploads work, backups are current and nothing is waiting to publish',
+}
+export const WEEKLY_COPY = {
+  label: COPY_LABEL,
+  labelText: 'The weekly copy of sites and domains to OneDrive needs a look',
+  marker: COPY_MARKER,
+  render: renderCopyIssue,
+  recovered: 'the weekly copy and its restore test are both good',
+}
+
+/** Create, update or close one issue. Returns what it did, for the run log. */
+export async function syncIssue({
+  github,
+  owner,
+  repo,
+  verdict,
+  now,
+  runUrl,
+  assignee,
+  dryRun,
+  kind = HOSTING,
+}) {
   const target = { owner, repo }
   const { data } = await github.rest.issues.listForRepo({
     ...target,
-    labels: LABEL,
+    labels: kind.label,
     state: 'open',
     per_page: 100,
   })
   // The API returns pull requests too. Never comment on or close one of those.
   const open = data
-    .filter((i) => !i.pull_request && (i.body || '').includes(MARKER))
+    .filter((i) => !i.pull_request && (i.body || '').includes(kind.marker))
     .sort((a, b) => a.number - b.number)[0]
   const state = stateOf(verdict)
 
   if (!open) {
     // A failed deploy alone has its own incident issue, opened by deploy-cpanel.yml.
     if (verdict.problems.length === 0) return { action: 'none' }
-    const issue = renderIssue(verdict, { now, runUrl })
+    const issue = kind.render(verdict, { now, runUrl })
     if (dryRun) return { action: 'would-open', ...issue }
     try {
       await github.rest.issues.createLabel({
         ...target,
-        name: LABEL,
+        name: kind.label,
         color: 'b60205',
-        description: 'Uploads to, or backups from, the hosting server are failing',
+        description: kind.labelText,
       })
     } catch (error) {
       if (error.status !== 422) throw error // 422 = the label already exists
@@ -298,7 +400,7 @@ export async function syncIssue({ github, owner, repo, verdict, now, runUrl, ass
     const created = await github.rest.issues.create({
       ...target,
       ...issue,
-      labels: [LABEL, 'incident'],
+      labels: [kind.label, 'incident'],
       assignees: [assignee],
     })
     return { action: 'opened', number: created.data.number, ...issue }
@@ -309,7 +411,7 @@ export async function syncIssue({ github, owner, repo, verdict, now, runUrl, ass
 
   const at = { ...target, issue_number: open.number }
   if (state === '') {
-    const body = `✅ Recovered: uploads work, backups are current and nothing is waiting to publish. Checked ${minute(now)}: ${runUrl}`
+    const body = `✅ Recovered: ${kind.recovered}. Checked ${minute(now)}: ${runUrl}`
     if (dryRun) return { action: 'would-close', number: open.number, body }
     await github.rest.issues.createComment({ ...at, body })
     await github.rest.issues.update({ ...at, state: 'closed', state_reason: 'completed' })
@@ -364,16 +466,30 @@ export async function run({ github, context, core, env = process.env, now = Date
   })
   const dryRun = env.DRY_RUN === 'true'
 
-  const result = await syncIssue({
+  const where = {
     github,
     owner,
     repo,
-    verdict,
     now,
     runUrl: `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
     assignee: env.OUTAGE_ASSIGNEE,
     dryRun,
+  }
+  const result = await syncIssue({ ...where, verdict })
+
+  const copyVerdict = evaluateCopy({
+    now,
+    copy: readJobHistory(await listRuns(COPY_WORKFLOW)),
+    restore: readJobHistory(await listRuns(RESTORE_WORKFLOW)),
   })
+  const copyResult = await syncIssue({ ...where, verdict: copyVerdict, kind: WEEKLY_COPY })
+  for (const problem of copyVerdict.problems) core.warning(problem.detail)
+  core.info(
+    `Weekly copy issue: ${copyResult.action}${copyResult.number ? ` #${copyResult.number}` : ''}`
+  )
+  if (dryRun && copyResult.body) {
+    core.info(`--- ${copyResult.title || 'comment'} ---\n${copyResult.body}\n---`)
+  }
 
   for (const problem of verdict.problems) core.warning(problem.detail)
   core.info(`Issue: ${result.action}${result.number ? ` #${result.number}` : ''}`)
@@ -394,6 +510,10 @@ export async function run({ github, context, core, env = process.env, now = Date
         bullets(verdict),
         '',
         `Issue: ${result.action}${result.number ? ` #${result.number}` : ''}`,
+        '',
+        '## Weekly copy of sites and domains',
+        '',
+        copyVerdict.problems.length ? bullets(copyVerdict) : '✅ Healthy',
       ].join('\n')
     )
     .write()

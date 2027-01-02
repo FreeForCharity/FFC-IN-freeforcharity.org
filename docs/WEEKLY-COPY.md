@@ -43,6 +43,9 @@ for it until it has been moved to another registrar.
 - `.github/workflows/weekly-copy-restore-test.yml` runs four times a year. It rebuilds one site
   from its file and compares it with the live one, and compares one domain's saved records with
   the answers the internet gives.
+- The backup monitor, `cpanel-backup-freshness.yml`, opens one issue labelled `weekly-copy`,
+  assigned to Clarke, when the copy or its restore test fails or is missed. It closes the issue
+  after the next good run.
 
 ## What the job can reach
 
