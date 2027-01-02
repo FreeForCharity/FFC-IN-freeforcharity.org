@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata = pageMetadata({
   title: 'Contribute on GitHub',
   description:
-    'Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request — no formal signup required.',
+    'Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request. Join our GitHub organization first.',
   canonical: '/contribute/',
 })
 
@@ -44,11 +44,12 @@ export default function Contribute() {
 
         <div className="font-sans text-[18px] leading-[28px] text-[#333] space-y-4 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:text-[#0567B1] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:pl-1">
           <p>
-            Everything Free For Charity builds is open source. If you can open a pull request, you
-            can help a nonprofit <em>today</em> — no application form, no meeting, no minimum
-            commitment. Sustained contributors naturally grow into named{' '}
-            <Link href="/volunteer-roles/">volunteer roles</Link> (with training and sponsored
-            certifications), but the door in is just… a PR.
+            Everything Free For Charity builds is open source. To help, join our GitHub
+            organization, which costs nothing, then open a pull request. The{' '}
+            <Link href="/volunteer-onboarding-guide/">onboarding guide</Link> shows how to join.
+            Regular contributors can grow into named{' '}
+            <Link href="/volunteer-roles/">volunteer roles</Link>, with training and sponsored
+            certifications.
           </p>
 
           <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">

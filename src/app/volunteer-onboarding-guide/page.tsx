@@ -57,12 +57,12 @@ export default function VolunteerOnboardingGuide() {
               <strong>GitHub:</strong> use your own GitHub account, and join our GitHub
               organization. We give volunteers access by group, and only members can be in one. Text
               your GitHub username to Clarke at 520-222-8104, or ask at office hours, then{' '}
-              <a href={ACCEPT_INVITATION_URL}>accept the invitation</a>. Joining alone doesn&rsquo;t
-              let you change a site: that needs separate approval. Verified trainees may use a
-              feature branch in the calendar training repository only after its safeguards and their
-              access are confirmed; otherwise use a permitted fork for eligible public tasks, or
-              work locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
-              <code>main</code> directly.
+              <a href={`${ACCEPT_INVITATION_URL}#organization`}>accept the invitation</a>. Joining
+              alone doesn&rsquo;t let you change a site: that needs separate approval. Verified
+              trainees may use a feature branch in the calendar training repository only after its
+              safeguards and their access are confirmed; otherwise use a permitted fork for eligible
+              public tasks, or work locally with a mentor. Everything ships through pull requests —
+              nothing lands on <code>main</code> directly.
             </li>
             <li>
               <strong>The repo landscape:</strong> the main site (freeforcharity.org), the charity{' '}
