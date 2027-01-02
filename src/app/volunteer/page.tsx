@@ -28,7 +28,7 @@ const index = () => {
           </Link>{' '}
           every Wednesday, 7:30–8:30 p.m. Eastern.
         </p>
-      </div>
+      <p className="text-[18px] leading-[28px] mt-4">Fully qualified? <a href="https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity" className="font-bold text-[#1D6E90] underline">Apply to volunteer</a> — complete GitHub and AI sign up first.</p></div>
       <FreeForCharity />
     </div>
   )
