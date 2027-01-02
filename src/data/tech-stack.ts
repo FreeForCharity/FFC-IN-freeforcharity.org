@@ -716,7 +716,7 @@ export const techTypes: TechType[] = [
         know: [
           'You sign in with a Meta account. You must be 18 to buy a paid plan.',
           'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
-          'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
+          'It can share a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings, under Connectors.',
           'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
         ],
       },
