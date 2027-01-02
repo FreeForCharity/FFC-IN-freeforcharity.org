@@ -36,11 +36,13 @@ export default function VolunteerOnboardingGuide() {
           <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">
             <p className="font-bold text-[#1D4F68]">Ready for your first task?</p>
             <p className="mt-2">
-              Find an eligible task, review the contribution rules, or bring a question to a mentor.
+              Start on our practice site, review the contribution rules, or bring a question to a
+              mentor.
             </p>
             <ul className="mt-3 space-y-2 pl-6">
               <li>
-                <a href={ffcAdminUrl('/agentic-os/board/')}>Browse the live work board</a>
+                After your first change there,{' '}
+                <a href={ffcAdminUrl('/agentic-os/board/')}>browse the live work board</a>
               </li>
               <li>
                 <Link href="/contribute/">Learn how to contribute on GitHub</Link>
