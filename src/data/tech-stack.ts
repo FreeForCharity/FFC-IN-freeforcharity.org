@@ -253,11 +253,18 @@ const toolList = {
   },
   claude: {
     name: 'Claude Pro',
-    cost: '$20 a month, or $200 for a year. There is also a free plan with lower limits. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more.',
+    cost: '$20 a month, or $200 for a year. The free plan can read your website’s files but not change them. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more.',
     checked: 'January 2027',
     guides: [
       { label: 'Set up Claude', href: ffcAdminUrl('/developer-environment-setup/claude-desktop/') },
     ],
+  },
+  // Add the guide here once FFC Admin's Muse page is live (its pull request 2251).
+  muse: {
+    name: 'Meta Muse',
+    cost: 'Free with a usage limit that Meta doesn’t state. Paid plans start at $20 a month.',
+    checked: 'January 2027',
+    guides: [],
   },
   codex: {
     name: 'ChatGPT and Codex',
@@ -418,7 +425,12 @@ export interface Need {
   pick: ToolId[]
   why: string
   /** Other tools, each only for the job it does better. */
-  others?: { tool: ToolId; when: string }[]
+  others?: {
+    tool: ToolId
+    when: string
+    /** What a charity must know before it signs up. */
+    know?: string[]
+  }[]
   /** Something we haven't settled or tested. Shown as not recommended yet. */
   notYet?: string
   /**
@@ -703,13 +715,24 @@ export const techTypes: TechType[] = [
       {
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
-        why: 'If you have none yet, start here, because our website guides are written for it. Try the free plan first.',
+        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you can’t pay yet, use Meta Muse, below.',
         others: [
+          {
+            tool: 'muse',
+            when: 'You can’t pay yet. On the free plan it connects to GitHub, so it can change your website, and it can use a web browser.',
+            know: [
+              'You sign in with a Meta account. You must be 18 to buy a paid plan.',
+              'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls. People at Meta may also read some chats.',
+              'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
+              'Never give it donor details, passwords or anything private about the people you serve.',
+              'Meta’s AI terms don’t allow using it for legal, medical or financial advice, or for political campaigning or lobbying.',
+              'You are responsible for what it does, so set it to always ask first. Read Muse’s own terms before you agree to them.',
+            ],
+          },
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
           { tool: 'gemini', when: 'You already use Google’s AI.' },
           { tool: 'copilot', when: 'You have a GitHub account and want a free plan.' },
         ],
-        notYet: 'Meta Muse. It has a free plan, but we haven’t read its terms.',
       },
     ],
     avoid: [
