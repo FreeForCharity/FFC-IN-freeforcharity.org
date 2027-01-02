@@ -219,3 +219,8 @@ https://www\.ftc\.gov/business-guidance/resources/data-breach-response-guide-bus
 https://www\.ftc\.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0
 https://www\.ftc\.gov/business-guidance/resources/complying-coppa-frequently-asked-questions
 https://www\.hhs\.gov/hipaa/for-professionals/breach-notification/index\.html
+
+# The Pennsylvania Attorney General's breach notice page, linked from the same
+# app rules, answers GitHub's runners with 403 on some runs and not others.
+# Opened and read on 2027-01-02.
+https://www\.attorneygeneral\.gov/report-a-data-breach/bpina/
