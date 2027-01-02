@@ -56,10 +56,6 @@ export default function Contribute() {
             <p className="font-bold text-[#1D4F68]">Start here</p>
             <ul className="mt-3 space-y-2 pl-6">
               <li>
-                <a href="https://ffcadmin.org/agentic-os/board/">Browse the live work board</a> for
-                an eligible, unclaimed task.
-              </li>
-              <li>
                 <Link href="/volunteer-onboarding-guide/">
                   Read the first-two-weeks onboarding guide
                 </Link>{' '}
@@ -68,6 +64,11 @@ export default function Contribute() {
               <li>
                 <Link href="/volunteer-office-hours/">Join weekly volunteer office hours</Link> for
                 help with access, AI setup or PR review.
+              </li>
+              <li>
+                After your first change on our practice site,{' '}
+                <a href="https://ffcadmin.org/agentic-os/board/">browse the live work board</a> for
+                an eligible, unclaimed task.
               </li>
             </ul>
           </div>

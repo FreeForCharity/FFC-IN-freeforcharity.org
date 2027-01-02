@@ -112,8 +112,12 @@ export default function VolunteerOnboardingGuide() {
 
           <h2 className={h2}>Your guaranteed first task</h2>
           <p>
-            Look for issues labeled <strong>good first issue</strong> in the FreeForCharity
-            repositories. For AI-agent work, choose an eligible, unclaimed task using the{' '}
+            Start on our practice site,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues">
+              Make a Calendar Invite
+            </a>
+            , with an issue labeled <strong>good first issue</strong>, and claim it with a comment
+            before you start. After your first change is merged, find more on the{' '}
             <a href={ffcAdminUrl('/agentic-os/board/')}>live work board</a>. The{' '}
             <Link href="/contribute/">contribute page</Link> explains the label convention and links
             to the repos. Aim to prepare one small PR in week one, even a documentation fix. An
