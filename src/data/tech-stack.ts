@@ -166,6 +166,18 @@ const toolList = {
       { label: 'Full Google guide', href: '/google-for-nonprofits-guide/' },
     ],
   },
+  'google-business-standard': {
+    name: 'Google Workspace Business Standard',
+    cost: '$4.20 a month for one person, billed monthly. Everyone else keeps the free plan.',
+    checked: 'January 2027',
+    guides: [admin('Set up your charity', 'google-workspace-organization')],
+  },
+  'microsoft-business-standard': {
+    name: 'Microsoft 365 Business Standard',
+    cost: '$3.50 a month for one person, billed yearly, so $42. Everyone else keeps the free plan.',
+    checked: 'January 2027',
+    guides: [admin('Set up your charity', 'microsoft-365-organization')],
+  },
   'cloud-storage': {
     name: 'OneDrive or Google Drive',
     cost: 'Comes with the email you chose.',
@@ -224,9 +236,15 @@ const toolList = {
   },
   'google-esignature': {
     name: 'Google Workspace eSignature',
-    cost: 'Not in the free nonprofit plan. It comes with Business Standard. To upgrade only the person who sends, you pay $4.20 a month. To upgrade everyone for a year, it is $3.50 a person each month.',
+    cost: 'Comes with your main contact’s paid Google seat, $4.20 a month. It isn’t in the free nonprofit plan.',
     checked: 'January 2027',
     guides: [admin('Get documents signed', 'sign-documents')],
+  },
+  'microsoft-esignature': {
+    name: 'Microsoft eSignature',
+    cost: '$2 for each request, with up to 10 people signing. No Microsoft 365 plan includes it. You pay through an Azure account.',
+    checked: 'January 2027',
+    guides: [],
   },
   docusign: {
     name: 'Docusign',
@@ -294,7 +312,7 @@ const toolList = {
   },
   clipchamp: {
     name: 'Microsoft Clipchamp',
-    cost: 'The free version saves in full HD with no watermark. It needs a personal Microsoft account, because it isn’t part of the free nonprofit plan.',
+    cost: 'The free version saves in full HD with no watermark. It needs a personal Microsoft account. The work version comes with the paid Microsoft seat we recommend for your main contact.',
     checked: 'January 2027',
     guides: [admin('Make a video and show it', 'video-and-maps')],
   },
@@ -935,11 +953,11 @@ export const techTypes: TechType[] = [
     id: 'forms',
     title: 'Contact, forms, signing and chat',
     short: 'Forms, signing and chat',
-    top: [['google-forms', 'microsoft-forms'], ['boldsign', 'google-esignature'], ['tawk-to']],
+    top: [['google-forms', 'microsoft-forms'], ['google-esignature', 'boldsign'], ['tawk-to']],
     yearly: {
       before: 0,
       after: 0,
-      note: 'BoldSign is free. Google’s own signing is about $50 a year for the person who sends.',
+      note: 'Google’s signing comes with the paid seat under Email. BoldSign is free.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -973,11 +991,10 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Get documents signed',
-        pick: ['boldsign', 'google-esignature'],
+        pick: ['google-esignature', 'boldsign'],
         either: true,
-        why: 'BoldSign is free for one sender, and people sign from a phone or computer with no account. If you pay for Google’s Business Standard plan, use Google’s own signing instead. It works inside Google Docs and Drive, so there is nothing extra to look after.',
+        why: 'Your email decides it. With Google, your main contact’s paid seat already includes signing, right inside Docs and Drive. With Microsoft, use BoldSign, because no Microsoft nonprofit plan includes signing. BoldSign is free for one sender, and people sign from a phone or computer with no account.',
         know: [
-          'Is your email with Microsoft? Its own signing costs $2 for each request and needs an Azure account, so use BoldSign.',
           'For BoldSign, apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
           'Still waiting on the IRS? Use BoldSign’s ordinary free plan. It allows 25 a month from an address at your own domain, or 5 from a personal address such as Gmail. You can apply for the nonprofit plan once your letter comes.',
           'BoldSign asks for a card when the nonprofit plan starts. It is charged only if you add more senders.',
@@ -985,6 +1002,11 @@ export const techTypes: TechType[] = [
           'Some papers still need ink or a notary. Ask whoever will receive it.',
         ],
         backups: [
+          {
+            tool: 'microsoft-esignature',
+            giveUp:
+              'You pay $2 every time you send something to sign, and someone has to look after an Azure account.',
+          },
           {
             tool: 'docusign',
             giveUp:
@@ -1120,14 +1142,15 @@ export const techTypes: TechType[] = [
     short: 'Email, files and meetings',
     top: [
       ['google-workspace', 'microsoft-365'],
+      ['google-business-standard', 'microsoft-business-standard'],
       ['google-meet', 'teams'],
       ['github-issues'],
       ['google-voice'],
     ],
     yearly: {
       before: 120,
-      after: 120,
-      note: 'Google Voice, for a public phone number. The rest is free. Until the IRS approves you, use a free Gmail or Outlook.com address.',
+      after: 170,
+      note: 'Google Voice for a public phone number, $120, and one paid seat for your main contact, $50 with Google or $42 with Microsoft. The rest is free. Until the IRS approves you, use a free Gmail or Outlook.com address.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
@@ -1141,6 +1164,17 @@ export const techTypes: TechType[] = [
         know: [
           'Still waiting for the IRS? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
+        ],
+      },
+      {
+        need: 'Give your main contact one paid seat',
+        pick: ['google-business-standard', 'microsoft-business-standard'],
+        either: true,
+        why: 'Every charity should have at least one, for the person who speaks for it. Buy it from the company your email is with, and keep everyone else on the free plan. Google’s seat adds document signing and 2 TB of storage. Microsoft’s adds Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
+        know: [
+          'These are nonprofit prices, so wait until the IRS and then Google or Microsoft have approved you.',
+          'With Google, choose “Some users” when you upgrade. If you upgrade everyone, the free plan ends.',
+          'With Microsoft, buy one Business Standard license at the nonprofit price and give it to that person.',
         ],
       },
       {
@@ -1967,6 +2001,7 @@ export const suites: Suite[] = [
     tools: [
       'google-for-nonprofits',
       'google-workspace',
+      'google-business-standard',
       'google-forms',
       'google-esignature',
       'google-meet',
@@ -1988,7 +2023,7 @@ export const suites: Suite[] = [
       { what: 'Video calls (Meet)', type: 'email' },
       { what: 'Phone number (Voice, paid, on a personal account)', type: 'email' },
       { what: 'Forms', type: 'forms' },
-      { what: 'Signing (paid plan)', type: 'forms' },
+      { what: 'Signing (with the paid seat)', type: 'forms' },
       { what: 'Request for help form', type: 'intake' },
       { what: 'Events calendar', type: 'calendar' },
       { what: 'Booking page', type: 'calendar' },
@@ -2009,6 +2044,7 @@ export const suites: Suite[] = [
     tools: [
       'microsoft-nonprofits',
       'microsoft-365',
+      'microsoft-business-standard',
       'microsoft-forms',
       'bookings',
       'outlook-calendar',
@@ -2025,11 +2061,12 @@ export const suites: Suite[] = [
       { what: 'Files (OneDrive)', type: 'email' },
       { what: 'Video calls (Teams)', type: 'email' },
       { what: 'Word and Excel on the web', type: 'email' },
+      { what: 'Word and Excel on your computer (with the paid seat)', type: 'email' },
       { what: 'Forms', type: 'forms' },
       { what: 'Request for help form', type: 'intake' },
       { what: 'Events calendar', type: 'calendar' },
       { what: 'Booking page', type: 'calendar' },
-      { what: 'Video maker (Clipchamp, on a personal account)', type: 'social' },
+      { what: 'Video maker (Clipchamp, with the paid seat)', type: 'social' },
       { what: '$2,000 a year in cloud credits (Azure)', type: 'website', helps: true },
       { what: 'Up to 75% off other plans', type: 'trust' },
       { what: 'Core documents folder', type: 'legal', helps: true },
