@@ -485,14 +485,14 @@ const toolList = {
     checked: 'January 2027',
     guides: [{ label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' }],
   },
-  'shared-room': {
-    name: 'A room at a library, church or community center',
-    cost: 'Each place sets its own price. Ask for its nonprofit rate.',
+  trustlaw: {
+    name: 'TrustLaw',
+    cost: 'Free.',
     guides: [],
   },
-  'rented-office': {
-    name: 'A rented office',
-    cost: 'Rent every month, and often utilities and insurance too.',
+  'bar-association': {
+    name: 'Your local bar association',
+    cost: 'Ask. Some have lawyers who help charities free, and some charge for a first talk.',
     guides: [],
   },
   'state-business-office': {
@@ -1024,7 +1024,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Post news',
         pick: ['facebook', 'linkedin'],
-        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Our website application asks for both.',
+        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses. Our website application asks for both.',
         others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
       },
       {
@@ -1201,7 +1201,7 @@ export const techTypes: TechType[] = [
     id: 'trust',
     title: 'Trust and nonprofit discounts',
     intro:
-      'All four need the IRS to approve you first. Our 501(c)(3) application requires Candid’s Gold seal. It doesn’t require the other three, but each one opens offers your charity can use.',
+      'All four need the IRS to approve you first. We require two of them from every 501(c)(3): Candid’s Gold seal, and TechSoup, because that is how you get QuickBooks. The other two open offers your charity can use.',
     steps: true,
     needs: [
       {
@@ -1211,14 +1211,18 @@ export const techTypes: TechType[] = [
         askAi: 'Add our Candid seal to the footer. Here is the code from our Candid profile.',
       },
       {
+        need: 'Get QuickBooks and other software at a discount',
+        pick: ['techsoup'],
+        why: 'We require it, because it is how you get QuickBooks, the accounting software we use. QuickBooks costs $80 a year there.',
+        know: [
+          'You can join while you wait for the IRS, but TechSoup gives you no offers until you are approved.',
+          'Microsoft no longer uses TechSoup to confirm your status.',
+        ],
+      },
+      {
         need: 'Unlock Google, Microsoft, Canva and Adobe offers',
         pick: ['goodstack'],
         why: 'These companies use it to confirm your nonprofit status. You still apply to each one.',
-      },
-      {
-        need: 'Get QuickBooks and other software at a discount',
-        pick: ['techsoup'],
-        why: 'QuickBooks costs $80 a year there. Microsoft no longer uses TechSoup to confirm your status.',
       },
       {
         need: 'Get Google’s free email and search ads',
@@ -1237,7 +1241,7 @@ export const techTypes: TechType[] = [
     id: 'legal',
     title: 'Legal services and entity management',
     intro:
-      'This covers forming your charity, its bank account, its core documents, its yearly filings and its address. Put the yearly dates on your charity’s calendar.',
+      'This covers forming your charity, its bank account, its core documents, its yearly filings, its address and legal help. Put the yearly dates on your charity’s calendar.',
     needs: [
       {
         need: 'Form your nonprofit with your state',
@@ -1342,30 +1346,47 @@ export const techTypes: TechType[] = [
         ],
       },
       {
-        need: 'Get a mailing address that isn’t someone’s home',
+        need: 'Get an address for your charity',
         pick: ['northwest'],
-        why: 'The registered agent service comes with a street address you can use on state records, on your website and on your application to us. It scans up to 10 pieces of regular mail a year for you.',
+        why: 'Use it as your legal address and on your website, so nobody’s home address is public. You rent the address, not a room to meet in. It comes with the registered agent service, which scans up to 10 pieces of regular mail a year for you.',
         others: [
           {
             tool: 'ups-store',
             when: 'You want to pick up letters and packages yourself, close to home.',
             know: [
               'You get a real street address with a box number, and it takes deliveries from every carrier.',
+              'Some states won’t accept it as a legal address. Ask your state first.',
             ],
           },
           {
             tool: 'usps-po-box',
             when: 'You only need letters, such as checks from donors.',
             know: [
-              'UPS and FedEx can’t deliver to it, and some states won’t accept one on official filings.',
-              'It doesn’t go in your website’s footer.',
+              'It can’t be your legal address. States want a street address, though some let you add a PO box for mail.',
+              'UPS and FedEx can’t deliver to it, and it doesn’t go in your website’s footer.',
             ],
           },
         ],
         know: [
+          'For your own suite number and more mail, Northwest has plans in 25 states. In January 2027, 15 scans cost $49 a year, and 20 scans with an office lease cost $99.',
+          'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address. Google doesn’t accept a PO box or a mailbox.',
           'Northwest’s website doesn’t say what happens to checks or packages. Ask before you tell donors to mail a check there.',
-          'If you get more mail, Northwest has plans in 25 states. In January 2027, 15 scans cost $49 a year, and 20 scans with an office lease cost $99.',
           'Your website always shows your city and state. A street address is optional. Never use a volunteer’s home.',
+        ],
+      },
+      {
+        need: 'Get free legal help',
+        pick: ['trustlaw'],
+        why: 'It matches charities with law firms that work for free. It is run by the Thomson Reuters Foundation.',
+        others: [
+          {
+            tool: 'bar-association',
+            when: 'TrustLaw can’t take you, or you want a lawyer who knows your state.',
+          },
+        ],
+        know: [
+          'Ask TrustLaw whether your charity fits before you count on it. It may want you to have been running for a year.',
+          'We can’t give legal advice.',
         ],
       },
       {
@@ -1376,22 +1397,6 @@ export const techTypes: TechType[] = [
           'Investments can lose money. Keep what you need for the next year or so in the bank.',
           'Have your board approve a written investment policy first. We can’t give investment advice.',
           'Its website doesn’t list what a nonprofit needs to open an account, so ask the local office.',
-        ],
-      },
-      {
-        need: 'Find a place to meet or work',
-        pick: ['shared-room'],
-        proposed: true,
-        why: 'Most small charities don’t need an office. Borrow a room when you need one, and meet online the rest of the time.',
-        others: [
-          {
-            tool: 'rented-office',
-            when: 'You see people there every week, or you store goods.',
-            know: [
-              'Before anyone signs, have your board approve it. Read how long the lease runs, what it costs to leave early and what insurance it asks for.',
-              'Sign in the charity’s name, not your own.',
-            ],
-          },
         ],
       },
     ],

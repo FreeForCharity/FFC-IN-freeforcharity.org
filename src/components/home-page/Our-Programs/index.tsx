@@ -118,8 +118,8 @@ const projects: Project[] = [
       },
       {
         title: 'TechSoup.org',
-        forYou: 'Access to discounted software and technology resources.',
-        forUs: 'Additional validation of your nonprofit status.',
+        forYou: 'QuickBooks at the nonprofit price, and discounts on other software.',
+        forUs: 'A second check of your nonprofit status. We require it from every 501(c)(3).',
       },
       {
         title: 'Zeffy',

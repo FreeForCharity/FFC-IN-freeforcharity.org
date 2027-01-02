@@ -68,8 +68,8 @@ export default function GettingStartedChecklist() {
 
           <h2 className={h2}>Before you apply</h2>
           <p className="print:text-[11px]">
-            These are the items the application requires. The full list, field by field, is the
-            application worksheet: <Link href="/501c3/#worksheet">501(c)(3) worksheet</Link> or{' '}
+            These are the items we require. The full list, field by field, is the application
+            worksheet: <Link href="/501c3/#worksheet">501(c)(3) worksheet</Link> or{' '}
             <Link href="/pre501c3/#worksheet">pre-501(c)(3) worksheet</Link>.
           </p>
           <ul className="space-y-2 list-none pl-0">
@@ -100,6 +100,12 @@ export default function GettingStartedChecklist() {
             <Item>
               501(c)(3) track: Zeffy donation form and Idealist page created (optional on the
               pre-501(c)(3) track). <Link href="/zeffy-donations-guide/">Zeffy guide</Link>
+            </Item>
+            <Item>
+              501(c)(3) track: registered with TechSoup and validated, because that is how you get
+              QuickBooks. The application doesn’t ask for it, but we require it. Pre-501(c)(3)
+              groups do this once the IRS approves them.{' '}
+              <a href="https://ffcadmin.org/guides/techsoup/">TechSoup guide</a>
             </Item>
             <Item>
               Website content: tagline, descriptions, at least one program, and the domain you want.{' '}

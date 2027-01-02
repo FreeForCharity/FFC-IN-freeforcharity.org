@@ -74,6 +74,21 @@ const AfterYouApply: React.FC<AfterYouApplyProps> = ({ track, children }) => (
         )}
       </div>
     </div>
+    <p className="mt-[14px] text-[16px] leading-[25px] text-[#444]">
+      <strong>TechSoup:</strong>{' '}
+      {track === '501c3'
+        ? 'we require every 501(c)(3) to be validated on TechSoup, because that is how you get QuickBooks. The application doesn’t ask about it, so please do it before you apply.'
+        : 'once the IRS approves your 501(c)(3), you must get validated on TechSoup, because that is how you get QuickBooks.'}{' '}
+      <a
+        href="https://ffcadmin.org/guides/techsoup/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClass}
+      >
+        TechSoup guide
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </p>
     {children}
     <ul className="mt-[16px] space-y-[6px] text-[16px]">
       <li>

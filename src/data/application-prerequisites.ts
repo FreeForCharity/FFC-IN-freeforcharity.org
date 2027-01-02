@@ -103,7 +103,7 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
   {
     key: 'techsoup',
     label: 'Your TechSoup answer',
-    what: 'Whether TechSoup has validated your organization yet. You only answer the question. You don’t need to be validated to apply.',
+    what: 'Whether TechSoup has validated your organization yet. Every 501(c)(3) needs to be validated, because TechSoup is how you get QuickBooks. If you are still waiting on the IRS, answer “no”: TechSoup can’t validate you until you are approved.',
     section: 'techsoup-email',
     fields: ['techsoup'],
     guides: ['techsoup'],

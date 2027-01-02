@@ -70,9 +70,9 @@ const index = () => {
             </ul>
           </AccordionItem>
 
-          <AccordionItem number="6" title=" TechSoup (recommended, not required)">
+          <AccordionItem number="6" title=" TechSoup (required for 501(c)(3) organizations)">
             <ul className="list-disc list-inside space-y-1">
-              <li>For You: Access to discounted software and technology resources</li>
+              <li>For You: QuickBooks at the nonprofit price, and discounts on other software</li>
               <li>For Us: Additional validation of your non-profit status</li>
             </ul>
           </AccordionItem>

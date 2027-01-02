@@ -10,9 +10,9 @@ const MailingAddress: React.FC = () => (
     </p>
     <p>
       The street address is optional: many charities have no public office, and city and state are
-      all donors need to see that you are a real, local organization. You may still want a mailing
-      address for donor checks, state filings and official mail. Here are the options, from least to
-      most preferred. Only the last three belong in your footer.
+      all donors need to see that you are a real, local organization. You may still want an address
+      for state records, donor checks and official mail. Here are the options, from least to most
+      preferred. Only the last three belong in your footer.
     </p>
 
     <h2>Mailing address options</h2>
@@ -22,21 +22,30 @@ const MailingAddress: React.FC = () => (
         address on state records and looks informal.
       </li>
       <li>
-        <strong>A USPS PO box.</strong> Cheap and private, but it can’t receive courier deliveries,
-        and some states won’t accept one for official filings.
+        <strong>A USPS PO box.</strong> Cheap and private, but UPS and FedEx can’t deliver to it,
+        and it can’t be your legal address. States want a street address, though some let you add a
+        PO box for mail.
       </li>
       <li>
         <strong>A commercial mailbox</strong> (such as a UPS Store box). A real street address with
-        a suite number that accepts courier deliveries.
+        a box number that accepts courier deliveries. Some states won’t accept it as a legal
+        address, so ask yours first.
       </li>
       <li>
         <strong>A real office address</strong>, if you have one.
       </li>
       <li>
-        <strong>A registered agent service.</strong> The strongest option: a compliant address in
-        each state you register in, with legal and state mail reliably forwarded to you.
+        <strong>A registered agent service.</strong> The strongest option. You rent an address, not
+        a room to meet in. Use it as your legal address and on your website, and the service scans
+        your legal and state mail and sends it to you.
       </li>
     </ul>
+
+    <h2>Your address on Google Maps</h2>
+    <p>
+      Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list
+      the area you serve and hide the address. Google doesn’t accept a PO box or a mailbox.
+    </p>
 
     <h2>How a registered agent works</h2>
     <p>
