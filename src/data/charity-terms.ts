@@ -38,7 +38,7 @@ export const SUPPORT_ESCALATION_SENTENCE = `No reply after 3 days, or something 
 
 /** Say this wherever a page mentions the maintainer's GitHub invitation. */
 export const GITHUB_INVITE_SENTENCE =
-  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 /** Step-by-step help for accepting the GitHub invitation. */
 /** FFC Admin's site-owner hub: where a charity's volunteers edit their website. */
 export const SITE_OWNER_URL = 'https://ffcadmin.org/site-owner/'
