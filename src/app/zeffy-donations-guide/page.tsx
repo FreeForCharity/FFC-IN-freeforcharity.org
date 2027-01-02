@@ -78,8 +78,16 @@ export default function ZeffyDonationsGuide() {
           <h2 className={h2}>Step 3 — Receipts, payouts, and records</h2>
           <ul>
             <li>
-              Zeffy issues <strong>automatic tax receipts</strong> to donors (configure your EIN and
-              signature once).
+              Zeffy emails donors their <strong>tax receipts</strong> for you, which is a main
+              reason we recommend it. Open Settings, then Organization information, choose your type
+              of nonprofit and enter your EIN. Then edit each form, find its Tax Receipts section
+              and tick &ldquo;Auto generate &amp; send tax receipts&rdquo;. Tax receipts are for
+              groups the IRS has approved.
+            </li>
+            <li>
+              A donor needs a written receipt to deduct a single gift of $250 or more. Zelle, Cash
+              App and Venmo don&rsquo;t send one, so add those gifts yourself. Open Payments, press
+              Add payment, choose Add manually, and tick the tax receipt and email boxes.
             </li>
             <li>Payouts land in your bank account; no minimums that matter in practice.</li>
             <li>

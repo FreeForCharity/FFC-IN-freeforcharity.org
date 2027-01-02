@@ -633,7 +633,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and nonprofits that aren’t a 501(c)(3) can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
+        why: 'One free account covers them all, the whole gift reaches your charity, and it can email your donors their receipts. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and nonprofits that aren’t a 501(c)(3) can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         know: [
           'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
@@ -694,6 +694,19 @@ export const techTypes: TechType[] = [
             tool: 'bloomerang',
             when: 'You have staff who need detailed donor records, reports and grant tracking.',
           },
+        ],
+      },
+      {
+        need: 'Give every donor a receipt',
+        pick: ['zeffy'],
+        why: 'Receipts are a main reason we move charities to Zeffy. Once it is set up, it emails the donor a tax receipt as soon as the gift comes in. Zelle, Cash App and Venmo don’t do that, so your charity has to write each one.',
+        know: [
+          'Set it up once. In Zeffy, open Settings, then Organization information, choose your type of nonprofit and enter your EIN. Then edit each form, find its Tax Receipts section and tick “Auto generate & send tax receipts”.',
+          'A donor needs a written receipt from your charity to deduct a single gift of $250 or more. An email counts.',
+          'A receipt for money shows your charity’s name, the amount, the date and whether the donor got anything in return.',
+          'Did a gift come by check, cash, Zelle, Cash App or Venmo? In Zeffy, open Payments, press Add payment, choose Add manually, and tick the tax receipt and email boxes.',
+          'Open every payment account in the charity’s name, never in a person’s.',
+          'Until the IRS approves you as a 501(c)(3), thank your donors, but don’t call the gift tax-deductible.',
         ],
       },
     ],
@@ -1471,6 +1484,18 @@ export const techTypes: TechType[] = [
         pick: ['github-pages', 'cloudflare'],
         why: 'There is no hosting bill and no server to look after. GitHub holds the website, and Cloudflare connects your domain to it. The website’s files are public, so never put private papers there.',
         askAi: 'Update our phone number on every page, and show me the change before it goes live.',
+      },
+      {
+        need: 'Move a website you already have, from Wix, Squarespace, GoDaddy or WordPress',
+        pick: ['github-pages', 'cloudflare'],
+        why: 'Apply first and tell us about the site on the application. We build a copy on GitHub, or a new site if you want one. You check it at a free web address while your old site stays up. Only then do we move your domain.',
+        know: [
+          'Don’t cancel anything yet. Keep paying for your old website, domain and email until we tell you the move is finished.',
+          'Tell us where your email comes from. Email from Google or Microsoft keeps working, because we copy its settings before the domain moves. Email that came with your old website plan stops when that plan ends, so we move it first.',
+          'A domain bought at Wix has to be transferred before it can point to your new site, and that can take weeks. Domains bought elsewhere can point to it sooner.',
+          'Find who can sign in where the domain was bought. You will need to unlock it there and give us its transfer code in a support ticket.',
+          'Shops, bookings, member sign-ins and monthly gifts don’t move with a website. Tell us which you use, so we can agree what replaces each one.',
+        ],
       },
     ],
     avoid: [
