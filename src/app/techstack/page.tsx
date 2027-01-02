@@ -215,8 +215,10 @@ export default function TechStack() {
         </h1>
         <p className="mb-4">
           These are the tools we recommend for running a small charity, sorted by what you need to
-          do. Our pick comes first. If you already have something that works, keep it. If you want a
-          free website from us, a few are required. For a 501(c)(3), one is a Zeffy donation form.{' '}
+          do. Our pick comes first. If you already have something that works, you can keep it,
+          unless you want a free website from us. Then you agree to use our website, domain and
+          email setup, and a few other tools are required. For a 501(c)(3), one is a Zeffy donation
+          form.{' '}
           <SmartLink href="/getting-started-checklist/" className={link}>
             See what to get ready
           </SmartLink>

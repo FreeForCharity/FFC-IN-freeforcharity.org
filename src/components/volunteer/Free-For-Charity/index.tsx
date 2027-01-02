@@ -367,9 +367,9 @@ const Index = () => {
           </h3>
           <p className="text-[16px] font-[500] leading-[26px] mb-[20px]" data-font="lato-font">
             Build fast, secure GitHub Pages websites for nonprofits using AI development agents
-            (Claude, Codex, Gemini, GitHub Copilot or Meta Muse) with Next.js, React, and Tailwind
-            CSS. This is our largest and fastest-growing volunteer workflow&mdash;every site you
-            help ship puts another charity online for free.
+            (Claude, Codex, Google Antigravity, GitHub Copilot or Meta Muse) with Next.js, React,
+            and Tailwind CSS. This is our largest and fastest-growing volunteer workflow&mdash;every
+            site you help ship puts another charity online for free.
           </p>
           <div className="flex flex-wrap gap-x-[24px] gap-y-[12px] items-center">
             <a

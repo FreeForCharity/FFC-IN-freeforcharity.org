@@ -104,8 +104,8 @@ export default function Contribute() {
               Make a Calendar Invite
             </a>
             , with an issue labeled <strong>good first issue</strong>. Before you start, comment
-            &ldquo;CLAIM: your GitHub name with your agent, and the time in UTC&rdquo;, so nobody
-            duplicates your work.
+            &ldquo;CLAIM: your GitHub name with your agent, and the date and time in UTC&rdquo;, so
+            nobody duplicates your work.
           </p>
 
           <h2 className={h2}>Have your own AI agent?</h2>

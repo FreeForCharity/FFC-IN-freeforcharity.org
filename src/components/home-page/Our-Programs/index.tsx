@@ -68,7 +68,7 @@ const projects: Project[] = [
     icon: '/Svgs/FFC-Hosting.svg',
     name: 'FFC Hosting',
     valueProp:
-      'Free, fast, secure websites on GitHub Pages — built for your charity by AI development agents (Claude, Codex, Gemini, GitHub Copilot and Meta Muse).',
+      'Free, fast, secure websites on GitHub Pages — built for your charity by AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse).',
     href: '/free-charity-web-hosting/',
     ctaLabel: 'Explore FFC Hosting',
     items: [

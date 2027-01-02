@@ -102,8 +102,8 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
   },
   {
     key: 'techsoup',
-    label: 'TechSoup validation',
-    what: 'Whether TechSoup has validated your organization yet.',
+    label: 'Your TechSoup answer',
+    what: 'Whether TechSoup has validated your organization yet. You only answer the question. You don’t need to be validated to apply.',
     section: 'techsoup-email',
     fields: ['techsoup'],
     guides: ['techsoup'],
