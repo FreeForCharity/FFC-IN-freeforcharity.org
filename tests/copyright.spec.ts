@@ -37,17 +37,16 @@ test.describe('Footer Copyright Notice', () => {
     await page.goto('/')
 
     // Find the link within the copyright notice. The href is relative
-    // ("/") and the canonical origin renders as visible text — match
-    // on display text so the test survives staging deploys that ship
-    // from a non-production origin.
+    // ("/") with descriptive link text so the test survives staging
+    // deploys and satisfies Lighthouse link-text.
     const copyrightLink = page
       .locator('footer p:has-text("All Rights Are Reserved")')
-      .getByRole('link', { name: 'https://freeforcharity.org' })
+      .getByRole('link', { name: 'Free For Charity', exact: true })
 
     // Verify the link is visible
     await expect(copyrightLink).toBeVisible()
 
     // Verify the link text
-    await expect(copyrightLink).toContainText('https://freeforcharity.org')
+    await expect(copyrightLink).toContainText('Free For Charity')
   })
 })
