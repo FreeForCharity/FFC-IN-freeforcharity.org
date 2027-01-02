@@ -19,6 +19,7 @@ Run logs here are public, so this prints counts only. The name of anything that 
 goes in copy.json on OneDrive. How to restore: docs/WEEKLY-COPY.md.
 """
 import collections
+import concurrent.futures
 import datetime
 import json
 import os
@@ -39,6 +40,7 @@ MADE_BY = "ffc-weekly-copy"
 GB = 1e9
 ROOM_FOR_COPIES = 10
 SPARE = 50 * GB
+AT_ONCE = 4  # repositories copied side by side. One at a time took well over an hour.
 
 KEEP_WEEKLY, KEEP_MONTHLY = 4, 6
 KEEP_RECORDS_DAYS = 365
@@ -196,14 +198,15 @@ def bundle(repo, key, work):
 
 
 def slim(value):
-    """GitHub repeats whole repository records and dozens of links in every pull request."""
+    """GitHub repeats whole repository records and dozens of links in every pull request. It
+    also hands out a short-lived clone token with a private repository, which must not be kept."""
     if isinstance(value, list):
         return [slim(v) for v in value]
     if not isinstance(value, dict):
         return value
     out = {}
     for k, v in value.items():
-        if k in ("_links", "node_id", "gravatar_id") or (k.endswith("_url") and k != "html_url"):
+        if k in ("_links", "node_id", "gravatar_id", "temp_clone_token") or (k.endswith("_url") and k != "html_url"):
             continue
         out[k] = v.get("full_name") if k == "repo" and isinstance(v, dict) else slim(v)
     return out
@@ -472,25 +475,33 @@ def run():
         except (Problem, IndexError):
             failed.append({"what": "Tag Manager export"})
 
-    empty, total = 0, 0
-    for n, repo in enumerate(repos, 1):
+    def copy_repository(repo):
         with tempfile.TemporaryDirectory() as work:
             try:
                 made = bundle(repo, github_key, work)
                 if made is None:
-                    empty += 1
-                    files[repo["name"]] = {"empty": True}
-                else:
-                    stored = store(f"{folder}/{repo['name']}.bundle", made.pop("path"))
-                    files[repo["name"]] = {**stored, **made}
-                    total += stored["size"]
-                    counts["repositories"] += 1
-                    if made["uses_lfs"]:
-                        failed.append({"repository": repo["name"], "what": "large files (LFS)"})
+                    return repo["name"], {"empty": True}
+                stored = store(f"{folder}/{repo['name']}.bundle", made.pop("path"))
+                return repo["name"], {**stored, **made}
             except (Problem, subprocess.TimeoutExpired):
-                failed.append({"repository": repo["name"], "what": "files and history"})
-        if n % 25 == 0 or n == len(repos):
-            log(f"Repositories: {n} of {len(repos)} done, {total / GB:.1f} GB.")
+                return repo["name"], None
+
+    empty, total = 0, 0
+    with concurrent.futures.ThreadPoolExecutor(AT_ONCE) as pool:
+        for n, (name, made) in enumerate(pool.map(copy_repository, repos), 1):
+            if made is None:
+                failed.append({"repository": name, "what": "files and history"})
+            else:
+                files[name] = made
+                if made.get("empty"):
+                    empty += 1
+                else:
+                    counts["repositories"] += 1
+                    total += made["size"]
+                    if made["uses_lfs"]:
+                        failed.append({"repository": name, "what": "large files (LFS)"})
+            if n % 25 == 0 or n == len(repos):
+                log(f"Repositories: {n} of {len(repos)} done, {total / GB:.1f} GB.")
 
     with tempfile.TemporaryDirectory() as work:
         path = os.path.join(work, "github-data.zip")

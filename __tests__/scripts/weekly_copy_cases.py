@@ -248,7 +248,7 @@ class Quiet(unittest.TestCase):
             job.list_repositories(github)
 
     def test_links_are_dropped_but_words_stay(self):
-        pull = {"body": "b", "html_url": "h", "url_url": "x", "head": {"ref": "r", "repo": {"full_name": "o/r", "big": 1}}}
+        pull = {"temp_clone_token": "x", "body": "b", "html_url": "h", "url_url": "x", "head": {"ref": "r", "repo": {"full_name": "o/r", "big": 1}}}
         self.assertEqual(
             json.loads(json.dumps(job.slim(pull))),
             {"body": "b", "html_url": "h", "head": {"ref": "r", "repo": "o/r"}},
