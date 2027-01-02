@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import AccordionItem from '@/components/ui/Accordian'
+import { hubUrl } from '@/lib/config'
+import { FFC_SMS_HREF, FFC_SUPPORT_EMAIL, FFC_TEXT_NUMBER } from '@/data/charity-terms'
 
 // The ten most-repeated questions from the full census of FFC's support
 // conversations (2023–2025), each answered with a link to the guide that
@@ -68,7 +70,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
-    question: 'Our website needs a change — who do we ask, and how fast is it?',
+    question: 'Our website needs a change — who does it, and how fast is it?',
     answer: (
       <>
         Your site&rsquo;s maintainer asks an AI assistant for the change, reads it and publishes it,
@@ -76,11 +78,20 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <a href="https://ffcadmin.org/site-owner/" className="text-[#0567B1] underline">
           how to edit your charity&rsquo;s website
         </a>
-        . Stuck? Use the{' '}
-        <Link href="/contact-us/" className="text-[#0567B1] underline">
-          contact page
-        </Link>{' '}
-        with the page address and what you want changed.
+        . If you run into a problem, open a ticket in{' '}
+        <a href={hubUrl()} className="text-[#0567B1] underline">
+          your client area
+        </a>
+        , or email{' '}
+        <a href={`mailto:${FFC_SUPPORT_EMAIL}`} className="text-[#0567B1] underline">
+          {FFC_SUPPORT_EMAIL}
+        </a>
+        , which opens one too. Give the page address and what you want changed. If that
+        doesn&rsquo;t solve it, text Clarke Moyer at{' '}
+        <a href={FFC_SMS_HREF} className="text-[#0567B1] underline">
+          {FFC_TEXT_NUMBER}
+        </a>
+        .
       </>
     ),
   },

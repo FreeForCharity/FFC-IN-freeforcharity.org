@@ -27,12 +27,15 @@ export const ffcSmsHref = (message: string) =>
 export const VOLUNTEER_NEXT_STEP =
   'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
 
+/** Mail to this address opens a ticket in the client area (Clarke, 2027-01-02). */
+export const FFC_SUPPORT_EMAIL = 'support@freeforcharity.org'
+
 /**
  * How a charity that has already applied gets help. Tickets go through the
  * WHMCS client area; nobody watches them around the clock, so urgent problems
  * go to a text or call. Render with <SupportStatement /> where links fit.
  */
-export const SUPPORT_SENTENCE = `Already applied? Open a ticket in your client area at freeforcharity.org/hub. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
+export const SUPPORT_SENTENCE = `Already applied? Open a ticket in your client area at freeforcharity.org/hub, or email ${FFC_SUPPORT_EMAIL}, which opens one too. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
 /** The short escalation form. */
 export const SUPPORT_ESCALATION_SENTENCE = `No reply after 3 days, or something urgent? Text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
 

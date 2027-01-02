@@ -108,7 +108,7 @@ export const journeyStages: JourneyStage[] = [
     youDo:
       'Your maintainer asks an AI assistant for website changes, reads each one and publishes it. Pre-501(c)(3) groups add a Candid seal, and a donation form if they don’t have one, after the IRS recognizes them.',
     ffcDoes:
-      'We keep the domain renewed, DNS secure, and hosting healthy — and help with changes and fixes as volunteers are available.',
+      'We keep the domain renewed, DNS secure, and hosting healthy. If a change gives you a problem, open a ticket in your client area or email support@freeforcharity.org, and a volunteer helps.',
     duration: 'Ongoing',
     links: [
       { href: SITE_OWNER_URL, label: 'Edit your charity’s website' },
