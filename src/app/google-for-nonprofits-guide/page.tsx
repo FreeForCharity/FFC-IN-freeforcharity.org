@@ -25,8 +25,8 @@ export default function GoogleForNonprofitsGuide() {
             Most charities we support qualify for Google for Nonprofits and never claim it. The
             program is free and includes <strong>Google Ad Grants</strong> — up to{' '}
             <strong>$10,000 per month of in-kind search advertising</strong> — plus the YouTube
-            Nonprofit Program and discounted Workspace. If FFC hosts your site, you already meet the
-            website-quality requirements the Ad Grant demands.
+            Nonprofit Program and free Google Workspace email. If FFC hosts your site, you already
+            meet the website-quality requirements the Ad Grant demands.
           </p>
 
           <h2 className={h2}>Eligibility</h2>
@@ -45,7 +45,7 @@ export default function GoogleForNonprofitsGuide() {
           <h2 className={h2}>Before you start — get verified with Goodstack</h2>
           <p>
             Google does not check your nonprofit status itself: it relies on{' '}
-            <a href="https://goodstack.io/" target="_blank" rel="noopener noreferrer">
+            <a href="https://goodstack.org/" target="_blank" rel="noopener noreferrer">
               Goodstack
             </a>{' '}
             (formerly Percent). Registering with Goodstack <strong>before</strong> you apply — with
@@ -93,7 +93,7 @@ export default function GoogleForNonprofitsGuide() {
           </ol>
 
           <AdminGuideLink
-            href={ffcAdminUrl('/guides/google-workspace/')}
+            href={ffcAdminUrl('/guides/google-workspace-organization/')}
             description="Setting up Google Workspace itself (accounts, verification via Goodstack, admin console)? The detailed workflow is on FFC Admin:"
           />
 

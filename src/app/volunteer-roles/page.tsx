@@ -183,10 +183,10 @@ export default function VolunteerRoles() {
           Technical volunteer? Read the{' '}
           <Link href="/volunteer-onboarding-guide/" className="text-[#0567B1] underline">
             first-two-weeks onboarding guide
-          </Link>{' '}
-          — or skip the paperwork entirely and{' '}
+          </Link>
+          . It shows how to join our GitHub organization and claim your first task. Then see{' '}
           <Link href="/contribute/" className="text-[#0567B1] underline">
-            contribute on GitHub today
+            how to contribute on GitHub
           </Link>
           .
         </p>

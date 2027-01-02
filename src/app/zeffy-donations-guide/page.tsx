@@ -54,8 +54,8 @@ export default function ZeffyDonationsGuide() {
 
           <h2 className={h2}>Step 2 — Put it on your FFC-hosted site</h2>
           <p>
-            Zeffy forms work perfectly on the static sites FFC builds. Two patterns (your FFC
-            volunteer can add either — just send us the form link):
+            Zeffy forms work perfectly on the static sites FFC builds. You can show the form two
+            ways. Copy its link and ask your AI assistant to add it. Stuck? Send us the link.
           </p>
           <ul>
             <li>

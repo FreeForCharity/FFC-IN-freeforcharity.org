@@ -1,14 +1,19 @@
 import React from 'react'
 import Link from 'next/link'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
-import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
+import {
+  ACCEPT_INVITATION_URL,
+  FFC_SMS_HREF,
+  FFC_TEXT_NUMBER,
+  VOLUNTEER_NEXT_STEP,
+} from '@/data/charity-terms'
 import { getVolunteerRolePage, volunteerRolePath } from '@/data/volunteer-role-pages'
 import internshipPages from '@/data/internship-pages.json'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
-// Open starter tasks in this repository, the friendliest place to begin.
-const HELP_WANTED_ISSUES =
-  'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22'
+// Open starter tasks on the practice site, where every volunteer begins.
+const FIRST_TASKS =
+  'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22'
 
 // Every live opportunity on Idealist. Postings for one role come from that role's
 // landing page data, so the two pages always link to the same posting.
@@ -218,8 +223,8 @@ const Index = () => {
               Help Free For Charity
             </h2>
             <p className="text-[16px] font-[500] leading-[26px] mb-[16px]">
-              Start right away. There is no training to finish first: automated checks and a
-              mentor&rsquo;s review protect every change you make.
+              There is no training to finish first. Automatic checks and a person&rsquo;s review
+              protect every change you make.
             </p>
             <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
               <li>
@@ -236,20 +241,34 @@ const Index = () => {
                 : GitHub, two-step sign-in, a password manager, and an AI assistant.
               </li>
               <li>
-                Pick a{' '}
                 <a
-                  href={HELP_WANTED_ISSUES}
+                  href={`${ACCEPT_INVITATION_URL}#organization`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-4"
                 >
-                  help wanted task
-                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                  Join our GitHub organization
+                  <span className="sr-only"> (opens FFC Admin in a new tab)</span>
                 </a>
-                .
+                . Text us your name and GitHub username, then accept the invitation GitHub emails
+                you.
               </li>
               <li>
-                Open a pull request, and a mentor reviews it.{' '}
+                Claim a{' '}
+                <a
+                  href={FIRST_TASKS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  small task on our practice site
+                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                </a>{' '}
+                with a comment.
+              </li>
+              <li>
+                Your AI agent makes the change in your own copy. You read it and send it as a pull
+                request, and one of our approvers merges it.{' '}
                 <Link href="/contribute/" className="underline underline-offset-4">
                   Read the contribution guide
                 </Link>
@@ -289,7 +308,10 @@ const Index = () => {
               For the person a charity has chosen to look after the website we built for it.
             </p>
             <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
-              <li>Accept your GitHub invitation as the site&rsquo;s maintainer.</li>
+              <li>
+                Create a GitHub account, text us its username, and accept the invitation to your
+                website&rsquo;s files. You don&rsquo;t need to join our organization.
+              </li>
               <li>Set up your AI assistant.</li>
               <li>Describe the change you want, check it, and publish it.</li>
             </ol>
@@ -345,9 +367,9 @@ const Index = () => {
           </h3>
           <p className="text-[16px] font-[500] leading-[26px] mb-[20px]" data-font="lato-font">
             Build fast, secure GitHub Pages websites for nonprofits using AI development agents
-            (Claude and GitHub Copilot) with Next.js, React, and Tailwind CSS. This is our largest
-            and fastest-growing volunteer workflow&mdash;every site you help ship puts another
-            charity online for free.
+            (Claude, Codex, Gemini, GitHub Copilot or Meta Muse) with Next.js, React, and Tailwind
+            CSS. This is our largest and fastest-growing volunteer workflow&mdash;every site you
+            help ship puts another charity online for free.
           </p>
           <div className="flex flex-wrap gap-x-[24px] gap-y-[12px] items-center">
             <a

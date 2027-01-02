@@ -36,7 +36,7 @@ const sections: AdminSection[] = [
     blurb: 'The engine room: the dev environment, tech stack, and automation that build the sites.',
     links: [
       { label: 'Developer environment setup', path: '/developer-environment-setup/' },
-      { label: 'Tech stack', path: '/tech-stack/' },
+      { label: 'How FFC runs its own systems', path: '/tech-stack/' },
       { label: 'Automation', path: '/automation/' },
       { label: 'Testing', path: '/testing/' },
       { label: 'Documentation', path: '/documentation/' },

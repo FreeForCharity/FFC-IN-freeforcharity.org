@@ -5,7 +5,7 @@
       "textMessage": "Hi, I'm interested in the AI-assisted web developer volunteer role. My name is ",
       "navLabel": "AI-assisted web developer",
       "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
-      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
+      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot, Gemini or Meta Muse to build real charity websites, starting with one pull request.",
       "eyebrow": "Volunteer role",
       "heading": "AI-assisted web developer",
       "intro": "Build and maintain real charity websites with an AI coding agent. You pick a small task on GitHub, your agent helps you make the change, and a person reviews it before it goes live.",
@@ -22,7 +22,7 @@
         },
         {
           "label": "AI agents you can use",
-          "value": "Claude, Codex, GitHub Copilot or Gemini"
+          "value": "Claude, Codex, GitHub Copilot, Gemini, Meta Muse or Grok"
         },
         {
           "label": "What the sites are built with",
@@ -41,11 +41,19 @@
             }
           },
           {
+            "title": "Join our GitHub organization",
+            "body": "Text us your name and GitHub username, then accept the invitation GitHub emails you. Volunteers get access by group, and only members can be in one.",
+            "link": {
+              "label": "How to accept the invitation",
+              "href": "https://ffcadmin.org/site-owner/accept-invitation/#organization"
+            }
+          },
+          {
             "title": "Pick a starter task",
-            "body": "Choose an open issue marked “help wanted” or “good first issue” and comment that you are taking it. If nothing there suits you, text us and we will help you find one.",
+            "body": "Choose an open issue marked “good first issue” on our practice site and claim it with a comment. If nothing there suits you, text us and we will help you find one.",
             "link": {
               "label": "See open starter tasks",
-              "href": "https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22%2C%22good+first+issue%22"
+              "href": "https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
             }
           },
           {
@@ -58,7 +66,7 @@
           },
           {
             "title": "Get it reviewed",
-            "body": "A maintainer reads your change, asks for fixes if it needs them, and merges it. Your name stays on the work in the public history."
+            "body": "One of our approvers reads your change, asks for fixes if it needs them, and merges it. Your name stays on the work in the public history."
           },
           {
             "title": "Take on more",

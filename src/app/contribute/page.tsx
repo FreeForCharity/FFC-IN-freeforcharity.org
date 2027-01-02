@@ -67,13 +67,21 @@ export default function Contribute() {
               </li>
               <li>
                 After your first change on our practice site,{' '}
+                <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+                  send a join request
+                </a>
+                . Once we add you,{' '}
                 <a href="https://ffcadmin.org/agentic-os/board/">browse the live work board</a> for
                 an eligible, unclaimed task.
               </li>
             </ul>
           </div>
 
-          <h2 className={h2}>Where to contribute</h2>
+          <h2 className={h2}>Our main repositories</h2>
+          <p>
+            Look around, but don&rsquo;t start here. Your first task is on our practice site, below.
+            After that, take only tasks marked for volunteers on the work board.
+          </p>
           <ul className="space-y-3 pl-6">
             {repos.map((repo) => (
               <li key={repo.name}>
@@ -104,7 +112,11 @@ export default function Contribute() {
           <p>
             Put it to work for small charities. You run it on your own account, you check what it
             made, and a person here decides what goes in. After your first change on our practice
-            site, choose an eligible, unclaimed task on the{' '}
+            site,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+              send a join request
+            </a>
+            . Once we add you, choose an eligible, unclaimed task on the{' '}
             <a
               href="https://ffcadmin.org/agentic-os/board/"
               target="_blank"
@@ -142,8 +154,8 @@ export default function Contribute() {
               PRs that fail them don&rsquo;t merge.
             </li>
             <li>
-              <strong>Run the checks locally</strong> before pushing: lint, unit tests, build (each
-              repo&rsquo;s README lists the commands).
+              <strong>Run the checks</strong> that the repository lists: lint, unit tests, build. If
+              your agent works in the cloud, GitHub runs them on your pull request.
             </li>
           </ul>
 

@@ -42,6 +42,10 @@ export default function VolunteerOnboardingGuide() {
             <ul className="mt-3 space-y-2 pl-6">
               <li>
                 After your first change there,{' '}
+                <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+                  send a join request
+                </a>
+                . Once we add you,{' '}
                 <a href={ffcAdminUrl('/agentic-os/board/')}>browse the live work board</a>
               </li>
               <li>
@@ -82,7 +86,7 @@ export default function VolunteerOnboardingGuide() {
           <AdminGuideLink
             href={ffcAdminUrl('/developer-environment-setup/')}
             label="Developer environment setup on FFC Admin"
-            description="Tooling setup (VS Code, Claude Desktop, Codex, Antigravity), the training tracks, and the contributor ladder are maintained on FFC Admin — the operational source of truth:"
+            description="Tooling setup (VS Code, Claude Desktop, Codex, Antigravity, Meta Muse), the training tracks, and the contributor ladder are maintained on FFC Admin — the operational source of truth:"
           />
 
           <h2 className={h2}>How a charity site actually goes live</h2>
@@ -119,7 +123,11 @@ export default function VolunteerOnboardingGuide() {
               Make a Calendar Invite
             </a>
             , with an issue labeled <strong>good first issue</strong>, and claim it with a comment
-            before you start. After your first change is merged, find more on the{' '}
+            before you start. After your first change is merged,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+              send a join request
+            </a>
+            . Once we add you, find more on the{' '}
             <a href={ffcAdminUrl('/agentic-os/board/')}>live work board</a>. The{' '}
             <Link href="/contribute/">contribute page</Link> explains the label convention and links
             to the repos. Aim to prepare one small PR in week one, even a documentation fix. An

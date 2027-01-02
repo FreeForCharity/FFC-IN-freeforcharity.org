@@ -16,7 +16,7 @@ const index = () => {
     <div>
       <HeroSection
         heading="Become A Volunteer"
-        paragraph="Help nonprofits get free websites, email, and technology support, and build real skills while you do it. Pick a first task and start today."
+        paragraph="Help nonprofits get free websites, email, and technology support, and build real skills while you do it. Join our GitHub organization, then pick a first task."
         heroImg="/Images/volunteer-hero.webp"
         imageContainerWidth="w-[100%]"
       />

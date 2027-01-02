@@ -53,7 +53,16 @@ function Cost({ id }: { id: ToolId }) {
 
 function Guides({ id }: { id: ToolId }) {
   const { name, guides } = tools[id]
-  if (guides.length === 0) return <>We don&rsquo;t have a guide yet. Ask us and we&rsquo;ll help.</>
+  if (guides.length === 0)
+    return (
+      <>
+        We don&rsquo;t have a guide yet.{' '}
+        <a href="/contact-us/" className={link}>
+          Ask us
+        </a>{' '}
+        and we&rsquo;ll help.
+      </>
+    )
   return (
     <ul className="inline">
       {guides.map((guide, i) => (
@@ -206,7 +215,12 @@ export default function TechStack() {
         </h1>
         <p className="mb-4">
           These are the tools we recommend for running a small charity, sorted by what you need to
-          do. Our pick comes first. If you already have something that works, keep it.
+          do. Our pick comes first. If you already have something that works, keep it. If you want a
+          free website from us, a few are required, such as a Zeffy donation form.{' '}
+          <a href="/getting-started-checklist/" className={link}>
+            See what to get ready
+          </a>
+          .
         </p>
         <p className="mb-4">
           To add one to your website, open the account with your charity&rsquo;s email address, then
@@ -214,7 +228,17 @@ export default function TechStack() {
           <a href="#ai" className={link}>
             an AI assistant
           </a>{' '}
-          to do the rest. You don&rsquo;t need to edit any files.
+          to do the rest. You don&rsquo;t need to edit any files. GitHub and Cloudflare are
+          different: sign up there as yourself, with your own email.
+        </p>
+        <p className="mb-4">
+          The lines that say &ldquo;Ask your AI assistant&rdquo; are for websites we built. No
+          website with us yet? You can still use the tools, and we build free websites for small US
+          charities.{' '}
+          <a href="/help-for-charities/" className={link}>
+            See how to apply
+          </a>{' '}
+          before you pay for an AI assistant.
         </p>
 
         <nav aria-label="Types of tools" className="rounded-lg border border-gray-300 p-4 md:p-5">
@@ -274,8 +298,8 @@ export default function TechStack() {
           </p>
           <p className="mt-3">
             We use Zeffy for our own fundraising. GitHub gives us its paid Team plan at no charge,
-            and we use Microsoft&rsquo;s offers for nonprofits. The choice of tool is always yours,
-            and so is the account.
+            and we use Microsoft&rsquo;s offers for nonprofits. Your accounts belong to your
+            charity.
           </p>
           <p className="mt-3">
             Want to see how we build and run charity websites?{' '}

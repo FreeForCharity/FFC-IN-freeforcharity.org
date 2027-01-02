@@ -14,7 +14,7 @@
  * src/components/journey/JourneyDiagram.tsx and /why-website-first/.
  */
 
-import { ACCEPT_INVITATION_URL, GITHUB_INVITE_SENTENCE } from './charity-terms'
+import { ACCEPT_INVITATION_URL, GITHUB_INVITE_SENTENCE, SITE_OWNER_URL } from './charity-terms'
 
 export interface JourneyStageLink {
   href: string
@@ -104,11 +104,14 @@ export const journeyStages: JourneyStage[] = [
     name: '5. Handoff & ongoing support',
     gateNote: 'No gate — ongoing once you are live.',
     youDo:
-      'Learn where to send changes and questions; add the trust-builders (Candid seal, donation form) when ready.',
+      'Your maintainer asks an AI assistant for website changes, reads each one and publishes it. Add the trust-builders (Candid seal, donation form) when ready.',
     ffcDoes:
       'We keep the domain renewed, DNS secure, and hosting healthy — and help with changes and fixes as volunteers are available.',
     duration: 'Ongoing',
-    links: [{ href: '/getting-started-checklist/#guides', label: 'All guides' }],
+    links: [
+      { href: SITE_OWNER_URL, label: 'Edit your charity’s website' },
+      { href: '/getting-started-checklist/#guides', label: 'All guides' },
+    ],
   },
 ]
 

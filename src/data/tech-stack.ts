@@ -33,7 +33,7 @@ const admin = (label: string, slug: string): Guide => ({
 const toolList = {
   zeffy: {
     name: 'Zeffy',
-    cost: 'No monthly, platform or card fees. Donors can choose to add a contribution to Zeffy.',
+    cost: 'No monthly, platform or card fees. Zeffy fills in a contribution to itself at checkout, and donors can set it to zero.',
     checked: 'December 2026',
     guides: [
       admin('Set up your charity', 'zeffy-organization'),
@@ -92,17 +92,17 @@ const toolList = {
   'email-form': {
     name: 'A form that opens the sender’s own email app',
     cost: 'No cost. It is part of your website.',
-    guides: [],
+    guides: [admin('Add it to your website', 'email-form')],
   },
   'microsoft-forms': {
     name: 'Microsoft Forms',
     cost: 'Comes with Microsoft 365.',
-    guides: [],
+    guides: [admin('Put a form on your website', 'microsoft-forms')],
   },
   'google-forms': {
     name: 'Google Forms',
     cost: 'Comes with a Google account.',
-    guides: [],
+    guides: [admin('Put a form on your website', 'google-forms')],
   },
   jotform: {
     name: 'Jotform',
@@ -130,8 +130,8 @@ const toolList = {
   },
   'copilot-studio': {
     name: 'Microsoft Copilot Studio',
-    cost: '$200 a month for a pack of 25,000 credits, or from about $0.02 for each AI answer through Microsoft Azure. Advanced models cost far more. The free trial can’t go on a website.',
-    checked: 'October 2026',
+    cost: '$200 a month, billed yearly ($2,400), for a pack of 25,000 credits each month, or about $0.02 for each AI answer through Microsoft Azure. Advanced models cost far more. The free trial can’t go on a website.',
+    checked: 'January 2027',
     guides: [],
   },
   'microsoft-365': {
@@ -164,7 +164,7 @@ const toolList = {
   },
   teams: {
     name: 'Microsoft Teams',
-    cost: 'Comes with Microsoft 365. People you invite can join from a link with no account.',
+    cost: 'Comes with Microsoft 365. People you invite can usually join from a link with no account.',
     guides: [
       admin('Set up your charity', 'microsoft-teams-organization'),
       admin('Set up your own', 'microsoft-teams'),
@@ -172,16 +172,16 @@ const toolList = {
   },
   'google-voice': {
     name: 'Google Voice',
-    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person.',
+    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person, on a personal Gmail account.',
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
-  // Add FFC Admin's task list guide here once it is live (its pull request 2255).
   'github-issues': {
     name: 'GitHub Issues',
     cost: 'Free. GitHub calls each task an issue.',
     checked: 'January 2027',
     guides: [
+      admin('Share a task list', 'task-list'),
       admin('Create a GitHub account', 'github-account'),
       { label: 'See the tasks on our own sites', href: ffcAdminUrl('/agentic-os/board/') },
     ],
@@ -206,7 +206,7 @@ const toolList = {
   },
   docusign: {
     name: 'Docusign',
-    cost: 'Free to sign what others send you, and to keep it there. Docusign doesn’t state how many documents a free account can send. Its nonprofit plans start at $10 a month, billed yearly, to send 5 documents a month.',
+    cost: 'Free to sign what others send you, and to keep it there. To get other people’s signatures, plan on a paid plan: a new account has only a set number of free sends, and Docusign doesn’t say how many. Nonprofit plans start at $10 a month, billed yearly, to send 5 documents a month.',
     checked: 'January 2027',
     guides: [],
   },
@@ -255,17 +255,20 @@ const toolList = {
   youtube: {
     name: 'YouTube',
     cost: 'No cost.',
-    guides: [],
+    guides: [admin('Show a video or a map', 'video-and-maps')],
   },
   'google-maps': {
     name: 'Google Maps',
     cost: 'No cost to show a simple map.',
-    guides: [],
+    guides: [admin('Show a video or a map', 'video-and-maps')],
   },
   'google-calendar': {
     name: 'Google Calendar',
-    cost: 'No cost.',
-    guides: [],
+    cost: 'No cost. You need a Google account, even if your email is with Microsoft.',
+    guides: [
+      admin('Show your events', 'google-calendar'),
+      admin('Let people book a time', 'appointments'),
+    ],
   },
   sociablekit: {
     name: 'SociableKit',
@@ -277,7 +280,7 @@ const toolList = {
     name: 'Microsoft Bookings',
     cost: 'Comes with Microsoft 365 Business Basic.',
     checked: 'December 2026',
-    guides: [],
+    guides: [admin('Let people book a time', 'appointments')],
   },
   idealist: {
     name: 'Idealist',
@@ -290,9 +293,9 @@ const toolList = {
   },
   signupgenius: {
     name: 'SignUpGenius',
-    cost: 'Free with ads and no text reminders. Plans without ads start at $11.99 a month.',
-    checked: 'December 2026',
-    guides: [],
+    cost: 'Free with ads and no text reminders. Silver, $11.99 a month, takes the ads off one sign-up. Taking them off every sign-up costs $59.99 a month.',
+    checked: 'January 2027',
+    guides: [admin('Fill volunteer shifts', 'volunteer-shifts')],
   },
   'sterling-volunteers': {
     name: 'Sterling Volunteers',
@@ -323,42 +326,37 @@ const toolList = {
   },
   claude: {
     name: 'Claude Pro',
-    cost: '$20 a month, or $200 for a year. The free plan can read your website’s files but not change them. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more.',
+    cost: '$20 a month, or $200 for a year. The free plan can read your website’s files but not change them. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
     checked: 'January 2027',
-    guides: [
-      { label: 'Set up Claude', href: ffcAdminUrl('/developer-environment-setup/claude-desktop/') },
-    ],
+    guides: [admin('Set up Claude', 'claude')],
   },
-  // Add the guide here once FFC Admin's Muse page is live (its pull request 2251).
   muse: {
     name: 'Meta Muse',
     cost: 'Free with a usage limit that Meta doesn’t state. Paid plans start at $20 a month.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Set up Meta Muse', 'meta-muse')],
   },
   codex: {
     name: 'ChatGPT and Codex',
     cost: 'The free plan has limited Codex. Plus is $20 a month.',
     checked: 'December 2026',
-    guides: [{ label: 'Set up Codex', href: ffcAdminUrl('/developer-environment-setup/codex/') }],
+    guides: [admin('Set up Codex', 'codex')],
   },
   gemini: {
     name: 'Gemini and Google Antigravity',
-    cost: 'The Gemini app comes with Google Workspace for Nonprofits. Antigravity has a free plan, but it needs a personal Google account.',
+    cost: 'The Gemini app comes with Google Workspace for Nonprofits. Antigravity has a free plan for computers and phones, with a weekly limit, and it needs a personal Google account.',
     guides: [
       admin('Start with Gemini', 'ai-assistant'),
-      {
-        label: 'Set up Antigravity',
-        href: ffcAdminUrl('/developer-environment-setup/google-antigravity/'),
-      },
+      admin('Set up Antigravity', 'google-antigravity'),
     ],
   },
   copilot: {
     name: 'GitHub Copilot',
     cost: 'Free for one person, with monthly limits. There is no nonprofit price for the paid plans.',
     guides: [
+      admin('Use it on the web or your phone', 'github-copilot'),
       {
-        label: 'Set up GitHub Copilot',
+        label: 'Use it in a code editor',
         href: ffcAdminUrl('/developer-environment-setup/vscode/'),
       },
     ],
@@ -388,7 +386,10 @@ const toolList = {
   'google-for-nonprofits': {
     name: 'Google for Nonprofits',
     cost: 'Free for eligible nonprofits, with up to $10,000 a month in search ads.',
-    guides: [{ label: 'Full Google guide', href: '/google-for-nonprofits-guide/' }],
+    guides: [
+      admin('Join Google for Nonprofits', 'google-for-nonprofits'),
+      { label: 'Full Google guide', href: '/google-for-nonprofits-guide/' },
+    ],
   },
   'google-tag-manager': {
     name: 'Google Tag Manager',
@@ -475,7 +476,7 @@ const toolList = {
   },
   cloudflare: {
     name: 'Cloudflare',
-    cost: 'Domain settings are free. Domains are sold at cost, with no markup.',
+    cost: 'Free for the charities we support. We register your .org, pay for it and look after it, so don’t buy one yourself.',
     checked: 'December 2026',
     guides: [
       admin('Create a Cloudflare account', 'cloudflare-account'),
@@ -646,11 +647,11 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'salesiq',
-            when: 'You get only a few chats and want it to go offline by itself.',
+            when: 'You get only a few chats and want it to go offline when everyone is idle. Turn on “Set idle operators as offline”.',
           },
           {
             tool: 'livechat',
-            when: 'You are not a religious group, and you can show its banner or link on your home page.',
+            when: 'You can show its banner or link on your home page, and you are not a religious, political, government or professional group, or a school.',
           },
           {
             tool: 'copilot-studio',
@@ -676,7 +677,7 @@ export const techTypes: TechType[] = [
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
     intro:
-      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs.',
+      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org.',
     needs: [
       {
         need: 'Email at your own domain',
@@ -697,7 +698,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Share a task list',
         pick: ['github-issues'],
-        why: 'We keep our own tasks here, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add or sort tasks. If it can’t close one, you can.',
+        why: 'GitHub is the free website where we keep your site’s files and tasks. We keep our own tasks there too, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add or sort tasks. If it can’t close one, you can.',
         askAi:
           'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: update our opening hours.',
         know: [
@@ -789,7 +790,7 @@ export const techTypes: TechType[] = [
         need: 'Show your events on your website',
         pick: ['google-calendar'],
         why: 'You change the calendar once and the website shows it. The calendar has to be public, so leave out private names, phone numbers and home addresses.',
-        askAi: 'Show our public Google Calendar on the events page. Here is its link.',
+        askAi: 'Show our public Google Calendar on the events page. Here is its embed code.',
         others: [{ tool: 'sociablekit', when: 'Your events are already on your Facebook Page.' }],
       },
       {
@@ -874,6 +875,7 @@ export const techTypes: TechType[] = [
         pick: ['claude'],
         why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, use Meta Muse, next.',
         know: [
+          'These can change a website we built for you. Don’t pay for one until you have a website with us.',
           'To change your website with any of these, accept our GitHub invitation to your website’s files. You don’t need to join our GitHub organization unless you also volunteer.',
           'Keep passwords, private messages and donor details out of every AI tool.',
         ],
@@ -883,12 +885,12 @@ export const techTypes: TechType[] = [
             tool: 'gemini',
             when: 'You already use Google’s AI.',
             know: [
-              'The Gemini app can’t change your website. Google Antigravity can, on a computer.',
+              'The Gemini app can’t change your website. Google Antigravity can, on a computer, on the web or from its phone app.',
             ],
           },
           {
             tool: 'copilot',
-            when: 'You are happy working in a code editor and want a free plan. Changing your website from its web page or your phone needs a paid plan, from $10 a month.',
+            when: 'You are happy working in a code editor and want a free plan. To change your website from its web page or your phone, plan on a paid plan, from $10 a month. GitHub’s pages disagree on whether the free plan can, so try it first.',
           },
         ],
       },
@@ -958,7 +960,7 @@ export const techTypes: TechType[] = [
         need: 'Hold all of your website’s tracking in one place',
         pick: ['google-tag-manager'],
         why: 'You can add or change the next three without changing the website. Anyone who can publish in it can add code to your website, so keep that to one or two people.',
-        askAi: 'Add our Google Tag Manager container to the website. Here is its ID.',
+        askAi: 'Add Google Tag Manager to the website. Here is our ID, which starts with GTM-.',
       },
       {
         need: 'See how many people visit and what they read',
@@ -996,7 +998,7 @@ export const techTypes: TechType[] = [
     avoid: [
       {
         what: 'Buying QuickBooks directly',
-        why: 'get it through TechSoup for the nonprofit price. An account you already pay for can’t switch to it.',
+        why: 'get it through TechSoup for the nonprofit price. An account you already pay for can’t switch to it, but TechSoup explains how to copy its books into the new one.',
       },
     ],
   },

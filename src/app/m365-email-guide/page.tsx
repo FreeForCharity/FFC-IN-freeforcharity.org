@@ -26,9 +26,10 @@ export default function M365EmailGuide() {
             Gmail) is the single biggest credibility upgrade a small nonprofit can make — donors,
             grantmakers, and platforms like Google and Candid all treat it as a trust signal.
             Microsoft grants qualified nonprofits{' '}
-            <strong>Microsoft 365 Business Basic for free (up to 300 users)</strong>, and Free For
-            Charity helps you claim it. This is the most common thing charities ask us for, so here
-            is the whole path.
+            <strong>Microsoft 365 Business Basic for free</strong>, for up to 300 paid staff and
+            unpaid leaders, such as your board. Other volunteers need a paid plan or a free guest
+            account. Free For Charity helps you claim it. This is the most common thing charities
+            ask us for, so here is the whole path.
           </p>
 
           <h2 className={h2}>Step 1 — Check eligibility</h2>
@@ -110,7 +111,7 @@ export default function M365EmailGuide() {
           </ul>
 
           <AdminGuideLink
-            href={ffcAdminUrl('/guides/microsoft-365-email/')}
+            href={ffcAdminUrl('/guides/microsoft-365-organization/')}
             description="This page is the orientation. The authoritative click-by-click workflow (kept current by the volunteers who do this weekly) lives on FFC Admin:"
           />
 
