@@ -19,7 +19,9 @@ const link = 'text-[#0567B1] underline'
 const h3 = 'font-[700] text-[20px] leading-[28px]'
 const panel = 'rounded-lg border border-[#2A6682] bg-white p-4'
 const dollars = (amount: YearlyCost) =>
-  typeof amount === 'number' ? `$${amount.toLocaleString('en-US')}` : amount
+  typeof amount === 'number'
+    ? `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`
+    : amount
 
 /** A short list of costs that stay out of the yearly total. */
 function CostList({
@@ -162,18 +164,29 @@ function PicksAndCosts() {
                 ) : null}
               </td>
             </tr>
-            {type.yearly.parts?.map(({ license, before, after }) => (
-              <tr key={license} className="text-[14px] leading-[20px]">
-                <th scope="row" className="pt-1 pl-3 text-left align-top font-[700]">
-                  {license}
-                </th>
-                <td className="pt-1 pl-2 text-right align-top text-gray-700 tabular-nums">
-                  {dollars(before)}
-                </td>
-                <td className="pt-1 pl-2 text-right align-top text-gray-700 tabular-nums">
-                  {dollars(after)}
-                </td>
-              </tr>
+            {type.yearly.parts?.map(({ license, month, year }) => (
+              <Fragment key={license}>
+                <tr className="text-[14px] leading-[20px]">
+                  <td colSpan={3} className="pt-1 font-[700]">
+                    {license}
+                  </td>
+                </tr>
+                {[month, year].map((line) =>
+                  line ? (
+                    <tr key={line.unit} className="text-[14px] leading-[20px]">
+                      <th scope="row" className="pl-3 text-left align-top font-[400]">
+                        {line.unit}
+                      </th>
+                      <td className="pl-2 text-right align-top tabular-nums">
+                        {dollars(line.before)}
+                      </td>
+                      <td className="pl-2 text-right align-top tabular-nums">
+                        {dollars(line.after)}
+                      </td>
+                    </tr>
+                  ) : null
+                )}
+              </Fragment>
             ))}
             {type.yearly.note && type.yearly.parts ? (
               <tr>
@@ -200,11 +213,14 @@ function PicksAndCosts() {
       </table>
       <p className="mt-3 text-[15px] leading-[22px]">
         <strong>
-          Before IRS approval you pay {dollars(yearlyTotal.before - savedBeforeApproval)}
+          Before IRS approval, plan on {dollars(yearlyTotal.before - savedBeforeApproval)}
         </strong>{' '}
-        a year, not the full public price. Until then, our free spreadsheet does your books, free
-        plans and the forms in your seats replace Canva Pro and monday.com, and the registered agent
-        is $70 through us. All of these are estimates.
+        a year. That is with our free spreadsheet for your books, Canva&rsquo;s free plan, the forms
+        in your seats instead of monday.com, and the $70 registered agent through us.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
+        <strong>These are estimates</strong> from January 2027. Tax and your state&rsquo;s own fees
+        are extra.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
         <strong>With Microsoft instead of Google:</strong> {dollars(yearlyTotalMicrosoft.before)} at

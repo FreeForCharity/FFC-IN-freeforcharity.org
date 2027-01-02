@@ -385,7 +385,7 @@ const toolList = {
   },
   claude: {
     name: 'Claude',
-    cost: 'Claude Team, standard seat: $20 a person each month, billed yearly, for two people or more. A 501(c)(3) pays $8 a person each month for the same seat.',
+    cost: 'Claude Team, standard seat, for two people or more: $25 a person each month, or $20 if you pay for a whole year. A 501(c)(3) pays $8 a person each month for the same seat.',
     checked: 'January 2027',
     guides: [admin('Set up Claude', 'claude')],
   },
@@ -731,6 +731,21 @@ export interface Need {
  */
 export type YearlyCost = number | 'N/A' | 'Included'
 
+/** One line of prices, the public one and the one for a 501(c)(3). */
+export interface PriceLine {
+  /** Who and how long it is for, such as “One person, a month”. */
+  unit: string
+  before: number
+  after: number
+}
+
+export interface Part {
+  license: string
+  /** Left out when the license is sold only by the year. */
+  month?: PriceLine
+  year: PriceLine
+}
+
 export interface TechType {
   /** Also the short address: freeforcharity.org/techstack/<id>. */
   id: string
@@ -753,8 +768,8 @@ export interface TechType {
     after: YearlyCost
     /** The exact license or licenses that both prices are for. */
     license?: string
-    /** Several licenses, each with its own line. They add up to the two prices. */
-    parts?: { license: string; before: number; after: number }[]
+    /** Each license we pay for, with the same units on both sides. They add up to the two prices. */
+    parts?: Part[]
     note?: string
   }
   /** A strong warning, with the rules behind it. */
@@ -776,10 +791,16 @@ export const techTypes: TechType[] = [
     short: 'AI agent',
     top: [['claude'], ['muse']],
     yearly: {
-      before: 480,
+      before: 600,
       after: 192,
-      license: 'Claude Team, standard seats, for two people',
-      note: 'The public price is $20 a seat each month, billed yearly. The nonprofit price is $8.',
+      parts: [
+        {
+          license: 'Claude Team, standard seat, paid by the month',
+          month: { unit: 'One person, a month', before: 25, after: 8 },
+          year: { unit: 'Two people, a year', before: 600, after: 192 },
+        },
+      ],
+      note: 'If you pay for a whole year at once, the public price is $20 a month.',
     },
     intro:
       'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words. It does the work, tests it and shows you, and it goes live when you say yes.',
@@ -789,8 +810,8 @@ export const techTypes: TechType[] = [
         pick: ['claude'],
         why: 'Pay for one. It is the best money a small charity can spend on tools, and we require it for two people. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
         know: [
-          'Before IRS approval, Claude Team is $20 a person each month, billed yearly. Two Claude Pro plans cost a little less, at $200 a year each, but each one stands alone.',
-          'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first.',
+          'Before IRS approval, Claude Team is $25 a person each month, or $20 if you pay for a whole year. Two Claude Pro plans cost less, at $20 a month each, but each one stands alone.',
+          'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first. Then the owner of your Claude account turns on the nonprofit price, because it doesn’t start by itself.',
           'To change a website we built for you, accept our GitHub invitation to its files. You don’t need to join our GitHub organization unless you also volunteer.',
 
           'Google’s and Microsoft’s free nonprofit plans come with an AI helper for letters and summaries, Gemini and Copilot Chat. Use them, but they don’t replace an agent that can change your website.',
@@ -988,7 +1009,7 @@ export const techTypes: TechType[] = [
       after: 0,
       license:
         'Forms and Google’s signing come with the seats under Email. Tawk.to is free for everyone',
-      note: 'With Microsoft, add BoldSign Growth for one sender. It is $60 a year at the public price, and free after approval.',
+      note: 'With Microsoft, add BoldSign Growth for one sender. It is $5 a month, which is $60 a year, at the public price, and free after approval.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -1099,7 +1120,13 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 684,
       after: 0,
-      license: 'monday.com Pro, for three people, the fewest it sells',
+      parts: [
+        {
+          license: 'monday.com Pro, billed yearly',
+          month: { unit: 'One person, a month', before: 19, after: 0 },
+          year: { unit: 'Three people, the fewest it sells, a year', before: 684, after: 0 },
+        },
+      ],
       note: 'For applications with documents. It is free for 10 people after approval. Before then, use the forms that come with the seats under Email.',
     },
     aiHelps:
@@ -1191,17 +1218,17 @@ export const techTypes: TechType[] = [
       after: 221,
       parts: [
         {
-          license: 'Google Workspace Business Standard for two people, billed monthly',
-          before: 403,
-          after: 101,
+          license: 'Google Workspace Business Standard, billed monthly',
+          month: { unit: 'One person, a month', before: 16.8, after: 4.2 },
+          year: { unit: 'Two people, a year', before: 403, after: 101 },
         },
         {
           license: 'Google Voice Starter, one line for the whole charity',
-          before: 120,
-          after: 120,
+          month: { unit: 'One line, a month', before: 10, after: 10 },
+          year: { unit: 'One line, a year', before: 120, after: 120 },
         },
       ],
-      note: 'With Microsoft 365 Business Standard, billed yearly, two seats are $336, then $84.',
+      note: 'With Microsoft 365 Business Standard, billed yearly, one person is $14 a month, then $3.50. Two people are $336 a year, then $84. Before approval, everyone else who needs a mailbox pays too. After it, they don’t.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
@@ -1305,7 +1332,13 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 144,
       after: 0,
-      license: 'Canva Pro for one person, billed yearly',
+      parts: [
+        {
+          license: 'Canva Pro, billed yearly',
+          month: { unit: 'One person, a month', before: 12, after: 0 },
+          year: { unit: 'One person, a year', before: 144, after: 0 },
+        },
+      ],
       note: 'It is free for up to 50 people after approval. Before then, use Canva’s free plan. The other picks here are free for everyone, and newsletters come with Zeffy.',
     },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
@@ -1584,9 +1617,18 @@ export const techTypes: TechType[] = [
       before: 324,
       after: 269,
       parts: [
-        { license: 'Northwest registered agent, one state', before: 125, after: 70 },
-        { license: 'Northwest 20 scans and office lease', before: 99, after: 99 },
-        { license: 'Northwest yearly state report filing', before: 100, after: 100 },
+        {
+          license: 'Northwest registered agent, sold by the year',
+          year: { unit: 'One state, a year', before: 125, after: 70 },
+        },
+        {
+          license: 'Northwest 20 scans and office lease, sold by the year',
+          year: { unit: 'One address, a year', before: 99, after: 99 },
+        },
+        {
+          license: 'Northwest yearly state report filing',
+          year: { unit: 'One state, a year', before: 100, after: 100 },
+        },
       ],
       note: 'These are estimates. The registered agent is $70 through us, before and after approval. The office is in 25 states. In any other state, put the $99 toward a local mailbox or office. Your state adds its own fee to the yearly report, and registering to ask for donations can have its own state fee too. The bank account is free if you keep $2,000 in it.',
     },
@@ -1829,8 +1871,14 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 1680,
       after: 80,
-      license: 'QuickBooks Online Plus, for up to five people',
-      note: 'Intuit’s public price is $140 a month. TechSoup’s is $80 a year after approval. Don’t buy it before then, because our free spreadsheet does the job.',
+      parts: [
+        {
+          license: 'QuickBooks Online Plus, for up to five people',
+          month: { unit: 'The charity, a month', before: 140, after: 6.67 },
+          year: { unit: 'The charity, a year', before: 1680, after: 80 },
+        },
+      ],
+      note: 'Intuit bills the public price every month. TechSoup charges its $80 once a year. Before approval, our free spreadsheet does the job.',
     },
     aiHelps:
       'Sorts payments into categories, looks for mistakes, and drafts the treasurer’s report. Take out donors’ names first.',
@@ -1876,7 +1924,13 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 168,
       after: 134,
-      license: 'LastPass Business for two people, billed yearly',
+      parts: [
+        {
+          license: 'LastPass Business, billed yearly',
+          month: { unit: 'One person, a month', before: 7, after: 5.6 },
+          year: { unit: 'Two people, a year', before: 168, after: 134 },
+        },
+      ],
       note: 'The nonprofit price is an estimate. LastPass sets it when you ask, and ours came to about 20% less.',
     },
     aiHelps:

@@ -19,7 +19,9 @@ import {
 
 const root = join(__dirname, '..', '..')
 const shown = (cost: YearlyCost) =>
-  typeof cost === 'number' ? `$${cost.toLocaleString('en-US')}` : cost
+  typeof cost === 'number'
+    ? `$${cost.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(cost) ? 0 : 2 })}`
+    : cost
 
 describe('Tech stack page', () => {
   it('shows our pick and its cost under every need', () => {
@@ -96,13 +98,15 @@ describe('Tech stack page', () => {
       const differs = typeof yearly.before === 'number' && yearly.before !== yearly.after
       if (differs && !yearly.license && !yearly.parts) throw new Error(`No license for ${title}`)
       if (yearly.license) expect(table).toHaveTextContent(yearly.license)
-      for (const { license, before, after } of yearly.parts ?? []) {
-        const line = screen.getByRole('row', { name: new RegExp(`^${license}`) })
-        expect(line).toHaveTextContent(`${license}${shown(before)}${shown(after)}`)
+      for (const { license, month, year } of yearly.parts ?? []) {
+        const lines = [month, year].flatMap((line) =>
+          line ? [`${line.unit}${shown(line.before)}${shown(line.after)}`] : []
+        )
+        expect(table).toHaveTextContent(`${license}${lines.join('')}`)
       }
       if (yearly.parts) {
-        expect(yearly.before).toBe(yearly.parts.reduce((sum, part) => sum + part.before, 0))
-        expect(yearly.after).toBe(yearly.parts.reduce((sum, part) => sum + part.after, 0))
+        expect(yearly.before).toBe(yearly.parts.reduce((sum, { year }) => sum + year.before, 0))
+        expect(yearly.after).toBe(yearly.parts.reduce((sum, { year }) => sum + year.after, 0))
       }
     }
   })
