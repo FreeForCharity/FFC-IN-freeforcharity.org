@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { ffcAdminUrl } from '@/data/admin-links'
 
 interface Check {
   title: string
@@ -11,7 +12,7 @@ const linkClass = 'text-[#0567B1] underline'
 const strong = 'text-[#666] text-[14px] font-[700]'
 
 const adminGuide = (slug: string, label: string) => (
-  <a href={`https://ffcadmin.org/guides/${slug}/`} className={linkClass}>
+  <a href={ffcAdminUrl(`/guides/${slug}/`)} className={linkClass}>
     {label}
   </a>
 )

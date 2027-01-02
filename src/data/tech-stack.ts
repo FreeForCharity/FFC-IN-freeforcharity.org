@@ -1126,7 +1126,6 @@ export const techTypes: TechType[] = [
       {
         need: 'Run background checks',
         pick: ['sterling-volunteers'],
-        proposed: true,
         why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. Ask your state first, because it may require its own fingerprint check for some volunteers, and a company’s search doesn’t replace that.',
         others: [
           {
