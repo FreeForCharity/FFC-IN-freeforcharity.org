@@ -111,7 +111,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         <div className="mt-4">
           <p className="font-[700]">When to use something else:</p>
           <ul className="mt-2 space-y-3 text-[16px] leading-[26px]">
-            {item.others.map(({ tool, when }) => (
+            {item.others.map(({ tool, when, know }) => (
               <li key={tool} className="border-l-4 border-gray-300 pl-4">
                 <p>
                   <strong>{tools[tool].name}</strong> if {lowerFirst(when)}
@@ -120,6 +120,16 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
                   <Cost id={tool} />
                 </p>
                 {tools[tool].guides.length > 0 ? <Guides id={tool} /> : null}
+                {know ? (
+                  <>
+                    <p className="mt-2 font-[700]">Before you sign up:</p>
+                    <ul className="list-disc pl-6">
+                      {know.map((fact) => (
+                        <li key={fact}>{fact}</li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
