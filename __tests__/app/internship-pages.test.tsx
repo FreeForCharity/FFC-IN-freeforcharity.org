@@ -4,16 +4,20 @@ import InternshipPage, {
   generateStaticParams,
 } from '../../src/app/internships/[slug]/page'
 import internshipPages from '../../src/data/internship-pages.json'
-import { ffcSmsHref } from '../../src/data/charity-terms'
+import { VOLUNTEER_FORM_URL, ffcSmsHref } from '../../src/data/charity-terms'
 import { axe } from '../utils/axe'
 
 describe.each(internshipPages.pages)('/internships/$slug/', (page) => {
   const params = Promise.resolve({ slug: page.slug })
 
-  it('renders the course, its text button and links to the other courses', async () => {
+  it('renders the course, the form, its text button and links to the other courses', async () => {
     const { container } = render(await InternshipPage({ params }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(page.heading)
     expect(screen.getByText('Reduce Costs, Increase Impact')).toBeInTheDocument()
+
+    const form = container.querySelector(`a[href="${VOLUNTEER_FORM_URL}"]`)
+    expect(form).toHaveAttribute('data-ffc-conversion-id', page.trackingId)
+    expect(screen.getAllByText('Penn State Intern').length).toBeGreaterThanOrEqual(2)
 
     const text = container.querySelector('a[href^="sms:"]')
     expect(text).toHaveAttribute('data-ffc-conversion-id', page.trackingId)

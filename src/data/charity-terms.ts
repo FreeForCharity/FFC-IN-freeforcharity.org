@@ -15,7 +15,7 @@ export const FFC_OFFICE_HOURS = 'Every day, 11 AM to 10 PM Eastern, then voicema
 /** Clarke Moyer's direct number (text or call), and the only one that takes texts. */
 export const FFC_TEXT_NUMBER = '520-222-8104'
 export const FFC_TEL_HREF = 'tel:+15202228104'
-/** Opens a text message to FFC: the one sign-up action for every volunteer role. */
+/** Opens a text message to FFC, for questions. Volunteers sign up on VOLUNTEER_FORM_URL. */
 export const FFC_SMS_HREF = 'sms:+15202228104'
 /**
  * The same link with the message already typed, so the person only adds their
@@ -23,9 +23,22 @@ export const FFC_SMS_HREF = 'sms:+15202228104'
  */
 export const ffcSmsHref = (message: string) =>
   `${FFC_SMS_HREF}?&body=${encodeURIComponent(message)}`
-/** Shown under every volunteer "Text FFC" button (Clarke-approved, 2026-12-13). */
+/**
+ * FFC's volunteer form on Zeffy: the one sign-up action for every volunteer
+ * role, in place of texting (Clarke, 2027-01-02; issue #695). It takes no money.
+ */
+export const VOLUNTEER_FORM_URL =
+  'https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity'
+/** Shown under every volunteer sign-up button. The form requires both accounts. */
 export const VOLUNTEER_NEXT_STEP =
-  'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
+  'Set up GitHub and your AI assistant first, because the form asks for both. Once you sign up, a volunteer coordinator contacts you and sends your first-two-weeks onboarding guide.'
+
+/**
+ * A new volunteer's first GitHub group (Clarke, 2027-01-02). The group isn't set
+ * up yet (FFC-Cloudflare-Automation issue #2190), so promise no access here.
+ */
+export const FIRST_GROUP_SENTENCE =
+  'We plan to start new volunteers in a group for charity websites that aren’t live yet. Until we tell you that you are in a group, work in your own copy of a site.'
 
 /** Mail to this address opens a ticket in the client area (Clarke, 2027-01-02). */
 export const FFC_SUPPORT_EMAIL = 'support@freeforcharity.org'

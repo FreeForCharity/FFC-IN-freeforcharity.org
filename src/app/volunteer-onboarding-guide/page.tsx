@@ -1,7 +1,11 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
-import { ACCEPT_INVITATION_URL } from '@/data/charity-terms'
+import {
+  ACCEPT_INVITATION_URL,
+  FIRST_GROUP_SENTENCE,
+  VOLUNTEER_FORM_URL,
+} from '@/data/charity-terms'
 import { ffcAdminUrl } from '@/data/admin-links'
 
 export const metadata = pageMetadata({
@@ -63,14 +67,15 @@ export default function VolunteerOnboardingGuide() {
               <strong>GitHub:</strong> use your own GitHub account, and join our GitHub
               organization. Every volunteer does, even if you never edit a website, because our
               shared task list is there. We also give volunteers access by group, and only members
-              can be in one. Text your GitHub username to Clarke at 520-222-8104, or ask at office
-              hours, then{' '}
-              <a href={`${ACCEPT_INVITATION_URL}#organization`}>accept the invitation</a>. Joining
-              alone doesn&rsquo;t let you change a site: that needs separate approval. Verified
-              trainees may use a feature branch in the calendar training repository only after its
-              safeguards and their access are confirmed; otherwise use a permitted fork for eligible
-              public tasks, or work locally with a mentor. Everything ships through pull requests —
-              nothing lands on <code>main</code> directly.
+              can be in one. {FIRST_GROUP_SENTENCE} You gave us your username on the{' '}
+              <a href={VOLUNTEER_FORM_URL}>volunteer form</a>, so look for GitHub&rsquo;s email and{' '}
+              <a href={`${ACCEPT_INVITATION_URL}#organization`}>accept the invitation</a>. None
+              came? Text Clarke at 520-222-8104, or ask at office hours. Joining alone doesn&rsquo;t
+              let you change a site: that needs separate approval. Verified trainees may use a
+              feature branch in the calendar training repository only after its safeguards and their
+              access are confirmed; otherwise use a permitted fork for eligible public tasks, or
+              work locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
+              <code>main</code> directly.
             </li>
             <li>
               <strong>The repo landscape:</strong> the main site (freeforcharity.org), the charity{' '}

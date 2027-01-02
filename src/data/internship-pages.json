@@ -3,6 +3,8 @@
     {
       "slug": "penn-state-ist-495",
       "textMessage": "Hi, I'm interested in the IST 495 internship. My semester and name: ",
+      "textLabel": "Text your course and semester",
+      "formRole": "Penn State Intern",
       "trackingId": "internship-ist-495",
       "title": "Penn State IST 495 Internship",
       "description": "Penn State IST 495 internship with Free For Charity: AI web development, Microsoft 365, security and data for nonprofits. In person (State College, PA), hybrid or remote.",
@@ -12,7 +14,7 @@
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention IST 495 when you apply.",
-      "nextStep": "Text your name, \"IST 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "nextStep": "The form asks for your GitHub username and AI assistant, so set up both first. It doesn’t ask for your course, so also text us your name, \"IST 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
           "label": "We pay for",
@@ -31,8 +33,8 @@
         "heading": "How to set it up",
         "items": [
           {
-            "title": "Text us now",
-            "body": "Send your name, \"IST 495\" and the track you want. We agree on your project, dates and weekly hours."
+            "title": "Sign up, then text us",
+            "body": "Choose Penn State Intern on our volunteer form. Then text us your name, \"IST 495\" and the track you want. We agree on your project, dates and weekly hours."
           },
           {
             "title": "Email IST Career Solutions",
@@ -112,6 +114,8 @@
     {
       "slug": "penn-state-cmpsc-495",
       "textMessage": "Hi, I'm interested in the CMPSC 495 internship. My semester and name: ",
+      "textLabel": "Text your course and semester",
+      "formRole": "Penn State Intern",
       "trackingId": "internship-cmpsc-495",
       "title": "Penn State CMPSC 495 Internship",
       "description": "Penn State CMPSC 495 internship with Free For Charity: AI-assisted web development on GitHub for nonprofits. In person (State College, PA), hybrid or remote.",
@@ -121,7 +125,7 @@
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/c3d5f8b143224d4dbe7074d138a63370-charity-web-developer-state-college-pa-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
       "applyNote": "This opens our web developer listing. Mention CMPSC 495 when you apply.",
-      "nextStep": "Text your name, \"CMPSC 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "nextStep": "The form asks for your GitHub username and AI assistant, so set up both first. It doesn’t ask for your course, so also text us your name, \"CMPSC 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
           "label": "We pay for",
@@ -140,8 +144,8 @@
         "heading": "How to set it up",
         "items": [
           {
-            "title": "Text us",
-            "body": "Send your name, \"CMPSC 495\" and your campus. We agree on a project, dates and weekly hours."
+            "title": "Sign up, then text us",
+            "body": "Choose Penn State Intern on our volunteer form. Then text us your name, \"CMPSC 495\" and your campus. We agree on a project, dates and weekly hours."
           },
           {
             "title": "Ask your adviser which course fits",
@@ -218,6 +222,8 @@
     {
       "slug": "penn-state-comm-495",
       "textMessage": "Hi, I'm interested in the COMM 495 internship. My semester and name: ",
+      "textLabel": "Text your course and semester",
+      "formRole": "Penn State Intern",
       "trackingId": "internship-comm-495",
       "title": "Penn State COMM 495 Internship",
       "description": "Penn State COMM 495 internship with Free For Charity: social media, writing and campaign work for nonprofits. In person (State College, PA), hybrid or remote.",
@@ -227,7 +233,7 @@
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/fd1d14d2ecde4501a71c835f3b86a104-social-media-manager-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
       "applyNote": "This opens our “Social Media Manager” volunteer listing. Mention COMM 495 when you apply.",
-      "nextStep": "Text your name, \"COMM 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "nextStep": "The form asks for your GitHub username and AI assistant, so set up both first. It doesn’t ask for your course, so also text us your name, \"COMM 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
           "label": "We pay for",
@@ -246,8 +252,8 @@
         "heading": "How to set it up",
         "items": [
           {
-            "title": "Text us",
-            "body": "Send your name, \"COMM 495\" and the number of credits you want. We agree on goals, start and end dates, and weekly hours."
+            "title": "Sign up, then text us",
+            "body": "Choose Penn State Intern on our volunteer form. Then text us your name, \"COMM 495\" and the number of credits you want. We agree on goals, start and end dates, and weekly hours."
           },
           {
             "title": "Send the college its paperwork",
@@ -322,6 +328,8 @@
     {
       "slug": "penn-state-digit-495",
       "textMessage": "Hi, I'm interested in the DIGIT 495 internship. My semester and name: ",
+      "textLabel": "Text your course and semester",
+      "formRole": "Penn State Intern",
       "trackingId": "internship-digit-495",
       "title": "Penn State DIGIT 495 Internship",
       "description": "Penn State DIGIT 495 internship with Free For Charity: digital design and Canva work for nonprofits. In person (State College, PA), hybrid or remote.",
@@ -331,7 +339,7 @@
       "applyUrl": "https://www.idealist.org/en/volunteer-opportunity/8da3ae3511864b468ce9f573db2665c5-figma-canva-graphic-designer-work-from-home-free-for-charity-state-college",
       "applyLabel": "Apply on Idealist",
       "applyNote": "This opens our graphic designer volunteer listing. Mention DIGIT 495 when you apply.",
-      "nextStep": "Text your name, \"DIGIT 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "nextStep": "The form asks for your GitHub username and AI assistant, so set up both first. It doesn’t ask for your course, so also text us your name, \"DIGIT 495\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
           "label": "We pay for",
@@ -350,8 +358,8 @@
         "heading": "How to set it up",
         "items": [
           {
-            "title": "Text us",
-            "body": "Send your name, \"DIGIT 495\" and a link to any design work you have. Class projects are fine."
+            "title": "Sign up, then text us",
+            "body": "Choose Penn State Intern on our volunteer form. Then text us your name, \"DIGIT 495\" and a link to any design work you have. Class projects are fine."
           },
           {
             "title": "Agree on a project",
@@ -425,6 +433,8 @@
     {
       "slug": "penn-state-ba-495a",
       "textMessage": "Hi, I'm interested in the BA 495A internship. My semester and name: ",
+      "textLabel": "Text your course and semester",
+      "formRole": "Penn State Intern",
       "trackingId": "internship-ba-495a",
       "title": "Penn State BA 495A Internship",
       "description": "Penn State BA 495A internship with Free For Charity: operations, project and volunteer management with measurable results. In person (State College, PA), hybrid or remote.",
@@ -434,7 +444,7 @@
       "applyUrl": "https://www.idealist.org/en/nonprofit/356bfc8e2ae64f83beea4a4e677e99d7-free-for-charity-state-college#opportunities",
       "applyLabel": "Apply on Idealist",
       "applyNote": "We do not have a separate Idealist listing for internships, so the button opens our full list. Mention BA 495A when you apply.",
-      "nextStep": "Text your name, \"BA 495A\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
+      "nextStep": "The form asks for your GitHub username and AI assistant, so set up both first. It doesn’t ask for your course, so also text us your name, \"BA 495A\" and the semester you want. A volunteer coordinator texts back, usually within 3 days.",
       "facts": [
         {
           "label": "We pay for",
@@ -453,8 +463,8 @@
         "heading": "How to set it up",
         "items": [
           {
-            "title": "Text us early",
-            "body": "Send your name, \"BA 495A\", your campus and the semester you want. We write the project scope and deliverables with you."
+            "title": "Sign up early, then text us",
+            "body": "Choose Penn State Intern on our volunteer form. Then text us your name, \"BA 495A\", your campus and the semester you want. We write the project scope and deliverables with you."
           },
           {
             "title": "Submit your proposal",

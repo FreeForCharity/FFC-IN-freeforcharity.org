@@ -784,19 +784,19 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Get documents signed',
-        pick: ['docusign'],
-        proposed: true,
-        why: 'It suits a charity that signs a few papers a year. Signing what other people send you stays free, and most people already know it. If you send more than a few for others to sign, use BoldSign, below.',
-        know: ['Some papers still need ink or a notary. Ask whoever will receive it.'],
+        pick: ['boldsign'],
+        why: 'It lets a small charity send documents for other people to sign at no cost. They can sign from a phone or computer, with no account.',
+        know: [
+          'Apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
+          'Still waiting on the IRS? Use that same free plan. It allows 25 a month from an address at your own domain, or 5 from a personal address such as Gmail. You can apply for the nonprofit plan once your letter comes.',
+          'Expect to enter a card when the nonprofit plan starts. It is charged only if you add more senders.',
+          'Save signed copies in your own OneDrive or Google Drive.',
+          'Some papers still need ink or a notary. Ask whoever will receive it.',
+        ],
         others: [
           {
-            tool: 'boldsign',
-            when: 'You often send documents for other people to sign.',
-            know: [
-              'You send it proof of your nonprofit status, such as your IRS letter. Until it approves you, you can send 25 a month from a charity email address.',
-              'Expect to enter a card. It is charged only if you add more senders.',
-              'Save signed copies in your own OneDrive or Google Drive.',
-            ],
+            tool: 'docusign',
+            when: 'Someone sends you a Docusign to sign, which is free, or you already pay for it.',
           },
           {
             tool: 'google-workspace',
