@@ -181,7 +181,11 @@ export default function VolunteerRoles() {
         </section>
         <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-4">
           Every volunteer joins our GitHub organization, even if you never edit a website, because
-          our shared task list is there. Read the{' '}
+          our shared task list is there.{' '}
+          <Link href="/volunteer/" className="text-[#0567B1] underline">
+            Sign up on our volunteer page
+          </Link>{' '}
+          first, then read the{' '}
           <Link href="/volunteer-onboarding-guide/" className="text-[#0567B1] underline">
             first-two-weeks onboarding guide
           </Link>

@@ -577,7 +577,7 @@ const Index = () => {
               href="/volunteer-quiz/"
               className="text-[18px] font-[700] text-[#1D6E90] underline underline-offset-4"
             >
-              Not sure which role? Take the 2-minute quiz &rarr;
+              Not sure which role? Take the 1-minute quiz &rarr;
             </Link>
           </li>
           <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">

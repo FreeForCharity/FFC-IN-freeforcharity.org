@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import { VOLUNTEER_FORM_URL } from '@/data/charity-terms'
 
 export const metadata = pageMetadata({
   title: 'Contribute on GitHub',
@@ -44,8 +45,12 @@ export default function Contribute() {
 
         <div className="font-sans text-[18px] leading-[28px] text-[#333] space-y-4 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:text-[#0567B1] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:pl-1">
           <p>
-            Everything Free For Charity builds is open source. To help, join our GitHub
-            organization, which costs nothing, then open a pull request. The{' '}
+            Everything Free For Charity builds is open source. To help,{' '}
+            <a href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+              sign up on our volunteer form
+              <span className="sr-only"> (opens Zeffy in a new tab)</span>
+            </a>{' '}
+            and join our GitHub organization, which costs nothing. Then open a pull request. The{' '}
             <Link href="/volunteer-onboarding-guide/">onboarding guide</Link> shows how to join.
             Regular contributors can grow into named{' '}
             <Link href="/volunteer-roles/">volunteer roles</Link>, with training and sponsored

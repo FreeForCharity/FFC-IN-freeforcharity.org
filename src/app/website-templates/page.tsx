@@ -155,12 +155,13 @@ export default function WebsiteTemplates() {
           <h2 className={h2}>What both templates ship</h2>
           <p>
             Beyond their different starting points, the two templates deliver the same
-            infrastructure: seven legal and policy pages, a consent banner that gates analytics and
+            infrastructure: six legal and policy pages, a consent banner that gates analytics and
             marketing until a visitor opts in, Google Tag Manager wiring, a team section, search
             engine metadata with a sitemap, an accessibility bar (skip links, labeled landmarks,
             WCAG contrast targets), security.txt, and static hosting that runs for free on GitHub
-            Pages. A charity edits one configuration file — name, EIN, contact details, social
-            links, policies — and every page, the footer, and the site metadata update together.
+            Pages. A charity&rsquo;s name, EIN, contact details, social links and policies are kept
+            in one place. Ask your AI assistant to change one there, and every page, the footer and
+            the site metadata update together.
           </p>
 
           <h2 className={h2}>Why the footer is the heart of the standard</h2>

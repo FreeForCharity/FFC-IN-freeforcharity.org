@@ -22,7 +22,9 @@ const h2 = 'font-[var(--font-faustina)] text-[30px] leading-[38px]'
 const h3 = 'font-[700] text-[20px] leading-[28px]'
 const link = 'text-[#0567B1] underline'
 
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+/** Lowers the first letter, unless the sentence opens with a name such as TrustLaw. */
+const lowerFirst = (text: string) =>
+  /^\w*[a-z][A-Z]/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1)
 
 function GuideLink({ guide, tool }: { guide: Guide; tool: string }) {
   const external = !guide.href.startsWith('/')

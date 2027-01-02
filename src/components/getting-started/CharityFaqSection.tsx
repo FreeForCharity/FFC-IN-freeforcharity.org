@@ -113,8 +113,12 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'Our email/website seems down — what do we check first?',
     answer: (
       <>
-        First check whether it&rsquo;s just you (try another device/network). Then contact us with
-        what you saw and when — DNS and hosting issues are usually fixable the same day. The{' '}
+        First check whether it&rsquo;s just you (try another device/network). If it&rsquo;s down for
+        everyone, text Clarke Moyer right away at{' '}
+        <a href={FFC_SMS_HREF} className="text-[#0567B1] underline">
+          {FFC_TEXT_NUMBER}
+        </a>{' '}
+        with what you saw and when. The{' '}
         <Link href="/charity-security-guide/" className="text-[#0567B1] underline">
           security guide
         </Link>{' '}

@@ -199,9 +199,9 @@ const index = () => {
         <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
           <p className="font-[700] text-blue-900">A Note on Certification:</p>
           <p className="mt-2 text-blue-800 font-[500]">
-            Only completing the learning paths above is required to start volunteering. However,
-            funding for the official Microsoft certification exam may be provided on a case-by-case
-            basis, depending on available funds and volunteer commitment.
+            You don’t need this training to start volunteering. Funding for the official Microsoft
+            certification exam may be provided on a case-by-case basis, depending on available funds
+            and volunteer commitment.
           </p>
         </div>
 
@@ -279,9 +279,9 @@ const index = () => {
         <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
           <p className="font-[700] text-blue-900">A Note on Certification:</p>
           <p className="mt-2 text-blue-800 font-[500]">
-            Only completing the learning paths above is required to start volunteering. However,
-            funding for the official Microsoft certification exam may be provided on a case-by-case
-            basis, depending on available funds and volunteer commitment.
+            You don’t need this training to start volunteering. Funding for the official Microsoft
+            certification exam may be provided on a case-by-case basis, depending on available funds
+            and volunteer commitment.
           </p>
         </div>
 
@@ -377,10 +377,9 @@ const index = () => {
         </p>
 
         <p className="mt-6 font-[500]">
-          <span className="font-[700]">Why This Matters:</span> Planner is our organization’s
-          standard tool for task management. It provides clear visibility into project progress,
-          clarifies responsibilities, and integrates directly into Teams, keeping all work-related
-          communication and tasks in one place.
+          <span className="font-[700]">Why This Matters:</span> Our shared task list is on GitHub,
+          and Planner is for tasks that hold private details. It provides clear visibility into
+          project progress, clarifies responsibilities, and works inside Teams.
         </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">

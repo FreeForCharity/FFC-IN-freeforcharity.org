@@ -149,7 +149,10 @@ test.describe('Primary conversion events', () => {
   }) => {
     await ready(page, '/volunteer/web-developer/')
 
-    await page.locator('a[href^="sms:"]').first().click({ force: true })
+    await page
+      .locator('a[href*="/ticketing/volunteer-with-free-for-charity"]')
+      .first()
+      .click({ force: true })
     await page.locator('a[href*="idealist.org"]').first().click({ force: true })
 
     await expect
@@ -161,7 +164,7 @@ test.describe('Primary conversion events', () => {
         { timeout: 8000 }
       )
       .toEqual([
-        ['Text FFC', 'web-developer'],
+        ['Volunteer form', 'web-developer'],
         ['Apply on Idealist', 'web-developer'],
       ])
   })

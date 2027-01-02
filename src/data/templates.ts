@@ -38,7 +38,7 @@ export const templateOptions: TemplateOption[] = [
     description:
       'For charities that already have a designed site and need the validation and formality of the FFC standard — added to your existing design instead of replacing it.',
     features: [
-      'The FFC footer and seven legal/policy pages',
+      'The FFC footer and six legal/policy pages',
       'GDPR cookie consent and analytics',
       'Team section and SEO infrastructure',
     ],

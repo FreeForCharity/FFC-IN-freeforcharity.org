@@ -1383,9 +1383,9 @@ const Index = () => {
               for alternate perspectives and troubleshooting tips.
             </li>
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
-              For setting up the email connection in Microsoft 365, remember that Microsoft’s admin
-              portal now allows you to leverage your Cloudflare credentials to automatically insert
-              the required MX, SPF, and DKIM records, streamlining the verification process.
+              For setting up the email connection in Microsoft 365, Microsoft’s admin portal may
+              offer to sign in to Cloudflare and add the MX, SPF, and DKIM records for you. Say no,
+              and add them yourself in the FFC Cloudflare account.
             </li>
           </ul>
 

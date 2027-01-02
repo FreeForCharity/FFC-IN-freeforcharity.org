@@ -4,8 +4,9 @@
 // at a boundary GA4 cannot observe on its own:
 //
 //   Donations  → Zeffy (cross-origin iframe or zeffy.com in a new tab)
-//   Volunteer  → the visitor's messaging app (text FFC), Idealist postings,
-//                and ffcadmin.org (separate origins)
+//   Volunteer  → FFC's volunteer form on Zeffy, the visitor's messaging app
+//                (interns also text FFC), Idealist postings, and ffcadmin.org
+//                (separate origins)
 //   Services   → /hub/cart.php (WHMCS, a different app on the same host)
 //
 // So the site measures the last thing it CAN see — the visitor committing

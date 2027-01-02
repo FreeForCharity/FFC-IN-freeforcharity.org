@@ -14,12 +14,14 @@ const paths = [
 ]
 
 for (const path of paths) {
-  test(`${path} shows Text FFC above the cookie banner on a phone`, async ({ page }) => {
+  test(`${path} shows the volunteer form button above the cookie banner on a phone`, async ({
+    page,
+  }) => {
     await page.goto(path)
 
     const banner = page.getByRole('region', { name: 'Cookie consent notice' })
     await expect(banner).toBeVisible()
-    const button = page.locator('a[href^="sms:"]').first()
+    const button = page.locator('a[href*="/ticketing/volunteer-with-free-for-charity"]').first()
 
     const bannerBox = await banner.boundingBox()
     const buttonBox = await button.boundingBox()
