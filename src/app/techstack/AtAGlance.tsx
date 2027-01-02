@@ -5,6 +5,7 @@ import {
   suites,
   techTypes,
   tools,
+  waitsForApproval,
   yearlyTotal,
   type TechType,
   type ToolId,
@@ -51,9 +52,10 @@ function PicksAndCosts() {
         Our pick for each job, and its yearly cost
       </h3>
       <p className="mt-1 text-[15px] leading-[22px]">
-        Press a tool to set it up. Both columns are for an ordinary year with two people, at the
-        public price before IRS approval. <strong>N/A</strong> means you can&rsquo;t have it yet.{' '}
-        <strong>Included</strong> means it comes with your Google or Microsoft seats.
+        Press a tool to set it up. Both columns are for the same license, in an ordinary year with
+        two people. You pay the public price until the IRS approves you. <strong>N/A</strong> means
+        you can&rsquo;t have it before then. <strong>Included</strong> means it comes with your
+        Google or Microsoft seats.
       </p>
       <table aria-labelledby="picks-title" className="mt-3 w-full text-[16px] leading-[24px]">
         <thead>
@@ -62,10 +64,10 @@ function PicksAndCosts() {
               Job and pick
             </th>
             <th scope="col" className="w-[64px] pb-2 pl-2 text-right align-bottom">
-              Before IRS approval
+              Public price
             </th>
             <th scope="col" className="w-[64px] pb-2 pl-2 text-right align-bottom">
-              As a 501(c)(3)
+              501(c)(3) price
             </th>
           </tr>
         </thead>
@@ -93,6 +95,11 @@ function PicksAndCosts() {
                     ))}
                   </Fragment>
                 ))}
+                {type.yearly.license ? (
+                  <span className="block text-[14px] leading-[20px] font-[700]">
+                    {type.yearly.license}.
+                  </span>
+                ) : null}
                 {type.yearly.note ? (
                   <span className="block text-[14px] leading-[20px] text-gray-700">
                     {type.yearly.note}
@@ -117,6 +124,13 @@ function PicksAndCosts() {
         </tfoot>
       </table>
       <p className="mt-3 text-[15px] leading-[22px]">
+        <strong>
+          Before IRS approval you pay {dollars(yearlyTotal.before - waitsForApproval)}
+        </strong>{' '}
+        a year, not the full public price, because our free spreadsheet does your books until you
+        can get QuickBooks. All of these are estimates.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
         <strong>Always two people:</strong> we require two people with the same license and the same
         admin rights on your AI agent, your Google or Microsoft account, and your password manager.
         If one is locked out, the other gets them back in.

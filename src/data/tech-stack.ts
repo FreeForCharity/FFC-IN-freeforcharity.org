@@ -162,13 +162,13 @@ const toolList = {
   },
   'google-business-standard': {
     name: 'Google Workspace Business Standard',
-    cost: '$4.20 a month for each person, billed monthly, so about $101 a year for two. Everyone else keeps the free plan.',
+    cost: '$16.80 a month for each person at the public price, and $4.20 for a 501(c)(3), both billed monthly. That is about $403, then $101, a year for two.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'google-workspace-organization')],
   },
   'microsoft-business-standard': {
     name: 'Microsoft 365 Business Standard',
-    cost: '$3.50 a month for each person, billed yearly, so $84 a year for two. Everyone else keeps the free plan.',
+    cost: '$14 a month for each person at the public price, and $3.50 for a 501(c)(3), both billed yearly. That is $336, then $84, a year for two.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'microsoft-365-organization')],
   },
@@ -196,7 +196,7 @@ const toolList = {
   },
   'google-voice': {
     name: 'Google Voice',
-    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person, on a personal Gmail account.',
+    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one line, on a personal Gmail account. Get one line for the whole charity, whether you use Google or Microsoft.',
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
@@ -385,7 +385,7 @@ const toolList = {
   },
   claude: {
     name: 'Claude',
-    cost: 'Claude Pro is $20 a month for one person, or $200 a year. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
+    cost: 'Claude Team, standard seat: $20 a person each month, billed yearly, for two people or more. A 501(c)(3) pays $8 a person each month for the same seat.',
     checked: 'January 2027',
     guides: [admin('Set up Claude', 'claude')],
   },
@@ -529,7 +529,7 @@ const toolList = {
   },
   northwest: {
     name: 'Northwest Registered Agent',
-    cost: '$125 a year for each state. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
+    cost: '$125 a year for each state at the public price, or $70 a year through us. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
     checked: 'January 2027',
     guides: [
       admin('Set up your legal address', 'northwest-registered-agent'),
@@ -595,7 +595,7 @@ const toolList = {
   },
   lastpass: {
     name: 'LastPass',
-    cost: 'LastPass Teams is $4.25 a person each month, billed yearly, so $102 a year for two.',
+    cost: 'LastPass Business is $7 a person each month, billed yearly, so $168 a year for two. Ask for the nonprofit price through its Impact Program. Ours came to about 20% less.',
     checked: 'January 2027',
     guides: [
       admin('Share passwords with your team', 'lastpass-organization'),
@@ -720,8 +720,8 @@ export interface Need {
 
 /**
  * Dollars in a year, for two people where a tool is paid by the person. `N/A`
- * means a charity can't have it yet, and `Included` means that the Google or
- * Microsoft seats bring it.
+ * means a charity can't have it before IRS approval, and `Included` means that
+ * the Google or Microsoft seats bring it.
  */
 export type YearlyCost = number | 'N/A' | 'Included'
 
@@ -740,7 +740,15 @@ export interface TechType {
   /** The picks that the box names. Picks that a charity chooses between go together. */
   top: ToolId[][]
   /** What the picks cost in a year, in dollars, before and after IRS approval. */
-  yearly: { before: YearlyCost; after: YearlyCost; note?: string }
+  yearly: {
+    /** Public price. Always the same license and billing as `after`. */
+    before: YearlyCost
+    /** Price for an approved 501(c)(3). */
+    after: YearlyCost
+    /** The exact license or licenses that both prices are for. */
+    license?: string
+    note?: string
+  }
   /** A strong warning, with the rules behind it. */
   warning?: {
     id: string
@@ -760,9 +768,10 @@ export const techTypes: TechType[] = [
     short: 'AI agent',
     top: [['claude'], ['muse']],
     yearly: {
-      before: 400,
+      before: 480,
       after: 192,
-      note: 'Claude for two people. That is $200 each on Claude Pro, paid yearly, then $96 each at the nonprofit price.',
+      license: 'Claude Team, standard seats, for two people',
+      note: 'The public price is $20 a seat each month, billed yearly. The nonprofit price is $8.',
     },
     intro:
       'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words. It does the work, tests it and shows you, and it goes live when you say yes.',
@@ -772,7 +781,7 @@ export const techTypes: TechType[] = [
         pick: ['claude'],
         why: 'Pay for one. It is the best money a small charity can spend on tools, and we require it for two people. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
         know: [
-          'Before IRS approval, two people each get Claude Pro, at $20 a month or $200 a year.',
+          'Before IRS approval, Claude Team is $20 a person each month, billed yearly. Two Claude Pro plans cost a little less, at $200 a year each, but each one stands alone.',
           'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first.',
           'To change a website we built for you, accept our GitHub invitation to its files. You don’t need to join our GitHub organization unless you also volunteer.',
 
@@ -969,7 +978,9 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 0,
       after: 0,
-      note: 'The forms come with your Google or Microsoft seats. BoldSign and Tawk.to are free, and BoldSign has a smaller free plan before approval.',
+      license:
+        'Forms and Google’s signing come with the seats under Email. Tawk.to is free for everyone',
+      note: 'With Microsoft, add BoldSign Growth for one sender. It is $60 a year at the public price, and free after approval.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -1080,7 +1091,8 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 'Included',
       after: 'Included',
-      note: 'The forms come with your Google or Microsoft seats. monday.com is free for 10 people, but only after IRS approval.',
+      license: 'Forms and booking pages come with the seats under Email',
+      note: 'Only if you take documents: monday.com Pro is free for 10 people, after approval.',
     },
     aiHelps:
       'Builds your Get help page, and updates who qualifies, what to bring and when you answer.',
@@ -1167,9 +1179,11 @@ export const techTypes: TechType[] = [
       ['google-voice'],
     ],
     yearly: {
-      before: 288,
+      before: 523,
       after: 221,
-      note: 'Two Google or Microsoft seats, and $120 for Google Voice. Each seat is $84 at the public price. After approval it is about $50 with Google or $42 with Microsoft, and everyone else is free.',
+      license:
+        'Google Workspace Business Standard for two people, billed monthly, and one Google Voice Starter line',
+      note: 'The seats are $403, then $101. The phone line is $120 both ways, and it is one line for the whole charity, not one for each person. With Microsoft 365 Business Standard, billed yearly, two seats are $336, then $84.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
@@ -1181,20 +1195,20 @@ export const techTypes: TechType[] = [
         either: true,
         why: 'After IRS approval, both are free for everyone but your two paid seats. Google gives every volunteer a mailbox. Microsoft gives one to paid staff and unpaid leaders, such as your board, and charges for other volunteers. Microsoft also brings $2,000 a year in Azure cloud credits. If your team already knows one of them, pick that one.',
         know: [
-          'Before IRS approval, buy two seats at the public price: Google Workspace Business Starter or Microsoft 365 Business Basic. Both are $7 a month for each person, billed yearly.',
+          'Before IRS approval, buy the two seats below at the public price. Money tight? Google Workspace Business Starter or Microsoft 365 Business Basic is $7 a month for each person, billed yearly. Google’s has no document signing, and Microsoft’s has no Word or Excel on your computer.',
           'Can’t pay for them yet? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Nobody else can get in if you are locked out. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
       {
-        need: 'After approval, keep two people on a paid seat',
+        need: 'Keep two people on a paid seat',
         pick: ['google-business-standard', 'microsoft-business-standard'],
         either: true,
         why: 'We require two: your main contact and a backup, with the same license and the same full admin rights. If one is locked out, the other gets them back in. Buy both from the company your email is with, and keep everyone else on the free plan. Google’s seats add document signing and 2 TB of storage. Microsoft’s add Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
         askBrowser:
           'Use the browser on my computer, where I’m signed in. Open our Google or Microsoft admin page and tell me whether NAME and NAME have the same license and the same full admin rights. Only look. Don’t change anything.',
         know: [
-          'These are nonprofit prices, so wait until the IRS and then Google or Microsoft have approved you.',
+          'The nonprofit prices start once the IRS and then Google or Microsoft have approved you.',
           'With Google, choose “Some users” when you upgrade. If you upgrade everyone, the free plan ends.',
           'With Microsoft, buy two Business Standard licenses at the nonprofit price and give one to each person.',
           'Make both people admins. Google calls it a super admin, and Microsoft calls it a global administrator. Turn on sign-in codes for both first.',
@@ -1273,7 +1287,8 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 0,
       after: 0,
-      note: 'Canva’s ordinary plan is free before approval, and Canva for Nonprofits after it. Zeffy’s newsletters come with your donations account.',
+      license: 'Facebook, LinkedIn and YouTube are free for everyone',
+      note: 'Use Canva’s free plan until approval. Canva for Nonprofits is a bigger plan, and it is free after that. Newsletters come with Zeffy.',
     },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
@@ -1370,7 +1385,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 'Included',
       after: 'Included',
-      note: 'Comes with your Google or Microsoft seats.',
+      license: 'Comes with the seats under Email',
     },
     aiHelps: 'Updates your events page and takes down what has passed.',
     needs: [
@@ -1412,7 +1427,12 @@ export const techTypes: TechType[] = [
     title: 'Volunteers',
     short: 'Volunteers',
     top: [['zeffy'], ['signupgenius'], ['idealist'], ['sterling-volunteers']],
-    yearly: { before: 0, after: 0, note: 'Background checks cost extra, from $19 each.' },
+    yearly: {
+      before: 0,
+      after: 0,
+      license: 'SignUpGenius and Idealist are free for everyone',
+      note: 'Background checks cost extra, from $19 each.',
+    },
     aiHelps: 'Writes role descriptions and shift lists, and keeps the volunteer page up to date.',
     needs: [
       {
@@ -1545,8 +1565,9 @@ export const techTypes: TechType[] = [
     top: [['northwest'], ['wells-fargo'], ['trustlaw']],
     yearly: {
       before: 225,
-      after: 225,
-      note: 'Northwest’s legal address, $125, and your yearly state report, $100, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      after: 170,
+      license: 'Northwest registered agent in one state, and its yearly state report filing',
+      note: 'The registered agent is $125 a year from Northwest, or $70 through us. The filing is $100 both ways, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -1641,7 +1662,7 @@ export const techTypes: TechType[] = [
         ],
         know: [
           'Signing up for the registered agent also signs you up for the yearly report. Northwest charges your card about 90 days before the state’s deadline. You can cancel that part at any time and file the report yourself.',
-          'We can set you up under our own Northwest account, and you pay the yearly fee. Ask us on our contact page.',
+          'Are you an approved 501(c)(3)? Get it through us for $70 a year instead of $125. Ask us on our contact page before you sign up with Northwest yourself.',
         ],
       },
       {
@@ -1777,9 +1798,10 @@ export const techTypes: TechType[] = [
     short: 'Accounting',
     top: [['google-sheets', 'excel'], ['quickbooks']],
     yearly: {
-      before: 'Included',
+      before: 1680,
       after: 80,
-      note: 'Google Sheets or Excel comes with your seats. QuickBooks at this price starts after approval.',
+      license: 'QuickBooks Online Plus, for up to five people',
+      note: 'Intuit’s public price is $140 a month. TechSoup’s is $80 a year after approval. Don’t buy it before then, because our free spreadsheet does the job.',
     },
     aiHelps:
       'Sorts payments into categories, looks for mistakes, and drafts the treasurer’s report. Take out donors’ names first.',
@@ -1822,7 +1844,12 @@ export const techTypes: TechType[] = [
     title: 'Passwords and account safety',
     short: 'Passwords',
     top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator'], ['passkeys']],
-    yearly: { before: 102, after: 102, note: 'LastPass Teams for two people, $51 each.' },
+    yearly: {
+      before: 168,
+      after: 134,
+      license: 'LastPass Business for two people, billed yearly',
+      note: 'The nonprofit price is an estimate. LastPass sets it when you ask, and ours came to about 20% less.',
+    },
     aiHelps:
       'Writes your sign-in checklist and tells you which accounts still need a code. Never give it a password.',
     intro: 'You need all three. They protect different things.',
@@ -1830,7 +1857,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Save passwords and share them safely',
         pick: ['lastpass'],
-        why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. We require it for two people with the same admin rights, so one can get the other back in. Each protects it with a long master password they use nowhere else, and with sign-in codes.',
+        why: 'It works in the main browsers and on iPhone and Android, and the Business plan lets your team share logins. We require it for two people with the same admin rights, so one can get the other back in. Each protects it with a long master password they use nowhere else, and with sign-in codes.',
         backups: [
           {
             tool: 'google-password-manager',
@@ -2009,9 +2036,12 @@ export const techTypes: TechType[] = [
   },
 ]
 
+/** What a charity skips until approval, because our free spreadsheet does the job. */
+export const waitsForApproval = 1680
+
 const dollarsOf = (cost: YearlyCost) => (typeof cost === 'number' ? cost : 0)
 
-/** What the picks cost in a year, all together. */
+/** What the picks cost in a year, all together, with Google for the seats. */
 export const yearlyTotal = techTypes.reduce(
   (sum, { yearly }) => ({
     before: sum.before + dollarsOf(yearly.before),

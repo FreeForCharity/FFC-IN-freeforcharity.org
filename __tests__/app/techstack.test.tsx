@@ -86,6 +86,16 @@ describe('Tech stack page', () => {
     }
   })
 
+  it('names the exact license behind every price that differs', () => {
+    render(<TechStack />)
+    const table = screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
+    for (const { title, yearly } of techTypes) {
+      const differs = typeof yearly.before === 'number' && yearly.before !== yearly.after
+      if (differs && !yearly.license) throw new Error(`No license named for ${title}`)
+      if (yearly.license) expect(table).toHaveTextContent(yearly.license)
+    }
+  })
+
   it('leads with our picks and keeps every backup folded away', () => {
     const { container } = render(<TechStack />)
     const withBackups = techTypes.flatMap((type) => type.needs).filter((need) => need.backups)
