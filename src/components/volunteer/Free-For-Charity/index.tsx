@@ -250,8 +250,9 @@ const Index = () => {
                   Join our GitHub organization
                   <span className="sr-only"> (opens FFC Admin in a new tab)</span>
                 </a>
-                . Text us your name and GitHub username, then accept the invitation GitHub emails
-                you.
+                . Every volunteer does, even if you never edit a website, because our shared task
+                list is there. Text us your name and GitHub username, then accept the invitation
+                GitHub emails you.
               </li>
               <li>
                 Claim a{' '}

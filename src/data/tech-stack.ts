@@ -959,6 +959,7 @@ export const techTypes: TechType[] = [
         know: [
           'Most of these lists are public. Never put a name, a health or money detail, or anything else about the people you help in a task.',
           'If you manage your website with us, you can add, sort, assign and close its tasks. Anyone with a GitHub account can add a task or a comment.',
+          'Do you volunteer with us? Every volunteer joins our GitHub organization, even if you never edit a website, because our own task list is there.',
           'Claude, Codex and Meta Muse have all added tasks to our lists. GitHub Copilot can too, and so can Google Antigravity, with more setup. Claude needs a paid plan for this. The Gemini app can’t do it.',
           'No website with us? You can make a free private list on GitHub and invite your helpers.',
         ],

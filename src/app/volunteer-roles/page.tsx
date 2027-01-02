@@ -180,11 +180,12 @@ export default function VolunteerRoles() {
           </ul>
         </section>
         <p className="font-[var(--font-lato)] text-[16px] leading-[26px] text-[#555] mt-4">
-          Technical volunteer? Read the{' '}
+          Every volunteer joins our GitHub organization, even if you never edit a website, because
+          our shared task list is there. Read the{' '}
           <Link href="/volunteer-onboarding-guide/" className="text-[#0567B1] underline">
             first-two-weeks onboarding guide
           </Link>
-          . It shows how to join our GitHub organization and claim your first task. Then see{' '}
+          . It shows how to join and claim your first task. For website work, see{' '}
           <Link href="/contribute/" className="text-[#0567B1] underline">
             how to contribute on GitHub
           </Link>

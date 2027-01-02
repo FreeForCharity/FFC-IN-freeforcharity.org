@@ -61,8 +61,10 @@ export default function VolunteerOnboardingGuide() {
           <ul className="space-y-3 pl-6">
             <li>
               <strong>GitHub:</strong> use your own GitHub account, and join our GitHub
-              organization. We give volunteers access by group, and only members can be in one. Text
-              your GitHub username to Clarke at 520-222-8104, or ask at office hours, then{' '}
+              organization. Every volunteer does, even if you never edit a website, because our
+              shared task list is there. We also give volunteers access by group, and only members
+              can be in one. Text your GitHub username to Clarke at 520-222-8104, or ask at office
+              hours, then{' '}
               <a href={`${ACCEPT_INVITATION_URL}#organization`}>accept the invitation</a>. Joining
               alone doesn&rsquo;t let you change a site: that needs separate approval. Verified
               trainees may use a feature branch in the calendar training repository only after its
