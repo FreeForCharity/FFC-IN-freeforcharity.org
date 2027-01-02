@@ -44,7 +44,7 @@ export const adminLinks = {
     newModel: '/guides/build-charity-site-from-template/',
   },
   domains: {
-    newModel: '/guides/microsoft-365-email/',
+    newModel: '/guides/microsoft-365-organization/',
     legacy: '/legacy-wordpress-administration/wordpress-domains/',
   },
   'cloudflare-account': {
@@ -55,7 +55,7 @@ export const adminLinks = {
     legacy: '/legacy-wordpress-administration/wordpress-web-developer-training/',
   },
   'developer-environment-setup': {
-    newModel: '/developer-environment-setup/claude-desktop/',
+    newModel: '/developer-environment-setup/',
   },
   'service-delivery-stages': {
     newModel: '/sites-list/',
@@ -71,16 +71,12 @@ export const adminLinks = {
   'workforce-development': {
     newModel: '/training/',
   },
-  'tools-for-success': {
-    newModel: '/guides/',
-    legacy: '/legacy-wordpress-administration/wordpress-tools-for-success/',
-  },
   'online-impacts-onboarding': {
     newModel: '/site-owner/',
     legacy: '/legacy-wordpress-administration/wordpress-online-impacts-onboarding/',
   },
   'guidestar-guide': {
-    newModel: '/guides/candid/',
+    newModel: '/guides/candid-organization/',
     legacy: '/legacy-wordpress-administration/wordpress-guidestar-guide/',
   },
   'charity-validation': {
@@ -96,7 +92,7 @@ export const adminLinks = {
   // topics) live on this site: the field guide inline on /501c3/ and
   // /pre501c3/, and the help pages at /<track>/help/<slug>/.
   candid: {
-    newModel: '/guides/candid/',
+    newModel: '/guides/candid-organization/',
   },
   'facebook-page': {
     newModel: '/guides/facebook-organization/',

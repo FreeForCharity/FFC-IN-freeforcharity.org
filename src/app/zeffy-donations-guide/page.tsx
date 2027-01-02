@@ -43,9 +43,16 @@ export default function ZeffyDonationsGuide() {
               <a href="https://www.zeffy.com/" target="_blank" rel="noopener noreferrer">
                 zeffy.com
               </a>{' '}
-              using an email at your domain (<Link href="/m365-email-guide/">get one free</Link>).
+              using an email address your charity controls, not one person&rsquo;s. No email at your
+              own domain yet? A free address made for the charity, such as
+              yourcharityname@gmail.com, is fine.
             </li>
-            <li>Verify your nonprofit (EIN + bank details for payouts).</li>
+            <li>
+              Verify your nonprofit: your EIN, the charity&rsquo;s bank account, and one
+              leader&rsquo;s photo ID, selfie and last four Social Security digits. Zeffy also asks
+              for a website. No website yet? Give your charity&rsquo;s public Facebook Page. It
+              usually takes 1 to 3 days.
+            </li>
             <li>
               Create your first form: a simple donation form with suggested amounts, monthly giving
               on, and your logo.
@@ -54,8 +61,8 @@ export default function ZeffyDonationsGuide() {
 
           <h2 className={h2}>Step 2 — Put it on your FFC-hosted site</h2>
           <p>
-            Zeffy forms work perfectly on the static sites FFC builds. Two patterns (your FFC
-            volunteer can add either — just send us the form link):
+            Zeffy forms work perfectly on the static sites FFC builds. You can show the form two
+            ways. Copy its link and ask your AI assistant to add it. Stuck? Send us the link.
           </p>
           <ul>
             <li>
@@ -71,13 +78,22 @@ export default function ZeffyDonationsGuide() {
           <h2 className={h2}>Step 3 — Receipts, payouts, and records</h2>
           <ul>
             <li>
-              Zeffy issues <strong>automatic tax receipts</strong> to donors (configure your EIN and
-              signature once).
+              Zeffy emails donors their <strong>tax receipts</strong> for you, which is a main
+              reason we recommend it. Open Settings, then Organization information, choose your type
+              of nonprofit and enter your EIN. Then edit each form, find its Tax Receipts section
+              and tick &ldquo;Auto generate &amp; send tax receipts&rdquo;. Tax receipts are for
+              groups the IRS has approved.
+            </li>
+            <li>
+              A donor needs a written receipt to deduct a single gift of $250 or more. Zelle, Cash
+              App and Venmo don&rsquo;t send one, so add those gifts yourself. Open Payments, press
+              Add payment, choose Add manually, and tick the tax receipt and email boxes.
             </li>
             <li>Payouts land in your bank account; no minimums that matter in practice.</li>
             <li>
-              Export donor data anytime (CSV) — it&rsquo;s your donor list, keep a copy with your
-              records.
+              Save a list of your donors every month. Open Contacts, select all and press Export,
+              then do the same in Payments. Keep both files in your charity&rsquo;s OneDrive or
+              Google Drive.
             </li>
           </ul>
 

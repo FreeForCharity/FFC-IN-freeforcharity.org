@@ -45,7 +45,8 @@ export const hostingBacklogFaq = {
     {
       before: 'Complete onboarding and pick your .org name early — check availability at ',
       link: { href: '/domains/', label: 'freeforcharity.org/domains' },
-      after: ' — we purchase it once your site is validated.',
+      after:
+        ' — we purchase it once your site is validated and your maintainer has accepted our GitHub invitation.',
     },
     {
       before:

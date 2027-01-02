@@ -1,17 +1,24 @@
 import React from 'react'
 import Link from 'next/link'
 import SmartLink from '@/components/ui/SmartLink'
-import { FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP, ffcSmsHref } from '@/data/charity-terms'
-import { CONVERSION_EVENTS, conversionAttrs } from '@/lib/analytics-events'
+import {
+  FFC_TEXT_NUMBER,
+  VOLUNTEER_FORM_URL,
+  VOLUNTEER_NEXT_STEP,
+  ffcSmsHref,
+} from '@/data/charity-terms'
+import { CONVERSION_EVENTS, NOT_A_CONVERSION, conversionAttrs } from '@/lib/analytics-events'
 
 /**
  * Shared design for the recruiting landing pages (volunteer roles, internships).
  * Each page is one data entry: see src/data/volunteer-role-pages.json.
  *
- * Every page has the same two sign-up actions, in this order (Clarke,
- * 2026-12-24): text FFC first, then an optional second button such as an
- * Idealist application. Both are recorded as `volunteer_apply`, told apart by
- * conversion_label, with `trackingId` as the conversion_id.
+ * Every page signs people up on FFC's Zeffy volunteer form (Clarke,
+ * 2027-01-02), then offers an optional second button: an Idealist application,
+ * or a text with what the form doesn't ask (`textLabel`). Both are recorded as
+ * `volunteer_apply`, told apart by conversion_label, with `trackingId` as the
+ * conversion_id. Without `textLabel`, texting is offered only for questions
+ * and is not counted as a sign-up.
  */
 
 export interface LandingLink {
@@ -36,6 +43,10 @@ export interface LandingStep {
 export interface LandingPageContent {
   /** Typed into the visitor's text message for them; ends where they add their name. */
   textMessage: string
+  /** Makes the text a second sign-up button, for details the form doesn't ask for. */
+  textLabel?: string
+  /** The role to choose on the volunteer form, worded exactly as it is there. */
+  formRole: string
   slug: string
   /** Metadata: browser title and search description. */
   title: string
@@ -44,12 +55,12 @@ export interface LandingPageContent {
   eyebrow: string
   heading: string
   intro: string
-  /** Second sign-up action, shown after "Text FFC". */
+  /** Second sign-up action, shown after the volunteer form. */
   applyUrl?: string
   applyLabel?: string
   /** Shown under the buttons when the application has its own conditions. */
   applyNote?: string
-  /** What to text and what happens next; defaults to VOLUNTEER_NEXT_STEP. */
+  /** What to do and what happens next; defaults to VOLUNTEER_NEXT_STEP. */
   nextStep?: string
   /** Short facts such as time and skills. */
   facts?: { label: string; value: string }[]
@@ -100,15 +111,30 @@ function SignUpActions({
     <div>
       <div className="flex flex-wrap gap-4">
         <a
-          href={ffcSmsHref(content.textMessage)}
+          href={VOLUNTEER_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           {...conversionAttrs(CONVERSION_EVENTS.VOLUNTEER_APPLY, {
-            conversion_label: 'Text FFC',
+            conversion_label: 'Volunteer form',
             conversion_id: trackingId,
           })}
           className="inline-block rounded-md bg-white px-6 py-3 text-[17px] font-[700] text-[#1D4F68] hover:bg-[#e8f3f8]"
         >
-          Text FFC: {FFC_TEXT_NUMBER}
+          Sign up to volunteer
+          <span className="sr-only"> (opens our Zeffy form in a new tab)</span>
         </a>
+        {content.textLabel ? (
+          <a
+            href={ffcSmsHref(content.textMessage)}
+            {...conversionAttrs(CONVERSION_EVENTS.VOLUNTEER_APPLY, {
+              conversion_label: 'Text FFC',
+              conversion_id: trackingId,
+            })}
+            className="inline-block rounded-md border-2 border-white px-6 py-[10px] text-[17px] font-[700] text-white hover:bg-white/10"
+          >
+            {content.textLabel}: {FFC_TEXT_NUMBER}
+          </a>
+        ) : null}
         {content.applyUrl ? (
           <a
             href={content.applyUrl}
@@ -126,11 +152,25 @@ function SignUpActions({
         ) : null}
       </div>
       <p className="mt-4 max-w-[640px] text-[15px] leading-[23px]">
+        On the form, choose <strong>{content.formRole}</strong>.{' '}
         {content.nextStep ?? VOLUNTEER_NEXT_STEP}
       </p>
       {content.applyNote ? (
         <p className="mt-2 max-w-[640px] text-[15px] leading-[23px]">{content.applyNote}</p>
       ) : null}
+      {content.textLabel ? null : (
+        <p className="mt-2 max-w-[640px] text-[15px] leading-[23px]">
+          Have a question first? Text FFC at{' '}
+          <a
+            href={ffcSmsHref(content.textMessage)}
+            data-ffc-conversion={NOT_A_CONVERSION}
+            className="font-[700] underline underline-offset-4"
+          >
+            {FFC_TEXT_NUMBER}
+          </a>
+          .
+        </p>
+      )}
     </div>
   )
 }

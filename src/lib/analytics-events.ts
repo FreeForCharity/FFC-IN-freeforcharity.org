@@ -4,8 +4,9 @@
 // at a boundary GA4 cannot observe on its own:
 //
 //   Donations  → Zeffy (cross-origin iframe or zeffy.com in a new tab)
-//   Volunteer  → the visitor's messaging app (text FFC), Idealist postings,
-//                and ffcadmin.org (separate origins)
+//   Volunteer  → FFC's volunteer form on Zeffy, the visitor's messaging app
+//                (interns also text FFC), Idealist postings, and ffcadmin.org
+//                (separate origins)
 //   Services   → /hub/cart.php (WHMCS, a different app on the same host)
 //
 // So the site measures the last thing it CAN see — the visitor committing
@@ -37,7 +38,7 @@ export const CONVERSION_EVENTS = {
   DONATE_OPEN: 'donate_open',
   /** A Zeffy donation form was actually rendered on screen (iframe embed). */
   DONATE_FORM_VIEW: 'donate_form_view',
-  /** Visitor opened a text to FFC, or followed a role application link off-site. */
+  /** Visitor opened the volunteer form, a sign-up text to FFC, or a role application off-site. */
   VOLUNTEER_APPLY: 'volunteer_apply',
   /** Charity opened a WHMCS onboarding/service application form. */
   SERVICE_APPLICATION_START: 'service_application_start',
@@ -243,6 +244,9 @@ const HUB_HOST = (() => {
   }
 })()
 
+/** FFC's volunteer form on Zeffy, without the optional locale and `embed`. */
+const VOLUNTEER_FORM_PATH = '/ticketing/volunteer-with-free-for-charity'
+
 /** FFC's text line, digits only without the US country code. */
 const FFC_TEXT_DIGITS = '5202228104'
 
@@ -258,7 +262,7 @@ export const NOT_A_CONVERSION = 'none'
  * every call site having to remember to tag itself.
  *
  * The three funnels each leave for a small, stable set of destinations —
- * Zeffy for donations, Idealist / ffcadmin.org for volunteering, WHMCS
+ * Zeffy for donations and the volunteer form, Idealist / ffcadmin.org for volunteering, WHMCS
  * `/hub/cart.php` for service applications — and those destinations are
  * reached from ~20 components (every `Transparentbtn` apply pair, the
  * footer donate button, the campaign cards). Hand-tagging each one
@@ -281,8 +285,8 @@ export function classifyConversionHref(
     return null
   }
 
-  // Volunteering: texting FFC is the first sign-up action on volunteer
-  // pages. The number's formatting varies between links (`+1…`, `1…`), so
+  // Volunteering: some sign-ups include a text to FFC, such as an intern's
+  // course and semester. The number's formatting varies between links (`+1…`, `1…`), so
   // compare digits. A text link that is not a sign-up opts out with
   // NOT_A_CONVERSION; the default is to count, so a new "text us" button
   // cannot ship untracked.
@@ -298,6 +302,12 @@ export function classifyConversionHref(
 
   const host = url.host.toLowerCase()
   const path = url.pathname.toLowerCase()
+
+  // Volunteering: FFC's volunteer form is on Zeffy too, and its `ticketing`
+  // address would otherwise count as a donation.
+  if (isHost(host, 'zeffy.com') && path.replace(/\/$/, '').endsWith(VOLUNTEER_FORM_PATH)) {
+    return { event: CONVERSION_EVENTS.VOLUNTEER_APPLY, params: {} }
+  }
 
   // Donations: Zeffy CAMPAIGN links only.
   //

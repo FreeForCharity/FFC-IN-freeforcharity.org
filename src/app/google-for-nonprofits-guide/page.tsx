@@ -25,8 +25,9 @@ export default function GoogleForNonprofitsGuide() {
             Most charities we support qualify for Google for Nonprofits and never claim it. The
             program is free and includes <strong>Google Ad Grants</strong> — up to{' '}
             <strong>$10,000 per month of in-kind search advertising</strong> — plus the YouTube
-            Nonprofit Program and discounted Workspace. If FFC hosts your site, you already meet the
-            website-quality requirements the Ad Grant demands.
+            Nonprofit Program and free Google Workspace email. If FFC hosts your site, it is already
+            secure and fast, as Google asks. Google also looks for plenty of your own content, a
+            clear mission, your EIN and a physical address, so check those before you apply.
           </p>
 
           <h2 className={h2}>Eligibility</h2>
@@ -45,14 +46,13 @@ export default function GoogleForNonprofitsGuide() {
           <h2 className={h2}>Before you start — get verified with Goodstack</h2>
           <p>
             Google does not check your nonprofit status itself: it relies on{' '}
-            <a href="https://goodstack.io/" target="_blank" rel="noopener noreferrer">
+            <a href="https://goodstack.org/" target="_blank" rel="noopener noreferrer">
               Goodstack
             </a>{' '}
             (formerly Percent). Registering with Goodstack <strong>before</strong> you apply — with
-            your EIN, legal name, and IRS determination letter — makes the Google step fast, and the
-            same verification unlocks nonprofit pricing at Canva, Zoom, OpenAI and many other tools.
-            That is why FFC recommends Goodstack alongside{' '}
-            <Link href="/guidestar-guide/">Candid</Link> and TechSoup as a standard prerequisite.
+            your EIN, legal name, and IRS determination letter — shows you early what it asks for.
+            Goodstack also checks charities for Canva, Zoom, OpenAI and many other tools. It
+            isn&rsquo;t required to apply to us.
           </p>
 
           <h2 className={h2}>Step 1 — Request the account</h2>
@@ -70,11 +70,14 @@ export default function GoogleForNonprofitsGuide() {
             </li>
             <li>
               Verify your nonprofit through Google&rsquo;s validation partner,{' '}
-              <strong>Goodstack</strong> — if you registered there already, this is quick
-              (you&rsquo;ll need your EIN and an email at your domain —{' '}
-              <Link href="/m365-email-guide/">set that up first</Link> if you haven&rsquo;t).
+              <strong>Goodstack</strong> — you&rsquo;ll need your EIN. Sign in with an address the
+              charity controls. If you want Google for your email, don&rsquo;t set up Microsoft
+              email first.
             </li>
-            <li>Activation usually takes 2–5 business days.</li>
+            <li>
+              Google says most requests are reviewed in 2 to 14 business days. Turning on Ad Grants
+              afterwards is a separate request with its own wait.
+            </li>
           </ol>
 
           <h2 className={h2}>Step 2 — Activate Ad Grants</h2>
@@ -83,8 +86,8 @@ export default function GoogleForNonprofitsGuide() {
               In the Google for Nonprofits console, activate <strong>Ad Grants</strong>.
             </li>
             <li>
-              Follow the guided setup (Google&rsquo;s &ldquo;Smart Campaigns&rdquo; path is the
-              low-maintenance option for small teams).
+              Follow the guided setup. Google offers two kinds of campaign, Performance Max and
+              Search.
             </li>
             <li>
               Point ads at the pages on your site that ask for something specific — volunteer
@@ -93,15 +96,26 @@ export default function GoogleForNonprofitsGuide() {
           </ol>
 
           <AdminGuideLink
-            href={ffcAdminUrl('/guides/google-workspace/')}
+            href={ffcAdminUrl('/guides/google-workspace-organization/')}
             description="Setting up Google Workspace itself (accounts, verification via Goodstack, admin console)? The detailed workflow is on FFC Admin:"
           />
 
           <h2 className={h2}>The rules that keep the grant alive</h2>
           <p>Google cancels inactive or low-quality grant accounts. The essentials:</p>
           <ul>
-            <li>Log in at least monthly and keep campaigns running.</li>
-            <li>Maintain a 5%+ click-through rate (Smart Campaigns mostly handle this).</li>
+            <li>Check the account every month and keep a campaign running.</li>
+            <li>
+              Keep at least 5% of the people who see your ads clicking on them each month. After two
+              months below that, Google turns the account off.
+            </li>
+            <li>
+              Set up conversion tracking, and record at least one result a month, such as a donation
+              or a volunteer sign-up.
+            </li>
+            <li>
+              Answer Google&rsquo;s program survey every year. Watch for it in your Ad Grants
+              account and your email.
+            </li>
             <li>No single-word or overly generic keywords.</li>
             <li>Ads must land on your verified website (your FFC-hosted domain).</li>
           </ul>
@@ -113,8 +127,8 @@ export default function GoogleForNonprofitsGuide() {
           <h2 className={h2}>Also included (often overlooked)</h2>
           <ul>
             <li>
-              <strong>YouTube Nonprofit Program</strong> — donation buttons and link cards on your
-              videos.
+              <strong>YouTube Nonprofit Program</strong> — cards on your videos that link to your
+              donation page.
             </li>
             <li>
               <strong>Google Workspace for Nonprofits</strong> — free tier if you prefer Google

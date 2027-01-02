@@ -20,7 +20,9 @@ const Getting501c3: React.FC = () => (
       <li>
         <strong>Incorporate as a nonprofit in your state.</strong> You file articles of
         incorporation with your state, usually through the Secretary of State. The exact legal name
-        on that filing is what goes in the application’s legal name field.
+        on that filing is what goes in the application’s legal name field. If you’d rather have it
+        filed for you, we recommend Northwest Registered Agent. See{' '}
+        <Link href="/techstack/#legal">what it costs and when to use something else</Link>.
       </li>
       <li>
         <strong>Get an EIN from the IRS.</strong> It is free and takes minutes online:{' '}
@@ -72,8 +74,9 @@ const Getting501c3: React.FC = () => (
         we can help you get one.
       </li>
       <li>
-        Your Candid profile, Zeffy donation form and Idealist page are optional on this form,
-        because most groups cannot set them up before the IRS recognizes them.
+        Your Candid profile, Zeffy donation form and Idealist page are optional on this form. You
+        can open Zeffy now if you have an EIN and a bank account in the charity’s name. Candid waits
+        until the IRS approves you.
       </li>
       <li>
         When the IRS recognizes your organization as a 501(c)(3), let us know through our{' '}

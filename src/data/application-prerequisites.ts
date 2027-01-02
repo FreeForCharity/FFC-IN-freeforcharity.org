@@ -71,7 +71,7 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
   {
     key: 'candid',
     label: 'Candid (GuideStar) profile',
-    what: 'A claimed Candid profile, with its public and full profile links.',
+    what: 'A Candid profile with at least the Gold seal, and its public and full profile links.',
     section: 'candid',
     fields: ['guidestar-public', 'guidestar-full'],
     guides: ['candid-organization'],
@@ -102,8 +102,8 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
   },
   {
     key: 'techsoup',
-    label: 'TechSoup validation',
-    what: 'Whether TechSoup has validated your organization yet.',
+    label: 'Your TechSoup answer',
+    what: 'Whether TechSoup has validated your organization yet. Every 501(c)(3) needs to be validated, because TechSoup is how you get QuickBooks. If you are still waiting on the IRS, answer “no”: TechSoup can’t validate you until you are approved.',
     section: 'techsoup-email',
     fields: ['techsoup'],
     guides: ['techsoup'],
@@ -114,7 +114,7 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
     what: 'Which AI tools your team uses, and how you plan to use them.',
     section: 'certifications',
     fields: ['ai-tools', 'ai-plan'],
-    guides: ['ai-assistant-organization'],
+    guides: ['ai-assistant'],
   },
 ]
 

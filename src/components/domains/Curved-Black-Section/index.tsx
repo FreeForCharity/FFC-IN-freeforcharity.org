@@ -34,7 +34,10 @@ const Index = () => {
                 verification codes, send them to us: Free For Charity adds the DNS records for you.
                 You never edit DNS yourself.
               </li>
-              <li>Stuck? Open a ticket with Microsoft, or text Clarke Moyer at 520-222-8104.</li>
+              <li>
+                Stuck? Open a ticket with Microsoft, or with us in your client area. If that doesn’t
+                solve it, text Clarke Moyer at 520-222-8104.
+              </li>
             </ul>
           </div>
         </div>

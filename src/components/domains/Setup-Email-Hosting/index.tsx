@@ -92,9 +92,11 @@ const index = () => {
 
           {/* Text Content */}
           <p className="text-[18px] leading-[32px] font-[500]" data-font="raleway-font">
-            Choose the provider that fits your charity: Microsoft 365 or Google Workspace. Both are
-            free for eligible 501(c)(3) nonprofits and come with many additional collaboration
-            services at no cost.
+            Choose the provider that fits your charity: Microsoft 365 or Google Workspace. If
+            volunteers who aren&rsquo;t on your board need their own mailbox, choose Google.
+            Microsoft&rsquo;s free plan covers only paid staff and unpaid leaders, such as your
+            board. Both are free for eligible 501(c)(3) nonprofits and come with many additional
+            collaboration services at no cost.
           </p>
         </div>
 

@@ -40,7 +40,6 @@ const ROUTE_PAIRS = [
     '/charity-and-nonprofit-service-and-consultant-directory/',
     '/charity-and-nonprofit-service-and-consultant-directory/',
   ],
-  ['/charity-and-nonprofit-technology-directory/', '/charity-and-nonprofit-technology-directory/'],
   [
     '/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/',
     '/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/',
@@ -69,7 +68,6 @@ const ROUTE_PAIRS = [
     '/free-for-charity-ffc-web-developer-training-guide/',
     '/free-for-charity-ffc-web-developer-training-guide/',
   ],
-  ['/free-for-charitys-tools-for-success/', '/free-for-charitys-tools-for-success/'],
   ['/free-training-programs/', '/free-training-programs/'],
   ['/guidestar-guide/', '/guidestar-guide/'],
   ['/help-for-charities/', '/help-for-charities/'],

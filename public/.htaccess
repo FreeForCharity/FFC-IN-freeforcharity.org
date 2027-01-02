@@ -69,6 +69,15 @@ RewriteRule ^apply/?$ /help-for-charities/ [R=302,L,QSA]
 RewriteRule ^apply/501c3/?$ /501c3/ [R=302,L,QSA]
 RewriteRule ^apply/pre-?501c3/?$ /pre501c3/ [R=302,L,QSA]
 
+# Short tech stack addresses to say on the phone or paste into an email:
+# /techstack/donations opens /techstack/#donations. Both spellings work
+# (techstack and tech-stack). The ids match src/data/tech-stack.ts, and
+# __tests__/app/techstack.test.tsx fails if the two drift apart.
+# 302 so a type can be renamed; NE keeps the # unescaped; QSD because a
+# query string would land after the # and break the jump.
+RewriteRule ^tech-?stack/(donations|grants|forms|intake|email|social|calendar|volunteers|ai|trust|legal|statistics|accounting|security|website)/?$ /techstack/#$1 [R=302,L,NE,QSD]
+RewriteRule ^tech-stack(/.*)?$ /techstack/ [R=302,L,QSA]
+
 # Content consolidation
 RewriteRule ^podio-sponsorship-program/?$ /help-for-charities/ [R=301,L]
 RewriteRule ^what-is-the-cost/?$ /help-for-charities/ [R=301,L]
@@ -76,6 +85,9 @@ RewriteRule ^donor-dashboard/?$ /donate/ [R=301,L]
 RewriteRule ^submit-information/?$ /contact-us/ [R=301,L]
 # choosing-your-org-domain guide merged into the /domains "Check your .org" section
 RewriteRule ^choosing-your-org-domain/?$ /domains/ [R=301,L]
+# Tools for Success and the Technology Directory folded into the tech stack page
+RewriteRule ^free-for-charitys-tools-for-success/?$ /techstack/ [R=301,L]
+RewriteRule ^charity-and-nonprofit-technology-directory/?$ /techstack/ [R=301,L]
 # Standalone eligibility wizard retired: eligibility now happens on-page via the
 # "Help me choose" guide on the funnel pages; apply lives on Help for Charities.
 RewriteRule ^eligibility-check/?$ /help-for-charities/ [R=301,L]
@@ -109,7 +121,7 @@ RewriteRule ^volunteer/sign-up/?$ /volunteer/ [R=301,L]
 RewriteRule ^volunteer-or-donate-to-free-for-charity/?$ /volunteer/ [R=301,L]
 RewriteRule ^escalation-runbook/?$ https://ffcadmin.org/legacy-wordpress-administration/wordpress-escalation-runbook/ [R=301,L]
 RewriteRule ^help-for-charities/charity-nonprofit-service-consultant-directory/?$ /charity-and-nonprofit-service-and-consultant-directory/ [R=301,L]
-RewriteRule ^help-for-charities/charity-nonprofit-technology-directory/?$ /charity-and-nonprofit-technology-directory/ [R=301,L]
+RewriteRule ^help-for-charities/charity-nonprofit-technology-directory/?$ /techstack/ [R=301,L]
 # Any other retired WP child page of Help for Charities. The -f/-d guards
 # keep DirectoryIndex sub-requests (help-for-charities/index.html) and any
 # future real child route from being caught.

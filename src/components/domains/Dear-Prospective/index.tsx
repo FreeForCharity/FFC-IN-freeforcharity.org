@@ -20,7 +20,8 @@ const FFCOnboardingNotice = () => {
           You don&apos;t buy a domain, wrangle a registrar, or run DNS. When your charity joins Free
           For Charity, we register (or transfer in) your <b>.org</b> name, hold and manage it in our
           Cloudflare account, and pay the renewal every year. You and your team simply get added as
-          domain admins so you always have access.
+          domain admins so you always have access. Already have a domain, a website or email? Keep
+          paying for them until we tell you the move is finished.
         </p>
 
         <p

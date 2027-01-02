@@ -5,7 +5,7 @@ import Hero from '@/components/charity-validation-guide-ensuring-mutual-benefit-
 export const metadata = pageMetadata({
   title: 'Charity Validation Guide',
   description:
-    'Comprehensive guide for validating charitable entities, ensuring credibility and mutual benefit through GuideStar verification and due diligence processes.',
+    'The checks Free For Charity makes on every charity that applies, from Candid and TechSoup to your officers and website maintainer, and how each one helps both of us.',
   canonical:
     '/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/',
 })

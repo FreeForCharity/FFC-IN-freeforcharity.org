@@ -35,17 +35,17 @@ touch the toggle without updating this doc.
 
 ### Matches (no redirect needed)
 
-These 28 WordPress slugs are preserved verbatim in Next.js and require no
+These 26 WordPress slugs are preserved verbatim in Next.js and require no
 action:
 
 `/`, `/501c3/`, `/about-us/`, `/blog/`, `/charity-and-nonprofit-service-and-consultant-directory/`,
-`/charity-and-nonprofit-technology-directory/`, `/charity-validation-guide-…-validation-processes/`,
+`/charity-validation-guide-…-validation-processes/`,
 `/consulting/`, `/contact-us/`, `/domains/`, `/donate/`,
 `/ffc-volunteer-proving-ground-core-competencies/`, `/ffcadmin/`,
 `/free-charity-web-hosting/`, `/free-for-charity-donation-policy/`,
 `/free-for-charity-endowment-fund/`, `/free-for-charity-ffc-service-delivery-stages/`,
 `/free-for-charity-ffc-web-developer-training-guide/`,
-`/free-for-charitys-tools-for-success/`, `/free-training-programs/`,
+`/free-training-programs/`,
 `/guidestar-guide/`, `/help-for-charities/`, `/online-impacts-onboarding-guide/`,
 `/pre501c3/`, `/privacy-policy/`, `/security-acknowledgements/`,
 `/techstack/`, `/volunteer/`, `/vulnerability-disclosure-policy/`,

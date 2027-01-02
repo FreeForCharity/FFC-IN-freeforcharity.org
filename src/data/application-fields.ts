@@ -167,7 +167,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       pre501c3:
         'Pick the option that describes your organization today. Already recognized by the IRS? Apply on the 501(c)(3) form instead.',
     },
-    links: [{ href: '/irs-990n-filing-guide/', only: '501c3' }],
+    links: ['/irs-990n-filing-guide/'],
     help: ['getting-501c3'],
   },
   {
@@ -398,7 +398,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       },
     ],
     why: 'Every FFC site shows how to reach the charity; donors expect it.',
-    how: 'Use a public line (a free Google Voice number works) and a charity email (a free outlook.com address works). Your footer always shows your city and state. If you give a public street address on the application, we add it too. Use an office, commercial mailbox or registered-agent address, never a volunteer’s home.',
+    how: 'Use a public line (a Google Voice number works) and a charity email (a free outlook.com address works). Your footer always shows your city and state. If you give a public street address on the application, we add it too. Use an office, commercial mailbox or registered-agent address, never a volunteer’s home.',
     optionalWhy: 'Many charities have no public office.',
     links: ['https://ffcadmin.org/guides/google-voice/'],
     help: ['public-contact-info', 'mailing-address'],
@@ -569,7 +569,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
     ],
     why: 'We serve US organizations that agree to our terms; the AI questions help us tailor training.',
     how: "Read the Terms of Service; answer the AI questions honestly. If you don't use AI tools yet, just say so.",
-    links: ['/terms-of-service/', 'https://ffcadmin.org/guides/ai-assistant-organization/'],
+    links: ['/terms-of-service/', 'https://ffcadmin.org/guides/ai-assistant/'],
   },
 ]
 
@@ -857,7 +857,7 @@ export const LINK_LABELS: Record<string, string> = {
   '/zeffy-donations-guide/': 'Fee-free donations with Zeffy',
   '/m365-email-guide/': 'Free Microsoft 365 email for your charity',
   '/google-for-nonprofits-guide/': 'Google for Nonprofits and Google Workspace',
-  '/irs-990n-filing-guide/': 'Keep your 501(c)(3) active: the IRS 990-N filing guide',
+  '/irs-990n-filing-guide/': 'IRS 990-N filing guide: the yearly notice for small groups',
   '/website-templates/': 'Website templates and the FFC footer, explained',
   '/terms-of-service/': 'Free For Charity Terms of Service',
   // Elsewhere
@@ -884,7 +884,7 @@ export const LINK_LABELS: Record<string, string> = {
     'Post your charity’s opportunities on Idealist',
   'https://ffcadmin.org/guides/idealist/': 'Set up Idealist (volunteers & nonprofit jobs)',
   'https://ffcadmin.org/guides/techsoup/': 'Get validated on TechSoup',
-  'https://ffcadmin.org/guides/ai-assistant-organization/': 'Set up organizational AI assistants',
+  'https://ffcadmin.org/guides/ai-assistant/': 'Set up your AI assistant',
 }
 
 export interface ResolvedLink {

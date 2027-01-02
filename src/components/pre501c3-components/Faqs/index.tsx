@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import AccordionItem from '@/components/ui/Accordian'
 
 const index = () => {
@@ -6,31 +7,22 @@ const index = () => {
     <div>
       <div className="w-full bg-[#FCFCFC] pb-6">
         <div className="w-full max-w-[90%] mx-auto">
-          <AccordionItem
-            number="1"
-            title="  Charity Mission Plan “Pitch Deck” Assistance (Powered by Liveplan.com AI)"
-          >
-            Are you a charity looking to create the perfect pitch deck for your mission? Look no
-            further! At Free For Charity, we offer free one-on-one consulting sessions to help you
-            craft a Charity Mission Plan “Pitch Deck” that will leave a lasting impression. Powered
-            by Liveplan.com AI, our talented team of MBA’s will work closely with you to understand
-            your goals, values, and impact. We’ll help you create a compelling narrative,
-            captivating visuals, and persuasive language that effectively communicates your mission
-            to potential donors, partners, and stakeholders. With our expertise and the power of
-            artificial intelligence, your pitch deck will stand out from the crowd and inspire
-            support for your cause.
+          <AccordionItem number="1" title="  Charity Mission Plan “Pitch Deck” Assistance">
+            A pitch deck is the short version of your mission plan. It is a few slides that show a
+            donor or partner who you help, how, and what you need. You write it with an AI
+            assistant, from your full plan (see number 2). We offer free one-on-one sessions to help
+            you with your story.
           </AccordionItem>
 
-          <AccordionItem
-            number="2"
-            title=" Full Charity Mission Plan Assistance (Powered by Liveplan.com AI)"
-          >
-            Unlocking the full potential of your charity requires a comprehensive plan that aligns
-            with your mission and goals. With our Full Charity Mission Plan (Powered by Liveplan.com
-            AI), you gain the valuable tools and insights needed to drive impactful change.
-            Partnering with Free For Charity and Live Plan AI, your organization receives strategic
-            guidance, data-driven analysis, and innovative solutions tailored to your specific
-            needs. Together, we empower your charity to make a lasting difference in the world.
+          <AccordionItem number="2" title=" Full Charity Mission Plan Assistance">
+            Your mission plan is your charity’s business plan, and one of its core documents. It
+            says who you help, how, what it costs and where the money comes from. Claude is our pick
+            for writing it, and Meta Muse is the free assistant we recommend. Our tech stack page
+            has{' '}
+            <Link href="/techstack/#legal" className="text-[#0567B1] underline">
+              a request you can copy
+            </Link>
+            , and a list of the other core documents to keep with it.
           </AccordionItem>
 
           <AccordionItem number="3" title=" Initial Board Considerations Consultation">
@@ -51,39 +43,45 @@ const index = () => {
           </AccordionItem>
 
           <AccordionItem number="4" title=" State and Local Nonprofit Establishment Support">
-            The State and Local Nonprofit Establishment Support Product, powered by Northwest
-            Registered Agent. With our State Level C Corp setup, you can set up your initial company
-            documents and register with the state of your founding. We also help with setting up
-            your nonprofit’s charitable solicitation registration at the state level. We understand
-            the unique needs of nonprofits and are dedicated to helping you navigate the complex
-            process of establishment.
+            We recommend Northwest Registered Agent for this. It files your nonprofit’s first
+            documents with your state, takes your legal mail, and can file your yearly state report.
+            We can help you get started, and we also help with setting up your nonprofit’s
+            charitable solicitation registration at the state level. We understand the unique needs
+            of nonprofits and are dedicated to helping you navigate the complex process of
+            establishment.
           </AccordionItem>
 
           <AccordionItem number="5" title=" Charity Banking Services Consultation">
-            Setting up your first nonprofit bank account is an important step towards managing your
-            organization’s finances. At Free For Charity we recommend both a Ground Bank, Wells
-            Fargo and an online brokerage account, Edward Jones. We understand the unique needs of
-            nonprofit organizations. With our expertise and dedicated support, we can help you
-            navigate through the process and ensure that your funds are secure.
+            Open a bank account in your charity’s name before you take your first gift. We recommend
+            Wells Fargo for the bank account, and Edward Jones for a brokerage account once you have
+            savings to invest. Our tech stack page shows{' '}
+            <Link href="/techstack/#legal" className="text-[#0567B1] underline">
+              what each one costs and what to bring
+            </Link>
+            . We can help you with the steps, but we can’t give investment advice.
           </AccordionItem>
 
           <AccordionItem number="6" title=" Federal 501c3 Nonprofit Establishment Support">
-            Setting up your Federal 501c3 Nonprofit Establishment is now easier than ever. At Free
-            For Charity, we provide comprehensive assistance in obtaining your IRS Direct EIN Number
-            and 501c3 Tax Exempt 1023 Application. Powered by Northwest Registered Agent, our team
-            of talented professionals will guide you through the entire process, ensuring a seamless
-            and successful application. Take advantage of our expertise and let us help you make a
-            difference.
+            You file your own IRS application, Form 1023-EZ or Form 1023. We can explain the steps
+            and help you get your free EIN from the IRS, but we can’t file the application for you
+            or give legal advice. Our{' '}
+            <Link href="/pre501c3/help/getting-501c3/" className="text-[#0567B1] underline">
+              steps to 501(c)(3) status
+            </Link>{' '}
+            page shows the order, the two forms and where each one starts.
           </AccordionItem>
 
           <AccordionItem number="7" title=" Charity Donation Processing Consultation">
-            Are you ready to make a difference? Setting up your initial online donation systems is
-            crucial for the success of your charity. With PayPal, Facebook, Stripe, and a bank
-            direct Merchant Account, you can easily collect online and in-person donations to
-            support your cause. At Free For Charity, we understand the importance of efficient
-            donation processing, which is why we offer comprehensive assistance in setting up these
-            systems. Don’t miss out on the opportunity to connect with donors and amplify your
-            impact. Start your journey with us today.
+            We recommend Zeffy for donations. It charges your charity no fees, and you can open it
+            before the IRS approves you. You need an EIN and a bank account in the charity’s name,
+            and one leader has to show ID. You can add PayPal as a second way to give. It costs
+            2.89% + $0.49 a gift until PayPal confirms you as a charity. Giving on Facebook has to
+            wait, because it is only for groups the IRS has approved. Until the IRS approves you as
+            a 501(c)(3), don’t promise donors a tax deduction. Our{' '}
+            <Link href="/zeffy-donations-guide/" className="text-[#0567B1] underline">
+              donations guide
+            </Link>{' '}
+            walks you through it.
           </AccordionItem>
 
           <AccordionItem number="8" title=" Free For Charity - Pre-501(c)(3) Technology Package">
@@ -98,10 +96,19 @@ const index = () => {
                 approved
               </li>
               <li>
+                Temporary forwarding, once your domain is live: mail sent to info@ at your own
+                domain reaches your free Gmail or Outlook.com address. Your replies still come from
+                that free address. This is only for groups waiting on the IRS. Once you are
+                approved, you must apply for Microsoft or Google nonprofit email.
+              </li>
+              <li>
                 Your charity website on GitHub Pages (a fast, secure static site), which also helps
                 with your IRS application
               </li>
-              <li>Help setting up your Facebook Page and LinkedIn Page</li>
+              <li>
+                Step-by-step guides for your Facebook Page and LinkedIn Page, which you need before
+                you apply
+              </li>
               <li>
                 Charity email at your own domain (Microsoft 365 Business Basic or Google Workspace)
                 after the IRS approves your 501(c)(3)

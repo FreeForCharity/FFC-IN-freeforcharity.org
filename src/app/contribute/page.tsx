@@ -1,10 +1,11 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import { VOLUNTEER_FORM_URL } from '@/data/charity-terms'
 
 export const metadata = pageMetadata({
   title: 'Contribute on GitHub',
   description:
-    'Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request — no formal signup required.',
+    'Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request. Join our GitHub organization first.',
   canonical: '/contribute/',
 })
 
@@ -15,7 +16,7 @@ const repos = [
   {
     name: 'FFC-IN-freeforcharity.org',
     href: 'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org',
-    what: 'This website — content, components, accessibility, tests. The friendliest place to start.',
+    what: 'This website — content, components, accessibility, tests. ',
   },
   {
     name: 'FFC-IN-FFC_Single_Page_Template',
@@ -44,20 +45,21 @@ export default function Contribute() {
 
         <div className="font-sans text-[18px] leading-[28px] text-[#333] space-y-4 [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:text-[#0567B1] [&_ul]:list-disc [&_ol]:list-decimal [&_li]:pl-1">
           <p>
-            Everything Free For Charity builds is open source. If you can open a pull request, you
-            can help a nonprofit <em>today</em> — no application form, no meeting, no minimum
-            commitment. Sustained contributors naturally grow into named{' '}
-            <Link href="/volunteer-roles/">volunteer roles</Link> (with training and sponsored
-            certifications), but the door in is just… a PR.
+            Everything Free For Charity builds is open source. To help,{' '}
+            <a href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+              sign up on our volunteer form
+              <span className="sr-only"> (opens Zeffy in a new tab)</span>
+            </a>{' '}
+            and join our GitHub organization, which costs nothing. Then open a pull request. The{' '}
+            <Link href="/volunteer-onboarding-guide/">onboarding guide</Link> shows how to join.
+            Regular contributors can grow into named{' '}
+            <Link href="/volunteer-roles/">volunteer roles</Link>, with training and sponsored
+            certifications.
           </p>
 
           <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">
             <p className="font-bold text-[#1D4F68]">Start here</p>
             <ul className="mt-3 space-y-2 pl-6">
-              <li>
-                <a href="https://ffcadmin.org/agentic-os/board/">Browse the live work board</a> for
-                an eligible, unclaimed task.
-              </li>
               <li>
                 <Link href="/volunteer-onboarding-guide/">
                   Read the first-two-weeks onboarding guide
@@ -68,10 +70,23 @@ export default function Contribute() {
                 <Link href="/volunteer-office-hours/">Join weekly volunteer office hours</Link> for
                 help with access, AI setup or PR review.
               </li>
+              <li>
+                After your first task on our practice site,{' '}
+                <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+                  ask to be cleared for more tasks
+                </a>
+                . Once we clear you,{' '}
+                <a href="https://ffcadmin.org/agentic-os/board/">browse the live work board</a> for
+                an eligible, unclaimed task.
+              </li>
             </ul>
           </div>
 
-          <h2 className={h2}>Where to contribute</h2>
+          <h2 className={h2}>Our main repositories</h2>
+          <p>
+            Look around, but don&rsquo;t start here. Your first task is on our practice site, below.
+            After that, take only tasks marked for volunteers on the work board.
+          </p>
           <ul className="space-y-3 pl-6">
             {repos.map((repo) => (
               <li key={repo.name}>
@@ -85,16 +100,28 @@ export default function Contribute() {
 
           <h2 className={h2}>Finding a first task</h2>
           <p>
-            Issues labeled <strong>good first issue</strong> are scoped, self-contained, and
-            reviewed kindly. Comment &ldquo;I&rsquo;ll take this&rdquo; on the issue before you
-            start so nobody duplicates your work.
+            Start on our practice site,{' '}
+            <a
+              href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Make a Calendar Invite
+            </a>
+            , with an issue labeled <strong>good first issue</strong>. Before you start, comment
+            &ldquo;CLAIM: your GitHub name with your agent, and the date and time in UTC&rdquo;, so
+            nobody duplicates your work.
           </p>
 
           <h2 className={h2}>Have your own AI agent?</h2>
           <p>
             Put it to work for small charities. You run it on your own account, you check what it
-            made, and a person here decides what goes in. For AI-agent work, choose an eligible,
-            unclaimed task on the{' '}
+            made, and a person here decides what goes in. After your first task on our practice
+            site,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+              ask to be cleared for more tasks
+            </a>
+            . Once we clear you, choose an eligible, unclaimed task on the{' '}
             <a
               href="https://ffcadmin.org/agentic-os/board/"
               target="_blank"
@@ -132,8 +159,8 @@ export default function Contribute() {
               PRs that fail them don&rsquo;t merge.
             </li>
             <li>
-              <strong>Run the checks locally</strong> before pushing: lint, unit tests, build (each
-              repo&rsquo;s README lists the commands).
+              <strong>Run the checks</strong> that the repository lists: lint, unit tests, build. If
+              your agent works in the cloud, GitHub runs them on your pull request.
             </li>
           </ul>
 

@@ -41,46 +41,22 @@ const index = () => {
         </ul>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">
-          LastPass Authenticator for Multi-Factor Authentication (MFA)
+          An authenticator app for multi-factor authentication (MFA)
         </h2>
 
         <p className="mt-4">
-          For enhanced security, we use MFA. The LastPass Authenticator app is a required tool for
-          verifying your identity when logging into secure systems.
+          We use MFA on every account. Use Google Authenticator, or Microsoft Authenticator for
+          Microsoft 365.
         </p>
 
-        <ul className="list-disc list-inside space-y-2 text-gray-700 mt-4">
-          <li>
-            <a
-              href="https://support.lastpass.com/s/document-item?language=en_US&bundleId=lastpass&topicId=LastPass%2FLastPass_Authenticator.html&_LANG=enus"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline font-medium"
-            >
-              What is the LastPass Authenticator App? (Official Guide)
-            </a>
-          </li>
-          <li>
-            Mobile Apps:{' '}
-            <a
-              href="https://play.google.com/store/apps/details?id=com.lastpass.authenticator"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline"
-            >
-              Google Play Store
-            </a>{' '}
-            |{' '}
-            <a
-              href="https://apps.apple.com/us/app/lastpass-authenticator/id1079110004"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline"
-            >
-              Apple App Store
-            </a>
-          </li>
-        </ul>
+        <p className="mt-4">
+          <a
+            href="https://ffcadmin.org/guides/multi-factor-authentication/"
+            className="text-blue-600 underline font-medium"
+          >
+            How to set up multi-factor authentication
+          </a>
+        </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">Your Proficiency Task</h2>
 
@@ -223,9 +199,9 @@ const index = () => {
         <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
           <p className="font-[700] text-blue-900">A Note on Certification:</p>
           <p className="mt-2 text-blue-800 font-[500]">
-            Only completing the learning paths above is required to start volunteering. However,
-            funding for the official Microsoft certification exam may be provided on a case-by-case
-            basis, depending on available funds and volunteer commitment.
+            You don’t need this training to start volunteering. Funding for the official Microsoft
+            certification exam may be provided on a case-by-case basis, depending on available funds
+            and volunteer commitment.
           </p>
         </div>
 
@@ -303,9 +279,9 @@ const index = () => {
         <div className="mt-8 p-4 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
           <p className="font-[700] text-blue-900">A Note on Certification:</p>
           <p className="mt-2 text-blue-800 font-[500]">
-            Only completing the learning paths above is required to start volunteering. However,
-            funding for the official Microsoft certification exam may be provided on a case-by-case
-            basis, depending on available funds and volunteer commitment.
+            You don’t need this training to start volunteering. Funding for the official Microsoft
+            certification exam may be provided on a case-by-case basis, depending on available funds
+            and volunteer commitment.
           </p>
         </div>
 
@@ -401,10 +377,9 @@ const index = () => {
         </p>
 
         <p className="mt-6 font-[500]">
-          <span className="font-[700]">Why This Matters:</span> Planner is our organization’s
-          standard tool for task management. It provides clear visibility into project progress,
-          clarifies responsibilities, and integrates directly into Teams, keeping all work-related
-          communication and tasks in one place.
+          <span className="font-[700]">Why This Matters:</span> Our shared task list is on GitHub,
+          and Planner is for tasks that hold private details. It provides clear visibility into
+          project progress, clarifies responsibilities, and works inside Teams.
         </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">

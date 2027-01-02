@@ -168,7 +168,9 @@ const index = () => {
                   <li>An audited financial statement, or</li>
                   <li>Form 990, 990-EZ, 990-PF, or 990-N</li>
                 </ul>
-                A 990-N postcard counts, so small organizations are not shut out of Gold.
+                A 990-N postcard counts, so small organizations are not shut out of Gold. Brand new?
+                If no money has come in or gone out yet, report 0 for your finances. New charities
+                have reached Gold that way. Once money has moved, report the real figures.
               </li>
               <li>
                 <strong className="text-[#666]">Demographics — leader (and co-leader): </strong>{' '}

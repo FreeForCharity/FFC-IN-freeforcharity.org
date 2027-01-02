@@ -3,9 +3,10 @@
     {
       "slug": "web-developer",
       "textMessage": "Hi, I'm interested in the AI-assisted web developer volunteer role. My name is ",
+      "formRole": "AI-Assisted Web Developer",
       "navLabel": "AI-assisted web developer",
       "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
-      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
+      "description": "Volunteer as a web developer for nonprofits. Build real charity websites with Claude, Codex, Copilot, Antigravity or Meta Muse, starting with one pull request.",
       "eyebrow": "Volunteer role",
       "heading": "AI-assisted web developer",
       "intro": "Build and maintain real charity websites with an AI coding agent. You pick a small task on GitHub, your agent helps you make the change, and a person reviews it before it goes live.",
@@ -22,7 +23,7 @@
         },
         {
           "label": "AI agents you can use",
-          "value": "Claude, Codex, GitHub Copilot or Gemini"
+          "value": "Claude, Codex, GitHub Copilot, Google Antigravity, Meta Muse or Grok"
         },
         {
           "label": "What the sites are built with",
@@ -41,11 +42,19 @@
             }
           },
           {
+            "title": "Sign up, then join our GitHub organization",
+            "body": "Sign up on our volunteer form with your GitHub username, then accept the invitation GitHub emails you. Only members can be in a group, and volunteers get access by group. We plan to start new volunteers in one for charity websites that aren’t live yet.",
+            "link": {
+              "label": "How to accept the invitation",
+              "href": "https://ffcadmin.org/site-owner/accept-invitation/#organization"
+            }
+          },
+          {
             "title": "Pick a starter task",
-            "body": "Choose an open issue marked “help wanted” or “good first issue” and comment that you are taking it. If nothing there suits you, text us and we will help you find one.",
+            "body": "Choose an open issue marked “good first issue” on our practice site and claim it with a comment. If nothing there suits you, text us and we will help you find one.",
             "link": {
               "label": "See open starter tasks",
-              "href": "https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22%2C%22good+first+issue%22"
+              "href": "https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
             }
           },
           {
@@ -58,7 +67,7 @@
           },
           {
             "title": "Get it reviewed",
-            "body": "A maintainer reads your change, asks for fixes if it needs them, and merges it. Your name stays on the work in the public history."
+            "body": "One of our approvers reads your change, asks for fixes if it needs them, and merges it. Your name stays on the work in the public history."
           },
           {
             "title": "Take on more",
@@ -120,6 +129,7 @@
     {
       "slug": "microsoft-365-admin",
       "textMessage": "Hi, I'm interested in the Microsoft 365 administrator volunteer role. My name is ",
+      "formRole": "Microsoft 365 Administrator",
       "navLabel": "Microsoft 365 administrator",
       "title": "Volunteer Microsoft 365 Administrator for Nonprofits",
       "description": "Volunteer as a Microsoft 365 administrator for nonprofits. Run email, sign-in security and DNS for real charities while FFC sponsors your AB-900 exam.",
@@ -151,8 +161,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us",
-            "body": "Tell us your name, that you want the Microsoft 365 role, and any administrator experience you have."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. When a coordinator contacts you, mention any administrator experience you have.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Secure your own accounts",
@@ -214,6 +228,7 @@
     {
       "slug": "google-workspace-admin",
       "textMessage": "Hi, I'm interested in the Google Workspace administrator volunteer role. My name is ",
+      "formRole": "Google Workspace Administrator",
       "navLabel": "Google Workspace administrator",
       "title": "Volunteer Google Workspace Administrator for Nonprofits",
       "description": "Volunteer as a Google Workspace administrator for nonprofits. Manage users, shared drives and security for charities that run on Gmail and Google Drive.",
@@ -237,8 +252,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us",
-            "body": "Tell us your name and that you want the Google Workspace role."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. Every volunteer joins our GitHub, because our shared task list is there.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Prepare your own account",
@@ -292,6 +311,7 @@
     {
       "slug": "data-analytics",
       "textMessage": "Hi, I'm interested in the data and analytics volunteer role. My name is ",
+      "formRole": "Data & Analytics Volunteer",
       "navLabel": "Data and analytics",
       "title": "Volunteer Data Analyst for Nonprofits: Google Analytics and SEO",
       "description": "Volunteer your data skills for nonprofits. Set up Google Analytics with consent, build dashboards charity boards can read, and improve search visibility.",
@@ -319,8 +339,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us",
-            "body": "Tell us your name, that you want the data role, and which tools you have used."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. When a coordinator contacts you, say which data tools you have used.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Follow the training track",
@@ -374,6 +398,7 @@
     {
       "slug": "canva-designer",
       "textMessage": "Hi, I'm interested in the Canva designer volunteer role. My name is ",
+      "formRole": "Canva Designer",
       "navLabel": "Canva designer",
       "title": "Volunteer Canva Designer for Nonprofits",
       "description": "Volunteer as a Canva designer for nonprofits. Create brand kits, social media templates and print materials for charities that have no designer.",
@@ -405,8 +430,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us",
-            "body": "Tell us your name and that you want the Canva role. A link to anything you have designed helps."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. When a coordinator contacts you, send a link to anything you have designed.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Set up Canva",
@@ -463,6 +492,7 @@
     {
       "slug": "social-media",
       "textMessage": "Hi, I'm interested in the social media volunteer role. My name is ",
+      "formRole": "Social Media Volunteer (Meta / Muse)",
       "navLabel": "Social media with Meta Muse",
       "title": "Volunteer Social Media Manager for Nonprofits (Meta Muse)",
       "description": "Volunteer to run social media for a nonprofit. Plan three posts a week, draft with Meta Muse, design in Canva, and help a charity get noticed.",
@@ -490,8 +520,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us",
-            "body": "Tell us your name, that you want the social media role, and a page or account you have helped run, if any."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. When a coordinator contacts you, mention a page or account you have helped run, if any.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Prepare your accounts",
@@ -536,7 +570,7 @@
       "faqs": [
         {
           "question": "Do I have to use Meta Muse?",
-          "answer": "No. It suits people who already use it, but any drafting tool, or none, is fine."
+          "answer": "No. It suits people who already use it, but any AI assistant is fine. The sign-up form asks which one you use."
         },
         {
           "question": "Is Meta Muse free?",
@@ -551,6 +585,7 @@
     {
       "slug": "recruiter",
       "textMessage": "Hi, I'm interested in the volunteer recruiter role. My name is ",
+      "formRole": "Volunteer Recruiter & Onboarding Manager",
       "navLabel": "Volunteer recruiter and onboarding",
       "title": "Volunteer Recruiter and Onboarding Manager for a Nonprofit",
       "description": "Volunteer as a recruiter for Free For Charity. Post volunteer opportunities, screen applicants, welcome new people and help them reach a first task.",
@@ -577,8 +612,12 @@
         "heading": "How you get started",
         "items": [
           {
-            "title": "Text us or apply",
-            "body": "The Idealist listing has the full requirements. Text us first if you have a question about them."
+            "title": "Sign up on our form",
+            "body": "Set up GitHub and an AI assistant first, because the form asks for both. Then sign up, and accept the GitHub invitation we send you. The Idealist listing has the full requirements. Text us if you have a question about them.",
+            "link": {
+              "label": "Set up GitHub and your AI assistant",
+              "href": "https://ffcadmin.org/guides/"
+            }
           },
           {
             "title": "Go through onboarding yourself",
@@ -636,6 +675,7 @@
     {
       "slug": "military-volunteers",
       "textMessage": "Hi, I'm interested in volunteering as a service member (MOVSM). My name is ",
+      "formRole": "Military Volunteer (MOVSM)",
       "navLabel": "Military volunteers (MOVSM)",
       "title": "Military Volunteer Opportunities and the MOVSM",
       "description": "Volunteer online for charities while you serve. Keep a record of your hours and results for the Military Outstanding Volunteer Service Medal. Veterans welcome.",
@@ -664,7 +704,7 @@
         "items": [
           {
             "title": "Choose a role",
-            "body": "Every role here helps civilian charities, so pick the one that fits your skills.",
+            "body": "Every role here helps civilian charities, so pick the one that fits your skills. Then sign up on our volunteer form as a military volunteer.",
             "link": {
               "label": "See all volunteer roles",
               "href": "/volunteer-roles/"

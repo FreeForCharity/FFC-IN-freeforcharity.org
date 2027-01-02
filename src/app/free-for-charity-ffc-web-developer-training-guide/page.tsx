@@ -7,7 +7,7 @@ import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 export const metadata = pageMetadata({
   title: 'Web Developer Training Guide',
   description:
-    'FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.',
+    'FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.',
   canonical: '/free-for-charity-ffc-web-developer-training-guide/',
 })
 

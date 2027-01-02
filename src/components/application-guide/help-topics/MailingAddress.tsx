@@ -10,9 +10,9 @@ const MailingAddress: React.FC = () => (
     </p>
     <p>
       The street address is optional: many charities have no public office, and city and state are
-      all donors need to see that you are a real, local organization. You may still want a mailing
-      address for donor checks, state filings and official mail. Here are the options, from least to
-      most preferred. Only the last three belong in your footer.
+      all donors need to see that you are a real, local organization. You may still want an address
+      for state records, donor checks and official mail. Here are the options, from least to most
+      preferred. Only the last three belong in your footer.
     </p>
 
     <h2>Mailing address options</h2>
@@ -22,21 +22,30 @@ const MailingAddress: React.FC = () => (
         address on state records and looks informal.
       </li>
       <li>
-        <strong>A USPS PO box.</strong> Cheap and private, but it can’t receive courier deliveries,
-        and some states won’t accept one for official filings.
+        <strong>A USPS PO box.</strong> Cheap and private, but UPS and FedEx can’t deliver to it,
+        and it can’t be your legal address. States want a street address, though some let you add a
+        PO box for mail.
       </li>
       <li>
         <strong>A commercial mailbox</strong> (such as a UPS Store box). A real street address with
-        a suite number that accepts courier deliveries.
+        a box number that accepts courier deliveries. Some states won’t accept it as a legal
+        address, so ask yours first.
       </li>
       <li>
         <strong>A real office address</strong>, if you have one.
       </li>
       <li>
-        <strong>A registered agent service.</strong> The strongest option: a compliant address in
-        each state you register in, with legal and state mail reliably forwarded to you.
+        <strong>A registered agent service.</strong> The strongest option. You rent an address, not
+        a room to meet in. Use it as your legal address and on your website, and the service scans
+        your legal and state mail and sends it to you.
       </li>
     </ul>
+
+    <h2>Your address on Google Maps</h2>
+    <p>
+      Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list
+      the area you serve and hide the address. Google doesn’t accept a PO box or a mailbox.
+    </p>
 
     <h2>How a registered agent works</h2>
     <p>
@@ -47,8 +56,12 @@ const MailingAddress: React.FC = () => (
     <p>
       We recommend <strong>Northwest Registered Agent</strong> for its privacy practices, flat
       pricing and responsive mail scanning. It is a recommendation, not a requirement: any
-      registered agent service is fine. As of 2026, Northwest’s registered-agent service is free for
-      the first year, then about $125 a year per state.
+      registered agent service is fine. In January 2027 it cost $125 a year for each state, with the
+      first year included if Northwest sets up your nonprofit. Signing up also turns on its yearly
+      state report filing, for $100 plus the state’s fee. You can cancel that part at any time and
+      file the report yourself. The service also scans up to 10 pieces of regular mail a year. Its
+      website doesn’t say what happens to checks or packages, so ask before you tell donors to mail
+      a check there.
     </p>
     <p>
       FFC can set your charity up under our central Northwest account so renewals and mail routing

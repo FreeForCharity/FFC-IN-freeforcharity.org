@@ -80,7 +80,7 @@ test.describe('Desktop Dropdown Menus', () => {
     await expect(links.first()).toContainText('Contact Us')
   })
 
-  test('should show Other dropdown on hover with 3 sub-items', async ({ page }) => {
+  test('should show Other dropdown on hover with 2 sub-items', async ({ page }) => {
     const menuItem = page.locator('header nav li').filter({ hasText: 'Other' })
     await menuItem.hover()
 
@@ -88,7 +88,7 @@ test.describe('Desktop Dropdown Menus', () => {
     await expect(dropdown).toBeVisible()
 
     const links = dropdown.locator('a')
-    await expect(links).toHaveCount(3)
+    await expect(links).toHaveCount(2)
   })
 
   test('FFCAdmin is a direct link with no dropdown', async ({ page }) => {

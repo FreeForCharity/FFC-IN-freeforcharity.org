@@ -50,12 +50,6 @@
       "type": "page"
     },
     {
-      "title": "Charity and Nonprofit Technology Directory",
-      "description": "Explore free and open source technology tools for nonprofit organizations. Find solutions for static-site web hosting, AI-assisted development, office automation, CRM, and more.",
-      "href": "/charity-and-nonprofit-technology-directory/",
-      "type": "page"
-    },
-    {
       "title": "Charity Profiles",
       "description": "Free For Charity's profile pages at independent charity-profile and giving platforms: verify our 501(c)(3) status, give through your workplace or donor-advised fund, or volunteer.",
       "href": "/charity-profiles/",
@@ -69,7 +63,7 @@
     },
     {
       "title": "Charity Validation Guide",
-      "description": "Comprehensive guide for validating charitable entities, ensuring credibility and mutual benefit through GuideStar verification and due diligence processes.",
+      "description": "The checks Free For Charity makes on every charity that applies, from Candid and TechSoup to your officers and website maintainer, and how each one helps both of us.",
       "href": "/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/",
       "type": "page"
     },
@@ -87,7 +81,7 @@
     },
     {
       "title": "Contribute on GitHub",
-      "description": "Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request — no formal signup required.",
+      "description": "Free For Charity is built in the open. Pick up a good-first-issue in our repositories and help charities with a pull request. Join our GitHub organization first.",
       "href": "/contribute/",
       "type": "page"
     },
@@ -255,14 +249,8 @@
     },
     {
       "title": "Web Developer Training Guide",
-      "description": "FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.",
+      "description": "FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.",
       "href": "/free-for-charity-ffc-web-developer-training-guide/",
-      "type": "page"
-    },
-    {
-      "title": "Tools for Success",
-      "description": "Free productivity, educational, and business tools curated by Free For Charity to help nonprofits and volunteers succeed.",
-      "href": "/free-for-charitys-tools-for-success/",
       "type": "page"
     },
     {
@@ -410,8 +398,8 @@
       "type": "page"
     },
     {
-      "title": "Tech Stack",
-      "description": "The Free For Charity tech stack: free GitHub Pages static-site hosting, Next.js, AI-built sites (Claude and GitHub Copilot), GitHub Actions CI/CD, Cloudflare, and Microsoft 365—with the legacy WordPress architecture retained for existing sites.",
+      "title": "Tech Stack: The Tools We Recommend for Charities",
+      "description": "The tech stack Free For Charity recommends, sorted by type: donations, grants, forms, requests for help, email, newsletters, calendars, volunteers, AI assistants, legal filings, accounting, passwords and websites, with our pick, the cost and a guide for each.",
       "href": "/techstack/",
       "type": "page"
     },
@@ -501,7 +489,7 @@
     },
     {
       "title": "Volunteer Web Developer for Nonprofits (AI-Assisted)",
-      "description": "Volunteer as a web developer for nonprofits. Use Claude, Codex, GitHub Copilot or Gemini to build real charity websites, starting with one pull request.",
+      "description": "Volunteer as a web developer for nonprofits. Build real charity websites with Claude, Codex, Copilot, Antigravity or Meta Muse, starting with one pull request.",
       "href": "/volunteer/web-developer/",
       "type": "page"
     },
@@ -525,7 +513,7 @@
     },
     {
       "title": "Workforce Development",
-      "description": "Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot)—and programming. Build your skills while helping charities.",
+      "description": "Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse)—and programming. Build your skills while helping charities.",
       "href": "/workforce-development/",
       "type": "page"
     },

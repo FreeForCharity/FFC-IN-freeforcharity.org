@@ -1,6 +1,11 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
+import {
+  ACCEPT_INVITATION_URL,
+  FIRST_GROUP_SENTENCE,
+  VOLUNTEER_FORM_URL,
+} from '@/data/charity-terms'
 import { ffcAdminUrl } from '@/data/admin-links'
 
 export const metadata = pageMetadata({
@@ -35,11 +40,17 @@ export default function VolunteerOnboardingGuide() {
           <div className="rounded-xl border border-[#2A6682]/30 bg-[#f4f9fd] p-5">
             <p className="font-bold text-[#1D4F68]">Ready for your first task?</p>
             <p className="mt-2">
-              Find an eligible task, review the contribution rules, or bring a question to a mentor.
+              Start on our practice site, review the contribution rules, or bring a question to a
+              mentor.
             </p>
             <ul className="mt-3 space-y-2 pl-6">
               <li>
-                <a href={ffcAdminUrl('/agentic-os/board/')}>Browse the live work board</a>
+                After your first task there,{' '}
+                <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+                  ask to be cleared for more tasks
+                </a>
+                . Once we clear you,{' '}
+                <a href={ffcAdminUrl('/agentic-os/board/')}>browse the live work board</a>
               </li>
               <li>
                 <Link href="/contribute/">Learn how to contribute on GitHub</Link>
@@ -53,11 +64,17 @@ export default function VolunteerOnboardingGuide() {
           <h2 className={h2}>Week 1 — accounts and the lay of the land</h2>
           <ul className="space-y-3 pl-6">
             <li>
-              <strong>GitHub:</strong> use your own GitHub account. Organization membership and
-              repository access require separate approval. Verified trainees may use a feature
-              branch in the calendar training repository only after its safeguards and their access
-              are confirmed; otherwise use a permitted fork for eligible public tasks, or work
-              locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
+              <strong>GitHub:</strong> use your own GitHub account, and join our GitHub
+              organization. Every volunteer does, even if you never edit a website, because our
+              shared task list is there. We also give volunteers access by group, and only members
+              can be in one. {FIRST_GROUP_SENTENCE} You gave us your username on the{' '}
+              <a href={VOLUNTEER_FORM_URL}>volunteer form</a>, so look for GitHub&rsquo;s email and{' '}
+              <a href={`${ACCEPT_INVITATION_URL}#organization`}>accept the invitation</a>. None
+              came? Text Clarke at 520-222-8104, or ask at office hours. Joining alone doesn&rsquo;t
+              let you change a site: that needs separate approval. Verified trainees may use a
+              feature branch in the calendar training repository only after its safeguards and their
+              access are confirmed; otherwise use a permitted fork for eligible public tasks, or
+              work locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
               <code>main</code> directly.
             </li>
             <li>
@@ -76,7 +93,7 @@ export default function VolunteerOnboardingGuide() {
           <AdminGuideLink
             href={ffcAdminUrl('/developer-environment-setup/')}
             label="Developer environment setup on FFC Admin"
-            description="Tooling setup (VS Code, Claude Desktop, Codex, Antigravity), the training tracks, and the contributor ladder are maintained on FFC Admin — the operational source of truth:"
+            description="Tooling setup (VS Code, Claude Desktop, Codex, Antigravity, Meta Muse), the training tracks, and the contributor ladder are maintained on FFC Admin — the operational source of truth:"
           />
 
           <h2 className={h2}>How a charity site actually goes live</h2>
@@ -108,8 +125,16 @@ export default function VolunteerOnboardingGuide() {
 
           <h2 className={h2}>Your guaranteed first task</h2>
           <p>
-            Look for issues labeled <strong>good first issue</strong> in the FreeForCharity
-            repositories. For AI-agent work, choose an eligible, unclaimed task using the{' '}
+            Start on our practice site,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues">
+              Make a Calendar Invite
+            </a>
+            , with an issue labeled <strong>good first issue</strong>, and claim it with a comment
+            before you start. After your first task is accepted,{' '}
+            <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
+              ask to be cleared for more tasks
+            </a>
+            . Once we clear you, find more on the{' '}
             <a href={ffcAdminUrl('/agentic-os/board/')}>live work board</a>. The{' '}
             <Link href="/contribute/">contribute page</Link> explains the label convention and links
             to the repos. Aim to prepare one small PR in week one, even a documentation fix. An

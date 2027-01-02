@@ -68,7 +68,7 @@ const projects: Project[] = [
     icon: '/Svgs/FFC-Hosting.svg',
     name: 'FFC Hosting',
     valueProp:
-      'Free, fast, secure websites on GitHub Pages — built for your charity by AI development agents (Claude and GitHub Copilot).',
+      'Free, fast, secure websites on GitHub Pages — built for your charity by AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse).',
     href: '/free-charity-web-hosting/',
     ctaLabel: 'Explore FFC Hosting',
     items: [
@@ -107,7 +107,7 @@ const projects: Project[] = [
       {
         title: 'Northwest Registered Agent',
         forYou:
-          'Stay compliant with state requirements — registered-agent service, nonprofit incorporation, and your initial IRS charity application.',
+          'Stay compliant with state requirements — registered-agent service, nonprofit incorporation and your yearly state report.',
         forUs:
           'We help charities meet legal requirements and train volunteers on formation and IRS filings.',
       },
@@ -118,13 +118,13 @@ const projects: Project[] = [
       },
       {
         title: 'TechSoup.org',
-        forYou: 'Access to discounted software and technology resources.',
-        forUs: 'Additional validation of your nonprofit status.',
+        forYou: 'QuickBooks at the nonprofit price, and discounts on other software.',
+        forUs: 'A second check of your nonprofit status. We require it from every 501(c)(3).',
       },
       {
-        title: 'PayPal / Zeffy',
-        forYou: 'Easy, secure online donation processing.',
-        forUs: 'A standardized financial-transaction system across all partners.',
+        title: 'Zeffy',
+        forYou: 'Online donations with no platform or card fees for your charity.',
+        forUs: 'One donation tool that we know well and can help you with.',
       },
     ],
   },

@@ -102,10 +102,6 @@ export const siteRoutes = [
     route: '/charity-and-nonprofit-service-and-consultant-directory',
     name: 'Service & Consultant Directory',
   },
-  {
-    route: '/charity-and-nonprofit-technology-directory',
-    name: 'Technology Directory',
-  },
   { route: '/charity-and-nonprofit-case-studies', name: 'Case Studies' },
   { route: '/501c3', name: '501(c)(3) Application' },
   { route: '/pre501c3', name: 'Pre-501(c)(3) Application' },
@@ -123,7 +119,6 @@ export const siteRoutes = [
   { route: '/pre501c3/help/social-media', name: 'Pre-501(c)(3) Help: Social Media' },
   { route: '/free-for-charity-endowment-fund', name: 'Endowment Fund' },
   { route: '/guidestar-guide', name: 'GuideStar Guide' },
-  { route: '/free-for-charitys-tools-for-success', name: 'Tools for Success' },
   {
     route: '/free-for-charity-ffc-web-developer-training-guide',
     name: 'Web Developer Training Guide',

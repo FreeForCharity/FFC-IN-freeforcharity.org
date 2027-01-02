@@ -19,7 +19,7 @@ interface IntentPath {
 const paths: IntentPath[] = [
   {
     heading: "I'm a supported charity and need help",
-    body: 'Site changes, email problems, domain questions, or anything broken. Include your organization name, the page or address affected, and what you expected to happen.',
+    body: 'To change your website, make the change yourself first, with an AI assistant: the steps are at ffcadmin.org/site-owner. If that gives you a problem, or for email, domains or anything broken, open a ticket. Include your organization name, the page or address affected, and what you expected to happen.',
     cta: { label: 'Open the support portal', href: hubUrl(), external: true },
     expectation: `Check /status/ first for known issues. ${SUPPORT_SENTENCE}`,
   },

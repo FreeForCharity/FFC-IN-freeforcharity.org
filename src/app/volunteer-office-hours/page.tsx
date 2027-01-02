@@ -55,7 +55,10 @@ const resources = [
   {
     title: 'Choose your first task',
     links: [
-      { label: 'Find a task on the live work board', href: ffcAdminUrl('/agentic-os/board/') },
+      {
+        label: 'Find a first task on our practice site',
+        href: 'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
+      },
       { label: 'Contribution guidance', href: '/contribute/' },
       { label: 'First-two-weeks onboarding guide', href: '/volunteer-onboarding-guide/' },
     ],

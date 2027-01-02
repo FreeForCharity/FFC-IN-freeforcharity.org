@@ -1,14 +1,21 @@
 import React from 'react'
 import Link from 'next/link'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
-import { FFC_SMS_HREF, FFC_TEXT_NUMBER, VOLUNTEER_NEXT_STEP } from '@/data/charity-terms'
+import {
+  ACCEPT_INVITATION_URL,
+  FFC_SMS_HREF,
+  FFC_TEXT_NUMBER,
+  VOLUNTEER_FORM_URL,
+  VOLUNTEER_NEXT_STEP,
+} from '@/data/charity-terms'
 import { getVolunteerRolePage, volunteerRolePath } from '@/data/volunteer-role-pages'
 import internshipPages from '@/data/internship-pages.json'
+import { NOT_A_CONVERSION } from '@/lib/analytics-events'
 import HoursReportCallout from '@/components/volunteer/HoursReportCallout'
 
-// Open starter tasks in this repository, the friendliest place to begin.
-const HELP_WANTED_ISSUES =
-  'https://github.com/FreeForCharity/FFC-IN-freeforcharity.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22'
+// Open starter tasks on the practice site, where every volunteer begins.
+const FIRST_TASKS =
+  'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22'
 
 // Every live opportunity on Idealist. Postings for one role come from that role's
 // landing page data, so the two pages always link to the same posting.
@@ -20,9 +27,9 @@ const idealistUrlFor = (slug: string) => getVolunteerRolePage(slug)?.applyUrl ??
 // Established volunteer roles beyond the featured Web Developer track. Each
 // links to its landing page on this site (`slug`, see volunteer-role-pages.json)
 // and a free training track on FFC Admin (`trainingPath`, null for non-track
-// roles). Every role signs up the same way: text FFC first (see TextToJoin),
-// with an Idealist application second. `group` splits the skill-based technical
-// tracks from the cross-cutting / operations roles.
+// roles). Every role signs up the same way: FFC's volunteer form first (see
+// SignUpLink), with an Idealist application second. `group` splits the
+// skill-based technical tracks from the cross-cutting / operations roles.
 type VolunteerRole = {
   title: string
   blurb: string
@@ -90,26 +97,30 @@ const volunteerRoles: VolunteerRole[] = [
   },
 ]
 
-/** The one volunteer sign-up action (text FFC), with what happens next. */
-const TextToJoin = ({ compact = false }: { compact?: boolean }) =>
+/** The one volunteer sign-up action (FFC's Zeffy form), with what happens next. */
+const SignUpLink = ({ compact = false }: { compact?: boolean }) =>
   compact ? (
     <a
-      href={FFC_SMS_HREF}
+      href={VOLUNTEER_FORM_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-flex items-center gap-[6px] text-[15px] font-[600] text-[#b35000] underline underline-offset-4"
       data-font="lato-font"
     >
-      <span>Text FFC to get started</span>
+      <span>Sign up to volunteer</span>
       <span aria-hidden="true">&rarr;</span>
-      <span className="sr-only">({FFC_TEXT_NUMBER})</span>
+      <span className="sr-only">(opens our Zeffy form in a new tab)</span>
     </a>
   ) : (
     <div className="max-w-[360px]">
       <a
-        href={FFC_SMS_HREF}
+        href={VOLUNTEER_FORM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-block px-6 py-3 text-[16px] font-bold text-white bg-[#0056B3] rounded-md text-center no-underline transition-colors duration-300 ease-in-out hover:bg-[#004494]"
         data-font="aria-font"
       >
-        Text FFC to get started: {FFC_TEXT_NUMBER}
+        Sign up to volunteer<span className="sr-only"> (opens our Zeffy form in a new tab)</span>
       </a>
       <p
         className="text-[14px] font-[500] leading-[22px] mt-[10px] text-[#555]"
@@ -120,7 +131,7 @@ const TextToJoin = ({ compact = false }: { compact?: boolean }) =>
     </div>
   )
 
-/** The secondary sign-up path: an Idealist application, visibly below Text FFC. */
+/** The secondary sign-up path: an Idealist application, visibly below the form. */
 const IdealistLink = ({
   href,
   label = 'Or apply on Idealist',
@@ -184,7 +195,7 @@ const Index = () => {
             <span className="sr-only">on FFC Admin (opens in a new tab)</span>
           </a>
         ) : null}
-        <TextToJoin compact />
+        <SignUpLink compact />
         <IdealistLink href={idealistUrlFor(role.slug)} />
       </div>
     </div>
@@ -218,8 +229,8 @@ const Index = () => {
               Help Free For Charity
             </h2>
             <p className="text-[16px] font-[500] leading-[26px] mb-[16px]">
-              Start right away. There is no training to finish first: automated checks and a
-              mentor&rsquo;s review protect every change you make.
+              There is no training to finish first. Automatic checks and a person&rsquo;s review
+              protect every change you make.
             </p>
             <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
               <li>
@@ -236,20 +247,35 @@ const Index = () => {
                 : GitHub, two-step sign-in, a password manager, and an AI assistant.
               </li>
               <li>
-                Pick a{' '}
                 <a
-                  href={HELP_WANTED_ISSUES}
+                  href={`${ACCEPT_INVITATION_URL}#organization`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-4"
                 >
-                  help wanted task
-                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                  Join our GitHub organization
+                  <span className="sr-only"> (opens FFC Admin in a new tab)</span>
                 </a>
-                .
+                . Every volunteer does, even if you never edit a website, because our shared task
+                list is there. Sign up with your GitHub username on the form below, then accept the
+                invitation GitHub emails you.
               </li>
               <li>
-                Open a pull request, and a mentor reviews it.{' '}
+                Claim a{' '}
+                <a
+                  href={FIRST_TASKS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  small task on our practice site
+                  <span className="sr-only"> (opens GitHub in a new tab)</span>
+                </a>{' '}
+                with a comment.
+              </li>
+              <li>
+                Your AI agent makes the change in your own copy. You read it and send it as a pull
+                request, and one of our approvers merges it.{' '}
                 <Link href="/contribute/" className="underline underline-offset-4">
                   Read the contribution guide
                 </Link>
@@ -263,10 +289,13 @@ const Index = () => {
               Follow your first-two-weeks onboarding guide
             </Link>
             <a
-              href={FFC_SMS_HREF}
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block self-start rounded-[10px] bg-white px-[24px] py-[10px] text-[16px] font-[700] text-[#2A6682] transition-opacity hover:opacity-90"
             >
-              Text FFC to get started: {FFC_TEXT_NUMBER}
+              Sign up to volunteer
+              <span className="sr-only"> (opens our Zeffy form in a new tab)</span>
             </a>
             <p className="text-[14px] font-[500] leading-[22px] mt-[10px]">{VOLUNTEER_NEXT_STEP}</p>
             <IdealistLink
@@ -289,7 +318,10 @@ const Index = () => {
               For the person a charity has chosen to look after the website we built for it.
             </p>
             <ol className="list-decimal pl-[22px] space-y-[8px] text-[16px] font-[500] leading-[26px] mb-[24px] grow">
-              <li>Accept your GitHub invitation as the site&rsquo;s maintainer.</li>
+              <li>
+                Create a GitHub account, text us its username, and accept the invitation to your
+                website&rsquo;s files. You don&rsquo;t need to join our organization.
+              </li>
               <li>Set up your AI assistant.</li>
               <li>Describe the change you want, check it, and publish it.</li>
             </ol>
@@ -330,8 +362,16 @@ const Index = () => {
             we staff every part of a nonprofit&rsquo;s technology: Microsoft 365 and Google
             Workspace administration, data &amp; analytics, design, and the people who recruit and
             onboard volunteers. Each role has its own page with what you will do and how to start.
-            Pick the one that fits you, then text FFC to get started (or apply on Idealist if you
-            prefer a formal application).
+            Pick the one that fits you, then sign up on our volunteer form (or apply on Idealist if
+            you prefer a formal application). Have a question first? Text FFC at{' '}
+            <a
+              href={FFC_SMS_HREF}
+              data-ffc-conversion={NOT_A_CONVERSION}
+              className="whitespace-nowrap font-[700] text-[#1D6E90] underline underline-offset-4"
+            >
+              {FFC_TEXT_NUMBER}
+            </a>
+            .
           </p>
         </div>
 
@@ -345,19 +385,21 @@ const Index = () => {
           </h3>
           <p className="text-[16px] font-[500] leading-[26px] mb-[20px]" data-font="lato-font">
             Build fast, secure GitHub Pages websites for nonprofits using AI development agents
-            (Claude and GitHub Copilot) with Next.js, React, and Tailwind CSS. This is our largest
-            and fastest-growing volunteer workflow&mdash;every site you help ship puts another
-            charity online for free.
+            (Claude, Codex, Google Antigravity, GitHub Copilot or Meta Muse) with Next.js, React,
+            and Tailwind CSS. This is our largest and fastest-growing volunteer workflow&mdash;every
+            site you help ship puts another charity online for free.
           </p>
           <div className="flex flex-wrap gap-x-[24px] gap-y-[12px] items-center">
             <a
-              href={FFC_SMS_HREF}
+              href={VOLUNTEER_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-[8px] rounded-[10px] bg-white px-[24px] py-[10px] text-[16px] font-[700] text-[#2A6682] transition-opacity hover:opacity-90"
               data-font="lato-font"
             >
-              <span>Text FFC to get started</span>
+              <span>Sign up to volunteer</span>
               <span aria-hidden="true">&rarr;</span>
-              <span className="sr-only">({FFC_TEXT_NUMBER})</span>
+              <span className="sr-only">(opens our Zeffy form in a new tab)</span>
             </a>
             <IdealistLink href={idealistUrlFor('web-developer')} className="text-white" />
             <Link
@@ -535,7 +577,7 @@ const Index = () => {
               href="/volunteer-quiz/"
               className="text-[18px] font-[700] text-[#1D6E90] underline underline-offset-4"
             >
-              Not sure which role? Take the 2-minute quiz &rarr;
+              Not sure which role? Take the 1-minute quiz &rarr;
             </Link>
           </li>
           <li className="rounded-[20px] border border-[#e5e5e5] bg-white p-6">
@@ -590,7 +632,7 @@ const Index = () => {
 
         {/* Right Column - Button */}
         <div>
-          <TextToJoin />
+          <SignUpLink />
           <IdealistLink
             href={IDEALIST_BOARD}
             label="Or browse all volunteer opportunities on Idealist"

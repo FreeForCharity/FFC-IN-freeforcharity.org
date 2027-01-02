@@ -10,11 +10,11 @@ GA4 Admin side:
 
 ## The three conversions
 
-| Event                       | Fires when                                                               | Where                                                                       |
-| --------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| `donate_open`               | A Zeffy campaign form is opened (pop-up button or link)                  | `ZeffyPopupButton`, any Zeffy **campaign** URL                              |
-| `volunteer_apply`           | A text to FFC is opened, or a role application link is followed off-site | `sms:` links to FFC's number, Idealist postings, `ffcadmin.org/volunteer/*` |
-| `service_application_start` | A WHMCS product order form is opened                                     | Any `/hub/cart.php` product link on our origin                              |
+| Event                       | Fires when                                                         | Where                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `donate_open`               | A Zeffy campaign form is opened (pop-up button or link)            | `ZeffyPopupButton`, any Zeffy **campaign** URL                                                             |
+| `volunteer_apply`           | The volunteer form, a sign-up text or a role application is opened | FFC's volunteer form on Zeffy, `sms:` links to FFC's number, Idealist postings, `ffcadmin.org/volunteer/*` |
+| `service_application_start` | A WHMCS product order form is opened                               | Any `/hub/cart.php` product link on our origin                                                             |
 
 Plus one supporting funnel step:
 
@@ -50,7 +50,7 @@ Every one of the three funnels leaves this site before it completes:
 
 - **Donations** finish inside Zeffy — a cross-origin iframe on `/donate`, or
   `zeffy.com` in a new tab. The site cannot observe the submit.
-- **Volunteering** finishes on Idealist or `ffcadmin.org`, which is a separate
+- **Volunteering** finishes on Zeffy, on Idealist or on `ffcadmin.org`, which is a separate
   GA4 property with no cross-domain linking configured.
 - **Service applications** finish in WHMCS at `/hub/cart.php?a=complete` — same
   hostname, different application, no Google tag on it.
@@ -158,13 +158,14 @@ hand-tagging each one guarantees the next new CTA is silently untracked.
 
 What it matches, precisely:
 
-| Destination  | Matches                                                                                                                                                        | Does NOT match                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Zeffy        | **campaign URLs only** — `/<type>/<slug>`, optionally prefixed by a locale and/or `embed`, where type is `donation-form`, `ticketing`, `membership`, or `shop` | Zeffy's own marketing, support, and legal pages, which this site links to as well |
-| Text FFC     | `sms:` links to 520-222-8104, in any format                                                                                                                    | any other number, or a link tagged `data-ffc-conversion="none"`                   |
-| Idealist     | any `idealist.org` link                                                                                                                                        | —                                                                                 |
-| ffcadmin.org | `/volunteer/*` only                                                                                                                                            | every other ffcadmin page                                                         |
-| WHMCS        | `/hub/cart.php` with a `pid` or `i` product, **on our own origin**                                                                                             | the hub root, a cart with no product, an off-site `cart.php`                      |
+| Destination          | Matches                                                                                                                                                        | Does NOT match                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Zeffy                | **campaign URLs only** — `/<type>/<slug>`, optionally prefixed by a locale and/or `embed`, where type is `donation-form`, `ticketing`, `membership`, or `shop` | Zeffy's own marketing, support, and legal pages, which this site links to as well |
+| Text FFC             | `sms:` links to 520-222-8104, in any format                                                                                                                    | any other number, or a link tagged `data-ffc-conversion="none"`                   |
+| Zeffy volunteer form | `ticketing/volunteer-with-free-for-charity`, with or without a locale or `embed`; counted as `volunteer_apply`, never `donate_open`                            | any other Zeffy page                                                              |
+| Idealist             | any `idealist.org` link                                                                                                                                        | —                                                                                 |
+| ffcadmin.org         | `/volunteer/*` only                                                                                                                                            | every other ffcadmin page                                                         |
+| WHMCS                | `/hub/cart.php` with a `pid` or `i` product, **on our own origin**                                                                                             | the hub root, a cart with no product, an off-site `cart.php`                      |
 
 The Zeffy narrowing is not incidental. Matching the host alone counted the link
 to Zeffy's legal page — which [`/cookie-policy/`](../src/app/cookie-policy/page.tsx)
@@ -203,7 +204,7 @@ property `386764754` on 2026-07-25, alongside the pre-existing `event_category`
 and `event_label`.
 
 For `volunteer_apply`, `conversion_source` identifies the role or course landing
-page and `conversion_destination` separates texts (`sms`) from Idealist, so
+page and `conversion_destination` separates the form (`www.zeffy.com`), texts (`sms`) and Idealist, so
 per-role reporting needs no extra parameter.
 
 ## Tagging social links
@@ -259,16 +260,16 @@ exactly in that order. GTM Meta PageView/ViewContent tags trigger on
 additional-consent check), once per page load. Declined/undecided
 marketing consent = no Meta events. Do not rename the event or fields.
 
-| dataLayer / page signal                              | GTM Meta event                                | Notes                                                                                                    |
-| ---------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `consent_update` (marketing granted), any page       | `PageView`                                    | Once per page load, ad_storage-gated                                                                     |
-| `consent_update` + Page Path matches landing regex   | `ViewContent`                                 | `/volunteer/`, `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer-office-hours/`                |
-| `virtual_page_view` `{page_path}` (SPA route change) | `PageView` (+ `ViewContent` on landing paths) | **GTM follow-up required** — see below                                                                   |
-| `volunteer_apply`                                    | `Lead`                                        | Intent: text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
-| `service_application_start`                          | `CompleteRegistration`                        | Intent: WHMCS form opened, not submitted                                                                 |
-| `donate_open`                                        | `InitiateCheckout`                            | Intent: Zeffy form opened                                                                                |
-| `purchase`                                           | `Purchase`                                    | `/donate/thank-you/` return after Zeffy gift; sanitized value/currency query only                        |
-| `donate_form_view`                                   | `ViewContent`                                 | Embedded Zeffy form mounted                                                                              |
+| dataLayer / page signal                              | GTM Meta event                                | Notes                                                                                                         |
+| ---------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `consent_update` (marketing granted), any page       | `PageView`                                    | Once per page load, ad_storage-gated                                                                          |
+| `consent_update` + Page Path matches landing regex   | `ViewContent`                                 | `/volunteer/`, `/volunteer/<role>/`, `/internships/<course>/`, `/volunteer-office-hours/`                     |
+| `virtual_page_view` `{page_path}` (SPA route change) | `PageView` (+ `ViewContent` on landing paths) | **GTM follow-up required** — see below                                                                        |
+| `volunteer_apply`                                    | `Lead`                                        | Intent: form/text/Idealist handoff opened; office-hours CTA `conversion_id=office-hours`, not RSVP/attendance |
+| `service_application_start`                          | `CompleteRegistration`                        | Intent: WHMCS form opened, not submitted                                                                      |
+| `donate_open`                                        | `InitiateCheckout`                            | Intent: Zeffy form opened                                                                                     |
+| `purchase`                                           | `Purchase`                                    | `/donate/thank-you/` return after Zeffy gift; sanitized value/currency query only                             |
+| `donate_form_view`                                   | `ViewContent`                                 | Embedded Zeffy form mounted                                                                                   |
 
 Conversion pushes carry `conversion_id`/`conversion_source`/
 `conversion_label`/`conversion_destination` plus the four allowlisted

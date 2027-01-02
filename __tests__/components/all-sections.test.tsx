@@ -141,42 +141,6 @@ const sectionComponents: [string, string][] = [
     '../../src/components/free-for-charity-ffc-web-developer-training-guide-components/Hero/index',
   ],
   [
-    'free-for-charitys-tools-for-success-components/Card-section',
-    '../../src/components/free-for-charitys-tools-for-success-components/Card-section/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Educational-Sites',
-    '../../src/components/free-for-charitys-tools-for-success-components/Educational-Sites/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Five-Cards-Grid-Section',
-    '../../src/components/free-for-charitys-tools-for-success-components/Five-Cards-Grid-Section/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Rescue-Time',
-    '../../src/components/free-for-charitys-tools-for-success-components/Rescue-Time/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Six-Grid-Cards',
-    '../../src/components/free-for-charitys-tools-for-success-components/Six-Grid-Cards/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Tools-For-Businesses',
-    '../../src/components/free-for-charitys-tools-for-success-components/Tools-For-Businesses/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Two-Cards-With-Heading',
-    '../../src/components/free-for-charitys-tools-for-success-components/Two-Cards-With-Heading/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Two-Cards',
-    '../../src/components/free-for-charitys-tools-for-success-components/Two-Cards/index',
-  ],
-  [
-    'free-for-charitys-tools-for-success-components/Two-Flex-Cards',
-    '../../src/components/free-for-charitys-tools-for-success-components/Two-Flex-Cards/index',
-  ],
-  [
     'free-training-programs-components/faq-section',
     '../../src/components/free-training-programs-components/faq-section',
   ],
@@ -214,7 +178,6 @@ const sectionComponents: [string, string][] = [
   ['home/SupportFreeforCharity', '../../src/components/home/SupportFreeforCharity/index'],
   ['home/Testimonials', '../../src/components/home/Testimonials/index'],
   ['pre501c3-components/Faqs', '../../src/components/pre501c3-components/Faqs/index'],
-  ['techstack-components/Hero', '../../src/components/techstack-components/Hero/index'],
   ['volunteer/Free-For-Charity', '../../src/components/volunteer/Free-For-Charity/index'],
 ]
 

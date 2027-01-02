@@ -1,6 +1,176 @@
-'use client'
-
 import React from 'react'
+import Link from 'next/link'
+import { ffcAdminUrl } from '@/data/admin-links'
+
+interface Check {
+  title: string
+  us: React.ReactNode
+  you: React.ReactNode
+}
+
+const linkClass = 'text-[#0567B1] underline'
+const strong = 'text-[#666] text-[14px] font-[700]'
+
+const adminGuide = (slug: string, label: string) => (
+  <a href={ffcAdminUrl(`/guides/${slug}/`)} className={linkClass}>
+    {label}
+  </a>
+)
+
+/** What other organizations and services confirm about a charity. */
+const EXTERNAL_CHECKS: Check[] = [
+  {
+    title: '501(c)(3) status and the Gold seal on Candid (501(c)(3) organizations only)',
+    us: 'We look your charity up by its EIN on Candid, formerly GuideStar. It shows your 501(c)(3) status, and the code for your type of work (NTEE) shows us that your mission matches.',
+    you: (
+      <>
+        Donors and funders look there too. You need at least the Gold seal before you apply. A new
+        charity with no money in or out yet can report 0.{' '}
+        <Link href="/guidestar-guide/" className={linkClass}>
+          How to earn the Gold seal
+        </Link>
+      </>
+    ),
+  },
+  {
+    title: 'TechSoup validation (required for 501(c)(3) organizations)',
+    us: 'TechSoup checks on its own that you are a 501(c)(3), so we have a second answer that doesn’t come from you or from us.',
+    you: (
+      <>
+        TechSoup is how you get QuickBooks, the accounting software we use, at the nonprofit price.
+        It also has discounts on other software. If you are still waiting on the IRS, you can join
+        now, but TechSoup can’t validate you or give you offers until you are approved.{' '}
+        {adminGuide('techsoup', 'How to get validated on TechSoup')}
+      </>
+    ),
+  },
+  {
+    title: 'An Idealist page, formerly VolunteerMatch (required for 501(c)(3) organizations)',
+    us: 'It shows us that you look for volunteers, and that you can find someone technical to help with your website.',
+    you: (
+      <>
+        People who want to volunteer can find you.{' '}
+        {adminGuide('idealist-organization', 'How to set up Idealist')}
+      </>
+    ),
+  },
+  {
+    title: 'A Facebook Page and a LinkedIn Page for the charity (every organization)',
+    us: 'We check that what your Pages say matches what you put on your application.',
+    you: (
+      <>
+        Supporters, volunteers and businesses can find you and see what you do.{' '}
+        {adminGuide('facebook', 'How to make a Facebook Page')} and{' '}
+        {adminGuide('linkedin', 'how to make a LinkedIn Page')}
+      </>
+    ),
+  },
+  {
+    title:
+      'Email with Microsoft or Google (501(c)(3) organizations; other groups once the IRS approves them)',
+    us: 'Your email doesn’t depend on your website or on us, so a change to one can’t stop the other. We also know both services well enough to help you.',
+    you: (
+      <>
+        Free email at your own domain, with shared files and calendars. Mail from your own domain
+        also looks more official to donors than a personal address. Compare{' '}
+        <Link href="/m365-email-guide/" className={linkClass}>
+          Microsoft 365
+        </Link>{' '}
+        and{' '}
+        <Link href="/google-for-nonprofits-guide/" className={linkClass}>
+          Google Workspace
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    title:
+      'An account in our application system, and a Zeffy donation form (the form is required for 501(c)(3) organizations)',
+    us: 'You apply through your own account, which cuts down on spam and keeps your answers in one place. A working Zeffy form shows us that your charity can take gifts in its own name.',
+    you: (
+      <>
+        The form becomes the Donate button on your website. Zeffy charges your charity no fees and
+        emails each donor a receipt.{' '}
+        <Link href="/zeffy-donations-guide/" className={linkClass}>
+          How to set up Zeffy
+        </Link>
+      </>
+    ),
+  },
+]
+
+/** What FFC checks itself, from the application. */
+const INTERNAL_CHECKS: Check[] = [
+  {
+    title: 'Three named officers',
+    us: 'Your Chair, Secretary and Treasurer are each named, with a working personal LinkedIn profile. That shows us real people run the charity, and that it doesn’t rest on one person.',
+    you: (
+      <>
+        Donors can see who leads you, because all three appear on your website.{' '}
+        <Link href="/501c3/help/board-requirements/" className={linkClass}>
+          What we ask of your board
+        </Link>
+      </>
+    ),
+  },
+  {
+    title: 'A website maintainer with a GitHub account',
+    us: 'We know who will look after the website once it is live, and whom to ask about it.',
+    you: (
+      <>
+        Your charity can change its own website, with an AI assistant doing the work.{' '}
+        {adminGuide('github-account', 'How to create a GitHub account')}
+      </>
+    ),
+  },
+  {
+    title: 'Size and funding',
+    us: 'We check that you take in less than $1 million a year, and that federal grants or contracts aren’t most of your funding. That keeps our volunteers with the charities that need them most.',
+    you: 'You know before you apply whether our free program is for you.',
+  },
+  {
+    title: 'The website content on your application',
+    us: 'We read your answers to check that they describe a real charity, and that they match your mission.',
+    you: 'A volunteer builds your website from these answers, so clear ones give you a better website.',
+  },
+  {
+    title: 'Who you help',
+    us: (
+      <>
+        We look at the people and places you serve. We use your application, your Candid profile,
+        your yearly IRS filing (Form 990) and your{' '}
+        <a href="https://nccs.urban.org/publication/irs-activity-codes" className={linkClass}>
+          NTEE code
+        </a>
+        . We also look at how your work fits the{' '}
+        <a href="https://sdgs.un.org/goals" className={linkClass}>
+          United Nations’ 17 goals
+        </a>
+        .
+      </>
+    ),
+    you: 'Donors and volunteers who care about the same people can see that you serve them.',
+  },
+]
+
+const CheckList: React.FC<{ checks: Check[]; start?: number }> = ({ checks, start = 1 }) => (
+  <ol start={start} className="list-decimal list-inside">
+    {checks.map((check) => (
+      <li key={check.title} className="text-[14px] font-[500] text-[#666] leading-[24px] pb-[1em]">
+        <strong className={strong}>{check.title}</strong>
+        <ul className="list-disc list-inside ml-8 mt-2 space-y-1">
+          <li>
+            <strong className={strong}>Our Benefit:</strong> {check.us}
+          </li>
+          <li>
+            <strong className={strong}>Charity’s Benefit:</strong> {check.you}
+          </li>
+        </ul>
+      </li>
+    ))}
+  </ol>
+)
 
 export default function CharityValidationGuide() {
   return (
@@ -11,14 +181,22 @@ export default function CharityValidationGuide() {
           Processes
         </h1>
 
-        <section className="">
+        <section>
           <h2 className="text-[26px] font-[500] text-[#333] pb-[5px]">Introduction</h2>
           <p className="text-[14px] font-[500] text-[#666] leading-[24px] pb-[1em]">
             Effective validation of charitable entities is not only pivotal for the credibility and
             integrity of the charity but also brings significant value to both the validating
-            organization and the charity being validated. This expanded guide delves into the mutual
-            benefits derived from each step of the validation process, emphasizing how these steps
-            foster trust, enhance reputation, and facilitate growth for all parties involved.
+            organization and the charity being validated. These are the checks we make on every
+            charity that applies to us, and how each one helps both of us. What the application asks
+            for, field by field, is on the{' '}
+            <Link href="/501c3/" className={linkClass}>
+              501(c)(3)
+            </Link>{' '}
+            and{' '}
+            <Link href="/pre501c3/" className={linkClass}>
+              pre-501(c)(3)
+            </Link>{' '}
+            pages.
           </p>
         </section>
 
@@ -26,249 +204,20 @@ export default function CharityValidationGuide() {
           <h2 className="text-[22px] font-[500] text-[#333] pb-[5px]">
             External Trusted Validation Sources
           </h2>
-          <ol className="list-decimal list-inside">
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                501c3 Status Verification via GuideStar (Only Approves 501c3)
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong> By
-                  using the GuideStar profile for 501c3 status verification, our organization aligns
-                  itself with a respected authority in non-profit transparency. This association
-                  strengthens our reputation as a diligent and responsible entity in the
-                  philanthropic sector.{' '}
-                  <span className="font-[700] underline">
-                    It also ensures that we can check the NTEE codes to match mission alignment.
-                  </span>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  For the charity, achieving validation through GuideStar enhances its credibility
-                  and visibility. It reassures donors and stakeholders of its legal compliance and
-                  ethical standing, potentially increasing funding opportunities.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                TechSoup Validation for Legal Entity Confirmation (Accepts 501(c)(3) and
-                pre-501(c)(3) organizations, US only)
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  TechSoup validation reflects positively on our diligence and thoroughness.{' '}
-                  <p className="font-[700] underline">
-                    It also demonstrates that other “charities for charities” exist that charge high
-                    fees for services that we can offer for free if they qualify.
-                  </p>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  Charities benefit from TechSoup’s validation by gaining access to a network of
-                  technology resources and support. This validation can help them improve their
-                  operational efficiency and tech capabilities, essential for modern non-profits.
-                  One core service here is the QuickBooks discount can only be obtained from
-                  TechSoup.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Idealist (formerly VolunteerMatch) Engagement for Validation (Only approves 501c3)
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Involving Idealist in the validation process shows our organization’s dedication
-                  to community engagement and active volunteerism. This partnership broadens our
-                  scope beyond financial and legal metrics to include on-ground impacts.{' '}
-                  <p className="font-[700] underline">
-                    It also confirms they can source technical volunteers to help using FEC
-                    services.
-                  </p>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  For charities, being validated through Idealist can enhance their reputation as
-                  active community participants. It can lead to an increase in volunteer engagement
-                  and a stronger connection with local communities.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Verified Nonprofit Facebook Page (Accepts 501(c)(3) and pre-501(c)(3) organizations,
-                US only)
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Requiring charities to have a verified nonprofit Facebook page ensures they
-                  maintain a professional and transparent digital presence. This step reflects our
-                  organization’s commitment to modern communication standards and social media
-                  engagement, which is increasingly important in the digital era.{' '}
-                  <p className="font-[700] underline">
-                    It also validates the public information of the charity matches what was
-                    submitted on our forms.
-                  </p>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  For charities, a verified Facebook page not only enhances their online credibility
-                  but also expands their outreach and engagement capabilities. It provides a
-                  platform for effective communication with supporters, increased visibility for
-                  campaigns, and a reliable source of information for the public.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Email Services Hosted by Microsoft (US 501(c)(3) organizations; pre-501(c)(3) groups
-                once the IRS approves their 501(c)(3))
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Mandating that charities host their email services with established providers like
-                  Microsoft underscores our emphasis on operational security and efficiency. It
-                  demonstrates our recognition of the importance of reliable and secure digital
-                  communication in the nonprofit sector.{' '}
-                  <p className="font-[700] underline">
-                    It also protects our servers from IP email blacklists.
-                  </p>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  By using professional email services provided by Microsoft, charities gain access
-                  to a suite of tools that enhance their productivity and collaboration
-                  capabilities. It ensures a higher level of security and professionalism in their
-                  communications, which is crucial for building trust with stakeholders and
-                  maintaining efficient internal operations.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Use of WHMCS System and PayPal for Further Validation (Accepts 501(c)(3) and
-                pre-501(c)(3) organizations, US only)
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong> The
-                  integration of WHMCS and PayPal in our validation process exhibits our focus on
-                  financial integrity and operational security. This approach reassures our
-                  stakeholders of our comprehensive and modern validation methods that are required
-                  in the “Know Your Customer” US laws.{' '}
-                  <p className="font-[700] underline">
-                    It also reduces all spam, requests into the system as it requires account
-                    creation that can’t be done by bots.
-                  </p>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  Charities gain by demonstrating their capability to handle financial transactions
-                  securely and efficiently. This can build donor confidence and facilitate smoother
-                  financial operations. This also is needed to accept funds on the website via a
-                  Donate Now button.
-                </li>
-              </ol>
-            </li>
-          </ol>
+          <CheckList checks={EXTERNAL_CHECKS} />
         </section>
 
         <section className="pb-[1em]">
           <h2 className="text-[22px] font-[500] text-[#333] pb-[5px]">Internal Validation Steps</h2>
-          <ol start={7} className="list-decimal list-inside text-gray-700">
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Cost / Funding Analysis for Small Charities
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Conducting cost analysis for charities showcases our attention to detail and our
-                  commitment to supporting charities of all sizes. This approach reflects our
-                  inclusivity and thorough understanding of the non-profit sector’s diversity.
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  Smaller charities can use this analysis to showcase their resourcefulness and
-                  financial prudence. It can also guide them in optimizing their operations, making
-                  them more appealing to frugal donors.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Content Review of Charity Websites Form Responses
-              </strong>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Reviewing the content of charity websites form responses demonstrates our holistic
-                  approach to validation, ensuring that charities align in practice and
-                  communication with their missions. This thoroughness adds depth to our validation
-                  process.
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  A charity benefits from this review by receiving feedback on their public
-                  messaging and alignment with their mission. This can enhance their public image
-                  and help attract supporters who are aligned with their cause.
-                </li>
-              </ol>
-            </li>
-
-            <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
-              <strong className="text-[#666] text-[14px] font-[700]">
-                Target Demographic Assessment
-              </strong>
-              <a href="https://sdgs.un.org/goals" className="text-[#0567B1] underline">
-                (THE 17 GOALS | Sustainable Development (un.org))
-              </a>
-              <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Our Benefit:</strong>{' '}
-                  Assessing a charity’s focus on specific demographics or underserved communities
-                  underscores our dedication to impact-driven philanthropy. This reflects our
-                  understanding of the complexities and nuances in the non-profit sector. We check
-                  this based on self-reported data in the Intake Forms and the GuideStar profile
-                  pages National Taxonomy of Exempt Entities (NTEE) Code IRS 1040 Legal status{' '}
-                  <a
-                    href="https://nccs.urban.org/publication/irs-activity-codes"
-                    className="text-[#0567B1] underline"
-                  >
-                    (IRS Activity Codes | National Center for Charitable Statistics (urban.org))
-                  </a>
-                </li>
-                <li>
-                  <strong className="text-[#666] text-[14px] font-[700]">Charity’s Benefit:</strong>{' '}
-                  Charities benefit by highlighting their specialized impact and commitment to
-                  serving niche or marginalized communities. This can attract donors and volunteers
-                  who are passionate about these specific causes.
-                </li>
-              </ol>
-            </li>
-          </ol>
+          <CheckList checks={INTERNAL_CHECKS} start={EXTERNAL_CHECKS.length + 1} />
         </section>
 
         <section className="mb-10">
           <h2 className="text-[26px] font-[500] text-[#333] pb-[5px]">Conclusion</h2>
           <p className="text-[14px] font-[500] text-[#666] leading-[24px]">
-            The mutual benefits of a comprehensive charity validation process are clear. For the
-            validating organization, it enhances credibility, thoroughness, and a reputation for
-            integrity. For charities, it offers opportunities for growth, improved operations, and
-            increased trust among stakeholders. By adopting a multi-faceted validation approach, we
-            ensure that our partnerships are with entities that are not only compliant but also
-            effective, impactful, and aligned with the highest standards of non-profit excellence.
+            These checks protect donors, volunteers and the charities we already support. They also
+            leave your charity better prepared, because funders and other programs ask for many of
+            the same things.
           </p>
         </section>
       </div>

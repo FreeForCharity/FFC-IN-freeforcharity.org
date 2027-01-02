@@ -38,9 +38,9 @@ const index = () => {
             data-font="raleway-font"
           >
             Today we deliver each charity a free, professionally built website—a fast, secure GitHub
-            Pages static site built with AI development agents (Claude and GitHub Copilot)—plus free
-            .org domains and Microsoft 365. WordPress hosting remains available as a labeled legacy
-            option for existing sites.
+            Pages static site built with AI development agents (Claude, Codex, Google Antigravity,
+            GitHub Copilot and Meta Muse)—plus free .org domains and Microsoft 365. WordPress
+            hosting remains available as a labeled legacy option for existing sites.
           </p>
           <div className="mt-[20px] max-w-[560px] mx-auto">
             <AdminGuideLink

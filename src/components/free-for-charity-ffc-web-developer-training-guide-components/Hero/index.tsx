@@ -63,12 +63,12 @@ const Index = () => {
           <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">
             FFC now builds every new charity website as a fast, secure{' '}
             <span className="font-[600] text-[#1c2a38]">static site hosted on GitHub Pages</span>.
-            Sites are developed with AI development agents (Claude and GitHub Copilot), built as a
-            Next.js static export from one of two FFC templates, and deployed automatically through
-            GitHub Actions, with domains managed in Cloudflare. This is the workflow you should
-            follow for all new charity sites. The InterServer / DirectAdmin / WordPress workflow in
-            the later sections is retained only as a legacy reference for sites that have not yet
-            migrated.
+            Sites are developed with AI development agents (Claude, Codex, Google Antigravity,
+            GitHub Copilot and Meta Muse), built as a Next.js static export from one of two FFC
+            templates, and deployed automatically through GitHub Actions, with domains managed in
+            Cloudflare. This is the workflow you should follow for all new charity sites. The
+            InterServer / DirectAdmin / WordPress workflow in the later sections is retained only as
+            a legacy reference for sites that have not yet migrated.
           </p>
 
           <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-10 mb-4">
@@ -135,8 +135,9 @@ const Index = () => {
             </li>
             <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Domain via WHMCS:</span> only after the
-              site is validated live does the charity order their free .org domain through the FFC
-              Hub — the order form requires the live GitHub Pages URL (that is the funding gate).
+              site is validated live and someone from the charity has accepted the GitHub invitation
+              does the charity order their free .org domain through the FFC Hub — the order form
+              requires the live GitHub Pages URL (that is the funding gate).
             </li>
             <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Email last:</span> Microsoft 365 or Google
@@ -182,10 +183,9 @@ const Index = () => {
             </li>
             <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">AI-assisted development:</span> Pages and
-              components are authored with AI development agents —{' '}
-              <span className="font-[600] text-[#1c2a38]">Claude</span> and{' '}
-              <span className="font-[600] text-[#1c2a38]">GitHub Copilot</span> — which deliver
-              professional sites faster and keep quality consistent across every charity.
+              components are written with AI development agents, such as Claude, Codex, Google
+              Antigravity, GitHub Copilot and Meta Muse, which deliver professional sites faster and
+              keep quality consistent across every charity.
             </li>
             <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Build &amp; deploy:</span>{' '}
@@ -515,18 +515,15 @@ const Index = () => {
             {/* Step 2 */}
             <li className="pl-[0.5rem] text-[14px] font-[500] text-[#333d47] leading-[26px]">
               <span className="font-[600] text-[#1c2a38]">Create a Cloudflare Account: </span>
-              Assist the charity in setting up a Cloudflare account using their organizational
-              email, e.g.,
-              <code className="bg-[#f1f3f5] text-[#B82B5A] py-[0.3em] px-[0.5em] rounded-[6px] text-[0.9em] ml-1">
-                charityname@outlook.com
-              </code>
+              Ask each person who needs access to create a free Cloudflare account as themselves,
+              with their own email. They don’t add the charity’s domain to it.
             </li>
 
             {/* Step 3 */}
             <li className="pl-[0.5rem] text-[14px] font-[500] text-[#333d47] leading-[26px]">
               <span className="font-[600] text-[#1c2a38]">Grant Domain Permissions: </span>
               In the Cloudflare dashboard, add the charity’s domain and assign the “Domain Admin”
-              role to the organizational account.
+              role to each person’s own account.
             </li>
 
             {/* Step 4 */}
@@ -569,9 +566,8 @@ const Index = () => {
                   Enter the charity’s domain name. Microsoft 365 will detect missing DNS records.
                 </li>
                 <li>
-                  When prompted, choose the option to use your Cloudflare account credentials. Enter
-                  your Cloudflare username and password so Microsoft 365 can automatically add the
-                  necessary DNS records.
+                  Copy the records Microsoft 365 shows and add them yourself in the FFC Cloudflare
+                  account. Don’t type a Cloudflare password into Microsoft 365.
                 </li>
                 <li>
                   Once the records are added, verify the domain within the Microsoft 365 portal.
@@ -1266,8 +1262,7 @@ const Index = () => {
               Follow the setup wizard to create a property for the charitys website.
             </li>
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
-              Install the Tawk.to WordPress plugin or add the provided JavaScript snippet to the
-              websites footer.
+              Ask your AI assistant to add the Tawk.to code to the website.
             </li>
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               Customize the chat widgets appearance and settings in the Tawk.to dashboard.
@@ -1295,7 +1290,7 @@ const Index = () => {
         <section id="section9" className="mb-6">
           <ol className="list-decimal list-inside" start={9}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              Azure AI Language (Custom Question Answering)
+              Azure AI Language (Custom Question Answering), legacy
             </li>
           </ol>
 
@@ -1388,9 +1383,9 @@ const Index = () => {
               for alternate perspectives and troubleshooting tips.
             </li>
             <li className="pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
-              For setting up the email connection in Microsoft 365, remember that Microsoft’s admin
-              portal now allows you to leverage your Cloudflare credentials to automatically insert
-              the required MX, SPF, and DKIM records, streamlining the verification process.
+              For setting up the email connection in Microsoft 365, Microsoft’s admin portal may
+              offer to sign in to Cloudflare and add the MX, SPF, and DKIM records for you. Say no,
+              and add them yourself in the FFC Cloudflare account.
             </li>
           </ul>
 

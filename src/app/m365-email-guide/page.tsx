@@ -26,17 +26,19 @@ export default function M365EmailGuide() {
             Gmail) is the single biggest credibility upgrade a small nonprofit can make — donors,
             grantmakers, and platforms like Google and Candid all treat it as a trust signal.
             Microsoft grants qualified nonprofits{' '}
-            <strong>Microsoft 365 Business Basic for free (up to 300 users)</strong>, and Free For
-            Charity helps you claim it. This is the most common thing charities ask us for, so here
-            is the whole path.
+            <strong>Microsoft 365 Business Basic for free</strong>, for up to 300 paid staff and
+            unpaid leaders, such as your board. Other volunteers need a paid plan or a free guest
+            account. Free For Charity helps you claim it. This is the most common thing charities
+            ask us for, so here is the whole path.
           </p>
 
           <h2 className={h2}>Step 1 — Check eligibility</h2>
           <p>
-            Microsoft&rsquo;s nonprofit grant covers 501(c)(3) organizations (and equivalents).
-            You&rsquo;ll need your EIN and legal organization details. If you&rsquo;re pre-501c3,
-            start with our <Link href="/pre501c3/">Pre-501c3 onboarding</Link> — you can get your
-            website built and prepare everything else while your determination is pending.
+            Microsoft&rsquo;s nonprofit grant covers 501(c)(3) organizations. Other 501(c) types,
+            such as a 501(c)(19) veterans post, don&rsquo;t qualify. You&rsquo;ll need your EIN and
+            legal organization details. If you&rsquo;re pre-501c3, start with our{' '}
+            <Link href="/pre501c3/">Pre-501c3 onboarding</Link> — you can get your website built and
+            prepare everything else while your determination is pending.
           </p>
 
           <h2 className={h2}>Step 2 — Have a domain ready</h2>
@@ -67,8 +69,8 @@ export default function M365EmailGuide() {
               address, and your new domain-based contact if you have one).
             </li>
             <li>
-              Microsoft validates your nonprofit status through its verification partner — this
-              usually takes from a few hours to a few business days.
+              Microsoft validates your nonprofit status through its verification partner — allow 3
+              to 7 business days, or longer if it asks for more proof.
             </li>
             <li>
               Once approved, activate the <strong>Microsoft 365 Business Basic (Nonprofit)</strong>{' '}
@@ -98,8 +100,9 @@ export default function M365EmailGuide() {
           <h2 className={h2}>Step 5 — Create mailboxes and turn on MFA</h2>
           <ul>
             <li>
-              Create a mailbox per person, plus shared addresses like <em>info@</em> and{' '}
-              <em>donations@</em> (shared mailboxes are free and don&rsquo;t use a license).
+              Create a mailbox for each board member and paid staff member, plus shared addresses
+              like <em>info@</em> and <em>donations@</em> (shared mailboxes are free and don&rsquo;t
+              use a license).
             </li>
             <li>
               Turn on <strong>multi-factor authentication for every account</strong> before you do
@@ -110,7 +113,7 @@ export default function M365EmailGuide() {
           </ul>
 
           <AdminGuideLink
-            href={ffcAdminUrl('/guides/microsoft-365-email/')}
+            href={ffcAdminUrl('/guides/microsoft-365-organization/')}
             description="This page is the orientation. The authoritative click-by-click workflow (kept current by the volunteers who do this weekly) lives on FFC Admin:"
           />
 
@@ -133,11 +136,12 @@ export default function M365EmailGuide() {
 
           <h2 className={h2}>What this unlocks next</h2>
           <p>
-            With domain email in place you can claim{' '}
-            <Link href="/google-for-nonprofits-guide/">Google for Nonprofits</Link> (Ad Grants),
-            register for a <Link href="/guidestar-guide/">Candid Seal of Transparency</Link>, and
-            accept <Link href="/zeffy-donations-guide/">fee-free online donations</Link> — each one
-            asks for an email at your domain.
+            With email at your own domain you can apply for{' '}
+            <Link href="/google-for-nonprofits-guide/">Google for Nonprofits</Link> (Ad Grants) with
+            a charity address. You don&rsquo;t need it for a{' '}
+            <Link href="/guidestar-guide/">Candid Seal of Transparency</Link> or for{' '}
+            <Link href="/zeffy-donations-guide/">Zeffy donations</Link>. Do those before you apply
+            to us.
           </p>
 
           <p className="mt-8">

@@ -6,7 +6,9 @@ test('volunteer office hours is discoverable and protects joining details', asyn
   for (const route of ['/volunteer/', '/volunteer-onboarding-guide/']) {
     await page.goto(route)
     if (route === '/volunteer-onboarding-guide/') {
-      await expect(page.locator('main').getByText(/access require separate approval/)).toBeVisible()
+      await expect(
+        page.locator('main').getByText(/change a site: that needs separate approval/)
+      ).toBeVisible()
     }
     await expect(page.locator('main').getByRole('link', { name: title })).toHaveAttribute(
       'href',
@@ -44,7 +46,10 @@ test('volunteer office hours is discoverable and protects joining details', asyn
   await expect(main.getByText(/participant consent/)).toBeVisible()
   await expect(main.getByRole('heading', { name: 'Before you join (optional)' })).toBeVisible()
   const resources = [
-    ['Find a task on the live work board', 'https://ffcadmin.org/agentic-os/board/'],
+    [
+      'Find a first task on our practice site',
+      'https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
+    ],
     ['Contribution guidance', '/contribute/'],
     ['First-two-weeks onboarding guide', '/volunteer-onboarding-guide/'],
     ['Developer environment setup', 'https://ffcadmin.org/developer-environment-setup/'],

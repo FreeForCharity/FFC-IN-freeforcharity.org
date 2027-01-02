@@ -80,7 +80,8 @@ const ChooseYourTemplate = () => {
                 data-font="raleway-font"
               >
                 Both paths end the same way — your site validated live on its free GitHub Pages
-                address, which unlocks your free .org domain.
+                address, which unlocks your free .org domain. Someone from your charity must also
+                accept our GitHub invitation.
               </p>
               <div className="mt-auto flex flex-col gap-[12px]">
                 <a

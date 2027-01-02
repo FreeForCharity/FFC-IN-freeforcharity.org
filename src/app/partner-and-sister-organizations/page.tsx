@@ -63,11 +63,8 @@ const PartnerOrganizationsPage = () => {
             data-font="lato-font"
           >
             Looking for which tools to start with? See{' '}
-            <Link
-              href="/free-for-charitys-tools-for-success/"
-              className="text-[#0567B1] underline font-[600]"
-            >
-              Free For Charity&apos;s tools for success
+            <Link href="/techstack/" className="text-[#0567B1] underline font-[600]">
+              Free For Charity&apos;s tech stack
             </Link>
             .
           </p>

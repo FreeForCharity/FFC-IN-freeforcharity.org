@@ -49,19 +49,19 @@ split "Time Commitment" / "Commitment Details"):
 
 ### House defaults (apply to every role unless the role overrides them)
 
-| Field                                   | Default value                                                                                                                |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Recurrence                              | Recurring                                                                                                                    |
-| Time Commitment                         | A few hours per week                                                                                                         |
-| Commitment Details                      | At least 100 hours per year; flexible, self-scheduled; long-term encouraged.                                                 |
-| Volunteers Needed                       | Multiple                                                                                                                     |
-| Age Requirement                         | 18 or older                                                                                                                  |
-| Long-term opportunity                   | Yes                                                                                                                          |
-| Location                                | Remote (United States) — FFC operates hybrid from State College, PA                                                          |
-| Associated Location                     | Free For Charity, 301 Science Park Road, Suite 119, State College, PA 16803                                                  |
-| Cause Areas                             | Science & Technology (+ role-specific below)                                                                                 |
-| How to apply                            | Apply through Idealist                                                                                                       |
-| How to start (put in every Description) | "There is no training to finish first. Text FFC at 520-222-8104 or pick a first task: https://freeforcharity.org/volunteer/" |
+| Field                                   | Default value                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Recurrence                              | Recurring                                                                                |
+| Time Commitment                         | A few hours per week                                                                     |
+| Commitment Details                      | At least 100 hours per year; flexible, self-scheduled; long-term encouraged.             |
+| Volunteers Needed                       | Multiple                                                                                 |
+| Age Requirement                         | 18 or older                                                                              |
+| Long-term opportunity                   | Yes                                                                                      |
+| Location                                | Remote (United States) — FFC operates hybrid from State College, PA                      |
+| Associated Location                     | Free For Charity, 301 Science Park Road, Suite 119, State College, PA 16803              |
+| Cause Areas                             | Science & Technology (+ role-specific below)                                             |
+| How to apply                            | Apply through Idealist                                                                   |
+| How to start (put in every Description) | "There is no training to finish first. Sign up at https://freeforcharity.org/volunteer/" |
 
 ---
 
@@ -184,8 +184,8 @@ The values below are the suggested refresh.
   (MOVSM)** plus all the benefits of your chosen role; hours tracked via self-report +
   board attestation.
 - **Description:** Serving or a veteran? Contribute in any FFC role and track
-  qualifying volunteer hours toward MOVSM recognition. Text FFC at 520-222-8104 to find
-  your fit. _How to start (above)._ Details:
+  qualifying volunteer hours toward MOVSM recognition. Sign up at
+  https://freeforcharity.org/volunteer/military-volunteers/. _How to start (above)._ Details:
   https://ffcadmin.org/volunteer/military-volunteers/ · Eligibility:
   https://ffcadmin.org/movsm/
 

@@ -25,7 +25,6 @@ import AboutUs from '../../src/app/about-us/page'
 import Blog from '../../src/app/blog/page'
 import CaseStudies from '../../src/app/charity-and-nonprofit-case-studies/page'
 import ServiceDirectory from '../../src/app/charity-and-nonprofit-service-and-consultant-directory/page'
-import TechnologyDirectory from '../../src/app/charity-and-nonprofit-technology-directory/page'
 import CharityValidationGuide from '../../src/app/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes/page'
 import Consulting from '../../src/app/consulting/page'
 import ContactUs from '../../src/app/contact-us/page'
@@ -39,7 +38,6 @@ import FreeCharityWebHosting from '../../src/app/free-charity-web-hosting/page'
 import FfcDonationPolicy from '../../src/app/free-for-charity-donation-policy/page'
 import EndowmentFund from '../../src/app/free-for-charity-endowment-fund/page'
 import WebDeveloperTrainingGuide from '../../src/app/free-for-charity-ffc-web-developer-training-guide/page'
-import ToolsForSuccess from '../../src/app/free-for-charitys-tools-for-success/page'
 import FreeTrainingPrograms from '../../src/app/free-training-programs/page'
 import GuidestarGuide from '../../src/app/guidestar-guide/page'
 import HelpForCharities from '../../src/app/help-for-charities/page'
@@ -62,7 +60,6 @@ const pages: [string, React.ComponentType][] = [
   ['Blog', Blog],
   ['Case Studies', CaseStudies],
   ['Service & Consultant Directory', ServiceDirectory],
-  ['Technology Directory', TechnologyDirectory],
   ['Charity Validation Guide', CharityValidationGuide],
   ['Consulting', Consulting],
   ['Contact Us', ContactUs],
@@ -76,7 +73,6 @@ const pages: [string, React.ComponentType][] = [
   ['FFC Donation Policy', FfcDonationPolicy],
   ['Endowment Fund', EndowmentFund],
   ['Web Developer Training Guide', WebDeveloperTrainingGuide],
-  ['Tools for Success', ToolsForSuccess],
   ['Free Training Programs', FreeTrainingPrograms],
   ['GuideStar Guide', GuidestarGuide],
   ['Help for Charities', HelpForCharities],

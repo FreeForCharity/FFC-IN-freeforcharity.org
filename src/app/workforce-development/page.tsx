@@ -8,13 +8,13 @@ import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 export const metadata = pageMetadata({
   title: 'Workforce Development',
   description:
-    'Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot)—and programming. Build your skills while helping charities.',
+    'Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse)—and programming. Build your skills while helping charities.',
   canonical: '/workforce-development/',
 })
 
 const webDevSkills = [
   'Building GitHub Pages static sites (Next.js, React, Tailwind CSS)',
-  'AI-assisted website development (Claude and GitHub Copilot)',
+  'AI-assisted website development (Claude, Codex, Google Antigravity, GitHub Copilot and Meta Muse)',
   'Website Maintenance',
   'Content Creation',
   'Form Creation',

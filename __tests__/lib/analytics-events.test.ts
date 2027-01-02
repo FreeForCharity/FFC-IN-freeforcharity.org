@@ -78,6 +78,14 @@ describe('classifyConversionHref', () => {
       }
     )
 
+    it.each([
+      'https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity',
+      'https://www.zeffy.com/ticketing/volunteer-with-free-for-charity/',
+      'https://www.zeffy.com/embed/ticketing/volunteer-with-free-for-charity?modal=true',
+    ])('counts the volunteer form as a sign-up, not a donation (%s)', (href) => {
+      expect(classifyConversionHref(href)?.event).toBe(CONVERSION_EVENTS.VOLUNTEER_APPLY)
+    })
+
     it('does not classify a text to another number', () => {
       expect(classifyConversionHref('sms:+15551234567')).toBeNull()
     })

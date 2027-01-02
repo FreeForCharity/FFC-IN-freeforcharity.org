@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import AccordionItem from '@/components/ui/Accordian'
+import { hubUrl } from '@/lib/config'
+import { FFC_SMS_HREF, FFC_SUPPORT_EMAIL, FFC_TEXT_NUMBER } from '@/data/charity-terms'
 
 // The ten most-repeated questions from the full census of FFC's support
 // conversations (2023–2025), each answered with a link to the guide that
@@ -13,6 +15,10 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         qualified 501(c)(3)s nothing, and FFC handles the technical DNS steps for you. Follow the{' '}
         <Link href="/m365-email-guide/" className="text-[#0567B1] underline">
           M365 email guide
+        </Link>
+        . Google Workspace is free too, and it covers all your volunteers. See the{' '}
+        <Link href="/google-for-nonprofits-guide/" className="text-[#0567B1] underline">
+          Google for Nonprofits guide
         </Link>
         .
       </>
@@ -52,7 +58,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         Your website comes first: it takes 2–6 weeks depending mostly on how complete your
         application is (the application collects your site content), and goes live on its free
         GitHub Pages address. Once it&rsquo;s validated, your domain lands the same week, and email
-        a few days after that. The full picture is in{' '}
+        follows once Microsoft or Google approves you. The full picture is in{' '}
         <Link
           href="/getting-started-checklist/#onboarding-journey"
           className="text-[#0567B1] underline"
@@ -64,15 +70,28 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
-    question: 'Our website needs a change — who do we ask, and how fast is it?',
+    question: 'Our website needs a change — who does it, and how fast is it?',
     answer: (
       <>
-        Send change requests through the{' '}
-        <Link href="/contact-us/" className="text-[#0567B1] underline">
-          contact page
-        </Link>{' '}
-        with the page address and the exact text/image changes. Volunteers usually turn small
-        changes around within days; a silent week means a message slipped through — please nudge us.
+        Your site&rsquo;s maintainer asks an AI assistant for the change, reads it and publishes it,
+        often the same day. See{' '}
+        <a href="https://ffcadmin.org/site-owner/" className="text-[#0567B1] underline">
+          how to edit your charity&rsquo;s website
+        </a>
+        . If you run into a problem, open a ticket in{' '}
+        <a href={hubUrl()} className="text-[#0567B1] underline">
+          your client area
+        </a>
+        , or email{' '}
+        <a href={`mailto:${FFC_SUPPORT_EMAIL}`} className="text-[#0567B1] underline">
+          {FFC_SUPPORT_EMAIL}
+        </a>
+        , which opens one too. Give the page address and what you want changed. If that
+        doesn&rsquo;t solve it, text Clarke Moyer at{' '}
+        <a href={FFC_SMS_HREF} className="text-[#0567B1] underline">
+          {FFC_TEXT_NUMBER}
+        </a>
+        .
       </>
     ),
   },
@@ -94,8 +113,12 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'Our email/website seems down — what do we check first?',
     answer: (
       <>
-        First check whether it&rsquo;s just you (try another device/network). Then contact us with
-        what you saw and when — DNS and hosting issues are usually fixable the same day. The{' '}
+        First check whether it&rsquo;s just you (try another device/network). If it&rsquo;s down for
+        everyone, text Clarke Moyer right away at{' '}
+        <a href={FFC_SMS_HREF} className="text-[#0567B1] underline">
+          {FFC_TEXT_NUMBER}
+        </a>{' '}
+        with what you saw and when. The{' '}
         <Link href="/charity-security-guide/" className="text-[#0567B1] underline">
           security guide
         </Link>{' '}
@@ -121,8 +144,9 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         It&rsquo;s the nonprofit transparency badge funders check before giving. Earning Gold or
-        Platinum takes a few hours once and ~30 minutes a year after that — and FFC requires at
-        least a claimed profile during validation. Walkthrough:{' '}
+        Platinum takes a few hours once and ~30 minutes a year after that — and a 501(c)(3) needs at
+        least Gold before it applies to FFC. Pre-501(c)(3) groups don&rsquo;t need one yet.
+        Walkthrough:{' '}
         <Link href="/guidestar-guide/" className="text-[#0567B1] underline">
           GuideStar guide
         </Link>
@@ -140,11 +164,12 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <Link href="/pre501c3/" className="text-[#0567B1] underline">
           Pre-501c3 onboarding
         </Link>{' '}
-        and keep the{' '}
+        and read the{' '}
         <Link href="/irs-990n-filing-guide/" className="text-[#0567B1] underline">
           990-N guide
         </Link>{' '}
-        for after your approval.
+        now. Unless you are a church, the IRS expects a yearly notice even while your application is
+        waiting.
       </>
     ),
   },

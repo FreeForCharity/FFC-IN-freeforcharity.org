@@ -21,7 +21,7 @@ The website consists of **35 page routes** covering:
 
 - **Main pages**: Home, About Us, Contact Us
 - **Program pages**: 501c3, Pre-501c3, Help for Charities, Domains, Free Charity Web Hosting, Endowment Fund
-- **Resource pages**: Tools for Success, GuideStar Guide, Validation Guide, Onboarding Guide
+- **Resource pages**: GuideStar Guide, Validation Guide, Onboarding Guide
 - **Training pages**: Volunteer Proving Ground, Web Developer Training, Service Delivery Stages, Tech Stack
 - **Policy pages**: Privacy Policy, Terms of Service, Cookie Policy, Donation Policy, Vulnerability Disclosure, Security Acknowledgements
 - **Action pages**: Donate, Volunteer
@@ -480,7 +480,6 @@ The website consists of 35 page routes organized as follows:
 
 ### Resource & Training Pages
 
-- `/free-for-charitys-tools-for-success` - Tools and resources
 - `/guidestar-guide` - GuideStar profile guide
 - `/charity-validation-guide-ensuring-mutual-benefit-through-comprehensive-validation-processes` - Validation guide
 - `/online-impacts-onboarding-guide` - Onboarding process guide

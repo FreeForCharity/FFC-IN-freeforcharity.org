@@ -104,7 +104,7 @@ const config: WizardConfig = {
     {
       id: 'contributor',
       title: 'Start with one pull request',
-      body: 'No commitment needed: pick a “good first issue” in our open-source repos and ship something small for a real charity today. If it feels good, a role will find you.',
+      body: 'Sign up on our volunteer page and join our GitHub organization, which costs nothing. Then claim a “good first issue” on our practice site and send one small change. If it feels good, a role will find you.',
       links: [
         { label: 'Contribute on GitHub', href: '/contribute/' },
         { label: 'Volunteer onboarding guide', href: '/volunteer-onboarding-guide/' },

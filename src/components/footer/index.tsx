@@ -112,10 +112,7 @@ const Footer: React.FC = () => {
               { name: 'Edit My Site', href: SITE_OWNER_URL },
               { name: 'Service Status', href: '/status' },
               { name: 'Workforce Development', href: '/workforce-development' },
-              {
-                name: 'Charity Technology Directory',
-                href: '/charity-and-nonprofit-technology-directory',
-              },
+              { name: 'Tech Stack', href: '/techstack' },
               {
                 name: 'Service & Consultant Directory',
                 href: '/charity-and-nonprofit-service-and-consultant-directory',

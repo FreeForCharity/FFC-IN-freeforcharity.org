@@ -15,7 +15,7 @@ export const FFC_OFFICE_HOURS = 'Every day, 11 AM to 10 PM Eastern, then voicema
 /** Clarke Moyer's direct number (text or call), and the only one that takes texts. */
 export const FFC_TEXT_NUMBER = '520-222-8104'
 export const FFC_TEL_HREF = 'tel:+15202228104'
-/** Opens a text message to FFC: the one sign-up action for every volunteer role. */
+/** Opens a text message to FFC, for questions. Volunteers sign up on VOLUNTEER_FORM_URL. */
 export const FFC_SMS_HREF = 'sms:+15202228104'
 /**
  * The same link with the message already typed, so the person only adds their
@@ -23,22 +23,38 @@ export const FFC_SMS_HREF = 'sms:+15202228104'
  */
 export const ffcSmsHref = (message: string) =>
   `${FFC_SMS_HREF}?&body=${encodeURIComponent(message)}`
-/** Shown under every volunteer "Text FFC" button (Clarke-approved, 2026-12-13). */
+/**
+ * FFC's volunteer form on Zeffy: the one sign-up action for every volunteer
+ * role, in place of texting (Clarke, 2027-01-02; issue #695). It takes no money.
+ */
+export const VOLUNTEER_FORM_URL =
+  'https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity'
+/** Shown under every volunteer sign-up button. The form requires both accounts. */
 export const VOLUNTEER_NEXT_STEP =
-  'Text your name and the role you want. A volunteer coordinator texts back, usually within 3 days, and sends your first-two-weeks onboarding guide.'
+  'Set up GitHub and your AI assistant first, because the form asks for both. Once you sign up, a volunteer coordinator contacts you and sends your first-two-weeks onboarding guide.'
+
+/**
+ * A new volunteer's first GitHub group (Clarke, 2027-01-02). The group isn't set
+ * up yet (FFC-Cloudflare-Automation issue #2190), so promise no access here.
+ */
+export const FIRST_GROUP_SENTENCE =
+  'We plan to start new volunteers in a group for charity websites that aren’t live yet. Until we tell you that you are in a group, work in your own copy of a site.'
+
+/** Mail to this address opens a ticket in the client area (Clarke, 2027-01-02). */
+export const FFC_SUPPORT_EMAIL = 'support@freeforcharity.org'
 
 /**
  * How a charity that has already applied gets help. Tickets go through the
  * WHMCS client area; nobody watches them around the clock, so urgent problems
  * go to a text or call. Render with <SupportStatement /> where links fit.
  */
-export const SUPPORT_SENTENCE = `Already applied? Open a ticket in your client area at freeforcharity.org/hub. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
+export const SUPPORT_SENTENCE = `Already applied? Open a ticket in your client area at freeforcharity.org/hub, or email ${FFC_SUPPORT_EMAIL}, which opens one too. A volunteer replies by email, usually within 3 days. Tickets are not watched around the clock, so if your site is down or something is urgent, text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
 /** The short escalation form. */
 export const SUPPORT_ESCALATION_SENTENCE = `No reply after 3 days, or something urgent? Text or call Clarke Moyer at ${FFC_TEXT_NUMBER}.`
 
 /** Say this wherever a page mentions the maintainer's GitHub invitation. */
 export const GITHUB_INVITE_SENTENCE =
-  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly.'
+  'The invitation comes from GitHub, not from us, and expires after 7 days, so accept it promptly. Sign in to GitHub first, because a signed-out visitor sees a 404 page.'
 /** Step-by-step help for accepting the GitHub invitation. */
 /** FFC Admin's site-owner hub: where a charity's volunteers edit their website. */
 export const SITE_OWNER_URL = 'https://ffcadmin.org/site-owner/'

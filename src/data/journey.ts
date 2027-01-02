@@ -14,7 +14,7 @@
  * src/components/journey/JourneyDiagram.tsx and /why-website-first/.
  */
 
-import { ACCEPT_INVITATION_URL, GITHUB_INVITE_SENTENCE } from './charity-terms'
+import { ACCEPT_INVITATION_URL, GITHUB_INVITE_SENTENCE, SITE_OWNER_URL } from './charity-terms'
 
 export interface JourneyStageLink {
   href: string
@@ -46,7 +46,7 @@ export const journeyStages: JourneyStage[] = [
     name: '1. Application & validation',
     gateNote: 'Approval here is the gate for every later stage.',
     youDo:
-      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile, charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your EIN handy: we look your organization up by EIN on the validation sites we use, so no IRS letter is needed (pre-501c3 orgs: your formation documents).',
+      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile with at least the Gold seal, Zeffy donation form and Idealist page (these three are optional for pre-501(c)(3) groups), charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your EIN handy: we look your organization up by EIN on the validation sites we use, so no IRS letter is needed (pre-501c3 orgs: your formation documents).',
     ffcDoes:
       'We validate your organization (IRS status, Candid profile) and confirm program fit. Every later stage requires this approval first.',
     duration: 'Typically a few days',
@@ -60,7 +60,7 @@ export const journeyStages: JourneyStage[] = [
     id: 'website',
     name: '2. Website — built and proven first',
     gateNote:
-      'Your validated live site is the funding gate: it unlocks the domain purchase in stage 3.',
+      'Your validated live site is the funding gate. Once your maintainer has also accepted the GitHub invitation, it unlocks the domain purchase in stage 3.',
     youDo: `Nothing extra to submit: your application already included your website content. Review the preview link we email you and approve it (or tell us what to change). Your maintainer accepts the GitHub invitation and, if you didn’t include a logo link, uploads your logo through the first “Add your logo” issue. ${GITHUB_INVITE_SENTENCE}`,
     ffcDoes:
       'Right after approval, a volunteer builds your site from the FFC template (fast, secure static hosting) using the content in your application, with the full FFC footer generated from your validated application data. Your site goes live on its free GitHub Pages address — no custom domain yet — and we email you a preview link.',
@@ -76,7 +76,8 @@ export const journeyStages: JourneyStage[] = [
   {
     id: 'domain',
     name: '3. Domain — only after your site is proven',
-    gateNote: 'Unlocked only after your website is validated live on GitHub Pages.',
+    gateNote:
+      'Unlocked only after your website is validated live on GitHub Pages and someone from your charity has accepted the GitHub invitation to look after it.',
     youDo:
       'Once you approve your preview, order your free .org domain (the one you named on your application) using the coupon in your welcome email — or, if you already own a domain, request a transfer instead. Checkout shows a $1 verification charge, and the coupon brings it to $0. You can check name availability any time; we buy once your site is validated.',
     ffcDoes:
@@ -90,10 +91,11 @@ export const journeyStages: JourneyStage[] = [
     gateNote:
       'Comes after the domain — the nonprofit email programs require a live website before they approve your 501(c)(3).',
     youDo:
-      'Choose Microsoft 365 (Business Basic) or Google Workspace, then register with Microsoft for Nonprofits or Google for Nonprofits and tell us when the DNS verification codes appear. Both nonprofit email programs require a live website before they approve your 501(c)(3) — which is exactly why your website comes first. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
+      'Choose Microsoft 365 (Business Basic) or Google Workspace. If volunteers who aren’t on your board need their own mailbox, choose Google, because Microsoft’s free plan covers only paid staff and unpaid leaders. Then register with Microsoft for Nonprofits or Google for Nonprofits and tell us when the DNS verification codes appear. Both nonprofit email programs require a live website before they approve your 501(c)(3) — which is exactly why your website comes first. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
     ffcDoes:
       'We add the DNS records so your free Microsoft 365 or Google Workspace mailboxes go live, and confirm MFA is on.',
-    duration: 'Typically a few days, depending on Microsoft or Google’s validation',
+    duration:
+      'Microsoft or Google decides how long its check takes. The email guides say what each one tells people to expect.',
     links: [
       { href: '/m365-email-guide/', label: 'Guide: free Microsoft 365 email' },
       { href: '/google-for-nonprofits-guide/', label: 'Guide: free Google Workspace email' },
@@ -104,11 +106,14 @@ export const journeyStages: JourneyStage[] = [
     name: '5. Handoff & ongoing support',
     gateNote: 'No gate — ongoing once you are live.',
     youDo:
-      'Learn where to send changes and questions; add the trust-builders (Candid seal, donation form) when ready.',
+      'Your maintainer asks an AI assistant for website changes, reads each one and publishes it. Pre-501(c)(3) groups add a Candid seal, and a donation form if they don’t have one, after the IRS recognizes them.',
     ffcDoes:
-      'We keep the domain renewed, DNS secure, and hosting healthy — and help with changes and fixes as volunteers are available.',
+      'We keep the domain renewed, DNS secure, and hosting healthy. If a change gives you a problem, open a ticket in your client area or email support@freeforcharity.org, and a volunteer helps.',
     duration: 'Ongoing',
-    links: [{ href: '/getting-started-checklist/#guides', label: 'All guides' }],
+    links: [
+      { href: SITE_OWNER_URL, label: 'Edit your charity’s website' },
+      { href: '/getting-started-checklist/#guides', label: 'All guides' },
+    ],
   },
 ]
 
@@ -180,6 +185,6 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     who: 'FFC',
     detail:
       'For 501(c)(3) charities: free Microsoft 365 (Business Basic) or Google Workspace through the nonprofit programs; we add the DNS records. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
-    time: 'Typically a few days, depending on Microsoft or Google',
+    time: 'Microsoft or Google decides how long its check takes',
   },
 ]
