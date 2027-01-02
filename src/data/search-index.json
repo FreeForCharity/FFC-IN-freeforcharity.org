@@ -249,7 +249,7 @@
     },
     {
       "title": "Web Developer Training Guide",
-      "description": "FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.",
+      "description": "FFC web developer training for the modern stack—building GitHub Pages static sites with AI development agents (Claude, Codex, Gemini, GitHub Copilot and Meta Muse), Next.js, Cloudflare, and Microsoft 365—with the legacy WordPress workflow retained for existing sites.",
       "href": "/free-for-charity-ffc-web-developer-training-guide/",
       "type": "page"
     },
@@ -513,7 +513,7 @@
     },
     {
       "title": "Workforce Development",
-      "description": "Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude and GitHub Copilot)—and programming. Build your skills while helping charities.",
+      "description": "Free workforce development and training in modern web development—building GitHub Pages static sites with AI development agents (Claude, Codex, Gemini, GitHub Copilot and Meta Muse)—and programming. Build your skills while helping charities.",
       "href": "/workforce-development/",
       "type": "page"
     },

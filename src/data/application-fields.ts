@@ -398,7 +398,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       },
     ],
     why: 'Every FFC site shows how to reach the charity; donors expect it.',
-    how: 'Use a public line (a free Google Voice number works) and a charity email (a free outlook.com address works). Your footer always shows your city and state. If you give a public street address on the application, we add it too. Use an office, commercial mailbox or registered-agent address, never a volunteer’s home.',
+    how: 'Use a public line (a Google Voice number works) and a charity email (a free outlook.com address works). Your footer always shows your city and state. If you give a public street address on the application, we add it too. Use an office, commercial mailbox or registered-agent address, never a volunteer’s home.',
     optionalWhy: 'Many charities have no public office.',
     links: ['https://ffcadmin.org/guides/google-voice/'],
     help: ['public-contact-info', 'mailing-address'],

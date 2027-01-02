@@ -85,7 +85,7 @@ const toolList = {
   },
   bloomerang: {
     name: 'Bloomerang',
-    cost: 'From $40 a month for fundraising and $125 a month for donor records, billed yearly. Its volunteer product starts at $119 a month, also billed yearly.',
+    cost: 'Donor records from $125 a month, billed yearly. Fundraising adds from $40 a month, and its price list says you buy it together with donor records. Its volunteer product starts at $119 a month, also billed yearly.',
     checked: 'December 2026',
     guides: [],
   },
@@ -136,7 +136,7 @@ const toolList = {
   },
   'microsoft-365': {
     name: 'Microsoft 365 Business Basic',
-    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers can join as guests without a mailbox, or need a paid plan, from $2.50 a month each.',
+    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers can join as guests without a mailbox, or need a paid plan: $2.50 a month each for a small mailbox on the web and phone (the F3 plan), or $3.50 for Business Standard, billed yearly.',
     checked: 'January 2027',
     guides: [
       admin('Set up your charity', 'microsoft-365-organization'),
@@ -218,7 +218,7 @@ const toolList = {
   },
   mailchimp: {
     name: 'Mailchimp',
-    cost: 'Free up to 250 contacts and 500 emails a month. Essentials starts at $13 a month for the first 12 months, with 15% off for nonprofits.',
+    cost: 'Free up to 250 contacts and 500 emails a month. Essentials starts at $13 a month for the first 12 months, then costs more. Nonprofits can get 15% off, but ask whether it applies in those 12 months.',
     checked: 'December 2026',
     guides: [],
   },
@@ -544,6 +544,9 @@ export const techTypes: TechType[] = [
           {
             tool: 'give-lively',
             when: 'You are a 501(c)(3) and want people to give by text message.',
+            know: [
+              'It reviews each application and accepts only groups that fit its progressive values, so apply before you plan around it.',
+            ],
           },
           {
             tool: 'paypal',
@@ -700,7 +703,7 @@ export const techTypes: TechType[] = [
         pick: ['github-issues'],
         why: 'GitHub is the free website where we keep your site’s files and tasks. We keep our own tasks there too, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add or sort tasks. If it can’t close one, you can.',
         askAi:
-          'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: update our opening hours.',
+          'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: WHAT WE NEED.',
         know: [
           'Most of these lists are public. Never put a name, a health or money detail, or anything else about the people you help in a task.',
           'If you manage your website with us, you can add, sort, assign and close its tasks. Anyone with a GitHub account can add a task or a comment.',
@@ -873,7 +876,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
-        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, use Meta Muse, next.',
+        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, or you only have a phone, use Meta Muse, next.',
         know: [
           'These can change a website we built for you. Don’t pay for one until you have a website with us.',
           'To change your website with any of these, accept our GitHub invitation to your website’s files. You don’t need to join our GitHub organization unless you also volunteer.',
@@ -998,7 +1001,7 @@ export const techTypes: TechType[] = [
     avoid: [
       {
         what: 'Buying QuickBooks directly',
-        why: 'get it through TechSoup for the nonprofit price. An account you already pay for can’t switch to it, but TechSoup explains how to copy its books into the new one.',
+        why: 'get it through TechSoup for the nonprofit price. An account you already pay for can’t switch to it. You can copy its books across within 60 days, but both accounts have to be on the dearer Advanced plan while you do. TechSoup explains the steps.',
       },
     ],
   },

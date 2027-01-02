@@ -43,9 +43,9 @@ export default function VolunteerOnboardingGuide() {
               <li>
                 After your first change there,{' '}
                 <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
-                  send a join request
+                  ask to be cleared for more tasks
                 </a>
-                . Once we add you,{' '}
+                . Once we clear you,{' '}
                 <a href={ffcAdminUrl('/agentic-os/board/')}>browse the live work board</a>
               </li>
               <li>
@@ -125,9 +125,9 @@ export default function VolunteerOnboardingGuide() {
             , with an issue labeled <strong>good first issue</strong>, and claim it with a comment
             before you start. After your first change is merged,{' '}
             <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
-              send a join request
+              ask to be cleared for more tasks
             </a>
-            . Once we add you, find more on the{' '}
+            . Once we clear you, find more on the{' '}
             <a href={ffcAdminUrl('/agentic-os/board/')}>live work board</a>. The{' '}
             <Link href="/contribute/">contribute page</Link> explains the label convention and links
             to the repos. Aim to prepare one small PR in week one, even a documentation fix. An

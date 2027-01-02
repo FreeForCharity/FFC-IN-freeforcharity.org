@@ -43,7 +43,8 @@ const PublicContactInfo: React.FC<{ track: Track }> = ({ track }) => (
     <ol>
       <li>
         <strong>A charity-owned number</strong> that forwards to whoever is on duty: Google Voice
-        (free), Microsoft Teams Phone, T-Mobile DIGITS for Business, or an office phone system.
+        ($10 a month for work use), Microsoft Teams Phone, T-Mobile DIGITS for Business, or an
+        office phone system.
       </li>
       <li>
         <strong>A personal cell phone.</strong> Workable at the very start, but it puts a
@@ -54,9 +55,12 @@ const PublicContactInfo: React.FC<{ track: Track }> = ({ track }) => (
       </li>
     </ol>
 
-    <h3>Set up a free Google Voice number</h3>
+    <h3>Set up a Google Voice number</h3>
     <ol>
-      <li>Create a Google account for the charity (not a personal one), or use one you have.</li>
+      <li>
+        Create a Gmail account for the charity (not one person&rsquo;s), or use one you have. The
+        plan for work use is Voice Starter, $10 a month for one person.
+      </li>
       <li>
         Go to <Ext href="https://voice.google.com">voice.google.com</Ext>, choose a number in your
         area, and link it to that account.

@@ -122,9 +122,9 @@ const projects: Project[] = [
         forUs: 'Additional validation of your nonprofit status.',
       },
       {
-        title: 'PayPal / Zeffy',
-        forYou: 'Easy, secure online donation processing.',
-        forUs: 'A standardized financial-transaction system across all partners.',
+        title: 'Zeffy',
+        forYou: 'Online donations with no platform or card fees for your charity.',
+        forUs: 'One donation tool that we know well and can help you with.',
       },
     ],
   },

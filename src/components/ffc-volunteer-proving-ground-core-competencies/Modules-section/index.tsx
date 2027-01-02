@@ -41,46 +41,22 @@ const index = () => {
         </ul>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">
-          LastPass Authenticator for Multi-Factor Authentication (MFA)
+          An authenticator app for multi-factor authentication (MFA)
         </h2>
 
         <p className="mt-4">
-          For enhanced security, we use MFA. The LastPass Authenticator app is a required tool for
-          verifying your identity when logging into secure systems.
+          We use MFA on every account. Use Google Authenticator, or Microsoft Authenticator for
+          Microsoft 365.
         </p>
 
-        <ul className="list-disc list-inside space-y-2 text-gray-700 mt-4">
-          <li>
-            <a
-              href="https://support.lastpass.com/s/document-item?language=en_US&bundleId=lastpass&topicId=LastPass%2FLastPass_Authenticator.html&_LANG=enus"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline font-medium"
-            >
-              What is the LastPass Authenticator App? (Official Guide)
-            </a>
-          </li>
-          <li>
-            Mobile Apps:{' '}
-            <a
-              href="https://play.google.com/store/apps/details?id=com.lastpass.authenticator"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline"
-            >
-              Google Play Store
-            </a>{' '}
-            |{' '}
-            <a
-              href="https://apps.apple.com/us/app/lastpass-authenticator/id1079110004"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 underline"
-            >
-              Apple App Store
-            </a>
-          </li>
-        </ul>
+        <p className="mt-4">
+          <a
+            href="https://ffcadmin.org/guides/multi-factor-authentication/"
+            className="text-blue-600 underline font-medium"
+          >
+            How to set up multi-factor authentication
+          </a>
+        </p>
 
         <h2 className="text-xl font-bold text-gray-900 mt-8 mb-4">Your Proficiency Task</h2>
 

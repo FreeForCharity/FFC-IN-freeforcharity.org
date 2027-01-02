@@ -68,9 +68,9 @@ export default function Contribute() {
               <li>
                 After your first change on our practice site,{' '}
                 <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
-                  send a join request
+                  ask to be cleared for more tasks
                 </a>
-                . Once we add you,{' '}
+                . Once we clear you,{' '}
                 <a href="https://ffcadmin.org/agentic-os/board/">browse the live work board</a> for
                 an eligible, unclaimed task.
               </li>
@@ -114,9 +114,9 @@ export default function Contribute() {
             made, and a person here decides what goes in. After your first change on our practice
             site,{' '}
             <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
-              send a join request
+              ask to be cleared for more tasks
             </a>
-            . Once we add you, choose an eligible, unclaimed task on the{' '}
+            . Once we clear you, choose an eligible, unclaimed task on the{' '}
             <a
               href="https://ffcadmin.org/agentic-os/board/"
               target="_blank"

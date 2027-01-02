@@ -43,7 +43,8 @@ export default function ZeffyDonationsGuide() {
               <a href="https://www.zeffy.com/" target="_blank" rel="noopener noreferrer">
                 zeffy.com
               </a>{' '}
-              using an email at your domain (<Link href="/m365-email-guide/">get one free</Link>).
+              using an email address your charity controls, not one person&rsquo;s. Use one at your
+              own domain if you have it (<Link href="/m365-email-guide/">get one free</Link>).
             </li>
             <li>Verify your nonprofit (EIN + bank details for payouts).</li>
             <li>

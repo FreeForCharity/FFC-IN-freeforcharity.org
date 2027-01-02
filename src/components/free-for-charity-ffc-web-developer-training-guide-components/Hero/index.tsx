@@ -63,12 +63,12 @@ const Index = () => {
           <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">
             FFC now builds every new charity website as a fast, secure{' '}
             <span className="font-[600] text-[#1c2a38]">static site hosted on GitHub Pages</span>.
-            Sites are developed with AI development agents (Claude and GitHub Copilot), built as a
-            Next.js static export from one of two FFC templates, and deployed automatically through
-            GitHub Actions, with domains managed in Cloudflare. This is the workflow you should
-            follow for all new charity sites. The InterServer / DirectAdmin / WordPress workflow in
-            the later sections is retained only as a legacy reference for sites that have not yet
-            migrated.
+            Sites are developed with AI development agents (Claude, Codex, Gemini, GitHub Copilot
+            and Meta Muse), built as a Next.js static export from one of two FFC templates, and
+            deployed automatically through GitHub Actions, with domains managed in Cloudflare. This
+            is the workflow you should follow for all new charity sites. The InterServer /
+            DirectAdmin / WordPress workflow in the later sections is retained only as a legacy
+            reference for sites that have not yet migrated.
           </p>
 
           <h3 className="text-[24px] leading-[31px] font-[700] text-[#0066B8] mt-10 mb-4">
@@ -182,10 +182,9 @@ const Index = () => {
             </li>
             <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">AI-assisted development:</span> Pages and
-              components are authored with AI development agents —{' '}
-              <span className="font-[600] text-[#1c2a38]">Claude</span> and{' '}
-              <span className="font-[600] text-[#1c2a38]">GitHub Copilot</span> — which deliver
-              professional sites faster and keep quality consistent across every charity.
+              components are written with AI development agents, such as Claude, Codex, Gemini,
+              GitHub Copilot and Meta Muse, which deliver professional sites faster and keep quality
+              consistent across every charity.
             </li>
             <li className="leading-[26px] pl-[0.5rem] mb-[0.75rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Build &amp; deploy:</span>{' '}

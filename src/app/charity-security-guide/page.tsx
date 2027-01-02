@@ -54,8 +54,9 @@ export default function CharitySecurityGuide() {
               built into Chrome or Edge works too).
             </li>
             <li>
-              Shared accounts (the <em>info@</em> mailbox, social media) go in a shared vault — not
-              in a spreadsheet, not in a group text.
+              Give each person their own access to social media and to shared mailboxes such as{' '}
+              <em>info@</em>. If a site allows only one login, keep it in a shared vault, not in a
+              spreadsheet or a group text.
             </li>
             <li>
               When a volunteer or staff member leaves, change the shared passwords they had. The

@@ -57,9 +57,9 @@ function Guides({ id }: { id: ToolId }) {
     return (
       <>
         We don&rsquo;t have a guide yet.{' '}
-        <a href="/contact-us/" className={link}>
+        <SmartLink href="/contact-us/" className={link}>
           Ask us
-        </a>{' '}
+        </SmartLink>{' '}
         and we&rsquo;ll help.
       </>
     )
@@ -217,9 +217,9 @@ export default function TechStack() {
           These are the tools we recommend for running a small charity, sorted by what you need to
           do. Our pick comes first. If you already have something that works, keep it. If you want a
           free website from us, a few are required, such as a Zeffy donation form.{' '}
-          <a href="/getting-started-checklist/" className={link}>
+          <SmartLink href="/getting-started-checklist/" className={link}>
             See what to get ready
-          </a>
+          </SmartLink>
           .
         </p>
         <p className="mb-4">
@@ -232,12 +232,17 @@ export default function TechStack() {
           different: sign up there as yourself, with your own email.
         </p>
         <p className="mb-4">
-          The lines that say &ldquo;Ask your AI assistant&rdquo; are for websites we built. No
-          website with us yet? You can still use the tools, and we build free websites for small US
-          charities.{' '}
-          <a href="/help-for-charities/" className={link}>
+          The lines that say &ldquo;Ask your AI assistant&rdquo; are for websites we built. Start
+          each one with your website&rsquo;s name on GitHub, such as &ldquo;In
+          FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End it with &ldquo;Show me the change, then
+          open a pull request. Don&rsquo;t merge it.&rdquo; You read it and press Merge yourself.
+        </p>
+        <p className="mb-4">
+          No website with us yet? You can still use the tools, and we build free websites for small
+          US charities.{' '}
+          <SmartLink href="/help-for-charities/" className={link}>
             See how to apply
-          </a>{' '}
+          </SmartLink>{' '}
           before you pay for an AI assistant.
         </p>
 

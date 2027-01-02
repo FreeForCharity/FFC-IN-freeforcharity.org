@@ -67,12 +67,16 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: 'Our website needs a change — who do we ask, and how fast is it?',
     answer: (
       <>
-        Send change requests through the{' '}
+        Your site&rsquo;s maintainer asks an AI assistant for the change, reads it and publishes it,
+        often the same day. See{' '}
+        <a href="https://ffcadmin.org/site-owner/" className="text-[#0567B1] underline">
+          how to edit your charity&rsquo;s website
+        </a>
+        . Stuck? Use the{' '}
         <Link href="/contact-us/" className="text-[#0567B1] underline">
           contact page
         </Link>{' '}
-        with the page address and the exact text/image changes. Volunteers usually turn small
-        changes around within days; a silent week means a message slipped through — please nudge us.
+        with the page address and what you want changed.
       </>
     ),
   },
