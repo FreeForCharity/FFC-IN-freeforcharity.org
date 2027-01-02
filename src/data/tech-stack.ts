@@ -625,7 +625,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and clubs and veterans posts can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
+        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and nonprofits that aren’t a 501(c)(3) can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         others: [
           {
@@ -719,7 +719,7 @@ export const techTypes: TechType[] = [
           'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write. Show our address as text, and add a button that copies the message.',
       },
       {
-        need: 'Collect answers you need to keep, such as a grant application or a request for help',
+        need: 'Collect answers you need to keep, such as a survey or a sign-up',
         pick: ['microsoft-forms'],
         why: 'It keeps every answer in one list, in the account your charity already has. Ask only for what you need. People outside your charity can’t attach files.',
         askAi: 'Add a button that opens our Microsoft Form. Here is its link.',
@@ -799,6 +799,77 @@ export const techTypes: TechType[] = [
     ],
   },
   {
+    id: 'intake',
+    title: 'Mission intake',
+    intro:
+      'This is how people ask for the help your charity gives. Give it its own page, apart from your contact, volunteer and donation forms. Before the form, say who you help, what to have ready and when you’ll answer. If someone may be in danger, put a phone number above everything else, such as 911, 988 or your own line.',
+    needs: [
+      {
+        need: 'Take a simple request for help',
+        pick: ['email-form'],
+        why: 'The request goes straight to your inbox, and there is no extra account to look after. Show your phone number and hours beside it.',
+        askAi:
+          'Add a Get help page. Say who we help and what to have ready. Then add a button that opens the visitor’s own email app, with the subject “Request for help” and a short list of what to tell us.',
+        know: [
+          'The message stays in the person’s sent mail. If someone else reading it could put them in danger, take requests by phone or with a form instead.',
+        ],
+      },
+      {
+        need: 'Keep requests in a list and follow up',
+        pick: ['microsoft-forms'],
+        why: 'Every request stays in one list your team can see, in the account your charity already has. Choose one person to check it, and say on the page when you’ll answer.',
+        askAi:
+          'Add a Get help page with a button that opens our Microsoft Form. Here is its link. Say who we help and what to have ready above the button.',
+        others: [
+          {
+            tool: 'google-forms',
+            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Use a free Google account made for the charity.',
+          },
+        ],
+      },
+      {
+        need: 'Take an application with documents',
+        pick: ['jotform'],
+        proposed: true,
+        why: 'People can attach files without making an account, and any charity can start for free. The free plan holds 100 MB of files in all, so save them to your own storage and clear them out often.',
+        askAi:
+          'Add an Apply for help page that lists who qualifies and what to have ready, then opens our Jotform. Here is its link.',
+        others: [
+          {
+            tool: 'monday',
+            when: 'Your team follows each application from start to finish, and the IRS has approved you.',
+          },
+        ],
+        know: [
+          'We take our own applications through WHMCS. It was made for web hosting companies, so it suits us and few other charities.',
+        ],
+      },
+      {
+        need: 'Let people book a time with you',
+        pick: ['bookings'],
+        why: 'People pick a free time without calling, and they don’t need an account.',
+        askAi:
+          'Add a “Book a time” button to our Get help page. Here is the link to our booking page.',
+        others: [
+          {
+            tool: 'google-calendar',
+            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. A free Google account has its own booking page.',
+          },
+        ],
+      },
+    ],
+    avoid: [
+      {
+        what: 'Asking for ID numbers, health details or immigration status on a simple form',
+        why: 'you would have to protect them, and you rarely need them to call someone back.',
+      },
+      {
+        what: 'Sending people who need help to your general contact or volunteer form',
+        why: 'nothing there tells them that it is the right place.',
+      },
+    ],
+  },
+  {
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
     intro:
@@ -815,7 +886,7 @@ export const techTypes: TechType[] = [
           },
         ],
         know: [
-          'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A veterans post or club with another 501(c) number can’t get them, and schools are turned away too. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
+          'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
       {
@@ -977,7 +1048,7 @@ export const techTypes: TechType[] = [
         need: 'Run background checks',
         pick: ['sterling-volunteers'],
         proposed: true,
-        why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. If volunteers work with children, older people or people with disabilities, ask your state first: it may require its own fingerprint check, and a company’s search doesn’t replace that.',
+        why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. Ask your state first, because it may require its own fingerprint check for some volunteers, and a company’s search doesn’t replace that.',
         others: [
           {
             tool: 'securesearch',
