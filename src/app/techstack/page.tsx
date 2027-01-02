@@ -96,7 +96,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
           )}
         </p>
         <p className="mt-1 text-[22px] leading-[30px] font-[700]">
-          {item.pick.map((id) => tools[id].name).join(' and ')}
+          {item.pick.map((id) => tools[id].name).join(item.either ? ' or ' : ' and ')}
         </p>
         <p className="mt-2">{item.why}</p>
         {item.pick.map((id) => (

@@ -17,7 +17,8 @@ describe('Tech stack page', () => {
       expect(section).toHaveAttribute('id', type.id)
       for (const need of type.needs) {
         expect(section).toHaveTextContent(need.need)
-        expect(section).toHaveTextContent(need.pick.map((id) => tools[id].name).join(' and '))
+        const names = need.pick.map((id) => tools[id].name)
+        expect(section).toHaveTextContent(names.join(need.either ? ' or ' : ' and '))
         for (const id of need.pick) expect(section).toHaveTextContent(tools[id].cost)
       }
     }

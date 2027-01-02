@@ -575,8 +575,10 @@ export const tools: Record<ToolId, Tool> = toolList
 export interface Need {
   /** What the charity wants to do. */
   need: string
-  /** The pick. More than one means the tools are used together. */
+  /** The pick. More than one means the tools are used together, or see `either`. */
   pick: ToolId[]
+  /** True when the picks are equal and a charity uses only one of them. */
+  either?: boolean
   why: string
   /**
    * True until Clarke settles the pick. The page then says "Our suggestion" and
@@ -720,21 +722,22 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Collect answers you need to keep, such as a survey or a sign-up',
-        pick: ['microsoft-forms'],
-        why: 'It keeps every answer in one list, in the account your charity already has. Ask only for what you need. People outside your charity can’t attach files.',
-        askAi: 'Add a button that opens our Microsoft Form. Here is its link.',
+        pick: ['google-forms', 'microsoft-forms'],
+        either: true,
+        why: 'Use the one that comes with your charity’s email. Both keep every answer in one list, in an account your charity already has. Ask only for what you need.',
+        askAi: 'Add a button that opens our form. Here is its link.',
+        know: [
+          'If the IRS hasn’t approved you yet, use Google Forms with a free Google account made for the charity.',
+          'In Google Forms, people sign in to a Google account before they can attach a file. In Microsoft Forms, people outside your charity can’t attach files at all.',
+        ],
         others: [
-          {
-            tool: 'google-forms',
-            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Use a free Google account made for the charity.',
-          },
           {
             tool: 'zeffy',
             when: 'You want volunteer applications or newsletter sign-ups kept with your supporters.',
           },
           {
             tool: 'jotform',
-            when: 'You need file uploads, signatures or a long form with steps.',
+            when: 'Neither one can do it, such as taking files from people with no Google account, or signatures.',
           },
         ],
       },
@@ -755,12 +758,12 @@ export const techTypes: TechType[] = [
             ],
           },
           {
-            tool: 'jotform',
-            when: 'Many people sign the same form, such as an event waiver. The free plan stops at 10 signed a month, so check the number first.',
-          },
-          {
             tool: 'google-workspace',
             when: 'You already pay for its Business Standard plan. Signing is built in there, but not in the free nonprofit plan.',
+          },
+          {
+            tool: 'jotform',
+            when: 'Many people sign the same form, such as an event waiver. The free plan stops at 10 signed a month, so check the number first.',
           },
         ],
       },
@@ -816,27 +819,33 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Keep requests in a list and follow up',
-        pick: ['microsoft-forms'],
-        why: 'Every request stays in one list your team can see, in the account your charity already has. Choose one person to check it, and say on the page when you’ll answer.',
+        pick: ['google-forms', 'microsoft-forms'],
+        either: true,
+        why: 'Use the one that comes with your charity’s email. Every request stays in one list your team can see. Choose one person to check it, and say on the page when you’ll answer.',
         askAi:
-          'Add a Get help page with a button that opens our Microsoft Form. Here is its link. Say who we help and what to have ready above the button.',
-        others: [
-          {
-            tool: 'google-forms',
-            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Use a free Google account made for the charity.',
-          },
+          'Add a Get help page with a button that opens our form. Here is its link. Say who we help and what to have ready above the button.',
+        know: [
+          'If the IRS hasn’t approved you yet, use Google Forms with a free Google account made for the charity.',
         ],
       },
       {
         need: 'Take an application with documents',
-                pick: ['monday'],
+        pick: ['monday'],
         why: 'Each application becomes an item that your team can assign and follow to the end. People can attach files, and they don’t need an account to apply.',
         askAi:
           'Add an Apply for help page that lists who qualifies and what to have ready, then opens our monday.com form. Here is its link.',
         others: [
           {
-                        tool: 'jotform',
-            when: 'The IRS hasn’t approved you yet, monday.com turns your group away, or you only need the form.',
+            tool: 'google-forms',
+            when: 'Your email is with Google, or monday.com can’t approve you, and you only need the form. People sign in to a Google account to attach a file.',
+          },
+          {
+            tool: 'microsoft-forms',
+            when: 'Your email is with Microsoft and you only need the form. People outside your charity can’t attach files, so ask them to email their papers to you.',
+          },
+          {
+            tool: 'jotform',
+            when: 'People need to attach files, and some of them have no Google account.',
             know: [
               'The free plan holds 100 MB of files in all, so save them to your own storage and clear them out often.',
             ],
