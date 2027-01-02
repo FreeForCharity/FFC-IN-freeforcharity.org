@@ -431,8 +431,8 @@ export interface Need {
     /** What a charity must know before it signs up. */
     know?: string[]
   }[]
-  /** Something we haven't settled or tested. Shown as not recommended yet. */
-  notYet?: string
+  /** What a charity must know about the need itself, whichever tool it uses. */
+  know?: string[]
   /**
    * What to ask an AI assistant for, when this need changes the website. FFC is
    * AI agent first: never tell people to edit website files by hand.
@@ -487,8 +487,6 @@ export const techTypes: TechType[] = [
             when: 'You have staff who need detailed donor records, reports and grant tracking.',
           },
         ],
-        notYet:
-          'A tool for selling online courses. Zeffy can send one file of up to 10 MB with a purchase, but we haven’t picked a tool for paid training. Ask us first.',
       },
     ],
   },
@@ -524,7 +522,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, because otherwise it can show you as online day and night.',
+        why: 'One free account does it, and you can answer from your phone. Set your hours in its Widget Scheduler, because otherwise it can show you as online day and night.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
         others: [
           {
@@ -552,10 +550,6 @@ export const techTypes: TechType[] = [
       {
         what: 'An outside form service just for contact',
         why: 'it adds another account between you and the person writing.',
-      },
-      {
-        what: 'A chat box nobody answers',
-        why: 'people expect a reply within minutes. An email address and a phone number serve them better.',
       },
     ],
   },
@@ -590,12 +584,6 @@ export const techTypes: TechType[] = [
         need: 'A public phone number',
         pick: ['google-voice'],
         why: 'It rings the phone you already carry, so you don’t have to publish your own number.',
-      },
-    ],
-    avoid: [
-      {
-        what: 'Running Microsoft and Google email together',
-        why: 'mail and files end up split between two places.',
       },
     ],
   },
@@ -698,8 +686,6 @@ export const techTypes: TechType[] = [
             when: 'You manage many volunteers and need hours, screening and scheduling together.',
           },
         ],
-        notYet:
-          'Zeffy for shifts. Its help pages describe shift sign-ups, but we haven’t tested them.',
       },
     ],
     avoid: [
@@ -715,31 +701,27 @@ export const techTypes: TechType[] = [
       {
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
-        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you can’t pay yet, use Meta Muse, below.',
+        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, use Meta Muse, next.',
+        know: ['Keep passwords, private messages and donor details out of every AI tool.'],
         others: [
-          {
-            tool: 'muse',
-            when: 'You can’t pay yet. On the free plan it connects to GitHub, so it can change your website, and it can use a web browser.',
-            know: [
-              'You sign in with a Meta account. You must be 18 to buy a paid plan.',
-              'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls. People at Meta may also read some chats.',
-              'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
-              'Never give it donor details, passwords or anything private about the people you serve.',
-              'Meta’s AI terms don’t allow using it for legal, medical or financial advice, or for political campaigning or lobbying.',
-              'You are responsible for what it does, so set it to always ask first. Read Muse’s own terms before you agree to them.',
-            ],
-          },
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
           { tool: 'gemini', when: 'You already use Google’s AI.' },
           { tool: 'copilot', when: 'You have a GitHub account and want a free plan.' },
         ],
       },
+      {
+        need: 'Do the same for free',
+        pick: ['muse'],
+        why: 'It is one of the few free assistants that can change your website. Its free plan connects to GitHub and can use a web browser.',
+        know: [
+          'You sign in with a Meta account. You must be 18 to buy a paid plan.',
+          'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
+          'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
+          'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
+        ],
+      },
     ],
     avoid: [
-      {
-        what: 'Paid AI seats for the whole charity at the start',
-        why: 'start with one or two people, and check the nonprofit price first.',
-      },
       {
         what: 'Editing website files by hand',
         why: 'ask your AI assistant for the change instead. You don’t need to know any code.',
@@ -895,10 +877,6 @@ export const techTypes: TechType[] = [
       {
         what: 'A new WordPress website',
         why: 'it needs constant updates to stay safe, so we build new sites without it.',
-      },
-      {
-        what: 'Asking us to host an app',
-        why: 'our hosting is for web pages. Keep the app where it runs, and we can link to it.',
       },
     ],
   },
