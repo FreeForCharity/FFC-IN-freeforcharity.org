@@ -76,7 +76,13 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
 
       <div className="mt-3 rounded-lg border-2 border-[#2A6682] bg-[#F2F8FB] p-4 md:p-5">
         <p className="text-[15px] font-[700] text-[#1F4E64]">
-          <span aria-hidden="true">★ </span>Our pick
+          {item.proposed ? (
+            'Our suggestion, not final yet'
+          ) : (
+            <>
+              <span aria-hidden="true">★ </span>Our pick
+            </>
+          )}
         </p>
         <p className="mt-1 text-[22px] leading-[30px] font-[700]">
           {item.pick.map((id) => tools[id].name).join(' and ')}

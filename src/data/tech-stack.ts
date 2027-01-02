@@ -55,8 +55,20 @@ const toolList = {
   },
   eventbrite: {
     name: 'Eventbrite',
-    cost: 'Free for free events. Paid tickets cost 3.7% + $1.79 each, plus 2.9% for card processing.',
-    checked: 'December 2026',
+    cost: 'Free for free events. Paid tickets cost 3.7% + $1.79 each, plus 2.9% for card processing. Donations through it cost 2.9%.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  paypal: {
+    name: 'PayPal',
+    cost: 'No monthly fee. Gifts cost 1.99% + $0.49 once PayPal confirms you as a charity, and 2.89% + $0.49 until then.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  donorbox: {
+    name: 'Donorbox',
+    cost: 'No monthly fee on the Standard plan. It takes 2.95% of each gift, or 3.95% for events and memberships, on top of the card fees.',
+    checked: 'January 2027',
     guides: [],
   },
   square: {
@@ -124,8 +136,8 @@ const toolList = {
   },
   'microsoft-365': {
     name: 'Microsoft 365 Business Basic',
-    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers need a paid plan.',
-    checked: 'October 2026',
+    cost: 'Free at eligible nonprofits for up to 300 paid staff and unpaid leaders, such as your board. Other volunteers can join as guests without a mailbox, or need a paid plan, from $2.50 a month each.',
+    checked: 'January 2027',
     guides: [
       admin('Set up your charity', 'microsoft-365-organization'),
       admin('Sign in for the first time', 'microsoft-365-email'),
@@ -163,6 +175,46 @@ const toolList = {
     cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person.',
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
+  },
+  // Add FFC Admin's task list guide here once it is live (its pull request 2255).
+  'github-issues': {
+    name: 'GitHub Issues',
+    cost: 'Free. GitHub calls each task an issue.',
+    checked: 'January 2027',
+    guides: [
+      admin('Create a GitHub account', 'github-account'),
+      { label: 'See the tasks on our own sites', href: ffcAdminUrl('/agentic-os/board/') },
+    ],
+  },
+  planner: {
+    name: 'Microsoft Planner',
+    cost: 'Comes with Microsoft 365 Business Basic.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  trello: {
+    name: 'Trello',
+    cost: 'Free for up to 10 people and 10 boards. Paid plans start at $5 a person each month, billed yearly.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  monday: {
+    name: 'monday.com',
+    cost: 'The first 10 people are free at an approved 501(c)(3), and more are 70% off. It is sold by the year.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  docusign: {
+    name: 'Docusign',
+    cost: 'Free to sign what others send you, and to keep it there. Docusign doesn’t state how many documents a free account can send. Its nonprofit plans start at $10 a month, billed yearly, to send 5 documents a month.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  boldsign: {
+    name: 'BoldSign',
+    cost: 'Free at verified nonprofits for one person sending up to 50 signature requests a month. Each extra sender is $5 a month.',
+    checked: 'January 2027',
+    guides: [],
   },
   mailchimp: {
     name: 'Mailchimp',
@@ -240,6 +292,24 @@ const toolList = {
     name: 'SignUpGenius',
     cost: 'Free with ads and no text reminders. Plans without ads start at $11.99 a month.',
     checked: 'December 2026',
+    guides: [],
+  },
+  'sterling-volunteers': {
+    name: 'Sterling Volunteers',
+    cost: 'From $19 a check, or $39 for the fuller one, plus court fees. There is also a one-time setup fee that it doesn’t publish, so ask first.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  securesearch: {
+    name: 'SecureSearch',
+    cost: 'No setup fee, monthly fee or minimum. It says most volunteer checks cost $20 to $60, plus court fees.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  checkr: {
+    name: 'Checkr',
+    cost: 'From $29.99 a check, or $59.99 with county courts, plus court fees. A 501(c)(3) gets 15% off criminal searches.',
+    checked: 'January 2027',
     guides: [],
   },
   taproot: {
@@ -424,6 +494,11 @@ export interface Need {
   /** The pick. More than one means the tools are used together. */
   pick: ToolId[]
   why: string
+  /**
+   * True until Clarke settles the pick. The page then says "Our suggestion" and
+   * that it isn't final, in place of the star.
+   */
+  proposed?: boolean
   /** Other tools, each only for the job it does better. */
   others?: {
     tool: ToolId
@@ -434,7 +509,7 @@ export interface Need {
   /** What a charity must know about the need itself, whichever tool it uses. */
   know?: string[]
   /**
-   * What to ask an AI assistant for, when this need changes the website. FFC is
+   * What to ask an AI assistant for, when one can do the job. FFC is
    * AI agent first: never tell people to edit website files by hand.
    */
   askAi?: string
@@ -469,6 +544,24 @@ export const techTypes: TechType[] = [
             tool: 'give-lively',
             when: 'You are a 501(c)(3) and want people to give by text message.',
           },
+          {
+            tool: 'paypal',
+            when: 'You already use it, and many of your donors give from PayPal or Venmo, which Zeffy doesn’t take.',
+            know: [
+              'Ask PayPal to confirm you as a charity. The lower fee isn’t automatic.',
+              'Moving to Zeffy? Zeffy can’t take over monthly gifts. Each donor has to stop the old one and start again, so keep the PayPal account open until they have.',
+              'Keep one main donate button. If you need both, name the second one “Give with PayPal or Venmo” and put it below the first.',
+              'PayPal Giving Fund is separate. It passes on gifts made on other websites and needs no button, so you can join it and use Zeffy too.',
+            ],
+          },
+          {
+            tool: 'donorbox',
+            when: 'You already use it for something Zeffy doesn’t have, such as PayPal inside the form, giving by text, or gifts in other currencies.',
+            know: [
+              'If you use it only for a simple donation form, Zeffy does that with no fee.',
+              'Monthly gifts can’t be moved to Zeffy. Each donor has to start again there, so keep the Donorbox account open until they have.',
+            ],
+          },
           { tool: 'givebutter', when: 'You already use it and it works for you.' },
           {
             tool: 'eventbrite',
@@ -492,7 +585,7 @@ export const techTypes: TechType[] = [
   },
   {
     id: 'forms',
-    title: 'Contact, forms and chat',
+    title: 'Contact, forms, signing and chat',
     intro: 'Every form needs a purpose. Start with what you want the person to ask or tell you.',
     needs: [
       {
@@ -500,7 +593,7 @@ export const techTypes: TechType[] = [
         pick: ['email-form'],
         why: 'The message goes straight from their email to yours, and there is no extra account to look after. Show your email address as text beside it, for people with no email app set up.',
         askAi:
-          'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write.',
+          'Add a contact form that opens the visitor’s own email app, with a subject for each reason to write. Show our address as text, and add a button that copies the message.',
       },
       {
         need: 'Collect answers you need to keep, such as a grant application or a request for help',
@@ -520,9 +613,35 @@ export const techTypes: TechType[] = [
         ],
       },
       {
+        need: 'Get documents signed',
+        pick: ['docusign'],
+        proposed: true,
+        why: 'It suits a charity that signs a few papers a year. Signing what other people send you stays free, and most people already know it. If you send more than a few for others to sign, use BoldSign, below.',
+        know: ['Some papers still need ink or a notary. Ask whoever will receive it.'],
+        others: [
+          {
+            tool: 'boldsign',
+            when: 'You often send documents for other people to sign.',
+            know: [
+              'You send it proof of your nonprofit status, such as your IRS letter. Until it approves you, you can send 25 a month from a charity email address.',
+              'Expect to enter a card. It is charged only if you add more senders.',
+              'Save signed copies in your own OneDrive or Google Drive.',
+            ],
+          },
+          {
+            tool: 'jotform',
+            when: 'Many people sign the same form, such as an event waiver. The free plan stops at 10 signed a month, so check the number first.',
+          },
+          {
+            tool: 'google-workspace',
+            when: 'You already pay for its Business Standard plan. Signing is built in there, but not in the free nonprofit plan.',
+          },
+        ],
+      },
+      {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Set your hours in its Widget Scheduler, because otherwise it can show you as online day and night.',
+        why: 'One free account does it, and you can answer from your phone. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
         others: [
           {
@@ -555,7 +674,7 @@ export const techTypes: TechType[] = [
   },
   {
     id: 'email',
-    title: 'Email, files, meetings and phone',
+    title: 'Email, files, tasks, meetings and phone',
     intro:
       'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs.',
     needs: [
@@ -574,6 +693,40 @@ export const techTypes: TechType[] = [
         need: 'Keep and share files',
         pick: ['cloud-storage'],
         why: 'Use the one that comes with your email, so files belong to the charity and not to one person.',
+      },
+      {
+        need: 'Share a task list',
+        pick: ['github-issues'],
+        why: 'We keep our own tasks here, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add or sort tasks. If it can’t close one, you can.',
+        askAi:
+          'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: update our opening hours.',
+        know: [
+          'Most of these lists are public. Never put a name, a health or money detail, or anything else about the people you help in a task.',
+          'If you manage your website with us, you can add, sort, assign and close its tasks. Anyone with a GitHub account can add a task or a comment.',
+          'Claude, Codex and Meta Muse have all added tasks to our lists. GitHub Copilot can too, and so can Google Antigravity, with more setup. Claude needs a paid plan for this. The Gemini app can’t do it.',
+          'No website with us? You can make a free private list on GitHub and invite your helpers.',
+        ],
+        others: [
+          {
+            tool: 'planner',
+            when: 'Your tasks hold private details, or your team already works in Microsoft 365.',
+            know: [
+              'Helpers outside your charity can join as guests. They get no email when you give them a task, so tell them yourself.',
+            ],
+          },
+          {
+            tool: 'google-workspace',
+            when: 'Your charity’s email is with Google. Keep one shared Google Sheet, or assign tasks inside a Google Doc to people with an account at your charity.',
+          },
+          {
+            tool: 'trello',
+            when: 'Most of your helpers are outside your charity’s email, and there are 10 of you or fewer.',
+          },
+          {
+            tool: 'monday',
+            when: 'You want charts and automatic steps, and can renew your nonprofit status with it every year. It doesn’t accept every kind of group, so check first.',
+          },
+        ],
       },
       {
         need: 'Meet online',
@@ -687,6 +840,24 @@ export const techTypes: TechType[] = [
           },
         ],
       },
+      {
+        need: 'Run background checks',
+        pick: ['sterling-volunteers'],
+        proposed: true,
+        why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. If volunteers work with children, older people or people with disabilities, ask your state first: it may require its own fingerprint check, and a company’s search doesn’t replace that.',
+        others: [
+          {
+            tool: 'securesearch',
+            when: 'You check only a few people a year and want no setup fee.',
+          },
+          { tool: 'checkr', when: 'You also check paid staff.' },
+        ],
+        know: [
+          'Tell the person in a separate written notice, and get their written permission, before any check. Before you turn someone down because of it, give them a copy and time to answer.',
+          'A cheap “instant” search misses records. Ask which county courts are included.',
+          'Keep reports where only one or two people can open them. For paid staff, US rules say to keep hiring records for at least a year. Ask the company how long to keep a volunteer’s, then destroy them securely.',
+        ],
+      },
     ],
     avoid: [
       { what: 'A separate VolunteerMatch account', why: 'VolunteerMatch is now part of Idealist.' },
@@ -702,11 +873,23 @@ export const techTypes: TechType[] = [
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
         why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, use Meta Muse, next.',
-        know: ['Keep passwords, private messages and donor details out of every AI tool.'],
+        know: [
+          'To change your website with any of these, accept our GitHub invitation to your website’s files. You don’t need to join our GitHub organization unless you also volunteer.',
+          'Keep passwords, private messages and donor details out of every AI tool.',
+        ],
         others: [
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
-          { tool: 'gemini', when: 'You already use Google’s AI.' },
-          { tool: 'copilot', when: 'You have a GitHub account and want a free plan.' },
+          {
+            tool: 'gemini',
+            when: 'You already use Google’s AI.',
+            know: [
+              'The Gemini app can’t change your website. Google Antigravity can, on a computer.',
+            ],
+          },
+          {
+            tool: 'copilot',
+            when: 'You are happy working in a code editor and want a free plan. Changing your website from its web page or your phone needs a paid plan, from $10 a month.',
+          },
         ],
       },
       {
