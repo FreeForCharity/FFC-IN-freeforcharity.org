@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import AdminGuideLink from '@/components/ui/AdminGuideLink'
+import { ACCEPT_INVITATION_URL } from '@/data/charity-terms'
 import { ffcAdminUrl } from '@/data/admin-links'
 
 export const metadata = pageMetadata({
@@ -53,11 +54,14 @@ export default function VolunteerOnboardingGuide() {
           <h2 className={h2}>Week 1 — accounts and the lay of the land</h2>
           <ul className="space-y-3 pl-6">
             <li>
-              <strong>GitHub:</strong> use your own GitHub account. Organization membership and
-              repository access require separate approval. Verified trainees may use a feature
-              branch in the calendar training repository only after its safeguards and their access
-              are confirmed; otherwise use a permitted fork for eligible public tasks, or work
-              locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
+              <strong>GitHub:</strong> use your own GitHub account, and join our GitHub
+              organization. We give access by group, and only members can be in one. Text your
+              GitHub username to Clarke at 520-222-8104, or ask at office hours, then{' '}
+              <a href={ACCEPT_INVITATION_URL}>accept the invitation</a>. Joining alone doesn&rsquo;t
+              let you change a site: that needs separate approval. Verified trainees may use a
+              feature branch in the calendar training repository only after its safeguards and their
+              access are confirmed; otherwise use a permitted fork for eligible public tasks, or
+              work locally with a mentor. Everything ships through pull requests — nothing lands on{' '}
               <code>main</code> directly.
             </li>
             <li>

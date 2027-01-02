@@ -373,7 +373,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       { slug: 'technical-github', label: 'Maintainer GitHub username', r33: 'R', r16: 'R' },
       { slug: 'technical-role', label: 'Maintainer role', r33: 'O', r16: 'O' },
     ],
-    why: `Your site lives on GitHub. We invite this account to your site's repository so your maintainer can edit it, and send them their first task. ${GITHUB_INVITE_SENTENCE}`,
+    why: `Your site lives on GitHub. We invite this account to our GitHub organization and to your site's repository so your maintainer can edit it, and send them their first task. ${GITHUB_INVITE_SENTENCE}`,
     how: 'Create a free GitHub account. Enter only the username, for example jane-doe: letters, numbers and single hyphens, up to 39 characters. Not a link and not an email address.',
     optionalWhy: 'The role only helps us tailor training; the username is what we need.',
     links: [
