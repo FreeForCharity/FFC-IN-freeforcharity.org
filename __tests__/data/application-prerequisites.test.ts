@@ -25,7 +25,7 @@ describe('Application prerequisites (shared with FFC Admin)', () => {
     expect(prerequisiteRequirement(zeffy, '501c3')).toBe('required')
     expect(prerequisiteRequirement(zeffy, 'pre501c3')).toBe('optional')
     const techsoup = APPLICATION_PREREQUISITES.find((p) => p.key === 'techsoup')!
-    expect(prerequisiteRequirement(techsoup, '501c3')).toBe('not-asked')
+    expect(prerequisiteRequirement(techsoup, '501c3')).toBe('required')
     expect(prerequisiteRequirement(techsoup, 'pre501c3')).toBe('required')
   })
 

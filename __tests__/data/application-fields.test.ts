@@ -271,7 +271,7 @@ describe('Per-form filtering', () => {
     const idsPre = sectionsForTrack('pre501c3').map((s) => s.id)
     expect(ids501).toContain('officers')
     expect(ids501).not.toContain('team-members')
-    expect(ids501).not.toContain('techsoup-email')
+    expect(ids501).toContain('techsoup-email')
     expect(idsPre).toContain('team-members')
     expect(idsPre).not.toContain('officers')
     expect(idsPre).not.toContain('other-board')
