@@ -224,7 +224,7 @@ const toolList = {
   },
   'google-esignature': {
     name: 'Google Workspace eSignature',
-    cost: 'Not in the free nonprofit plan. It comes with Business Standard, at $3.50 a person each month billed yearly, or $4.20 billed monthly. You can upgrade only the person who sends.',
+    cost: 'Not in the free nonprofit plan. It comes with Business Standard. To upgrade only the person who sends, you pay $4.20 a month. To upgrade everyone for a year, it is $3.50 a person each month.',
     checked: 'January 2027',
     guides: [admin('Get documents signed', 'sign-documents')],
   },
@@ -935,11 +935,11 @@ export const techTypes: TechType[] = [
     id: 'forms',
     title: 'Contact, forms, signing and chat',
     short: 'Forms, signing and chat',
-    top: [['google-forms', 'microsoft-forms'], ['google-esignature', 'boldsign'], ['tawk-to']],
+    top: [['google-forms', 'microsoft-forms'], ['boldsign', 'google-esignature'], ['tawk-to']],
     yearly: {
       before: 0,
       after: 0,
-      note: 'BoldSign is free. Google’s signing is $42 a year for the person who sends.',
+      note: 'BoldSign is free. Google’s own signing is about $50 a year for the person who sends.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -973,9 +973,9 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Get documents signed',
-        pick: ['google-esignature', 'boldsign'],
+        pick: ['boldsign', 'google-esignature'],
         either: true,
-        why: 'Use Google’s own signing if your email is with Google and you pay for Business Standard for the person who sends. It works inside Google Docs and Drive, so there is no extra account. Otherwise use BoldSign, which is free for one sender. With BoldSign, people sign from a phone or computer and don’t need an account.',
+        why: 'BoldSign is free for one sender, and people sign from a phone or computer with no account. If you pay for Google’s Business Standard plan, use Google’s own signing instead. It works inside Google Docs and Drive, so there is nothing extra to look after.',
         know: [
           'Is your email with Microsoft? Its own signing costs $2 for each request and needs an Azure account, so use BoldSign.',
           'For BoldSign, apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
