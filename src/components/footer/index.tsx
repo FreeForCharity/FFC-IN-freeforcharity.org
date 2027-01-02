@@ -341,7 +341,7 @@ const Footer: React.FC = () => {
             href="/"
             className="underline text-[#5BA3D9] hover:text-[#5BA3D9] transition-colors"
           >
-            https://freeforcharity.org
+            Free For Charity
           </Link>
         </p>
         <p className="mt-3">
