@@ -40,7 +40,8 @@ Business** (~1 TB, plenty of headroom).
 ## What is **not** covered (and why)
 
 - **Email, DNS zones, cron, addon-domain files outside the two apps.** Softaculous
-  covers WHMCS + WordPress only. The coarse full-account tarball can be produced
+  covers WHMCS + WordPress only. DNS records and every GitHub repository have their own
+  [weekly copy](WEEKLY-COPY.md). The coarse full-account tarball can be produced
   on demand through the gateway (`Backup/fullbackup_to_homedir`) if a complete
   snapshot is ever needed, but it is not part of the routine restorable set.
 - **Direct per-database SQL dumps via `getsqlbackup`.** Blocked: cPanel rejects

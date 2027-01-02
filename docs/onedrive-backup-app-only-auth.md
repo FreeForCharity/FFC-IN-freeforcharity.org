@@ -69,6 +69,13 @@ sends GET requests and nothing else, and reads only the folders on its allow lis
 database, `wp-config.php`, mail and user records never leave the runner. It is started by
 hand and needs no new secret, permission or federated credential.
 
+## Third user of this identity: the weekly copy of sites and domains
+
+`weekly-copy.yml` and its restore test sign in with the same app, from the same environment, to
+keep a copy of FFC's GitHub repositories and Cloudflare records in
+`1-Backups/Weekly copy of sites and domains`. See [`WEEKLY-COPY.md`](WEEKLY-COPY.md). No new
+secret, permission or federated credential.
+
 ## Retiring the old delegated path (optional cleanup — now safe)
 
 The app-only path is live and validated, so the delegated fallback can go:

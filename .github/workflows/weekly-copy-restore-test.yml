@@ -1,0 +1,113 @@
+name: 'Restore test of the weekly copy'
+run-name: "Restore test of the weekly copy: ${{ inputs.site || 'caresus.org' }}"
+
+# Four times a year, proves the weekly copy can be used. Nothing live is changed.
+#
+#   from-onedrive  takes one public site's file, and compares one domain's saved records with
+#                  the answers the internet gives today.
+#   rebuild        builds the site from that file and compares it with the live site. A build
+#                  runs other people's packages, so this job has no sign-in and no secret.
+
+on:
+  schedule:
+    - cron: '41 13 2 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 'A public FFC-EX site to rebuild, for example caresus.org'
+        required: false
+        default: 'caresus.org'
+        type: string
+      domain:
+        description: 'A domain to compare. Empty = the busiest one that can be compared'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-copy-restore-test
+  cancel-in-progress: false
+
+env:
+  SITE: ${{ inputs.site || 'caresus.org' }}
+
+jobs:
+  from-onedrive:
+    name: 'Take one site and one domain from OneDrive'
+    runs-on: ubuntu-latest
+    environment: cpanel-apim-deploy
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # the sign-in to Azure
+    env:
+      DOMAIN: ${{ inputs.domain }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      VAULT_CLIENT_ID: ${{ secrets.AZURE_DEPLOY_CLIENT_ID }}
+      ONEDRIVE_CLIENT_ID: ${{ secrets.AZURE_ONEDRIVE_CLIENT_ID }}
+      ONEDRIVE_DRIVE_BASE: ${{ vars.ONEDRIVE_DRIVE_BASE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Take the site's file"
+        run: python3 scripts/weekly_copy/restore_test.py fetch "$SITE" "$RUNNER_TEMP/site.bundle"
+
+      # The file holds a public repository, so a public artifact shows nothing new.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-bundle
+          path: ${{ runner.temp }}/site.bundle
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: 'Get a standard DNS server to read the zone files'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bind9-utils > /dev/null
+
+      - name: "Compare one domain's saved records with the live answers"
+        run: python3 scripts/weekly_copy/restore_test.py domain ${DOMAIN:+"$DOMAIN"}
+
+  rebuild:
+    name: 'Rebuild the site and compare it with the live one'
+    needs: from-onedrive
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site-bundle
+          path: ${{ runner.temp }}
+
+      - name: 'Restore the repository from its file'
+        run: |
+          set -euo pipefail
+          git clone --quiet "$RUNNER_TEMP/site.bundle" restored
+          echo "Restored $(git -C restored ls-files | wc -l) files and $(git -C restored rev-list --count HEAD) changes of history."
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: restored/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 'Build it the way its own deploy does'
+        working-directory: restored
+        env:
+          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_GITHUB_REPOSITORY: FreeForCharity/FFC-EX-${{ inputs.site || 'caresus.org' }}
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: 'Compare every page with the live site'
+        run: python3 scripts/weekly_copy/restore_test.py compare "$SITE" restored/out
