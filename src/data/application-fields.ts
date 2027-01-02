@@ -569,7 +569,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
     ],
     why: 'We serve US organizations that agree to our terms; the AI questions help us tailor training.',
     how: "Read the Terms of Service; answer the AI questions honestly. If you don't use AI tools yet, just say so.",
-    links: ['/terms-of-service/', 'https://ffcadmin.org/guides/ai-assistant-organization/'],
+    links: ['/terms-of-service/', 'https://ffcadmin.org/guides/ai-assistant/'],
   },
 ]
 
@@ -884,7 +884,7 @@ export const LINK_LABELS: Record<string, string> = {
     'Post your charity’s opportunities on Idealist',
   'https://ffcadmin.org/guides/idealist/': 'Set up Idealist (volunteers & nonprofit jobs)',
   'https://ffcadmin.org/guides/techsoup/': 'Get validated on TechSoup',
-  'https://ffcadmin.org/guides/ai-assistant-organization/': 'Set up organizational AI assistants',
+  'https://ffcadmin.org/guides/ai-assistant/': 'Set up your AI assistant',
 }
 
 export interface ResolvedLink {

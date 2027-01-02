@@ -114,7 +114,7 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
     what: 'Which AI tools your team uses, and how you plan to use them.',
     section: 'certifications',
     fields: ['ai-tools', 'ai-plan'],
-    guides: ['ai-assistant-organization'],
+    guides: ['ai-assistant'],
   },
 ]
 

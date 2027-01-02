@@ -76,7 +76,7 @@ export const adminLinks = {
     legacy: '/legacy-wordpress-administration/wordpress-online-impacts-onboarding/',
   },
   'guidestar-guide': {
-    newModel: '/guides/candid/',
+    newModel: '/guides/candid-organization/',
     legacy: '/legacy-wordpress-administration/wordpress-guidestar-guide/',
   },
   'charity-validation': {
@@ -92,7 +92,7 @@ export const adminLinks = {
   // topics) live on this site: the field guide inline on /501c3/ and
   // /pre501c3/, and the help pages at /<track>/help/<slug>/.
   candid: {
-    newModel: '/guides/candid/',
+    newModel: '/guides/candid-organization/',
   },
   'facebook-page': {
     newModel: '/guides/facebook-organization/',

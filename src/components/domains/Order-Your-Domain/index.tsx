@@ -39,7 +39,7 @@ const HowToOrderDomain = () => {
       linkText: 'Create a Cloudflare account',
       innerbg: 'bg-[#8A6400]',
       outerbg: 'bg-[#fff]',
-      linkUrl: 'https://dash.cloudflare.com/sign-up',
+      linkUrl: 'https://ffcadmin.org/guides/cloudflare-account/',
     },
   ]
 
@@ -95,8 +95,10 @@ const HowToOrderDomain = () => {
             domain you already own into Free For Charity&apos;s Cloudflare Registrar. Both order
             forms ask for the live GitHub Pages address of your validated website — that&apos;s the
             gate that unlocks the purchase. Transferring a domain you already own? You&apos;ll also
-            need your current registrar, the authorization (EPP) code, and the domain unlocked with
-            WHOIS privacy turned off before you start.
+            need your current registrar, the authorization (EPP) code, and the domain unlocked
+            before you start. If your registrar blocks transfers while WHOIS privacy is on, turn it
+            off just for the transfer. The domain must be at least 60 days old and not transferred
+            in the last 60 days.
           </p>
           <div
             id="domain-options"

@@ -89,7 +89,7 @@ const sections: AdminSection[] = [
       },
       { label: 'WordPress → Next.js migration', path: '/guides/wordpress-to-nextjs-guide/' },
       { label: 'Microsoft 365 email', path: '/guides/microsoft-365-email/' },
-      { label: 'Candid (GuideStar) seal', path: '/guides/candid/' },
+      { label: 'Candid (GuideStar) seal', path: '/guides/candid-organization/' },
       { label: 'Multi-factor authentication', path: '/guides/multi-factor-authentication/' },
     ],
   },

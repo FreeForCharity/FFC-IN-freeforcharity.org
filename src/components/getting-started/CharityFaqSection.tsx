@@ -14,6 +14,10 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <Link href="/m365-email-guide/" className="text-[#0567B1] underline">
           M365 email guide
         </Link>
+        . Google Workspace is free too, and it covers all your volunteers. See the{' '}
+        <Link href="/google-for-nonprofits-guide/" className="text-[#0567B1] underline">
+          Google for Nonprofits guide
+        </Link>
         .
       </>
     ),
@@ -52,8 +56,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         Your website comes first: it takes 2–6 weeks depending mostly on how complete your
         application is (the application collects your site content), and goes live on its free
         GitHub Pages address. Once it&rsquo;s validated, your domain lands the same week, and email
-        follows once Microsoft (3 to 7 business days) or Google (2 to 14) approves you. The full
-        picture is in{' '}
+        follows once Microsoft or Google approves you. The full picture is in{' '}
         <Link
           href="/getting-started-checklist/#onboarding-journey"
           className="text-[#0567B1] underline"

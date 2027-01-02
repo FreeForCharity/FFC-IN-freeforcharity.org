@@ -90,11 +90,11 @@ export const journeyStages: JourneyStage[] = [
     gateNote:
       'Comes after the domain — the nonprofit email programs require a live website before they approve your 501(c)(3).',
     youDo:
-      'Choose Microsoft 365 (Business Basic) or Google Workspace, then register with Microsoft for Nonprofits or Google for Nonprofits and tell us when the DNS verification codes appear. Both nonprofit email programs require a live website before they approve your 501(c)(3) — which is exactly why your website comes first. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
+      'Choose Microsoft 365 (Business Basic) or Google Workspace. If volunteers who aren’t on your board need their own mailbox, choose Google, because Microsoft’s free plan covers only paid staff and unpaid leaders. Then register with Microsoft for Nonprofits or Google for Nonprofits and tell us when the DNS verification codes appear. Both nonprofit email programs require a live website before they approve your 501(c)(3) — which is exactly why your website comes first. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
     ffcDoes:
       'We add the DNS records so your free Microsoft 365 or Google Workspace mailboxes go live, and confirm MFA is on.',
     duration:
-      'Allow 3 to 7 business days for Microsoft or 2 to 14 for Google, longer if they ask for more proof',
+      'Microsoft or Google decides how long its check takes. The email guides say what each one tells people to expect.',
     links: [
       { href: '/m365-email-guide/', label: 'Guide: free Microsoft 365 email' },
       { href: '/google-for-nonprofits-guide/', label: 'Guide: free Google Workspace email' },
@@ -184,6 +184,6 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     who: 'FFC',
     detail:
       'For 501(c)(3) charities: free Microsoft 365 (Business Basic) or Google Workspace through the nonprofit programs; we add the DNS records. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
-    time: 'Allow 3 to 7 business days for Microsoft or 2 to 14 for Google, longer if they ask for more proof',
+    time: 'Microsoft or Google decides how long its check takes',
   },
 ]
