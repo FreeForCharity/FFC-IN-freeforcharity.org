@@ -836,7 +836,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Post news',
         pick: ['facebook', 'linkedin'],
-        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Start with the one you can keep up. Our website application asks for both.',
+        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Our website application asks for both.',
         others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
       },
       {
@@ -990,7 +990,7 @@ export const techTypes: TechType[] = [
     id: 'trust',
     title: 'Trust and nonprofit discounts',
     intro:
-      'All four need the IRS to approve you first. After that, start with Candid and Goodstack, and do the other two when you need what they offer.',
+      'All four need the IRS to approve you first. Our 501(c)(3) application requires Candid’s Gold seal. It doesn’t require the other three, but each one opens offers your charity can use.',
     steps: true,
     needs: [
       {
@@ -1205,7 +1205,7 @@ export const techTypes: TechType[] = [
   {
     id: 'security',
     title: 'Passwords and account safety',
-    intro: 'Do all three. If you can do only one today, add sign-in codes.',
+    intro: 'You need all three. They protect different things.',
     needs: [
       {
         need: 'Save passwords and share them safely',

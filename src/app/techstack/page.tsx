@@ -220,7 +220,7 @@ export default function TechStack() {
           do. Our pick comes first. If you already have something that works, you can keep it,
           unless you want a free website from us. Then you agree to use our website, domain and
           email setup, and a few other tools are required. For a 501(c)(3), one is a Zeffy donation
-          form.{' '}
+          form. Our application is long for a reason, and you need to complete all of it.{' '}
           <SmartLink href="/getting-started-checklist/" className={link}>
             See what to get ready
           </SmartLink>
