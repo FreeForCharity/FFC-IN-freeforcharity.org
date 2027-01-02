@@ -180,11 +180,9 @@ test.describe('Footer - Copyright', () => {
     const currentYear = new Date().getFullYear().toString()
 
     await expect(footer.getByText(new RegExp(`© ${currentYear}`))).toBeVisible()
-    // Copyright link uses a relative href ("/") and renders the canonical
-    // origin as visible text. Match on the display text rather than the
-    // href attribute so the test survives staging deploys that ship from
-    // a non-production origin.
-    await expect(footer.getByRole('link', { name: 'https://freeforcharity.org' })).toBeVisible()
+    // Copyright link uses a relative href ("/") and descriptive link text
+    // so the test survives staging deploys and satisfies Lighthouse link-text.
+    await expect(footer.getByRole('link', { name: 'Free For Charity', exact: true })).toBeVisible()
   })
 
   test('should display the InterServer hosting credit link', async ({ page }) => {

@@ -26,7 +26,7 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="underline text-white"
               >
-                https://nonprofit.microsoft.com/en-us/getting-started
+                Microsoft Nonprofit Registration
               </a>{' '}
               and register now or ‘login’
             </li>
