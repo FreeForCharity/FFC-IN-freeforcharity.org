@@ -6,6 +6,8 @@ import { axe } from '../utils/axe'
 import TechStack from '@/app/techstack/page'
 import { helpTopicApplies } from '@/data/application-help'
 import {
+  onceFees,
+  rareCosts,
   specialists,
   suites,
   techTypes,
@@ -17,7 +19,9 @@ import {
 
 const root = join(__dirname, '..', '..')
 const shown = (cost: YearlyCost) =>
-  typeof cost === 'number' ? `$${cost.toLocaleString('en-US')}` : cost
+  typeof cost === 'number'
+    ? `$${cost.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(cost) ? 0 : 2 })}`
+    : cost
 
 describe('Tech stack page', () => {
   it('shows our pick and its cost under every need', () => {
@@ -63,7 +67,8 @@ describe('Tech stack page', () => {
       screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
     ).getAllByRole('row')
     techTypes.forEach((type, i) => {
-      const [heading, picks] = [rows[2 * i + 1], rows[2 * i + 2]]
+      const heading = rows.filter((row) => row.querySelector('th[scope="rowgroup"]'))[i]
+      const picks = rows[rows.indexOf(heading) + 1]
       expect(within(heading).getByRole('link', { name: type.short })).toHaveAttribute(
         'href',
         `#${type.id}`
@@ -83,6 +88,42 @@ describe('Tech stack page', () => {
   it('never shows a tool that needs IRS approval as free before it', () => {
     for (const id of ['donations', 'grants', 'trust']) {
       expect(techTypes.find((type) => type.id === id)?.yearly.before).toBe('N/A')
+    }
+  })
+
+  it('names the exact license behind every price that differs', () => {
+    render(<TechStack />)
+    const table = screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
+    for (const { title, yearly } of techTypes) {
+      const differs = typeof yearly.before === 'number' && yearly.before !== yearly.after
+      if (differs && !yearly.license && !yearly.parts) throw new Error(`No license for ${title}`)
+      if (yearly.license) expect(table).toHaveTextContent(yearly.license)
+      for (const { license, month, year } of yearly.parts ?? []) {
+        const lines = [month, year].flatMap((line) =>
+          line ? [`${line.unit}${shown(line.before)}${shown(line.after)}`] : []
+        )
+        expect(table).toHaveTextContent(`${license}${lines.join('')}`)
+      }
+      if (yearly.parts) {
+        expect(yearly.before).toBe(yearly.parts.reduce((sum, { year }) => sum + year.before, 0))
+        expect(yearly.after).toBe(yearly.parts.reduce((sum, { year }) => sum + year.after, 0))
+      }
+    }
+  })
+
+  it('keeps one-time fees and rarer costs in tables of their own', () => {
+    render(<TechStack />)
+    const yearly = screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
+    for (const [name, costs] of [
+      ['One-time fees', onceFees],
+      ['Rarer charity requirements', rareCosts],
+    ] as const) {
+      const table = screen.getByRole('table', { name })
+      for (const { what, price } of costs) {
+        const row = within(table).getByRole('rowheader', { name: what }).closest('tr')
+        expect(row).toHaveTextContent(`${what}${price}`)
+        expect(yearly).not.toHaveTextContent(price)
+      }
     }
   })
 

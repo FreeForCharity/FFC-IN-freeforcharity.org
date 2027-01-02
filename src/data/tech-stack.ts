@@ -162,13 +162,13 @@ const toolList = {
   },
   'google-business-standard': {
     name: 'Google Workspace Business Standard',
-    cost: '$4.20 a month for each person, billed monthly, so about $101 a year for two. Everyone else keeps the free plan.',
+    cost: '$16.80 a month for each person at the public price, and $4.20 for a 501(c)(3), both billed monthly. That is about $403, then $101, a year for two.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'google-workspace-organization')],
   },
   'microsoft-business-standard': {
     name: 'Microsoft 365 Business Standard',
-    cost: '$3.50 a month for each person, billed yearly, so $84 a year for two. Everyone else keeps the free plan.',
+    cost: '$14 a month for each person at the public price, and $3.50 for a 501(c)(3), both billed yearly. That is $336, then $84, a year for two.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'microsoft-365-organization')],
   },
@@ -196,7 +196,7 @@ const toolList = {
   },
   'google-voice': {
     name: 'Google Voice',
-    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person, on a personal Gmail account.',
+    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one line, on a personal Gmail account. Get one line for the whole charity, whether you use Google or Microsoft.',
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
@@ -224,7 +224,7 @@ const toolList = {
   },
   monday: {
     name: 'monday.com',
-    cost: 'The first 10 people are free at an approved 501(c)(3), and more are 70% off. It is sold by the year.',
+    cost: 'The Pro plan is $19 a person each month, billed yearly, for three people or more. That is $684 a year. At an approved 501(c)(3), the first 10 people are free and more are 70% off.',
     checked: 'January 2027',
     guides: [admin('Take applications with documents', 'monday-com')],
   },
@@ -248,7 +248,7 @@ const toolList = {
   },
   boldsign: {
     name: 'BoldSign',
-    cost: 'Free at verified nonprofits for one person sending up to 50 signature requests a month. Each extra sender is $5 a month.',
+    cost: 'The Growth plan is $5 a month for each sender, billed yearly. At verified nonprofits it is free for one person, who can send up to 50 signature requests a month.',
     checked: 'January 2027',
     guides: [admin('Get documents signed', 'sign-documents')],
   },
@@ -260,7 +260,7 @@ const toolList = {
   },
   canva: {
     name: 'Canva',
-    cost: 'Canva Pro is free for up to 50 people at eligible nonprofits. Not approved by the IRS yet? Use its ordinary free plan.',
+    cost: 'Canva Pro is $144 a year for one person, and free for up to 50 people at eligible nonprofits. Not approved by the IRS yet? Use its ordinary free plan.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'canva-organization'), admin('Set up your own', 'canva')],
   },
@@ -385,7 +385,7 @@ const toolList = {
   },
   claude: {
     name: 'Claude',
-    cost: 'Claude Pro is $20 a month for one person, or $200 a year. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
+    cost: 'Claude Team, standard seat, for two people or more: $25 a person each month, or $20 if you pay for a whole year. A 501(c)(3) pays $8 a person each month for the same seat.',
     checked: 'January 2027',
     guides: [admin('Set up Claude', 'claude')],
   },
@@ -529,13 +529,19 @@ const toolList = {
   },
   northwest: {
     name: 'Northwest Registered Agent',
-    cost: '$125 a year for each state. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
+    cost: '$125 a year for each state at the public price, or $70 a year through us. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
     checked: 'January 2027',
     guides: [
       admin('Set up your legal address', 'northwest-registered-agent'),
       { label: 'Your state’s filings', href: '/irs-990n-filing-guide/' },
       { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
     ],
+  },
+  'northwest-office': {
+    name: 'Northwest mail scanning and office address',
+    cost: '$99 a year for 20 scans and an office lease, in 25 states. It is a separate plan from the registered agent.',
+    checked: 'January 2027',
+    guides: [{ label: 'See which states have it', href: '/501c3/help/mailing-address/' }],
   },
   'ups-store': {
     name: 'A mailbox at The UPS Store',
@@ -595,7 +601,7 @@ const toolList = {
   },
   lastpass: {
     name: 'LastPass',
-    cost: 'LastPass Teams is $4.25 a person each month, billed yearly, so $102 a year for two.',
+    cost: 'LastPass Business is $7 a person each month, billed yearly, so $168 a year for two. Ask for the nonprofit price through its Impact Program. Ours came to about 20% less.',
     checked: 'January 2027',
     guides: [
       admin('Share passwords with your team', 'lastpass-organization'),
@@ -720,10 +726,25 @@ export interface Need {
 
 /**
  * Dollars in a year, for two people where a tool is paid by the person. `N/A`
- * means a charity can't have it yet, and `Included` means that the Google or
- * Microsoft seats bring it.
+ * means a charity can't have it before IRS approval, and `Included` means that
+ * the Google or Microsoft seats bring it.
  */
 export type YearlyCost = number | 'N/A' | 'Included'
+
+/** One line of prices, the public one and the one for a 501(c)(3). */
+export interface PriceLine {
+  /** Who and how long it is for, such as “One person, a month”. */
+  unit: string
+  before: number
+  after: number
+}
+
+export interface Part {
+  license: string
+  /** Left out when the license is sold only by the year. */
+  month?: PriceLine
+  year: PriceLine
+}
 
 export interface TechType {
   /** Also the short address: freeforcharity.org/techstack/<id>. */
@@ -740,7 +761,17 @@ export interface TechType {
   /** The picks that the box names. Picks that a charity chooses between go together. */
   top: ToolId[][]
   /** What the picks cost in a year, in dollars, before and after IRS approval. */
-  yearly: { before: YearlyCost; after: YearlyCost; note?: string }
+  yearly: {
+    /** Public price. Always the same license and billing as `after`. */
+    before: YearlyCost
+    /** Price for an approved 501(c)(3). */
+    after: YearlyCost
+    /** The exact license or licenses that both prices are for. */
+    license?: string
+    /** Each license we pay for, with the same units on both sides. They add up to the two prices. */
+    parts?: Part[]
+    note?: string
+  }
   /** A strong warning, with the rules behind it. */
   warning?: {
     id: string
@@ -760,9 +791,16 @@ export const techTypes: TechType[] = [
     short: 'AI agent',
     top: [['claude'], ['muse']],
     yearly: {
-      before: 400,
+      before: 600,
       after: 192,
-      note: 'Claude for two people. That is $200 each on Claude Pro, paid yearly, then $96 each at the nonprofit price.',
+      parts: [
+        {
+          license: 'Claude Team, standard seat, paid by the month',
+          month: { unit: 'One person, a month', before: 25, after: 8 },
+          year: { unit: 'Two people, a year', before: 600, after: 192 },
+        },
+      ],
+      note: 'If you pay for a whole year at once, the public price is $20 a month.',
     },
     intro:
       'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words. It does the work, tests it and shows you, and it goes live when you say yes.',
@@ -772,8 +810,8 @@ export const techTypes: TechType[] = [
         pick: ['claude'],
         why: 'Pay for one. It is the best money a small charity can spend on tools, and we require it for two people. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
         know: [
-          'Before IRS approval, two people each get Claude Pro, at $20 a month or $200 a year.',
-          'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first.',
+          'Before IRS approval, Claude Team is $25 a person each month, or $20 if you pay for a whole year. Two Claude Pro plans cost less, at $20 a month each, but each one stands alone.',
+          'The $8 a month price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first. Then the owner of your Claude account turns on the nonprofit price, because it doesn’t start by itself.',
           'To change a website we built for you, accept our GitHub invitation to its files. You don’t need to join our GitHub organization unless you also volunteer.',
 
           'Google’s and Microsoft’s free nonprofit plans come with an AI helper for letters and summaries, Gemini and Copilot Chat. Use them, but they don’t replace an agent that can change your website.',
@@ -928,7 +966,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 'N/A',
       after: 0,
-      note: 'Most funders give only to an approved 501(c)(3). After that, search free in person at a Candid partner location. At home it is $1,199 a year, unless your Gold seal earns you a free year.',
+      note: 'Most funders give only to an approved 501(c)(3). After that, search free in person at a Candid partner location.',
     },
     aiHelps:
       'Drafts applications from your mission plan, and keeps the list of what is due and when.',
@@ -969,7 +1007,9 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 0,
       after: 0,
-      note: 'The forms come with your Google or Microsoft seats. BoldSign and Tawk.to are free, and BoldSign has a smaller free plan before approval.',
+      license:
+        'Forms and Google’s signing come with the seats under Email. Tawk.to is free for everyone',
+      note: 'With Microsoft, add BoldSign Growth for one sender. It is $5 a month, which is $60 a year, at the public price, and free after approval.',
     },
     aiHelps:
       'Writes the questions, adds the buttons to your website, and checks that every link still works.',
@@ -1078,9 +1118,16 @@ export const techTypes: TechType[] = [
     short: 'Mission intake',
     top: [['google-forms', 'microsoft-forms'], ['monday']],
     yearly: {
-      before: 'Included',
-      after: 'Included',
-      note: 'The forms come with your Google or Microsoft seats. monday.com is free for 10 people, but only after IRS approval.',
+      before: 684,
+      after: 0,
+      parts: [
+        {
+          license: 'monday.com Pro, billed yearly',
+          month: { unit: 'One person, a month', before: 19, after: 0 },
+          year: { unit: 'Three people, the fewest it sells, a year', before: 684, after: 0 },
+        },
+      ],
+      note: 'For applications with documents. It is free for 10 people after approval. Before then, use the forms that come with the seats under Email.',
     },
     aiHelps:
       'Builds your Get help page, and updates who qualifies, what to bring and when you answer.',
@@ -1167,9 +1214,21 @@ export const techTypes: TechType[] = [
       ['google-voice'],
     ],
     yearly: {
-      before: 288,
+      before: 523,
       after: 221,
-      note: 'Two Google or Microsoft seats, and $120 for Google Voice. Each seat is $84 at the public price. After approval it is about $50 with Google or $42 with Microsoft, and everyone else is free.',
+      parts: [
+        {
+          license: 'Google Workspace Business Standard, billed monthly',
+          month: { unit: 'One person, a month', before: 16.8, after: 4.2 },
+          year: { unit: 'Two people, a year', before: 403, after: 101 },
+        },
+        {
+          license: 'Google Voice Starter, one line for the whole charity',
+          month: { unit: 'One line, a month', before: 10, after: 10 },
+          year: { unit: 'One line, a year', before: 120, after: 120 },
+        },
+      ],
+      note: 'With Microsoft 365 Business Standard, billed yearly, one person is $14 a month, then $3.50. Two people are $336 a year, then $84. Before approval, everyone else who needs a mailbox pays too. After it, they don’t.',
     },
     aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
@@ -1181,20 +1240,20 @@ export const techTypes: TechType[] = [
         either: true,
         why: 'After IRS approval, both are free for everyone but your two paid seats. Google gives every volunteer a mailbox. Microsoft gives one to paid staff and unpaid leaders, such as your board, and charges for other volunteers. Microsoft also brings $2,000 a year in Azure cloud credits. If your team already knows one of them, pick that one.',
         know: [
-          'Before IRS approval, buy two seats at the public price: Google Workspace Business Starter or Microsoft 365 Business Basic. Both are $7 a month for each person, billed yearly.',
+          'Before IRS approval, buy the two seats below at the public price. Money tight? Google Workspace Business Starter or Microsoft 365 Business Basic is $7 a month for each person, billed yearly. Google’s has no document signing, and Microsoft’s has no Word or Excel on your computer.',
           'Can’t pay for them yet? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Nobody else can get in if you are locked out. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
       {
-        need: 'After approval, keep two people on a paid seat',
+        need: 'Keep two people on a paid seat',
         pick: ['google-business-standard', 'microsoft-business-standard'],
         either: true,
         why: 'We require two: your main contact and a backup, with the same license and the same full admin rights. If one is locked out, the other gets them back in. Buy both from the company your email is with, and keep everyone else on the free plan. Google’s seats add document signing and 2 TB of storage. Microsoft’s add Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
         askBrowser:
           'Use the browser on my computer, where I’m signed in. Open our Google or Microsoft admin page and tell me whether NAME and NAME have the same license and the same full admin rights. Only look. Don’t change anything.',
         know: [
-          'These are nonprofit prices, so wait until the IRS and then Google or Microsoft have approved you.',
+          'The nonprofit prices start once the IRS and then Google or Microsoft have approved you.',
           'With Google, choose “Some users” when you upgrade. If you upgrade everyone, the free plan ends.',
           'With Microsoft, buy two Business Standard licenses at the nonprofit price and give one to each person.',
           'Make both people admins. Google calls it a super admin, and Microsoft calls it a global administrator. Turn on sign-in codes for both first.',
@@ -1271,9 +1330,16 @@ export const techTypes: TechType[] = [
       ['youtube'],
     ],
     yearly: {
-      before: 0,
+      before: 144,
       after: 0,
-      note: 'Canva’s ordinary plan is free before approval, and Canva for Nonprofits after it. Zeffy’s newsletters come with your donations account.',
+      parts: [
+        {
+          license: 'Canva Pro, billed yearly',
+          month: { unit: 'One person, a month', before: 12, after: 0 },
+          year: { unit: 'One person, a year', before: 144, after: 0 },
+        },
+      ],
+      note: 'It is free for up to 50 people after approval. Before then, use Canva’s free plan. The other picks here are free for everyone, and newsletters come with Zeffy.',
     },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
@@ -1370,7 +1436,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 'Included',
       after: 'Included',
-      note: 'Comes with your Google or Microsoft seats.',
+      license: 'Comes with the seats under Email',
     },
     aiHelps: 'Updates your events page and takes down what has passed.',
     needs: [
@@ -1412,7 +1478,11 @@ export const techTypes: TechType[] = [
     title: 'Volunteers',
     short: 'Volunteers',
     top: [['zeffy'], ['signupgenius'], ['idealist'], ['sterling-volunteers']],
-    yearly: { before: 0, after: 0, note: 'Background checks cost extra, from $19 each.' },
+    yearly: {
+      before: 0,
+      after: 0,
+      license: 'SignUpGenius and Idealist are free for everyone',
+    },
     aiHelps: 'Writes role descriptions and shift lists, and keeps the volunteer page up to date.',
     needs: [
       {
@@ -1542,11 +1612,25 @@ export const techTypes: TechType[] = [
     id: 'legal',
     title: 'Legal services and entity management',
     short: 'Legal and entity management',
-    top: [['northwest'], ['wells-fargo'], ['trustlaw']],
+    top: [['northwest'], ['northwest-office'], ['wells-fargo'], ['trustlaw']],
     yearly: {
-      before: 225,
-      after: 225,
-      note: 'Northwest’s legal address, $125, and your yearly state report, $100, plus your state’s own fee. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      before: 324,
+      after: 269,
+      parts: [
+        {
+          license: 'Northwest registered agent, sold by the year',
+          year: { unit: 'One state, a year', before: 125, after: 70 },
+        },
+        {
+          license: 'Northwest 20 scans and office lease, sold by the year',
+          year: { unit: 'One address, a year', before: 99, after: 99 },
+        },
+        {
+          license: 'Northwest yearly state report filing',
+          year: { unit: 'One state, a year', before: 100, after: 100 },
+        },
+      ],
+      note: 'These are estimates. The registered agent is $70 through us, before and after approval. The office is in 25 states. In any other state, put the $99 toward a local mailbox or office. Your state adds its own fee to the yearly report, and registering to ask for donations can have its own state fee too. The bank account is free if you keep $2,000 in it.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -1641,7 +1725,7 @@ export const techTypes: TechType[] = [
         ],
         know: [
           'Signing up for the registered agent also signs you up for the yearly report. Northwest charges your card about 90 days before the state’s deadline. You can cancel that part at any time and file the report yourself.',
-          'We can set you up under our own Northwest account, and you pay the yearly fee. Ask us on our contact page.',
+          'Get it through us for $70 a year instead of $125, before or after IRS approval. Ask us on our contact page before you sign up with Northwest yourself.',
         ],
       },
       {
@@ -1656,14 +1740,22 @@ export const techTypes: TechType[] = [
       {
         need: 'Give your charity a legal address',
         pick: ['northwest'],
-        why: 'Use Northwest’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it can keep a board member’s home off the public record. Don’t have checks or packages sent there. Northwest scans mail and charges extra to send the paper on to you, and its terms say that packages are generally refused.',
+        why: 'Use the registered agent’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it can keep a board member’s home off the public record. Everyday mail goes to your office address, which is the next step.',
         know: [
-          'You have 50 days to ask for a piece of mail before it is shredded.',
-          'Ask donors to give through Zeffy, so there are fewer checks to mail.',
           'It scans only a few pieces of regular mail a year. Some of its pages say ten and some say five. After that, you pay for each one.',
-          'Your website always shows your city and state, and that is enough. Never use a volunteer’s home.',
-          'If you need a street address on your website, rent one. Northwest does it in 25 states for $49 a year, or $99 with an office lease. It isn’t a room to meet in.',
-          'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
+        ],
+      },
+      {
+        need: 'Have your mail opened, and get an office address',
+        pick: ['northwest-office'],
+        why: 'Northwest opens and scans the mail your charity is sent, so nothing waits in someone’s home. In 25 states, this plan also gives you an office address with its own suite number. Use it for your mail and on your website. It is a different address from the registered agent’s, which is only for legal filings.',
+        know: [
+          'Plan on $99 a year, even if you end up with a local mailbox or office. If your state isn’t on Northwest’s list, such as Pennsylvania, put the $99 toward one.',
+          'You fill in a post office form, number 1583, so that Northwest may open your mail.',
+          'Don’t have checks or packages sent there. Northwest charges extra to send the paper on to you, and its terms say that packages are generally refused. Ask donors to give through Zeffy.',
+          'You have 50 days to ask for a piece of mail before it is shredded.',
+          'It isn’t a room to work in every day. Use the address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
+          'Your website always shows your city and state, and that is enough if you have no office. Never use a volunteer’s home.',
         ],
         backups: [
           {
@@ -1777,9 +1869,16 @@ export const techTypes: TechType[] = [
     short: 'Accounting',
     top: [['google-sheets', 'excel'], ['quickbooks']],
     yearly: {
-      before: 'Included',
+      before: 1680,
       after: 80,
-      note: 'Google Sheets or Excel comes with your seats. QuickBooks at this price starts after approval.',
+      parts: [
+        {
+          license: 'QuickBooks Online Plus, for up to five people',
+          month: { unit: 'The charity, a month', before: 140, after: 6.67 },
+          year: { unit: 'The charity, a year', before: 1680, after: 80 },
+        },
+      ],
+      note: 'Intuit bills the public price every month. TechSoup charges its $80 once a year. Before approval, our free spreadsheet does the job.',
     },
     aiHelps:
       'Sorts payments into categories, looks for mistakes, and drafts the treasurer’s report. Take out donors’ names first.',
@@ -1822,7 +1921,18 @@ export const techTypes: TechType[] = [
     title: 'Passwords and account safety',
     short: 'Passwords',
     top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator'], ['passkeys']],
-    yearly: { before: 102, after: 102, note: 'LastPass Teams for two people, $51 each.' },
+    yearly: {
+      before: 168,
+      after: 134,
+      parts: [
+        {
+          license: 'LastPass Business, billed yearly',
+          month: { unit: 'One person, a month', before: 7, after: 5.6 },
+          year: { unit: 'Two people, a year', before: 168, after: 134 },
+        },
+      ],
+      note: 'The nonprofit price is an estimate. LastPass sets it when you ask, and ours came to about 20% less.',
+    },
     aiHelps:
       'Writes your sign-in checklist and tells you which accounts still need a code. Never give it a password.',
     intro: 'You need all three. They protect different things.',
@@ -1830,7 +1940,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Save passwords and share them safely',
         pick: ['lastpass'],
-        why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. We require it for two people with the same admin rights, so one can get the other back in. Each protects it with a long master password they use nowhere else, and with sign-in codes.',
+        why: 'It works in the main browsers and on iPhone and Android, and the Business plan lets your team share logins. We require it for two people with the same admin rights, so one can get the other back in. Each protects it with a long master password they use nowhere else, and with sign-in codes.',
         backups: [
           {
             tool: 'google-password-manager',
@@ -2009,9 +2119,63 @@ export const techTypes: TechType[] = [
   },
 ]
 
+/**
+ * What comes off the public price before approval. A free way does the job until
+ * then for QuickBooks, monday.com and Canva, and the registered agent is $55 less
+ * through us.
+ */
+export const savedBeforeApproval = 1680 + 684 + 144 + 55
+
+/** Paid one time, so never part of a yearly total. */
+export const onceFees: { what: string; tool: ToolId; price: string; note: string }[] = [
+  {
+    what: 'Form your nonprofit',
+    tool: 'northwest',
+    price: '$39 + state fee',
+    note: 'This includes your first year of its registered agent service. After that year, it is $70 a year through us.',
+  },
+  {
+    what: 'Apply to the IRS for 501(c)(3) status',
+    tool: 'irs-1023',
+    price: '$275 or $600',
+    note: 'The short form, 1023-EZ, is $275. The full form is $600. You pay the IRS.',
+  },
+]
+
+/** Costs that few charities have, so they stay out of the yearly total. */
+export const rareCosts: { what: string; tool: ToolId; price: string; note: string }[] = [
+  {
+    what: 'Search for grants from home',
+    tool: 'candid-premium',
+    price: '$1,199 a year',
+    note: 'Free in person at a Candid partner location. A Gold seal may earn a small charity a free year.',
+  },
+  {
+    what: 'Keep less than $2,000 in the bank',
+    tool: 'wells-fargo',
+    price: '$15 a month',
+    note: 'Only for a month when the account drops below $2,000.',
+  },
+  {
+    what: 'Run background checks',
+    tool: 'sterling-volunteers',
+    price: '$19 to $39 each',
+    note: 'Court fees are extra. So is a one-time setup fee, which it doesn’t publish. Volunteers can pay all or part.',
+  },
+  {
+    what: 'Amazon cloud credits',
+    tool: 'aws',
+    price: '$95',
+    note: 'For $1,000 in credits, through TechSoup. Most charities don’t need this, and Microsoft’s $2,000 in credits has no fee.',
+  },
+]
+
 const dollarsOf = (cost: YearlyCost) => (typeof cost === 'number' ? cost : 0)
 
-/** What the picks cost in a year, all together. */
+/** What changes for a charity that picks Microsoft: its seats, and BoldSign for signing. */
+const microsoftInstead = { before: 336 + 60 - 403, after: 84 - 101 }
+
+/** What the picks cost in a year, all together, with Google for the seats. */
 export const yearlyTotal = techTypes.reduce(
   (sum, { yearly }) => ({
     before: sum.before + dollarsOf(yearly.before),
@@ -2019,6 +2183,11 @@ export const yearlyTotal = techTypes.reduce(
   }),
   { before: 0, after: 0 }
 )
+
+export const yearlyTotalMicrosoft = {
+  before: yearlyTotal.before + microsoftInstead.before,
+  after: yearlyTotal.after + microsoftInstead.after,
+}
 
 /**
  * The tools that cover many types at once, for the box at the top of the page.

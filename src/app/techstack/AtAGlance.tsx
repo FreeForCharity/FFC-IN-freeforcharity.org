@@ -1,11 +1,15 @@
 import { Fragment } from 'react'
 import SmartLink from '@/components/ui/SmartLink'
 import {
+  onceFees,
+  rareCosts,
   specialists,
   suites,
   techTypes,
+  savedBeforeApproval,
   tools,
   yearlyTotal,
+  yearlyTotalMicrosoft,
   type TechType,
   type ToolId,
   type YearlyCost,
@@ -15,7 +19,59 @@ const link = 'text-[#0567B1] underline'
 const h3 = 'font-[700] text-[20px] leading-[28px]'
 const panel = 'rounded-lg border border-[#2A6682] bg-white p-4'
 const dollars = (amount: YearlyCost) =>
-  typeof amount === 'number' ? `$${amount.toLocaleString('en-US')}` : amount
+  typeof amount === 'number'
+    ? `$${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`
+    : amount
+
+/** A short list of costs that stay out of the yearly total. */
+function CostList({
+  id,
+  title,
+  intro,
+  costs,
+}: {
+  id: string
+  title: string
+  intro: string
+  costs: typeof onceFees
+}) {
+  const cell = 'border-t border-[#C9DCE5] pt-2 align-top'
+  return (
+    <div className={panel}>
+      <h3 id={id} className={h3}>
+        {title}
+      </h3>
+      <p className="mt-1 text-[15px] leading-[22px]">{intro}</p>
+      <table aria-labelledby={id} className="mt-3 w-full text-[16px] leading-[24px]">
+        <thead>
+          <tr className="text-[13px] leading-[17px]">
+            <th scope="col" className="pb-2 text-left align-bottom">
+              What it is for
+            </th>
+            <th scope="col" className="pb-2 pl-2 text-right align-bottom">
+              Price
+            </th>
+          </tr>
+        </thead>
+        {costs.map(({ what, tool, price, note }) => (
+          <tbody key={what}>
+            <tr>
+              <th scope="row" className={`${cell} text-left font-[700]`}>
+                {what}
+              </th>
+              <td className={`${cell} pl-2 text-right`}>{price}</td>
+            </tr>
+            <tr>
+              <td colSpan={2} className="pb-2 text-[14px] leading-[20px] text-gray-700">
+                {tools[tool].name}. {note}
+              </td>
+            </tr>
+          </tbody>
+        ))}
+      </table>
+    </div>
+  )
+}
 
 /** Opens the pick's own guide, or its section here when it has none. */
 function PickLink({ id, type }: { id: ToolId; type: TechType }) {
@@ -42,6 +98,7 @@ function PickLink({ id, type }: { id: ToolId; type: TechType }) {
 function PicksAndCosts() {
   const cell = 'border-t border-[#C9DCE5] pt-2 align-top'
   const money = `${cell} pl-2 text-right tabular-nums`
+  const note = 'block text-[14px] leading-[20px] text-gray-700'
   const amount = (cost: YearlyCost) => (
     <span className={typeof cost === 'number' ? '' : 'text-[14px]'}>{dollars(cost)}</span>
   )
@@ -51,9 +108,10 @@ function PicksAndCosts() {
         Our pick for each job, and its yearly cost
       </h3>
       <p className="mt-1 text-[15px] leading-[22px]">
-        Press a tool to set it up. Both columns are for an ordinary year with two people, at the
-        public price before IRS approval. <strong>N/A</strong> means you can&rsquo;t have it yet.{' '}
-        <strong>Included</strong> means it comes with your Google or Microsoft seats.
+        Press a tool to set it up. Both columns are for the same license, in an ordinary year with
+        two people. You pay the public price until the IRS approves you. <strong>N/A</strong> means
+        you can&rsquo;t have it before then. <strong>Included</strong> means it comes with your
+        Google or Microsoft seats.
       </p>
       <table aria-labelledby="picks-title" className="mt-3 w-full text-[16px] leading-[24px]">
         <thead>
@@ -62,10 +120,10 @@ function PicksAndCosts() {
               Job and pick
             </th>
             <th scope="col" className="w-[64px] pb-2 pl-2 text-right align-bottom">
-              Before IRS approval
+              Public price
             </th>
             <th scope="col" className="w-[64px] pb-2 pl-2 text-right align-bottom">
-              As a 501(c)(3)
+              501(c)(3) price
             </th>
           </tr>
         </thead>
@@ -81,7 +139,10 @@ function PicksAndCosts() {
               <td className={money}>{amount(type.yearly.after)}</td>
             </tr>
             <tr>
-              <td colSpan={3} className="pb-2 leading-[28px]">
+              <td
+                colSpan={3}
+                className={type.yearly.parts ? 'leading-[28px]' : 'pb-2 leading-[28px]'}
+              >
                 {type.top.map((group, i) => (
                   <Fragment key={group[0]}>
                     {i > 0 ? <span>, </span> : null}
@@ -93,13 +154,47 @@ function PicksAndCosts() {
                     ))}
                   </Fragment>
                 ))}
-                {type.yearly.note ? (
-                  <span className="block text-[14px] leading-[20px] text-gray-700">
-                    {type.yearly.note}
+                {type.yearly.license ? (
+                  <span className="block text-[14px] leading-[20px] font-[700]">
+                    {type.yearly.license}.
                   </span>
+                ) : null}
+                {type.yearly.note && !type.yearly.parts ? (
+                  <span className={note}>{type.yearly.note}</span>
                 ) : null}
               </td>
             </tr>
+            {type.yearly.parts?.map(({ license, month, year }) => (
+              <Fragment key={license}>
+                <tr className="text-[14px] leading-[20px]">
+                  <td colSpan={3} className="pt-1 font-[700]">
+                    {license}
+                  </td>
+                </tr>
+                {[month, year].map((line) =>
+                  line ? (
+                    <tr key={line.unit} className="text-[14px] leading-[20px]">
+                      <th scope="row" className="pl-3 text-left align-top font-[400]">
+                        {line.unit}
+                      </th>
+                      <td className="pl-2 text-right align-top tabular-nums">
+                        {dollars(line.before)}
+                      </td>
+                      <td className="pl-2 text-right align-top tabular-nums">
+                        {dollars(line.after)}
+                      </td>
+                    </tr>
+                  ) : null
+                )}
+              </Fragment>
+            ))}
+            {type.yearly.note && type.yearly.parts ? (
+              <tr>
+                <td colSpan={3} className="pt-1 pb-2">
+                  <span className={note}>{type.yearly.note}</span>
+                </td>
+              </tr>
+            ) : null}
           </tbody>
         ))}
         <tfoot>
@@ -117,14 +212,25 @@ function PicksAndCosts() {
         </tfoot>
       </table>
       <p className="mt-3 text-[15px] leading-[22px]">
+        <strong>
+          Before IRS approval, plan on {dollars(yearlyTotal.before - savedBeforeApproval)}
+        </strong>{' '}
+        a year. That is with our free spreadsheet for your books, Canva&rsquo;s free plan, the forms
+        in your seats instead of monday.com, and the $70 registered agent through us.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
+        <strong>These are estimates</strong> from January 2027. Tax and your state&rsquo;s own fees
+        are extra.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
+        <strong>With Microsoft instead of Google:</strong> {dollars(yearlyTotalMicrosoft.before)} at
+        the public price, and {dollars(yearlyTotalMicrosoft.after)} for a 501(c)(3). That counts
+        BoldSign for signing.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
         <strong>Always two people:</strong> we require two people with the same license and the same
         admin rights on your AI agent, your Google or Microsoft account, and your password manager.
         If one is locked out, the other gets them back in.
-      </p>
-      <p className="mt-2 text-[15px] leading-[22px]">
-        <strong>Once only:</strong> {tools['irs-1023'].cost} Forming your nonprofit through
-        Northwest costs $39 plus your state&rsquo;s fee, and your first year of its legal address is
-        included.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
         <strong>To spend less:</strong> use Meta Muse, which is free for both people, and publish a
@@ -268,7 +374,19 @@ export default function AtAGlance() {
         Our picks at a glance
       </h2>
       <div className="mt-4 space-y-5">
+        <CostList
+          id="once-title"
+          title="One-time fees"
+          intro="You pay these once, so they are not in the yearly totals below."
+          costs={onceFees}
+        />
         <PicksAndCosts />
+        <CostList
+          id="rare-title"
+          title="Rarer charity requirements"
+          intro="Many charities never pay these, so they are not in the yearly totals above."
+          costs={rareCosts}
+        />
         <Coverage />
         <SuiteCards />
       </div>

@@ -125,9 +125,9 @@ export default function Irs990nFilingGuide() {
               <strong>The yearly report.</strong> Many states want one from a nonprofit corporation,
               and can close it if you don’t file. Pennsylvania’s is due June 30 and is free for
               nonprofits. We use and recommend <strong>Northwest Registered Agent</strong>, which
-              takes your legal mail for $125 a year in each state. It can also file this report for
-              $100 plus the state’s fee, and signing up turns that on. You can cancel that part at
-              any time and file it yourself. Prices checked January 2027.
+              takes your legal mail for $125 a year in each state, or $70 through us. It can also
+              file this report for $100 plus the state’s fee, and signing up turns that on. You can
+              cancel that part at any time and file it yourself. Prices checked January 2027.
             </li>
             <li>
               <strong>Registering to ask for donations.</strong> About 40 states have laws on this,
