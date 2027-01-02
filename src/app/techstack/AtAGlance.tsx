@@ -1,12 +1,15 @@
 import { Fragment } from 'react'
 import SmartLink from '@/components/ui/SmartLink'
 import {
+  onceFees,
+  rareCosts,
   specialists,
   suites,
   techTypes,
   savedBeforeApproval,
   tools,
   yearlyTotal,
+  yearlyTotalMicrosoft,
   type TechType,
   type ToolId,
   type YearlyCost,
@@ -17,6 +20,56 @@ const h3 = 'font-[700] text-[20px] leading-[28px]'
 const panel = 'rounded-lg border border-[#2A6682] bg-white p-4'
 const dollars = (amount: YearlyCost) =>
   typeof amount === 'number' ? `$${amount.toLocaleString('en-US')}` : amount
+
+/** A short list of costs that stay out of the yearly total. */
+function CostList({
+  id,
+  title,
+  intro,
+  costs,
+}: {
+  id: string
+  title: string
+  intro: string
+  costs: typeof onceFees
+}) {
+  const cell = 'border-t border-[#C9DCE5] pt-2 align-top'
+  return (
+    <div className={panel}>
+      <h3 id={id} className={h3}>
+        {title}
+      </h3>
+      <p className="mt-1 text-[15px] leading-[22px]">{intro}</p>
+      <table aria-labelledby={id} className="mt-3 w-full text-[16px] leading-[24px]">
+        <thead>
+          <tr className="text-[13px] leading-[17px]">
+            <th scope="col" className="pb-2 text-left align-bottom">
+              What it is for
+            </th>
+            <th scope="col" className="pb-2 pl-2 text-right align-bottom">
+              Price
+            </th>
+          </tr>
+        </thead>
+        {costs.map(({ what, tool, price, note }) => (
+          <tbody key={what}>
+            <tr>
+              <th scope="row" className={`${cell} text-left font-[700]`}>
+                {what}
+              </th>
+              <td className={`${cell} pl-2 text-right`}>{price}</td>
+            </tr>
+            <tr>
+              <td colSpan={2} className="pb-2 text-[14px] leading-[20px] text-gray-700">
+                {tools[tool].name}. {note}
+              </td>
+            </tr>
+          </tbody>
+        ))}
+      </table>
+    </div>
+  )
+}
 
 /** Opens the pick's own guide, or its section here when it has none. */
 function PickLink({ id, type }: { id: ToolId; type: TechType }) {
@@ -149,18 +202,19 @@ function PicksAndCosts() {
         <strong>
           Before IRS approval you pay {dollars(yearlyTotal.before - savedBeforeApproval)}
         </strong>{' '}
-        a year, not the full public price. Our free spreadsheet does your books until you can get
-        QuickBooks, and the registered agent is $70 through us. All of these are estimates.
+        a year, not the full public price. Until then, our free spreadsheet does your books, free
+        plans and the forms in your seats replace Canva Pro and monday.com, and the registered agent
+        is $70 through us. All of these are estimates.
+      </p>
+      <p className="mt-2 text-[15px] leading-[22px]">
+        <strong>With Microsoft instead of Google:</strong> {dollars(yearlyTotalMicrosoft.before)} at
+        the public price, and {dollars(yearlyTotalMicrosoft.after)} for a 501(c)(3). That counts
+        BoldSign for signing.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
         <strong>Always two people:</strong> we require two people with the same license and the same
         admin rights on your AI agent, your Google or Microsoft account, and your password manager.
         If one is locked out, the other gets them back in.
-      </p>
-      <p className="mt-2 text-[15px] leading-[22px]">
-        <strong>Once only:</strong> {tools['irs-1023'].cost} Forming your nonprofit through
-        Northwest costs $39 plus your state&rsquo;s fee, and your first year of its legal address is
-        included.
       </p>
       <p className="mt-2 text-[15px] leading-[22px]">
         <strong>To spend less:</strong> use Meta Muse, which is free for both people, and publish a
@@ -304,7 +358,19 @@ export default function AtAGlance() {
         Our picks at a glance
       </h2>
       <div className="mt-4 space-y-5">
+        <CostList
+          id="once-title"
+          title="One-time fees"
+          intro="You pay these once, so they are not in the yearly totals below."
+          costs={onceFees}
+        />
         <PicksAndCosts />
+        <CostList
+          id="rare-title"
+          title="Rarer charity requirements"
+          intro="Many charities never pay these, so they are not in the yearly totals above."
+          costs={rareCosts}
+        />
         <Coverage />
         <SuiteCards />
       </div>

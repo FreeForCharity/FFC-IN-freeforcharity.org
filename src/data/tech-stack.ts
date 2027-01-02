@@ -224,7 +224,7 @@ const toolList = {
   },
   monday: {
     name: 'monday.com',
-    cost: 'The first 10 people are free at an approved 501(c)(3), and more are 70% off. It is sold by the year.',
+    cost: 'The Pro plan is $19 a person each month, billed yearly, for three people or more. That is $684 a year. At an approved 501(c)(3), the first 10 people are free and more are 70% off.',
     checked: 'January 2027',
     guides: [admin('Take applications with documents', 'monday-com')],
   },
@@ -248,7 +248,7 @@ const toolList = {
   },
   boldsign: {
     name: 'BoldSign',
-    cost: 'Free at verified nonprofits for one person sending up to 50 signature requests a month. Each extra sender is $5 a month.',
+    cost: 'The Growth plan is $5 a month for each sender, billed yearly. At verified nonprofits it is free for one person, who can send up to 50 signature requests a month.',
     checked: 'January 2027',
     guides: [admin('Get documents signed', 'sign-documents')],
   },
@@ -260,7 +260,7 @@ const toolList = {
   },
   canva: {
     name: 'Canva',
-    cost: 'Canva Pro is free for up to 50 people at eligible nonprofits. Not approved by the IRS yet? Use its ordinary free plan.',
+    cost: 'Canva Pro is $144 a year for one person, and free for up to 50 people at eligible nonprofits. Not approved by the IRS yet? Use its ordinary free plan.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'canva-organization'), admin('Set up your own', 'canva')],
   },
@@ -541,13 +541,7 @@ const toolList = {
     name: 'Northwest mail scanning and office address',
     cost: '$99 a year for 20 scans and an office lease, in 25 states. It is a separate plan from the registered agent.',
     checked: 'January 2027',
-    guides: [
-      {
-        label: 'See the states',
-        href: 'https://www.northwestregisteredagent.com/business-address/virtual-office',
-      },
-      { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
-    ],
+    guides: [{ label: 'See which states have it', href: '/501c3/help/mailing-address/' }],
   },
   'ups-store': {
     name: 'A mailbox at The UPS Store',
@@ -951,7 +945,7 @@ export const techTypes: TechType[] = [
     yearly: {
       before: 'N/A',
       after: 0,
-      note: 'Most funders give only to an approved 501(c)(3). After that, search free in person at a Candid partner location. At home it is $1,199 a year, unless your Gold seal earns you a free year.',
+      note: 'Most funders give only to an approved 501(c)(3). After that, search free in person at a Candid partner location.',
     },
     aiHelps:
       'Drafts applications from your mission plan, and keeps the list of what is due and when.',
@@ -1103,10 +1097,10 @@ export const techTypes: TechType[] = [
     short: 'Mission intake',
     top: [['google-forms', 'microsoft-forms'], ['monday']],
     yearly: {
-      before: 'Included',
-      after: 'Included',
-      license: 'Forms and booking pages come with the seats under Email',
-      note: 'Only if you take documents: monday.com Pro is free for 10 people, after approval.',
+      before: 684,
+      after: 0,
+      license: 'monday.com Pro, for three people, the fewest it sells',
+      note: 'For applications with documents. It is free for 10 people after approval. Before then, use the forms that come with the seats under Email.',
     },
     aiHelps:
       'Builds your Get help page, and updates who qualifies, what to bring and when you answer.',
@@ -1309,10 +1303,10 @@ export const techTypes: TechType[] = [
       ['youtube'],
     ],
     yearly: {
-      before: 0,
+      before: 144,
       after: 0,
-      license: 'Facebook, LinkedIn and YouTube are free for everyone',
-      note: 'Use Canva’s free plan until approval. Canva for Nonprofits is a bigger plan, and it is free after that. Newsletters come with Zeffy.',
+      license: 'Canva Pro for one person, billed yearly',
+      note: 'It is free for up to 50 people after approval. Before then, use Canva’s free plan. The other picks here are free for everyone, and newsletters come with Zeffy.',
     },
     aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
@@ -1455,7 +1449,6 @@ export const techTypes: TechType[] = [
       before: 0,
       after: 0,
       license: 'SignUpGenius and Idealist are free for everyone',
-      note: 'Background checks cost extra, from $19 each.',
     },
     aiHelps: 'Writes role descriptions and shift lists, and keeps the volunteer page up to date.',
     needs: [
@@ -1595,7 +1588,7 @@ export const techTypes: TechType[] = [
         { license: 'Northwest 20 scans and office lease', before: 99, after: 99 },
         { license: 'Northwest yearly state report filing', before: 100, after: 100 },
       ],
-      note: 'These are estimates. The registered agent is $70 through us, before and after approval. The office is in 25 states. In any other state, put the $99 toward a local mailbox or office. Your state adds its own fee to the report. The bank account is free if you keep $2,000 in it, or $180 a year if you don’t.',
+      note: 'These are estimates. The registered agent is $70 through us, before and after approval. The office is in 25 states. In any other state, put the $99 toward a local mailbox or office. Your state adds its own fee to the yearly report, and registering to ask for donations can have its own state fee too. The bank account is free if you keep $2,000 in it.',
     },
     aiHelps:
       'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
@@ -2073,12 +2066,60 @@ export const techTypes: TechType[] = [
 ]
 
 /**
- * What comes off the public price before approval: QuickBooks, because our free
- * spreadsheet does the job, and $55 for the registered agent through us.
+ * What comes off the public price before approval. A free way does the job until
+ * then for QuickBooks, monday.com and Canva, and the registered agent is $55 less
+ * through us.
  */
-export const savedBeforeApproval = 1680 + 55
+export const savedBeforeApproval = 1680 + 684 + 144 + 55
+
+/** Paid one time, so never part of a yearly total. */
+export const onceFees: { what: string; tool: ToolId; price: string; note: string }[] = [
+  {
+    what: 'Form your nonprofit',
+    tool: 'northwest',
+    price: '$39 + state fee',
+    note: 'This includes your first year of its registered agent service. After that year, it is $70 a year through us.',
+  },
+  {
+    what: 'Apply to the IRS for 501(c)(3) status',
+    tool: 'irs-1023',
+    price: '$275 or $600',
+    note: 'The short form, 1023-EZ, is $275. The full form is $600. You pay the IRS.',
+  },
+]
+
+/** Costs that few charities have, so they stay out of the yearly total. */
+export const rareCosts: { what: string; tool: ToolId; price: string; note: string }[] = [
+  {
+    what: 'Search for grants from home',
+    tool: 'candid-premium',
+    price: '$1,199 a year',
+    note: 'Free in person at a Candid partner location. A Gold seal may earn a small charity a free year.',
+  },
+  {
+    what: 'Keep less than $2,000 in the bank',
+    tool: 'wells-fargo',
+    price: '$15 a month',
+    note: 'Only for a month when the account drops below $2,000.',
+  },
+  {
+    what: 'Run background checks',
+    tool: 'sterling-volunteers',
+    price: '$19 to $39 each',
+    note: 'Court fees are extra. So is a one-time setup fee, which it doesn’t publish. Volunteers can pay all or part.',
+  },
+  {
+    what: 'Amazon cloud credits',
+    tool: 'aws',
+    price: '$95',
+    note: 'For $1,000 in credits, through TechSoup. Most charities don’t need this, and Microsoft’s $2,000 in credits has no fee.',
+  },
+]
 
 const dollarsOf = (cost: YearlyCost) => (typeof cost === 'number' ? cost : 0)
+
+/** What changes for a charity that picks Microsoft: its seats, and BoldSign for signing. */
+const microsoftInstead = { before: 336 + 60 - 403, after: 84 - 101 }
 
 /** What the picks cost in a year, all together, with Google for the seats. */
 export const yearlyTotal = techTypes.reduce(
@@ -2088,6 +2129,11 @@ export const yearlyTotal = techTypes.reduce(
   }),
   { before: 0, after: 0 }
 )
+
+export const yearlyTotalMicrosoft = {
+  before: yearlyTotal.before + microsoftInstead.before,
+  after: yearlyTotal.after + microsoftInstead.after,
+}
 
 /**
  * The tools that cover many types at once, for the box at the top of the page.

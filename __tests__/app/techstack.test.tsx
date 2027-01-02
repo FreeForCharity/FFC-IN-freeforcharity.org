@@ -6,6 +6,8 @@ import { axe } from '../utils/axe'
 import TechStack from '@/app/techstack/page'
 import { helpTopicApplies } from '@/data/application-help'
 import {
+  onceFees,
+  rareCosts,
   specialists,
   suites,
   techTypes,
@@ -101,6 +103,22 @@ describe('Tech stack page', () => {
       if (yearly.parts) {
         expect(yearly.before).toBe(yearly.parts.reduce((sum, part) => sum + part.before, 0))
         expect(yearly.after).toBe(yearly.parts.reduce((sum, part) => sum + part.after, 0))
+      }
+    }
+  })
+
+  it('keeps one-time fees and rarer costs in tables of their own', () => {
+    render(<TechStack />)
+    const yearly = screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
+    for (const [name, costs] of [
+      ['One-time fees', onceFees],
+      ['Rarer charity requirements', rareCosts],
+    ] as const) {
+      const table = screen.getByRole('table', { name })
+      for (const { what, price } of costs) {
+        const row = within(table).getByRole('rowheader', { name: what }).closest('tr')
+        expect(row).toHaveTextContent(`${what}${price}`)
+        expect(yearly).not.toHaveTextContent(price)
       }
     }
   })
