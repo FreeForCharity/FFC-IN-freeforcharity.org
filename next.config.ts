@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next'
-import { withSentryConfig } from '@sentry/nextjs'
+import { withSentryConfig } from '@sentry/nextjs/config'
 
 const nextConfig: NextConfig = {
   output: 'export',
@@ -43,7 +43,9 @@ const withSentry = (config: NextConfig) =>
     project: 'javascript-nextjs',
     silent: !process.env.CI,
     widenClientFileUpload: true,
-    disableLogger: true,
+    bundleSizeOptimizations: {
+      excludeDebugStatements: true,
+    },
   })
 
 export default (async () => {
