@@ -50,8 +50,8 @@ export default function CharitySecurityGuide() {
           <ul>
             <li>
               One strong, unique password per site, generated and remembered by the manager (we
-              recommend LastPass, which can share logins with your team; for one person, the manager
-              built into Chrome or Edge works too).
+              recommend LastPass, which can share logins with your team). Give two people the same
+              license and the same admin rights, so one can get the other back in.
             </li>
             <li>
               Give each person their own access to social media and to shared mailboxes such as{' '}

@@ -5,9 +5,19 @@ import { render, screen, within } from '@testing-library/react'
 import { axe } from '../utils/axe'
 import TechStack from '@/app/techstack/page'
 import { helpTopicApplies } from '@/data/application-help'
-import { techTypes, toolIndex, tools } from '@/data/tech-stack'
+import {
+  specialists,
+  suites,
+  techTypes,
+  toolIndex,
+  tools,
+  yearlyTotal,
+  type YearlyCost,
+} from '@/data/tech-stack'
 
 const root = join(__dirname, '..', '..')
+const shown = (cost: YearlyCost) =>
+  typeof cost === 'number' ? `$${cost.toLocaleString('en-US')}` : cost
 
 describe('Tech stack page', () => {
   it('shows our pick and its cost under every need', () => {
@@ -42,21 +52,63 @@ describe('Tech stack page', () => {
     }
   })
 
-  it('links every type from the top of the page', () => {
-    render(<TechStack />)
-    const nav = screen.getByRole('navigation', { name: 'Types of tools' })
-    for (const type of techTypes) {
-      expect(within(nav).getByRole('link', { name: type.title })).toHaveAttribute(
+  it('starts with the AI agent', () => {
+    expect(techTypes[0].id).toBe('ai')
+  })
+
+  it('opens with a box that shows each pick, its cost and the total', () => {
+    const { container } = render(<TechStack />)
+    expect(container.querySelector('section')).toHaveAccessibleName('Our picks at a glance')
+    const rows = within(
+      screen.getByRole('table', { name: 'Our pick for each job, and its yearly cost' })
+    ).getAllByRole('row')
+    techTypes.forEach((type, i) => {
+      const [heading, picks] = [rows[2 * i + 1], rows[2 * i + 2]]
+      expect(within(heading).getByRole('link', { name: type.short })).toHaveAttribute(
         'href',
         `#${type.id}`
       )
+      expect(heading).toHaveTextContent(`${shown(type.yearly.before)}${shown(type.yearly.after)}`)
+      for (const id of type.top.flat()) {
+        expect(
+          within(picks).getAllByRole('link', { name: new RegExp(`^${tools[id].name}`) })
+        ).toHaveLength(1)
+      }
+    })
+    expect(rows[rows.length - 1]).toHaveTextContent(
+      `Total for a year${shown(yearlyTotal.before)}${shown(yearlyTotal.after)}`
+    )
+  })
+
+  it('never shows a tool that needs IRS approval as free before it', () => {
+    for (const id of ['donations', 'grants', 'trust']) {
+      expect(techTypes.find((type) => type.id === id)?.yearly.before).toBe('N/A')
     }
   })
 
-  it('says plainly when a pick has no guide yet', () => {
+  it('leads with our picks and keeps every backup folded away', () => {
+    const { container } = render(<TechStack />)
+    const withBackups = techTypes.flatMap((type) => type.needs).filter((need) => need.backups)
+    const folded = [...container.querySelectorAll('details')].filter((details) =>
+      details.textContent?.startsWith('Backups')
+    )
+    expect(folded).toHaveLength(withBackups.length)
+    for (const details of folded) {
+      expect(details).not.toHaveAttribute('open')
+      expect(details.querySelector('summary')).toHaveTextContent('Backups: talk with us first')
+
+      expect(details.querySelector('a[href^="/contact-us"]')).not.toBeNull()
+    }
+    expect(container).not.toHaveTextContent(/when to use something else/i)
+  })
+
+  it('says how the AI agent helps with every other type', () => {
     render(<TechStack />)
-    const forms = screen.getByRole('region', { name: 'Contact, forms, signing and chat' })
-    expect(within(forms).getAllByText(/we don’t have a guide yet/i).length).toBeGreaterThan(0)
+    const agents = screen.getByRole('region', { name: 'AI agents' })
+    for (const type of techTypes.filter(({ id }) => id !== 'ai')) {
+      expect(type.aiHelps).toBeTruthy()
+      expect(agents).toHaveTextContent(type.aiHelps!)
+    }
   })
 
   it('sends people to an AI assistant for every change to their website', () => {
@@ -64,9 +116,7 @@ describe('Tech stack page', () => {
     const asks = techTypes.flatMap((type) => type.needs).filter((need) => need.askAi)
     expect(asks.length).toBeGreaterThan(0)
     for (const need of asks) expect(container).toHaveTextContent(need.askAi!)
-    expect(screen.getAllByRole('link', { name: 'Choose an AI assistant' })).toHaveLength(
-      asks.length
-    )
+    expect(screen.getAllByRole('link', { name: 'Get an AI agent' })).toHaveLength(asks.length)
   })
 
   it('has no axe violations', async () => {
@@ -82,7 +132,42 @@ describe('Tech stack data', () => {
 
   it('never offers the pick as its own alternative', () => {
     for (const need of techTypes.flatMap((type) => type.needs)) {
-      for (const other of need.others ?? []) expect(need.pick).not.toContain(other.tool)
+      for (const backup of need.backups ?? []) expect(need.pick).not.toContain(backup.tool)
+    }
+  })
+
+  it('names only picks in the box, never a backup', () => {
+    for (const type of techTypes) {
+      const picks = type.needs.flatMap((need) => need.pick)
+      for (const id of type.top.flat()) expect(picks).toContain(id)
+    }
+  })
+
+  it('covers every type without counting on the AI agent', () => {
+    for (const type of techTypes) {
+      const covered = suites.some((suite) =>
+        suite.covers.some((item) => item.type === type.id && !item.helps)
+      )
+      expect(covered || specialists(type).length > 0).toBe(true)
+    }
+  })
+
+  it('shows a suite under every type where one of its tools is a pick', () => {
+    for (const suite of suites) {
+      const shown = suite.covers.map((item) => item.type)
+      for (const type of techTypes) {
+        const picked = type.needs.some((need) => need.pick.some((id) => suite.tools.includes(id)))
+        if (picked) expect(shown).toContain(type.id)
+      }
+    }
+  })
+
+  it('never makes Google a backup to Microsoft, or Microsoft a backup to Google', () => {
+    const google = suites.find(({ name }) => name.startsWith('Google'))!.tools
+    const microsoft = suites.find(({ name }) => name.startsWith('Microsoft'))!.tools
+    for (const need of techTypes.flatMap((type) => type.needs)) {
+      const backups = (need.backups ?? []).map(({ tool }) => tool)
+      for (const id of [...google, ...microsoft]) expect(backups).not.toContain(id)
     }
   })
 

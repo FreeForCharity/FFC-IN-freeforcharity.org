@@ -211,3 +211,16 @@ https://clarity\.microsoft\.com/
 # community page (https://wpmudev.com/community/) still links to this forum.
 https://projects\.propublica\.org/nonprofits/organizations/462471893
 https://wpmudev\.com/forums/forum/support/
+
+# The app rules on /techstack/ link to three FTC pages and one HHS page. Both
+# sites turn away GitHub's runners (FTC with 404, HHS with 403). All four were
+# opened and read on 2027-01-02. Listed one by one, so a new link is checked.
+https://www\.ftc\.gov/business-guidance/resources/data-breach-response-guide-business
+https://www\.ftc\.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0
+https://www\.ftc\.gov/business-guidance/resources/complying-coppa-frequently-asked-questions
+https://www\.hhs\.gov/hipaa/for-professionals/breach-notification/index\.html
+
+# The Pennsylvania Attorney General's breach notice page, linked from the same
+# app rules, answers GitHub's runners with 403 on some runs and not others.
+# Opened and read on 2027-01-02.
+https://www\.attorneygeneral\.gov/report-a-data-breach/bpina/
