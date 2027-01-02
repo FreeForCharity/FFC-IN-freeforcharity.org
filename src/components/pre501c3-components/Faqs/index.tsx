@@ -80,7 +80,8 @@ const index = () => {
           <AccordionItem number="7" title=" Charity Donation Processing Consultation">
             We recommend Zeffy for donations. It charges your charity no fees, and you can open it
             before the IRS approves you. You need an EIN and a bank account in the charity’s name,
-            and one leader has to show ID. Our{' '}
+            and one leader has to show ID. Until the IRS approves you as a 501(c)(3), don’t promise
+            donors a tax deduction. Our{' '}
             <Link href="/zeffy-donations-guide/" className="text-[#0567B1] underline">
               donations guide
             </Link>{' '}

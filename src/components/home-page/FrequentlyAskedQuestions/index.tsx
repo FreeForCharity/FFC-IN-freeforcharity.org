@@ -38,9 +38,9 @@ const index = () => {
             </p>
             <p>
               FFC also lists its volunteer roles on Idealist to find additional IT project managers,
-              IT Webmasters, and Graphic designers to expand how many charities we can support at
-              one time. as well as working on partnerships with other charities and technology
-              vendors for additional services not offered by Free For Charity.
+              IT webmasters and graphic designers, so we can support more charities at one time. We
+              also work on partnerships with other charities and technology vendors for services
+              that Free For Charity doesn’t offer.
             </p>
           </FrequentlyAskedQuestions>
 

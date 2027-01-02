@@ -60,7 +60,7 @@ export const journeyStages: JourneyStage[] = [
     id: 'website',
     name: '2. Website — built and proven first',
     gateNote:
-      'Your validated live site is the funding gate: it unlocks the domain purchase in stage 3.',
+      'Your validated live site is the funding gate. Once your maintainer has also accepted the GitHub invitation, it unlocks the domain purchase in stage 3.',
     youDo: `Nothing extra to submit: your application already included your website content. Review the preview link we email you and approve it (or tell us what to change). Your maintainer accepts the GitHub invitation and, if you didn’t include a logo link, uploads your logo through the first “Add your logo” issue. ${GITHUB_INVITE_SENTENCE}`,
     ffcDoes:
       'Right after approval, a volunteer builds your site from the FFC template (fast, secure static hosting) using the content in your application, with the full FFC footer generated from your validated application data. Your site goes live on its free GitHub Pages address — no custom domain yet — and we email you a preview link.',

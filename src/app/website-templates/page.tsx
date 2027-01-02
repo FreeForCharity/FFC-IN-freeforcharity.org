@@ -145,8 +145,8 @@ export default function WebsiteTemplates() {
             Not sure? Choose the Single Page Site Template — it is the fastest path to a validated
             site. Whichever template a site starts from, it launches on its free GitHub Pages
             address first and must be validated live there against the FFC standard; passing
-            validation is what unlocks the free .org domain, which in turn unlocks free nonprofit
-            email. The full sequence is on the{' '}
+            validation, plus your maintainer accepting the GitHub invitation, unlocks the free .org
+            domain, which in turn unlocks free nonprofit email. The full sequence is on the{' '}
             <Link href="/why-website-first/">why website first</Link> and{' '}
             <Link href="/getting-started-checklist/#onboarding-journey">onboarding journey</Link>{' '}
             pages.

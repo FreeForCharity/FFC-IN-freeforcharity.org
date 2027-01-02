@@ -129,8 +129,9 @@ export default function GettingStartedChecklist() {
               program), so your site is built right after approval and you get a preview link.
             </Item>
             <Item>
-              Site draft reviewed and validated live on its GitHub Pages address — this unlocks the
-              domain purchase.
+              Site draft reviewed and validated live on its GitHub Pages address, and your
+              maintainer has accepted the GitHub invitation. Together these unlock the domain
+              purchase.
             </Item>
             <Item>
               Domain registered (or transferred) by FFC and pointed at your validated site.{' '}

@@ -538,7 +538,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and clubs and veterans posts can use it too.',
+        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and clubs and veterans posts can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         others: [
           {
@@ -607,7 +607,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'google-forms',
-            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Any Google account works.',
+            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Use a free Google account made for the charity.',
           },
           {
             tool: 'zeffy',
@@ -932,7 +932,7 @@ export const techTypes: TechType[] = [
     id: 'trust',
     title: 'Trust and nonprofit discounts',
     intro:
-      'All four need the IRS to approve you as a 501(c)(3) first. After that, start with Candid and Goodstack, and do the other two when you need what they offer.',
+      'All four need the IRS to approve you first. After that, start with Candid and Goodstack, and do the other two when you need what they offer.',
     steps: true,
     needs: [
       {

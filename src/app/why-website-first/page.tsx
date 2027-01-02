@@ -155,9 +155,9 @@ export default function WhyWebsiteFirst() {
           <p>
             Whichever template a site starts from, it must meet the same standard — the FFC footer
             with your validated organization details, the legal pages, and an accessible build — and
-            both paths converge at Gate 3: your site validated live on GitHub Pages, which unlocks
-            your free .org domain. For the full story of what each template ships and why every
-            footer item exists, see{' '}
+            both paths converge at Gate 3: your site validated live on GitHub Pages and your
+            maintainer’s GitHub invitation accepted, which unlocks your free .org domain. For the
+            full story of what each template ships and why every footer item exists, see{' '}
             <Link href="/website-templates/">
               website templates &amp; the FFC footer, explained
             </Link>

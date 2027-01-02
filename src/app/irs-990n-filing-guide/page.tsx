@@ -27,7 +27,12 @@ export default function Irs990nFilingGuide() {
             from Microsoft, Google, and Candid nonprofit programs. This guide keeps that from
             happening.
           </p>
-
+          <p>
+            {' '}
+            Are you a church? Churches, and some groups that are part of one, don’t have to file a
+            990-N or any other Form 990. Not sure whether that covers you? Call the IRS at
+            877-829-5500.{' '}
+          </p>{' '}
           <h2 className={h2}>Which form is yours?</h2>
           <ul>
             <li>
@@ -47,7 +52,6 @@ export default function Irs990nFilingGuide() {
             If you&rsquo;re near a threshold, ask your bookkeeper or a tax professional — this page
             is orientation, not tax advice.
           </p>
-
           <h2 className={h2}>The deadline (write this down)</h2>
           <p>
             The 990-N is due by{' '}
@@ -63,14 +67,12 @@ export default function Irs990nFilingGuide() {
             Put a recurring reminder on your organization&rsquo;s calendar today — that one action
             prevents the whole failure mode.
           </p>
-
           <h2 className={h2}>Still waiting for the IRS to approve you?</h2>
           <p>
             The IRS expects the 990-N from you too if you normally take in $50,000 or less. An
             officer first calls IRS Customer Account Services at 877-829-5500 and asks to be set up
-            to file it.
+            to file it. Call early, because it can take six weeks before you can file.
           </p>
-
           <h2 className={h2}>Filing walkthrough</h2>
           <ol>
             <li>
@@ -91,7 +93,6 @@ export default function Irs990nFilingGuide() {
             </li>
             <li>Submit and save the acceptance confirmation PDF with your records.</li>
           </ol>
-
           <h2 className={h2}>Already missed filings?</h2>
           <ul>
             <li>
@@ -106,7 +107,6 @@ export default function Irs990nFilingGuide() {
               you lost it. Donors can deduct gifts they made before your name went on the list.
             </li>
           </ul>
-
           <h2 className={h2}>Why FFC cares</h2>
           <p>
             Your <Link href="/guidestar-guide/">Candid seal</Link>,{' '}

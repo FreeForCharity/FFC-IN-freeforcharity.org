@@ -135,8 +135,9 @@ const Index = () => {
             </li>
             <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Domain via WHMCS:</span> only after the
-              site is validated live does the charity order their free .org domain through the FFC
-              Hub — the order form requires the live GitHub Pages URL (that is the funding gate).
+              site is validated live and someone from the charity has accepted the GitHub invitation
+              does the charity order their free .org domain through the FFC Hub — the order form
+              requires the live GitHub Pages URL (that is the funding gate).
             </li>
             <li className="leading-[26px] pl-[0.5rem] text-[14px] font-[500] text-[#333d47]">
               <span className="font-[600] text-[#1c2a38]">Email last:</span> Microsoft 365 or Google
@@ -1289,8 +1290,8 @@ const Index = () => {
         <section id="section9" className="mb-6">
           <ol className="list-decimal list-inside" start={9}>
             <li className="text-[30px] md:text-[36px]  font-[700] text-[#005AA0] mt-16 mb-6 pb-3 border-b border-[#e1e5eb]">
-              Azure AI Language (Custom Question Answering), legacy{' '}
-            </li>{' '}
+              Azure AI Language (Custom Question Answering), legacy
+            </li>
           </ol>
 
           <p className="text-[14px] font-[500] leading-[25px] text-[#333d47]">

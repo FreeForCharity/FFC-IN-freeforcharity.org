@@ -167,7 +167,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       pre501c3:
         'Pick the option that describes your organization today. Already recognized by the IRS? Apply on the 501(c)(3) form instead.',
     },
-    links: [{ href: '/irs-990n-filing-guide/' }],
+    links: ['/irs-990n-filing-guide/'],
     help: ['getting-501c3'],
   },
   {
@@ -857,7 +857,7 @@ export const LINK_LABELS: Record<string, string> = {
   '/zeffy-donations-guide/': 'Fee-free donations with Zeffy',
   '/m365-email-guide/': 'Free Microsoft 365 email for your charity',
   '/google-for-nonprofits-guide/': 'Google for Nonprofits and Google Workspace',
-  '/irs-990n-filing-guide/': 'Keep your 501(c)(3) active: the IRS 990-N filing guide',
+  '/irs-990n-filing-guide/': 'IRS 990-N filing guide: the yearly notice for small groups',
   '/website-templates/': 'Website templates and the FFC footer, explained',
   '/terms-of-service/': 'Free For Charity Terms of Service',
   // Elsewhere

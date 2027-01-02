@@ -153,7 +153,8 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <Link href="/irs-990n-filing-guide/" className="text-[#0567B1] underline">
           990-N guide
         </Link>{' '}
-        now, because the IRS expects its yearly notice while your application is waiting.
+        now. Unless you are a church, the IRS expects a yearly notice even while your application is
+        waiting.
       </>
     ),
   },

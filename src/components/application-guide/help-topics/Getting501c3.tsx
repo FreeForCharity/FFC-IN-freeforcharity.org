@@ -72,8 +72,9 @@ const Getting501c3: React.FC = () => (
         we can help you get one.
       </li>
       <li>
-        Your Candid profile, Zeffy donation form and Idealist page are optional on this form,
-        because most groups cannot set them up before the IRS recognizes them.
+        Your Candid profile, Zeffy donation form and Idealist page are optional on this form. You
+        can open Zeffy now if you have an EIN and a bank account in the charity’s name. Candid waits
+        until the IRS approves you.
       </li>
       <li>
         When the IRS recognizes your organization as a 501(c)(3), let us know through our{' '}

@@ -43,7 +43,7 @@ const DESC =
   'validated on GitHub Pages), 3 Domain (free .org bought and pointed at your site), 4 Email ' +
   '(Microsoft 365 or Google Workspace), 5 Ongoing (renewals, DNS and support). An orange ' +
   'funding gate sits between the Website and Domain stages: no money is spent until your ' +
-  'website is validated live.'
+  'website is validated live and your maintainer has accepted the GitHub invitation.'
 
 interface DiagramStage {
   number: string
