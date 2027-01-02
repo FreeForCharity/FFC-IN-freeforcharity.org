@@ -34,10 +34,11 @@ export default function M365EmailGuide() {
 
           <h2 className={h2}>Step 1 — Check eligibility</h2>
           <p>
-            Microsoft&rsquo;s nonprofit grant covers 501(c)(3) organizations (and equivalents).
-            You&rsquo;ll need your EIN and legal organization details. If you&rsquo;re pre-501c3,
-            start with our <Link href="/pre501c3/">Pre-501c3 onboarding</Link> — you can get your
-            website built and prepare everything else while your determination is pending.
+            Microsoft&rsquo;s nonprofit grant covers 501(c)(3) organizations. Other 501(c) types,
+            such as a 501(c)(19) veterans post, don&rsquo;t qualify. You&rsquo;ll need your EIN and
+            legal organization details. If you&rsquo;re pre-501c3, start with our{' '}
+            <Link href="/pre501c3/">Pre-501c3 onboarding</Link> — you can get your website built and
+            prepare everything else while your determination is pending.
           </p>
 
           <h2 className={h2}>Step 2 — Have a domain ready</h2>

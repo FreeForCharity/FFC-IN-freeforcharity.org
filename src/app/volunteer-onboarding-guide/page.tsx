@@ -41,7 +41,7 @@ export default function VolunteerOnboardingGuide() {
             </p>
             <ul className="mt-3 space-y-2 pl-6">
               <li>
-                After your first change there,{' '}
+                After your first task there,{' '}
                 <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
                   ask to be cleared for more tasks
                 </a>
@@ -123,7 +123,7 @@ export default function VolunteerOnboardingGuide() {
               Make a Calendar Invite
             </a>
             , with an issue labeled <strong>good first issue</strong>, and claim it with a comment
-            before you start. After your first change is merged,{' '}
+            before you start. After your first task is accepted,{' '}
             <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
               ask to be cleared for more tasks
             </a>

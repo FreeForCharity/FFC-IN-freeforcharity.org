@@ -112,7 +112,7 @@ const toolList = {
   },
   'tawk-to': {
     name: 'Tawk.to',
-    cost: 'Free, with no limit on chats or on people answering. The free plan also writes about 33 AI replies a month. More AI starts at $29 a month.',
+    cost: 'Free, with no limit on chats or on people answering. The free plan also writes about 33 AI replies a month, or about 100 if you pick one of its cheaper AI models. More AI starts at $29 a month.',
     checked: 'January 2027',
     guides: [],
   },
@@ -224,7 +224,7 @@ const toolList = {
   },
   canva: {
     name: 'Canva',
-    cost: 'Canva Pro is free for up to 50 people at eligible nonprofits.',
+    cost: 'Canva Pro is free for up to 50 people at eligible nonprofits. Not approved by the IRS yet? Use its ordinary free plan.',
     checked: 'January 2027',
     guides: [admin('Set up your charity', 'canva-organization'), admin('Set up your own', 'canva')],
   },
@@ -317,7 +317,7 @@ const toolList = {
   },
   taproot: {
     name: 'Taproot',
-    cost: 'Free for nonprofits.',
+    cost: 'Free for 501(c)(3) nonprofits.',
     checked: 'January 2027',
     guides: [
       admin('Ask for help as a charity', 'taproot-organization'),
@@ -538,7 +538,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
         pick: ['zeffy'],
-        why: 'One free account covers them all, and the whole gift reaches your charity. You need a bank account in the charity’s name, and one leader has to show ID.',
+        why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and clubs and veterans posts can use it too.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         others: [
           {
@@ -605,7 +605,10 @@ export const techTypes: TechType[] = [
         why: 'It keeps every answer in one list, in the account your charity already has. Ask only for what you need. People outside your charity can’t attach files.',
         askAi: 'Add a button that opens our Microsoft Form. Here is its link.',
         others: [
-          { tool: 'google-forms', when: 'Your charity’s email is with Google.' },
+          {
+            tool: 'google-forms',
+            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. Any Google account works.',
+          },
           {
             tool: 'zeffy',
             when: 'You want volunteer applications or newsletter sign-ups kept with your supporters.',
@@ -680,7 +683,7 @@ export const techTypes: TechType[] = [
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
     intro:
-      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
+      'Free email at your own domain needs IRS approval as a 501(c)(3). Until then, use a free Gmail or Outlook.com address made for the charity. After that, one question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
     needs: [
       {
         need: 'Email at your own domain',
@@ -691,6 +694,9 @@ export const techTypes: TechType[] = [
             tool: 'google-workspace',
             when: 'You already run on Gmail, or other volunteers need free mailboxes too.',
           },
+        ],
+        know: [
+          'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A veterans post or club with another 501(c) number can’t get them, and schools are turned away too. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
         ],
       },
       {
@@ -741,6 +747,10 @@ export const techTypes: TechType[] = [
         need: 'A public phone number',
         pick: ['google-voice'],
         why: 'It rings the phone you already carry, so you don’t have to publish your own number.',
+        know: [
+          'Microsoft’s nonprofit application doesn’t accept a Google Voice number. Give it an ordinary phone number.',
+          'It isn’t made for texting a whole list.',
+        ],
       },
     ],
   },
@@ -768,7 +778,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Post news',
         pick: ['facebook', 'linkedin'],
-        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Start with the one you can keep up.',
+        why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Start with the one you can keep up. Our website application asks for both.',
         others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
       },
       {
@@ -804,7 +814,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'google-calendar',
-            when: 'Your charity’s email is with Google. It has its own booking page.',
+            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. A free Google account has its own booking page.',
           },
           { tool: 'square', when: 'You charge for appointments.' },
         ],
@@ -818,7 +828,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Find new volunteers',
         pick: ['idealist'],
-        why: 'It reaches people who are already looking for a cause.',
+        why: 'It reaches people who are already looking for a cause. A 501(c)(3) needs its page there before it applies to us for a website.',
         others: [
           {
             tool: 'taproot',
@@ -888,7 +898,7 @@ export const techTypes: TechType[] = [
             tool: 'gemini',
             when: 'You already use Google’s AI.',
             know: [
-              'The Gemini app can’t change your website. Google Antigravity can, on a computer, on the web or from its phone app.',
+              'The Gemini app can’t change your website. Google Antigravity can, on a computer. It also has a web version and a phone app, which we haven’t tested on our websites yet.',
             ],
           },
           {
@@ -921,13 +931,14 @@ export const techTypes: TechType[] = [
   {
     id: 'trust',
     title: 'Trust and nonprofit discounts',
-    intro: 'Start with Candid and Goodstack. Do the other two when you need what they offer.',
+    intro:
+      'All four need the IRS to approve you as a 501(c)(3) first. After that, start with Candid and Goodstack, and do the other two when you need what they offer.',
     steps: true,
     needs: [
       {
         need: 'Show donors and funders who you are',
         pick: ['candid'],
-        why: 'Funders look there, and it gives you a seal for your website.',
+        why: 'Funders look there, and it gives you a seal for your website. You need its Gold seal before you apply to us as a 501(c)(3). A new charity with no money in or out yet can report 0.',
         askAi: 'Add our Candid seal to the footer. Here is the code from our Candid profile.',
       },
       {
@@ -993,7 +1004,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'wave',
-            when: 'You are very small, can’t pay yet, and can type in each payment.',
+            when: 'The IRS hasn’t approved you yet, or you are very small, can’t pay yet, and can type in each payment.',
           },
         ],
       },
@@ -1029,7 +1040,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'microsoft-authenticator',
-            when: 'You sign in to Microsoft 365. Its backup leaves out work accounts, so set up a new phone before you give up the old one.',
+            when: 'You sign in to Microsoft 365. Use it for that account and keep Google’s app for the rest. Its backup leaves out work accounts, so set up a new phone before you give up the old one.',
           },
         ],
       },

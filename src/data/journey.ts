@@ -76,7 +76,8 @@ export const journeyStages: JourneyStage[] = [
   {
     id: 'domain',
     name: '3. Domain — only after your site is proven',
-    gateNote: 'Unlocked only after your website is validated live on GitHub Pages.',
+    gateNote:
+      'Unlocked only after your website is validated live on GitHub Pages and someone from your charity has accepted the GitHub invitation to look after it.',
     youDo:
       'Once you approve your preview, order your free .org domain (the one you named on your application) using the coupon in your welcome email — or, if you already own a domain, request a transfer instead. Checkout shows a $1 verification charge, and the coupon brings it to $0. You can check name availability any time; we buy once your site is validated.',
     ffcDoes:

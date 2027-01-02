@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import AccordionItem from '@/components/ui/Accordian'
 
 const index = () => {
@@ -52,11 +53,11 @@ const index = () => {
 
           <AccordionItem number="4" title=" State and Local Nonprofit Establishment Support">
             The State and Local Nonprofit Establishment Support Product, powered by Northwest
-            Registered Agent. With our State Level C Corp setup, you can set up your initial company
-            documents and register with the state of your founding. We also help with setting up
-            your nonprofit’s charitable solicitation registration at the state level. We understand
-            the unique needs of nonprofits and are dedicated to helping you navigate the complex
-            process of establishment.
+            Registered Agent. With our state-level nonprofit corporation setup, you can set up your
+            initial documents and register with the state of your founding. We also help with
+            setting up your nonprofit’s charitable solicitation registration at the state level. We
+            understand the unique needs of nonprofits and are dedicated to helping you navigate the
+            complex process of establishment.
           </AccordionItem>
 
           <AccordionItem number="5" title=" Charity Banking Services Consultation">
@@ -77,13 +78,13 @@ const index = () => {
           </AccordionItem>
 
           <AccordionItem number="7" title=" Charity Donation Processing Consultation">
-            Are you ready to make a difference? Setting up your initial online donation systems is
-            crucial for the success of your charity. With PayPal, Facebook, Stripe, and a bank
-            direct Merchant Account, you can easily collect online and in-person donations to
-            support your cause. At Free For Charity, we understand the importance of efficient
-            donation processing, which is why we offer comprehensive assistance in setting up these
-            systems. Don’t miss out on the opportunity to connect with donors and amplify your
-            impact. Start your journey with us today.
+            We recommend Zeffy for donations. It charges your charity no fees, and you can open it
+            before the IRS approves you. You need an EIN and a bank account in the charity’s name,
+            and one leader has to show ID. Our{' '}
+            <Link href="/zeffy-donations-guide/" className="text-[#0567B1] underline">
+              donations guide
+            </Link>{' '}
+            walks you through it.
           </AccordionItem>
 
           <AccordionItem number="8" title=" Free For Charity - Pre-501(c)(3) Technology Package">
@@ -101,7 +102,10 @@ const index = () => {
                 Your charity website on GitHub Pages (a fast, secure static site), which also helps
                 with your IRS application
               </li>
-              <li>Help setting up your Facebook Page and LinkedIn Page</li>
+              <li>
+                Step-by-step guides for your Facebook Page and LinkedIn Page, which you need before
+                you apply
+              </li>
               <li>
                 Charity email at your own domain (Microsoft 365 Business Basic or Google Workspace)
                 after the IRS approves your 501(c)(3)

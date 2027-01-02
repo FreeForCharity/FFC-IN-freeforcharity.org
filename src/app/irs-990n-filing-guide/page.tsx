@@ -64,6 +64,13 @@ export default function Irs990nFilingGuide() {
             prevents the whole failure mode.
           </p>
 
+          <h2 className={h2}>Still waiting for the IRS to approve you?</h2>
+          <p>
+            The IRS expects the 990-N from you too if you normally take in $50,000 or less. An
+            officer first calls IRS Customer Account Services at 877-829-5500 and asks to be set up
+            to file it.
+          </p>
+
           <h2 className={h2}>Filing walkthrough</h2>
           <ol>
             <li>
@@ -75,7 +82,7 @@ export default function Irs990nFilingGuide() {
               >
                 irs.gov — Form 990-N
               </a>{' '}
-              and sign in (ID.me account; the person filing needs their own login).
+              and sign in with Login.gov or ID.me. The person filing uses their own login.
             </li>
             <li>Add your organization by EIN the first time.</li>
             <li>
@@ -92,9 +99,11 @@ export default function Irs990nFilingGuide() {
               penalty for a late 990-N, and filing resets the three-year clock.
             </li>
             <li>
-              <strong>Revoked (missed three):</strong> your org appears on the IRS auto-revocation
-              list. Reinstatement is a real process (Form 1023/1023-EZ again) — get help, and do it
-              quickly; donations received while revoked are not deductible.
+              <strong>Revoked (missed three):</strong> your charity goes on the IRS auto-revocation
+              list, and you apply again on Form 1023 or 1023-EZ. Don’t wait: if it is your first
+              time and you could have filed the 990-N or 990-EZ, applying within 15 months of the
+              IRS letter or the listing, whichever is later, can bring your status back to the day
+              you lost it. Donors can deduct gifts they made before your name went on the list.
             </li>
           </ul>
 

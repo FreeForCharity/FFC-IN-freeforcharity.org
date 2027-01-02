@@ -50,13 +50,13 @@ const gateProse: GateProse[] = [
     stageId: 'domain',
     name: 'Gate 3 — Funding',
     plain:
-      'This is the money gate. We only spend funds on your free .org domain once your website is validated live. The domain order form literally asks for your live GitHub Pages address — that is what unlocks the purchase.',
+      'This is the money gate. We only spend funds on your free .org domain once your website is validated live and someone from your charity has accepted the GitHub invitation to look after it. The domain order form asks for your live GitHub Pages address.',
   },
   {
     stageId: 'email',
     name: 'Gate 4 — Email',
     plain:
-      'Microsoft and Google both require a live website before they approve a nonprofit for free email. Because your site is already proven and your domain is live, your free Microsoft 365 or Google Workspace mailboxes sail through.',
+      'Microsoft and Google both require a live website before they approve a nonprofit for free email. Because your site is already proven and your domain is live, you have both ready when you ask for free Microsoft 365 or Google Workspace mailboxes. Microsoft or Google then decides.',
   },
 ]
 

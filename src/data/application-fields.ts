@@ -167,7 +167,7 @@ export const APPLICATION_FIELD_SECTIONS: ApplicationFieldSection[] = [
       pre501c3:
         'Pick the option that describes your organization today. Already recognized by the IRS? Apply on the 501(c)(3) form instead.',
     },
-    links: [{ href: '/irs-990n-filing-guide/', only: '501c3' }],
+    links: [{ href: '/irs-990n-filing-guide/' }],
     help: ['getting-501c3'],
   },
   {

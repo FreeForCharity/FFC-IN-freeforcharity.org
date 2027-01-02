@@ -53,8 +53,8 @@ export default function CharityValidationGuide() {
 
             <li className="text-[14px] font-[500] text-[#666] leading-[24px]">
               <strong className="text-[#666] text-[14px] font-[700]">
-                TechSoup Validation for Legal Entity Confirmation (Accepts 501(c)(3) and
-                pre-501(c)(3) organizations, US only)
+                TechSoup Validation for Legal Entity Confirmation (501(c)(3) organizations only, US
+                only)
               </strong>
               <ol className="list-decimal list-inside ml-8 mt-2 space-y-1">
                 <li>

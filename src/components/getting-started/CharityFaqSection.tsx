@@ -149,11 +149,11 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <Link href="/pre501c3/" className="text-[#0567B1] underline">
           Pre-501c3 onboarding
         </Link>{' '}
-        and keep the{' '}
+        and read the{' '}
         <Link href="/irs-990n-filing-guide/" className="text-[#0567B1] underline">
           990-N guide
         </Link>{' '}
-        for after your approval.
+        now, because the IRS expects its yearly notice while your application is waiting.
       </>
     ),
   },

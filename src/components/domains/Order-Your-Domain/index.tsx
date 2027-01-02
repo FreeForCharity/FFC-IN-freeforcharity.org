@@ -94,11 +94,12 @@ const HowToOrderDomain = () => {
             You have two supported options: have us register a brand new .org domain, or transfer a
             domain you already own into Free For Charity&apos;s Cloudflare Registrar. Both order
             forms ask for the live GitHub Pages address of your validated website — that&apos;s the
-            gate that unlocks the purchase. Transferring a domain you already own? You&apos;ll also
-            need your current registrar, the authorization (EPP) code, and the domain unlocked
-            before you start. If your registrar blocks transfers while WHOIS privacy is on, turn it
-            off just for the transfer. The domain must be at least 60 days old and not transferred
-            in the last 60 days.
+            gate that unlocks the purchase. Someone from your charity must also have accepted the
+            GitHub invitation to look after the website. Transferring a domain you already own?
+            You&apos;ll also need your current registrar, the authorization (EPP) code, and the
+            domain unlocked before you start. If your registrar blocks transfers while WHOIS privacy
+            is on, turn it off just for the transfer. The domain must be at least 60 days old and
+            not transferred in the last 60 days.
           </p>
           <div
             id="domain-options"

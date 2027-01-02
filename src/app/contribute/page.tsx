@@ -66,7 +66,7 @@ export default function Contribute() {
                 help with access, AI setup or PR review.
               </li>
               <li>
-                After your first change on our practice site,{' '}
+                After your first task on our practice site,{' '}
                 <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
                   ask to be cleared for more tasks
                 </a>
@@ -111,7 +111,7 @@ export default function Contribute() {
           <h2 className={h2}>Have your own AI agent?</h2>
           <p>
             Put it to work for small charities. You run it on your own account, you check what it
-            made, and a person here decides what goes in. After your first change on our practice
+            made, and a person here decides what goes in. After your first task on our practice
             site,{' '}
             <a href="https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml">
               ask to be cleared for more tasks

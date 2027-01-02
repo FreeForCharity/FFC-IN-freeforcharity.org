@@ -37,10 +37,10 @@ const index = () => {
               very low cost per charity (~$16.50 per year).
             </p>
             <p>
-              FFC is also employing a premium subscription to volunteer match to source additional
-              IT project managers, IT Webmasters, and Graphic designers to expand how many charities
-              we can support at one time. as well as working on partnerships with other charities
-              and technology vendors for additional services not offered by Free For Charity.
+              FFC also lists its volunteer roles on Idealist to find additional IT project managers,
+              IT Webmasters, and Graphic designers to expand how many charities we can support at
+              one time. as well as working on partnerships with other charities and technology
+              vendors for additional services not offered by Free For Charity.
             </p>
           </FrequentlyAskedQuestions>
 
@@ -225,10 +225,8 @@ const index = () => {
 
           <FrequentlyAskedQuestions title="What do I need to get started?">
             <p>
-              All you need to do to get Free For Charity to provide help for your charities
-              mission today is to contact us with some basic information about your charity. We need
-              to know what type of projects that you would like us to look at or undertake. Please
-              fill out the form below and we will be in touch shortly.
+              Apply on our Help for Charities page. It shows which of our two applications fits you
+              and what to have ready.
             </p>
           </FrequentlyAskedQuestions>
 
