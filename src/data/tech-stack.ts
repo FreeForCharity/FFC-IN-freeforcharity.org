@@ -4,7 +4,7 @@
 //
 // How to keep it right:
 // - Each tool is listed once, with its cost and guides. Needs refer to it by id,
-//   so a tool can be the pick for one need and a second choice for another.
+//   so a tool can be the pick for one need and a backup for another.
 // - `checked` is the month the cost was read on the company's own website.
 //   Change it whenever you check that cost again.
 // - Link only to guides that exist. Leave the list empty when there is none, and
@@ -29,6 +29,12 @@ const admin = (label: string, slug: string): Guide => ({
   label,
   href: ffcAdminUrl(`/guides/${slug}/`),
 })
+
+/** Our own spreadsheet. scripts/build-bookkeeping-template.py makes it. */
+const bookkeepingTemplate: Guide = {
+  label: 'Download our template',
+  href: '/downloads/ffc-bookkeeping-template.xlsx',
+}
 
 const toolList = {
   zeffy: {
@@ -120,7 +126,7 @@ const toolList = {
     name: 'Tawk.to',
     cost: 'Free, with no limit on chats or on people answering. The free plan also writes about 33 AI replies a month, or about 100 if you pick one of its cheaper AI models. More AI starts at $29 a month.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Set up website chat', 'tawk-to')],
   },
   livechat: {
     name: 'LiveChat for Nonprofits',
@@ -170,11 +176,17 @@ const toolList = {
   },
   teams: {
     name: 'Microsoft Teams',
-    cost: 'Comes with Microsoft 365. People you invite can usually join from a link with no account.',
+    cost: 'Comes with Microsoft 365 Business Basic. People you invite can usually join from a link with no account.',
     guides: [
       admin('Set up your charity', 'microsoft-teams-organization'),
       admin('Set up your own', 'microsoft-teams'),
     ],
+  },
+  'google-meet': {
+    name: 'Google Meet',
+    cost: 'Comes with Google Workspace for Nonprofits, for up to 150 people in a call. People you invite can join from a link.',
+    checked: 'January 2027',
+    guides: [admin('Meet online with Google', 'google-meet')],
   },
   'google-voice': {
     name: 'Google Voice',
@@ -208,7 +220,13 @@ const toolList = {
     name: 'monday.com',
     cost: 'The first 10 people are free at an approved 501(c)(3), and more are 70% off. It is sold by the year.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Take applications with documents', 'monday-com')],
+  },
+  'google-esignature': {
+    name: 'Google Workspace eSignature',
+    cost: 'Not in the free nonprofit plan. It comes with Business Standard, at $3.50 a person each month billed yearly, or $4.20 billed monthly. You can upgrade only the person who sends.',
+    checked: 'January 2027',
+    guides: [admin('Get documents signed', 'sign-documents')],
   },
   docusign: {
     name: 'Docusign',
@@ -220,7 +238,7 @@ const toolList = {
     name: 'BoldSign',
     cost: 'Free at verified nonprofits for one person sending up to 50 signature requests a month. Each extra sender is $5 a month.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Get documents signed', 'sign-documents')],
   },
   mailchimp: {
     name: 'Mailchimp',
@@ -268,6 +286,18 @@ const toolList = {
     cost: 'No cost.',
     guides: [admin('Show a video or a map', 'video-and-maps')],
   },
+  'google-vids': {
+    name: 'Google Vids',
+    cost: 'The basic version comes with a Google account.',
+    checked: 'January 2027',
+    guides: [admin('Make a video and show it', 'video-and-maps')],
+  },
+  clipchamp: {
+    name: 'Microsoft Clipchamp',
+    cost: 'The free version saves in full HD with no watermark. It needs a personal Microsoft account, because it isn’t part of the free nonprofit plan.',
+    checked: 'January 2027',
+    guides: [admin('Make a video and show it', 'video-and-maps')],
+  },
   'google-maps': {
     name: 'Google Maps',
     cost: 'No cost to show a simple map.',
@@ -280,6 +310,12 @@ const toolList = {
       admin('Show your events', 'google-calendar'),
       admin('Let people book a time', 'appointments'),
     ],
+  },
+  'outlook-calendar': {
+    name: 'Outlook Calendar',
+    cost: 'Comes with Microsoft 365 Business Basic.',
+    checked: 'January 2027',
+    guides: [],
   },
   sociablekit: {
     name: 'SociableKit',
@@ -312,7 +348,7 @@ const toolList = {
     name: 'Sterling Volunteers',
     cost: 'From $19 a check, or $39 for the fuller one, plus court fees. There is also a one-time setup fee that it doesn’t publish, so ask first.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Run background checks', 'sterling-volunteers')],
   },
   securesearch: {
     name: 'SecureSearch',
@@ -336,8 +372,8 @@ const toolList = {
     ],
   },
   claude: {
-    name: 'Claude Pro',
-    cost: '$20 a month, or $200 for a year. The free plan can read your website’s files but not change them. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
+    name: 'Claude',
+    cost: 'Claude Pro is $20 a month for one person. A 501(c)(3) can get the Team plan for $8 a person each month, for two people or more. So two people on Team, $16, cost less than one on Pro.',
     checked: 'January 2027',
     guides: [admin('Set up Claude', 'claude')],
   },
@@ -349,8 +385,8 @@ const toolList = {
   },
   codex: {
     name: 'ChatGPT and Codex',
-    cost: 'The free plan has limited Codex. Plus is $20 a month.',
-    checked: 'December 2026',
+    cost: 'Plus is $20 a month. For nonprofits, Goodstack lists ChatGPT Business at $8 a person each month, billed yearly.',
+    checked: 'January 2027',
     guides: [admin('Set up Codex', 'codex')],
   },
   gemini: {
@@ -387,7 +423,7 @@ const toolList = {
     cost: 'From $1,199 a year. Small charities that earned a Gold seal in 2026 got a free year.',
     checked: 'January 2027',
     guides: [
-      admin('Claim your charity’s profile', 'candid-organization'),
+      admin('Find grants', 'candid-premium'),
       { label: 'Earn the Gold seal', href: '/guidestar-guide/' },
     ],
   },
@@ -417,6 +453,15 @@ const toolList = {
       { label: 'Full Google guide', href: '/google-for-nonprofits-guide/' },
     ],
   },
+  'microsoft-nonprofits': {
+    name: 'Microsoft for Nonprofits',
+    cost: 'Free for eligible nonprofits. It includes Microsoft 365 Business Basic for up to 300 staff and leaders, $2,000 a year in Azure cloud credits, and up to 75% off other plans.',
+    checked: 'January 2027',
+    guides: [
+      admin('Join Microsoft for Nonprofits', 'microsoft-for-nonprofits'),
+      { label: 'Full email guide', href: '/m365-email-guide/' },
+    ],
+  },
   'google-tag-manager': {
     name: 'Google Tag Manager',
     cost: 'No cost.',
@@ -437,6 +482,11 @@ const toolList = {
     cost: 'No cost.',
     guides: [admin('Set it up', 'microsoft-clarity')],
   },
+  'meta-pixel': {
+    name: 'Meta Pixel',
+    cost: 'No cost. You pay Meta only if you buy ads.',
+    guides: [admin('Set it up', 'meta-pixel')],
+  },
   'irs-990n': {
     name: 'IRS Form 990-N, the e-Postcard',
     cost: 'Free. It takes a few minutes online.',
@@ -451,13 +501,13 @@ const toolList = {
     name: 'Wells Fargo',
     cost: 'Initiate Business Checking costs $15 a month, or nothing in a month when it never drops below $2,000. You open it with $25.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Open your charity’s bank account', 'bank-account')],
   },
   'edward-jones': {
     name: 'Edward Jones',
     cost: 'There is no minimum for its Select brokerage account. Buying or selling stock can cost up to 2.5% of the amount, and many funds charge up to 5.75% when you buy.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Open an investment account', 'investment-account')],
   },
   'irs-1023': {
     name: 'IRS Form 1023-EZ or Form 1023',
@@ -470,6 +520,7 @@ const toolList = {
     cost: '$125 a year for each state. The first year is included if Northwest sets up your nonprofit, for $39 plus the state’s fee. Filing your yearly state report is another $100 plus the state’s fee.',
     checked: 'January 2027',
     guides: [
+      admin('Set up your legal address', 'northwest-registered-agent'),
       { label: 'Your state’s filings', href: '/irs-990n-filing-guide/' },
       { label: 'Choosing a mailing address', href: '/501c3/help/mailing-address/' },
     ],
@@ -488,7 +539,7 @@ const toolList = {
   trustlaw: {
     name: 'TrustLaw',
     cost: 'Free.',
-    guides: [],
+    guides: [admin('Ask for free legal help', 'trustlaw')],
   },
   'bar-association': {
     name: 'Your local bar association',
@@ -504,6 +555,16 @@ const toolList = {
     name: 'Your state’s charity office',
     cost: 'Each state sets its own fee.',
     guides: [{ label: 'Find your state’s office', href: '/irs-990n-filing-guide/' }],
+  },
+  'google-sheets': {
+    name: 'Google Sheets',
+    cost: 'Comes with a Google account.',
+    guides: [bookkeepingTemplate, admin('Keep your books in it', 'bookkeeping-spreadsheet')],
+  },
+  excel: {
+    name: 'Microsoft Excel',
+    cost: 'The web version comes with Microsoft 365 Business Basic.',
+    guides: [bookkeepingTemplate, admin('Keep your books in it', 'bookkeeping-spreadsheet')],
   },
   quickbooks: {
     name: 'QuickBooks Online',
@@ -581,17 +642,17 @@ const toolList = {
     name: 'Microsoft Azure',
     cost: '$2,000 in credits each year at a nonprofit that Microsoft has approved. You renew it yourself every year. When the credits run out or the year ends, Microsoft charges the card on the account.',
     checked: 'January 2027',
-    guides: [],
+    guides: [admin('Use nonprofit cloud credits', 'cloud-credits')],
   },
   aws: {
     name: 'Amazon Web Services',
     cost: '$1,000 in credits that last 12 months, for a $95 fee through TechSoup. When they run out or expire, Amazon charges the card on the account.',
     checked: 'December 2026',
-    guides: [],
+    guides: [admin('Use nonprofit cloud credits', 'cloud-credits')],
   },
   vercel: {
     name: 'Vercel',
-    cost: 'The Hobby plan is free, and its terms allow only personal or non-commercial use. Pro is $20 a month for each person who builds.',
+    cost: 'The Hobby plan is free, and its terms allow personal or non-commercial use. Pro is $20 a month for each person who builds.',
     checked: 'January 2027',
     guides: [],
   },
@@ -614,19 +675,23 @@ export interface Need {
    * that it isn't final, in place of the star.
    */
   proposed?: boolean
-  /** True when there is only one place to do it, so there is nothing to pick. */
+  /** True when we aren't recommending it, only saying where it is done. */
   onlyPlace?: boolean
-  /** Other tools, each only for the job it does better. */
-  others?: {
+  /**
+   * Backups. Clarke's rule: each section leads only with our picks, and a
+   * charity talks with us before it uses anything else. So say what the charity
+   * gives up. Never say what the backup does better.
+   */
+  backups?: {
     tool: ToolId
-    when: string
-    /** What a charity must know before it signs up. */
+    giveUp: string
+    /** What a charity must know if it already uses this one. */
     know?: string[]
   }[]
   /** What a charity must know about the need itself, whichever tool it uses. */
   know?: string[]
   /**
-   * What to ask an AI assistant for, when one can do the job. FFC is
+   * What to ask an AI agent for, when one can do the job. FFC is
    * AI agent first: never tell people to edit website files by hand.
    */
   askAi?: string
@@ -644,14 +709,105 @@ export interface TechType {
   /** True when the needs are steps to do in order. */
   steps?: boolean
   needs: Need[]
+  /** What the AI agent does for this part of the charity. */
+  aiHelps?: string
+  /** The name in the box at the top of the page, where space is short. */
+  short: string
+  /** The picks that the box names. Picks that a charity chooses between go together. */
+  top: ToolId[][]
+  /** What the picks cost in a year, in dollars, before and after IRS approval. */
+  yearly: { before: number; after: number; note?: string }
+  /** A strong warning, with the rules behind it. */
+  warning?: {
+    id: string
+    title: string
+    text: string[]
+    rules: { name: string; rule: string; source: string; href: string }[]
+    close: string
+  }
   /** What we recommend against, and why. */
   avoid?: { what: string; why: string }[]
 }
 
 export const techTypes: TechType[] = [
   {
+    id: 'ai',
+    title: 'AI agents',
+    short: 'AI agent',
+    top: [['claude']],
+    yearly: {
+      before: 240,
+      after: 192,
+      note: 'Claude Pro for one person, then the nonprofit price for two.',
+    },
+    intro:
+      'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words, it does the work, and you read it and approve it.',
+    needs: [
+      {
+        need: 'Get an AI agent before anything else',
+        pick: ['claude'],
+        why: 'Pay for one. The $20 plan, or the $8 nonprofit price, is the best money a small charity can spend on tools. Claude can change your website for you, and our guides are written for it. Keep passwords, private messages and donor details out of every AI tool.',
+        know: [
+          'The $8 price is for a 501(c)(3), and it starts at two people. Goodstack confirms your status first. Until the IRS approves you, use the $20 plan.',
+          'To change a website we built for you, accept our GitHub invitation to its files. You don’t need to join our GitHub organization unless you also volunteer.',
+
+          'Google’s and Microsoft’s free nonprofit plans come with an AI helper for letters and summaries, Gemini and Copilot Chat. Use them, but they don’t replace an agent that can change your website.',
+        ],
+        backups: [
+          {
+            tool: 'codex',
+            giveUp:
+              'Most of our guides and examples are written for Claude, so you would work out more by yourself. If you already pay for ChatGPT, tell us before you switch.',
+          },
+          {
+            tool: 'gemini',
+            giveUp:
+              'The Gemini app can’t change your website. Antigravity can, but it is a second tool to set up on a computer.',
+          },
+          {
+            tool: 'copilot',
+            giveUp:
+              'The free plan has monthly limits. To change your website from its web page or your phone, plan on paying at least $10 a month.',
+          },
+        ],
+      },
+      {
+        need: 'Start free if you can’t pay yet',
+        pick: ['muse'],
+        why: 'It is one of the few free agents that can change your website. Its free plan connects to GitHub and can use a web browser, and it works from a phone.',
+        know: [
+          'You must be 18 or older, and you sign in with a Meta account.',
+          'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
+          'It can share a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings, under Connectors.',
+          'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
+          'Muse’s terms say that Meta may monitor, log and review what Muse does.',
+          'Its terms also say that Muse gives no professional advice, such as legal, medical, financial or tax advice.',
+        ],
+      },
+    ],
+    avoid: [
+      {
+        what: 'Editing website files by hand',
+        why: 'ask your AI agent for the change instead. You don’t need to know any code.',
+      },
+      {
+        what: 'Letting your AI agent build you an app',
+        why: 'ask it which tool on this page does the job. See “Why we don’t support apps” under Your website and domain.',
+      },
+      {
+        what: 'Paid AI seats for the whole charity at the start',
+        why: 'start with one or two people, and check the nonprofit price first.',
+      },
+    ],
+  },
+  {
     id: 'donations',
     title: 'Donations and sales',
+    short: 'Donations and sales',
+    top: [['zeffy']],
+    yearly: { before: 0, after: 0 },
+    aiHelps:
+      'Puts your donation, ticket and shop forms on the website, checks that they still work, and drafts your thank-you letters.',
     needs: [
       {
         need: 'Take donations, sell tickets, collect dues or run a small shop',
@@ -662,61 +818,60 @@ export const techTypes: TechType[] = [
           'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
           'At an event, take cards by phone with Zeffy’s free Tap to Pay app. There is no card fee and no reader to buy. You need an iPhone XS or newer, or an Android 13 phone that can take card taps.',
         ],
-        others: [
+        backups: [
           {
             tool: 'give-lively',
-            when: 'You are a 501(c)(3) and want people to give by text message.',
-            know: [
-              'It reviews each application and accepts only groups that fit its progressive values, so apply before you plan around it.',
-            ],
+            giveUp:
+              'Card fees come out of every gift, and your donors end up in two places. It also picks which charities it accepts.',
           },
           {
             tool: 'paypal',
-            when: 'You want a second way to give, for people who use PayPal or Venmo, which Zeffy doesn’t take.',
+            giveUp:
+              'A fee comes out of every gift, and the donor’s details and receipt are kept apart from the rest.',
             know: [
-              'You can use it before the IRS approves you, at the higher fee. Once you are approved, ask PayPal to confirm you as a charity. The lower fee isn’t automatic.',
-              'Moving to Zeffy? Zeffy can’t take over monthly gifts. Each donor has to stop the old one and start again, so keep the PayPal account open until they have.',
-              'Keep Zeffy as your main donate button. Name the second one “Give with PayPal or Venmo” and put it below the first.',
-              'PayPal Giving Fund is separate. It passes on gifts made on other websites, Facebook included, and needs no button. It is free to join once you are a 501(c)(3).',
+              'If you keep a PayPal button, put it below your Zeffy button and call it “Give with PayPal or Venmo”.',
+              'Once the IRS approves you, ask PayPal to confirm you as a charity. The lower fee isn’t automatic.',
+              'Moving monthly donors to Zeffy? Each one has to stop the old gift and start again, so keep the PayPal account open until they have.',
             ],
           },
           {
             tool: 'facebook-giving',
-            when: 'You are a 501(c)(3) and want people to give on your Facebook Page or raise money for you there.',
+            giveUp:
+              'A fee comes out of every gift, the money can take 45 days, and you learn who gave only if they choose to tell you.',
             know: [
-              'Join PayPal Giving Fund first. Meta requires it. You need a PayPal business account, your IRS letter and a bank account in the charity’s name.',
-              'The money goes to PayPal Giving Fund, which pays you at the end of the month, within 45 days.',
-              'PayPal Giving Fund emails the donor the tax receipt, so don’t send a second one. You can still say thank you.',
-              'You learn who gave only if they choose to share it, so ask people who want to hear from you to give through Zeffy.',
+              'You join PayPal Giving Fund first. Meta requires it, and it is only for a 501(c)(3).',
+              'PayPal Giving Fund emails the donor the tax receipt, so don’t send a second one.',
             ],
           },
           {
             tool: 'donorbox',
-            when: 'You already use it for something Zeffy doesn’t have, such as PayPal inside the form, giving by text, or gifts in other currencies.',
+            giveUp: 'It takes 2.95% of each gift on top of the card fees.',
             know: [
-              'If you use it only for a simple donation form, Zeffy does that with no fee.',
               'Monthly gifts can’t be moved to Zeffy. Each donor has to start again there, so keep the Donorbox account open until they have.',
             ],
           },
           {
             tool: 'givebutter',
-            when: 'You ever have to leave Zeffy. It is the one we would move to, and it is fine to stay if you already use it.',
+            giveUp:
+              'It is free only while it can ask your donors for a tip. With tips off, it takes 3% plus card fees. It is the one we would move you to if Zeffy ever closed.',
           },
           {
             tool: 'eventbrite',
-            when: 'You want strangers to find your event in a public listing.',
+            giveUp:
+              'It charges on every paid ticket, and the people who come are kept apart from your donors.',
           },
           {
             tool: 'square',
-            when: 'You often sell in person and need a card reader or a register.',
+            giveUp: 'It charges on every sale. Zeffy’s phone app doesn’t.',
           },
           {
             tool: 'shopify',
-            when: 'The shop is a main source of income, with many products and shipping rules.',
+            giveUp:
+              'It costs at least $29 a month plus a fee on every sale. A Zeffy shop has neither.',
           },
           {
             tool: 'bloomerang',
-            when: 'You have staff who need detailed donor records, reports and grant tracking.',
+            giveUp: 'It costs at least $125 a month. Zeffy keeps your donor list at no cost.',
           },
         ],
       },
@@ -738,6 +893,15 @@ export const techTypes: TechType[] = [
   {
     id: 'grants',
     title: 'Grants',
+    short: 'Grants',
+    top: [['candid-premium']],
+    yearly: {
+      before: 0,
+      after: 0,
+      note: 'Free at a Candid partner location, or for a year if your Gold seal earns it. Bought outright, it is $1,199 a year.',
+    },
+    aiHelps:
+      'Drafts applications from your mission plan, and keeps the list of what is due and when.',
     intro:
       'A grant is money from a foundation, a company or the government for a set purpose. Most foundations give only to charities the IRS has approved as a 501(c)(3).',
     needs: [
@@ -745,17 +909,17 @@ export const techTypes: TechType[] = [
         need: 'Find foundations that give to groups like yours',
         pick: ['candid-premium'],
         why: 'It shows who funds charities like yours and what they gave. You need Candid’s Gold seal for our 501(c)(3) application anyway, and Candid has tied a free year to that seal.',
-        others: [
+        backups: [
           {
             tool: 'grantstation',
-            when: 'You have someone whose job is writing grants. It lists state and federal grants too.',
+            giveUp: 'It is another yearly bill, and you need your Candid profile either way.',
           },
         ],
         know: [
           'If your charity earned its Gold seal between January 5 and December 31, 2026, and its revenue or expenses were under $1 million, Candid says it gives you the year automatically, with two logins. Sign in to Candid to check.',
           'In January 2027, Candid hadn’t posted dates for a 2027 offer. Look at its “Go for Gold” page before you pay.',
           'Candid’s partner locations let you use it free, in person. Its website lists them by area.',
-          'An AI assistant can write a first draft of your application. Give it the funder’s questions and your programs page, then check every fact and number yourself.',
+          'Your AI agent can write a first draft of your application. Give it the funder’s questions and your programs page, then check every fact and number yourself.',
           'We can’t support a charity that is primarily funded by federal grants.',
         ],
       },
@@ -770,6 +934,18 @@ export const techTypes: TechType[] = [
   {
     id: 'forms',
     title: 'Contact, forms, signing and chat',
+    short: 'Forms, signing and chat',
+    top: [
+      ['google-forms', 'microsoft-forms'],
+      ['google-esignature', 'boldsign'],
+    ],
+    yearly: {
+      before: 0,
+      after: 0,
+      note: 'BoldSign is free. Google’s signing is $42 a year for the person who sends.',
+    },
+    aiHelps:
+      'Writes the questions, adds the buttons to your website, and checks that every link still works.',
     intro: 'Every form needs a purpose. Start with what you want the person to ask or tell you.',
     needs: [
       {
@@ -787,62 +963,62 @@ export const techTypes: TechType[] = [
         askAi: 'Add a button that opens our form. Here is its link.',
         know: [
           'If the IRS hasn’t approved you yet, use Google Forms with a free Google account made for the charity.',
+          'Use Zeffy for volunteer applications and newsletter sign-ups, so those people stay with your other supporters.',
           'In Google Forms, people sign in to a Google account before they can attach a file. In Microsoft Forms, people outside your charity can’t attach files at all.',
         ],
-        others: [
-          {
-            tool: 'zeffy',
-            when: 'You want volunteer applications or newsletter sign-ups kept with your supporters.',
-          },
+        backups: [
           {
             tool: 'jotform',
-            when: 'Neither one can do it, such as taking files from people with no Google account, or signatures.',
+            giveUp:
+              'The free plan stops at 100 answers a month and 100 MB of files, and it is one more account to look after.',
           },
         ],
       },
       {
         need: 'Get documents signed',
-        pick: ['boldsign'],
-        why: 'It lets a small charity send documents for other people to sign at no cost. They can sign from a phone or computer, with no account.',
+        pick: ['google-esignature', 'boldsign'],
+        either: true,
+        why: 'Use Google’s own signing if your email is with Google and you pay for Business Standard for the person who sends. It works inside Google Docs and Drive, so there is no extra account. Otherwise use BoldSign, which is free for one sender. Either way, people can sign from a phone or computer.',
         know: [
-          'Apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
-          'Still waiting on the IRS? Use that same free plan. It allows 25 a month from an address at your own domain, or 5 from a personal address such as Gmail. You can apply for the nonprofit plan once your letter comes.',
-          'Expect to enter a card when the nonprofit plan starts. It is charged only if you add more senders.',
+          'Is your email with Microsoft? Its own signing costs $2 for each request and needs an Azure account, so use BoldSign.',
+          'For BoldSign, apply on its nonprofit page with proof of your status, such as your IRS letter. Until it approves you, you can send 25 a month from an email address at your own domain.',
+          'Still waiting on the IRS? Use BoldSign’s ordinary free plan. It allows 25 a month from an address at your own domain, or 5 from a personal address such as Gmail. You can apply for the nonprofit plan once your letter comes.',
+          'BoldSign asks for a card when the nonprofit plan starts. It is charged only if you add more senders.',
           'Save signed copies in your own OneDrive or Google Drive.',
           'Some papers still need ink or a notary. Ask whoever will receive it.',
         ],
-        others: [
+        backups: [
           {
             tool: 'docusign',
-            when: 'Someone sends you a Docusign to sign, which is free, or you already pay for it.',
-          },
-          {
-            tool: 'google-workspace',
-            when: 'You already pay for its Business Standard plan. Signing is built in there, but not in the free nonprofit plan.',
+            giveUp:
+              'Its free sends run out. After those, the nonprofit plan costs at least $10 a month for 5 documents.',
+            know: ['If someone sends you a Docusign, sign it there. Signing is free.'],
           },
           {
             tool: 'jotform',
-            when: 'Many people sign the same form, such as an event waiver. The free plan stops at 10 signed a month, so check the number first.',
+            giveUp: 'The free plan stops at 10 signed forms a month.',
           },
         ],
       },
       {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
+        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Without that, it can show you as online when nobody is there.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
-        others: [
+        backups: [
           {
             tool: 'salesiq',
-            when: 'You get only a few chats and want it to go offline when everyone is idle. Turn on “Set idle operators as offline”.',
+            giveUp: 'The free plan stops at 100 chats a month.',
           },
           {
             tool: 'livechat',
-            when: 'You can show its banner or link on your home page, and you are not a religious, political, government or professional group, or a school.',
+            giveUp:
+              'It chooses which groups it accepts, and you have to show its banner or link on your home page.',
           },
           {
             tool: 'copilot-studio',
-            when: 'You have a Microsoft administrator and a budget for an AI helper. It answers from your own pages, but a person can’t join the chat without another paid product.',
+            giveUp:
+              'It costs $200 a month, and a person can’t join the chat without another paid product.',
           },
         ],
         before:
@@ -867,6 +1043,11 @@ export const techTypes: TechType[] = [
   {
     id: 'intake',
     title: 'Mission intake',
+    short: 'Requests for help',
+    top: [['google-forms', 'microsoft-forms'], ['monday']],
+    yearly: { before: 0, after: 0 },
+    aiHelps:
+      'Builds your Get help page, and updates who qualifies, what to bring and when you answer.',
     intro:
       'This is how people ask for the help your charity gives. Give it its own page, apart from your contact, volunteer and donation forms. Before the form, say who you help, what to have ready and when you’ll answer. If someone may be in danger, put a phone number above everything else, such as 911, 988 or your own line.',
     needs: [
@@ -897,24 +1078,15 @@ export const techTypes: TechType[] = [
         why: 'Each application becomes an item that your team can assign and follow to the end. People can attach files, and they don’t need an account to apply.',
         askAi:
           'Add an Apply for help page that lists who qualifies and what to have ready, then opens our monday.com form. Here is its link.',
-        others: [
-          {
-            tool: 'google-forms',
-            when: 'Your email is with Google, or monday.com can’t approve you, and you only need the form. People sign in to a Google account to attach a file.',
-          },
-          {
-            tool: 'microsoft-forms',
-            when: 'Your email is with Microsoft and you only need the form. People outside your charity can’t attach files, so ask them to email their papers to you.',
-          },
+        backups: [
           {
             tool: 'jotform',
-            when: 'People need to attach files, and some of them have no Google account.',
-            know: [
-              'The free plan holds 100 MB of files in all, so save them to your own storage and clear them out often.',
-            ],
+            giveUp:
+              'The free plan holds 100 MB of files in all, so you would have to clear it out often.',
           },
         ],
         know: [
+          'Can’t get approved? Use your Google or Microsoft form. In Google’s, people sign in to a Google account to attach a file. In Microsoft’s, people outside your charity can’t attach files, so ask them to email their papers to you.',
           'The free seats need approval. Open an account, then send monday.com’s nonprofit form with your IRS letter. It says the answer usually takes 2 to 3 days.',
           'It turns away some nonprofits, such as schools, hospitals, political groups and fraternal societies.',
           'Don’t use the free seats for medical records. They aren’t covered by monday.com’s health privacy (HIPAA) agreement.',
@@ -923,15 +1095,13 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Let people book a time with you',
-        pick: ['bookings'],
-        why: 'People pick a free time without calling, and they don’t need an account.',
+        pick: ['google-calendar', 'bookings'],
+        either: true,
+        why: 'Use the one that comes with your charity’s email. People pick a free time without calling, and they don’t need an account.',
         askAi:
           'Add a “Book a time” button to our Get help page. Here is the link to our booking page.',
-        others: [
-          {
-            tool: 'google-calendar',
-            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. A free Google account has its own booking page.',
-          },
+        know: [
+          'If the IRS hasn’t approved you yet, a free Google account has its own booking page.',
         ],
       },
     ],
@@ -949,19 +1119,22 @@ export const techTypes: TechType[] = [
   {
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
+    short: 'Email, files and meetings',
+    top: [['google-workspace', 'microsoft-365'], ['google-voice']],
+    yearly: {
+      before: 120,
+      after: 120,
+      note: 'Google Voice, for a public phone number. The rest is free. Until the IRS approves you, use a free Gmail or Outlook.com address.',
+    },
+    aiHelps: 'Drafts replies, minutes and policies, and keeps your task list sorted.',
     intro:
-      'Free email at your own domain needs IRS approval as a 501(c)(3). Until then, use a free Gmail or Outlook.com address made for the charity. After that, one question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
+      'Free email at your own domain needs IRS approval as a 501(c)(3). Until then, use a free Gmail or Outlook.com address made for the charity. After that, Google and Microsoft are equal first choices. Pick one, and it brings your files, forms, calendar and meetings with it. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
     needs: [
       {
         need: 'Email at your own domain',
-        pick: ['microsoft-365'],
-        why: 'Start here if only your board and paid staff need mailboxes. It comes with Outlook, Word and Excel on the web.',
-        others: [
-          {
-            tool: 'google-workspace',
-            when: 'You already run on Gmail, or other volunteers need free mailboxes too.',
-          },
-        ],
+        pick: ['google-workspace', 'microsoft-365'],
+        either: true,
+        why: 'Both are free for a 501(c)(3). Google gives every volunteer a mailbox. Microsoft gives one to paid staff and unpaid leaders, such as your board, and charges for other volunteers. Microsoft also brings $2,000 a year in Azure cloud credits. If your team already knows one of them, pick that one.',
         know: [
           'Still waiting for the IRS? Once your domain is live, we can forward info@ at your domain to your free Gmail or Outlook.com address. Your replies still come from that free address. It is temporary, and only for groups that aren’t a 501(c)(3) yet. Once you are approved, you must apply for Microsoft or Google nonprofit email.',
           'Turned down by Microsoft or Google? In the US, both free plans are for 501(c)(3) charities. A nonprofit with another 501(c) number can’t get them, and neither can a school. A free Google account, Zeffy, GitHub and Meta Muse don’t ask for 501(c)(3) status.',
@@ -975,42 +1148,38 @@ export const techTypes: TechType[] = [
       {
         need: 'Share a task list',
         pick: ['github-issues'],
-        why: 'GitHub is the free website where we keep your site’s files and tasks. We keep our own tasks there too, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add or sort tasks. If it can’t close one, you can.',
+        why: 'GitHub is the free website where we keep your site’s files and tasks. We keep our own tasks there too, and every website we build comes with a list. People and AI agents work from the same one, so your agent can add tasks, sort them and show you what changed. Most of these lists are public, so never put a name, a health or money detail, or anything else about the people you help in a task.',
         askAi:
           'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: WHAT WE NEED.',
         know: [
-          'Most of these lists are public. Never put a name, a health or money detail, or anything else about the people you help in a task.',
+          'Keep tasks with private details in a Google Sheet or a Microsoft Planner that only your team can open.',
           'If you manage your website with us, you can add, sort, assign and close its tasks. Anyone with a GitHub account can add a task or a comment.',
           'Do you volunteer with us? Every volunteer joins our GitHub organization, even if you never edit a website, because our own task list is there.',
           'Claude, Codex and Meta Muse have all added tasks to our lists. GitHub Copilot can too, and so can Google Antigravity, with more setup. Claude needs a paid plan for this. The Gemini app can’t do it.',
           'No website with us? You can make a free private list on GitHub and invite your helpers.',
         ],
-        others: [
+        backups: [
           {
             tool: 'planner',
-            when: 'Your tasks hold private details, or your team already works in Microsoft 365.',
-            know: [
-              'Helpers outside your charity can join as guests. They get no email when you give them a task, so tell them yourself.',
-            ],
-          },
-          {
-            tool: 'google-workspace',
-            when: 'Your charity’s email is with Google. Keep one shared Google Sheet, or assign tasks inside a Google Doc to people with an account at your charity.',
+            giveUp:
+              'Your tasks sit apart from your website’s list, so you and your AI agent work from two lists.',
           },
           {
             tool: 'trello',
-            when: 'Most of your helpers are outside your charity’s email, and there are 10 of you or fewer.',
+            giveUp: 'It stops at 10 people, and your tasks sit apart from your website’s list.',
           },
           {
             tool: 'monday',
-            when: 'You already use it for applications (see Mission intake), or you want charts and automatic steps. The free seats need approval, and you renew your nonprofit status with it every year.',
+            giveUp:
+              'The free seats need approval, and you renew your nonprofit status with it every year. If you use it for applications (see Mission intake), keep it for those.',
           },
         ],
       },
       {
         need: 'Meet online',
-        pick: ['teams'],
-        why: 'It comes with Microsoft 365, and we use it for our own calls with charities. If your email is with Google, use Google Meet, which comes with it.',
+        pick: ['google-meet', 'teams'],
+        either: true,
+        why: 'Use the one that comes with your email. We use Teams for our own calls with charities.',
       },
       {
         need: 'A public phone number',
@@ -1032,16 +1201,21 @@ export const techTypes: TechType[] = [
   {
     id: 'social',
     title: 'Newsletters, design and social media',
+    short: 'News, design and video',
+    top: [['zeffy'], ['canva'], ['facebook'], ['linkedin'], ['youtube']],
+    yearly: { before: 0, after: 0 },
+    aiHelps: 'Writes your posts and newsletters, and adds the same news to your website.',
     needs: [
       {
         need: 'Send newsletters',
         pick: ['zeffy'],
         why: 'It emails your donors and supporters without copying lists between tools. Link your charity’s bank account and verify your email first.',
         askAi: 'Add our Zeffy newsletter sign-up to the website. Here is its link.',
-        others: [
+        backups: [
           {
             tool: 'mailchimp',
-            when: 'You already use it, or you will pay for more automatic emails than Zeffy sends.',
+            giveUp:
+              'The free plan stops at 250 contacts and 500 emails a month, and you would have to copy your donors across.',
           },
         ],
       },
@@ -1054,12 +1228,17 @@ export const techTypes: TechType[] = [
         need: 'Post news',
         pick: ['facebook', 'linkedin'],
         why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses. Our website application asks for both.',
-        others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
+        backups: [
+          {
+            tool: 'instagram',
+            giveUp: 'It is one more page to keep up. Start with the two our application asks for.',
+          },
+        ],
       },
       {
         need: 'Write your posts and schedule them',
         pick: ['muse', 'canva'],
-        why: 'Meta Muse helps you write the posts. Canva turns them into designs and posts them for you on the day and time you pick.',
+        why: 'Meta Muse helps you write the posts, and so does Claude. Canva turns them into designs and posts them for you on the day and time you pick.',
         askAi:
           'Write three short posts for our charity’s Facebook and LinkedIn Pages about OUR NEWS. Ask me for any fact you need, and don’t make anything up. Keep each one under 80 words.',
         askAiAnywhere: true,
@@ -1070,20 +1249,38 @@ export const techTypes: TechType[] = [
           'For Instagram, you need an Instagram Business account and a computer, not a phone.',
           'Read every post yourself before you schedule it. Get a yes from anyone you name or show.',
         ],
-        others: [
+        backups: [
           {
             tool: 'meta-business-suite',
-            when: 'You are still waiting on the IRS. It schedules posts to Facebook and Instagram only, so post to LinkedIn yourself.',
+            giveUp:
+              'It schedules to Facebook and Instagram only, so you would post to LinkedIn yourself.',
+            know: ['It is free, and it is fine to use while you wait for the IRS.'],
           },
         ],
         before:
           'SocialPilot, for several years. It is a paid tool, and Canva is free for approved charities.',
       },
       {
-        need: 'Show a video or a map on your website',
-        pick: ['youtube', 'google-maps'],
-        why: 'Both can sit on your page, and visitors already know them.',
-        askAi: 'Show this video on our home page, and a map of our address on the contact page.',
+        need: 'Make a video',
+        pick: ['google-vids', 'clipchamp'],
+        either: true,
+        why: 'Google and Microsoft each have a free video maker that runs in your browser. You can record yourself or your screen, cut it, and add words on top.',
+      },
+      {
+        need: 'Show a video on your website',
+        pick: ['youtube'],
+        why: 'The video plays on your page, and it costs nothing to store. Videos kept in Microsoft 365 can’t play on a public website, so put those on YouTube too.',
+        askAi: 'Show this video on our home page. Here is its YouTube link.',
+        know: [
+          'For a video only your team should see, such as training, share a link from OneDrive or Google Drive instead.',
+          'Turn on captions, and check the words yourself.',
+        ],
+      },
+      {
+        need: 'Show a map on your website',
+        pick: ['google-maps'],
+        why: 'Visitors already know it, and they can get directions from it.',
+        askAi: 'Show a map of our address on the contact page.',
       },
     ],
     avoid: [
@@ -1096,25 +1293,40 @@ export const techTypes: TechType[] = [
   {
     id: 'calendar',
     title: 'Calendar and appointments',
+    short: 'Calendar and bookings',
+    top: [['google-calendar', 'bookings']],
+    yearly: { before: 0, after: 0 },
+    aiHelps: 'Updates your events page and takes down what has passed.',
     needs: [
       {
         need: 'Show your events on your website',
-        pick: ['google-calendar'],
-        why: 'You change the calendar once and the website shows it. The calendar has to be public, so leave out private names, phone numbers and home addresses.',
-        askAi: 'Show our public Google Calendar on the events page. Here is its embed code.',
-        others: [{ tool: 'sociablekit', when: 'Your events are already on your Facebook Page.' }],
+        pick: ['google-calendar', 'outlook-calendar'],
+        either: true,
+        why: 'You change the calendar once and everyone sees it. Google’s shows inside your page. Outlook’s opens as its own web page from a button. The calendar has to be public, so leave out private names, phone numbers and home addresses.',
+        askAi:
+          'Show our public calendar on the events page. Here is its Google embed code, or its Outlook link.',
+        backups: [
+          {
+            tool: 'sociablekit',
+            giveUp:
+              'The free version stops at 2,000 views a month, and someone has to refresh it by hand.',
+          },
+        ],
       },
       {
         need: 'Let people book a time',
-        pick: ['bookings'],
-        why: 'It is part of Microsoft 365 Business Basic, and visitors don’t need an account. It can’t take payments.',
+        pick: ['google-calendar', 'bookings'],
+        either: true,
+        why: 'Use the one that comes with your email. Visitors don’t need an account.',
         askAi: 'Add a button that opens our booking page. Here is its link.',
-        others: [
+        backups: [
           {
-            tool: 'google-calendar',
-            when: 'Your charity’s email is with Google, or the IRS hasn’t approved you yet. A free Google account has its own booking page.',
+            tool: 'square',
+            giveUp: 'It takes a fee from every payment, and you would keep a second calendar.',
           },
-          { tool: 'square', when: 'You charge for appointments.' },
+        ],
+        know: [
+          'If the IRS hasn’t approved you yet, a free Google account has its own booking page.',
         ],
       },
     ],
@@ -1122,15 +1334,19 @@ export const techTypes: TechType[] = [
   {
     id: 'volunteers',
     title: 'Volunteers',
+    short: 'Volunteers',
+    top: [['zeffy'], ['signupgenius'], ['idealist'], ['sterling-volunteers']],
+    yearly: { before: 0, after: 0, note: 'Background checks cost extra, from $19 each.' },
+    aiHelps: 'Writes role descriptions and shift lists, and keeps the volunteer page up to date.',
     needs: [
       {
         need: 'Find new volunteers',
         pick: ['idealist'],
         why: 'It reaches people who are already looking for a cause. A 501(c)(3) needs its page there before it applies to us for a website.',
-        others: [
+        backups: [
           {
             tool: 'taproot',
-            when: 'You need a professional skill, such as marketing or accounting, for one project.',
+            giveUp: 'It finds one skilled person for one project, not regular helpers.',
           },
         ],
       },
@@ -1145,23 +1361,26 @@ export const techTypes: TechType[] = [
         pick: ['signupgenius'],
         why: 'People choose their own slot from one shared list.',
         askAi: 'Add a button that opens our SignUpGenius list. Here is its link.',
-        others: [
+        backups: [
           {
             tool: 'bloomerang',
-            when: 'You manage many volunteers and need hours, screening and scheduling together.',
+            giveUp: 'Its volunteer product costs at least $119 a month.',
           },
         ],
       },
       {
         need: 'Run background checks',
         pick: ['sterling-volunteers'],
-        why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. Ask your state first, because it may require its own fingerprint check for some volunteers, and a company’s search doesn’t replace that.',
-        others: [
+        why: 'It is made for volunteers. They can pay all or part of the cost, and share one check with other charities. Get the person’s written permission first. Ask your state too, because it may require its own fingerprint check for some volunteers, and a company’s search doesn’t replace that.',
+        backups: [
           {
             tool: 'securesearch',
-            when: 'You check only a few people a year and want no setup fee.',
+            giveUp: 'Most of its volunteer checks cost $20 to $60. Sterling’s start at $19.',
           },
-          { tool: 'checkr', when: 'You also check paid staff.' },
+          {
+            tool: 'checkr',
+            giveUp: 'Its checks start at $29.99. Sterling’s start at $19.',
+          },
         ],
         know: [
           'Tell the person in a separate written notice, and get their written permission, before any check. Before you turn someone down because of it, give them a copy and time to answer.',
@@ -1175,71 +1394,37 @@ export const techTypes: TechType[] = [
     ],
   },
   {
-    id: 'ai',
-    title: 'AI assistants',
-    intro:
-      'We work AI agent first: you ask for a change to your website, the assistant makes it, and you read it and approve it. One question decides which to use: do you already pay for one? If so, keep it.',
-    needs: [
-      {
-        need: 'Write, plan and update your website with an AI assistant',
-        pick: ['claude'],
-        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, or you only have a phone, use Meta Muse, next.',
-        know: [
-          'These can change a website we built for you. Don’t pay for one until you have a website with us.',
-          'To change your website with any of these, accept our GitHub invitation to your website’s files. You don’t need to join our GitHub organization unless you also volunteer.',
-          'Keep passwords, private messages and donor details out of every AI tool.',
-        ],
-        others: [
-          { tool: 'codex', when: 'You already pay for ChatGPT.' },
-          {
-            tool: 'gemini',
-            when: 'You already use Google’s AI.',
-            know: [
-              'The Gemini app can’t change your website. Google Antigravity can, on a computer. It also has a web version and a phone app, which we haven’t tested on our websites yet.',
-            ],
-          },
-          {
-            tool: 'copilot',
-            when: 'You are happy working in a code editor and want a free plan. To change your website from its web page or your phone, plan on a paid plan, from $10 a month. GitHub’s pages disagree on whether the free plan can, so try it first.',
-          },
-        ],
-      },
-      {
-        need: 'Do the same for free',
-        pick: ['muse'],
-        why: 'It is one of the few free assistants that can change your website. Its free plan connects to GitHub and can use a web browser.',
-        know: [
-          'You must be 18 or older, and you sign in with a Meta account.',
-          'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
-          'It can share a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings, under Connectors.',
-          'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
-          'Muse’s terms say that Meta may monitor, log and review what Muse does.',
-          'Its terms also say that Muse gives no professional advice, such as legal, medical, financial or tax advice.',
-        ],
-      },
-    ],
-    avoid: [
-      {
-        what: 'Editing website files by hand',
-        why: 'ask your AI assistant for the change instead. You don’t need to know any code.',
-      },
-      {
-        what: 'Letting your AI assistant build you an app',
-        why: 'it is usually a shortcut that turns out badly. Tell it what you need to get done, and ask which tool on this page does it. See “Run an app, only when no tool will do” under Your website and domain.',
-      },
-      {
-        what: 'Paid AI seats for the whole charity at the start',
-        why: 'start with one or two people, and check the nonprofit price first.',
-      },
-    ],
-  },
-  {
     id: 'trust',
-    title: 'Trust and nonprofit discounts',
+    title: 'Nonprofit discounts and trust',
+    short: 'Nonprofit discounts',
+    top: [
+      ['goodstack'],
+      ['google-for-nonprofits'],
+      ['microsoft-nonprofits'],
+      ['candid'],
+      ['techsoup'],
+    ],
+    yearly: { before: 0, after: 0 },
+    aiHelps:
+      'Gets your answers ready for each application, and adds your Candid seal to the website.',
     intro:
-      'All four need the IRS to approve you first. We require two of them from every 501(c)(3): Candid’s Gold seal, and TechSoup, because that is how you get QuickBooks. The other two open offers your charity can use.',
+      'All of these need the IRS to approve you first. We require two of them from every 501(c)(3): Candid’s Gold seal, and TechSoup, because that is how you get QuickBooks.',
     steps: true,
     needs: [
+      {
+        need: 'Get confirmed once, and get your AI agent for $8',
+        pick: ['goodstack'],
+        why: 'Start here. Goodstack checks your nonprofit status for Claude’s $8 price, and for Google, Microsoft, Canva and Adobe. You still apply to each one.',
+      },
+      {
+        need: 'Claim what Google and Microsoft give nonprofits',
+        pick: ['google-for-nonprofits', 'microsoft-nonprofits'],
+        why: 'Join both. They are equal first choices, and each gives you something the other doesn’t. Google adds free search ads. Microsoft adds $2,000 a year in Azure cloud credits. Use only one of them for your email.',
+        know: [
+          'The search ads are free, but someone has to look after them every month to keep them.',
+          'You renew the Azure credits yourself every year. What you don’t use doesn’t carry over.',
+        ],
+      },
       {
         need: 'Show donors and funders who you are',
         pick: ['candid'],
@@ -1255,27 +1440,26 @@ export const techTypes: TechType[] = [
           'Microsoft no longer uses TechSoup to confirm your status.',
         ],
       },
-      {
-        need: 'Unlock Google, Microsoft, Canva and Adobe offers',
-        pick: ['goodstack'],
-        why: 'These companies use it to confirm your nonprofit status. You still apply to each one.',
-      },
-      {
-        need: 'Get Google’s free email and search ads',
-        pick: ['google-for-nonprofits'],
-        why: 'The ads are free, but someone has to look after them every month to keep them.',
-      },
     ],
     avoid: [
       {
         what: 'Paying full price for software',
-        why: 'check TechSoup and Goodstack for a nonprofit offer first.',
+        why: 'check Goodstack and TechSoup for a nonprofit offer first.',
       },
     ],
   },
   {
     id: 'legal',
     title: 'Legal services and entity management',
+    short: 'Legal and yearly filings',
+    top: [['northwest']],
+    yearly: {
+      before: 225,
+      after: 225,
+      note: 'Northwest’s legal address, $125, and your yearly state report, $100. Your state’s own fee is extra.',
+    },
+    aiHelps:
+      'Drafts your mission plan, minutes and policies for your board to read, and lists what is due and when.',
     intro:
       'This covers forming your charity, its bank account, its core documents, its yearly filings, its address and legal help. Put the yearly dates on your charity’s calendar.',
     needs: [
@@ -1283,10 +1467,11 @@ export const techTypes: TechType[] = [
         need: 'Form your nonprofit with your state',
         pick: ['northwest'],
         why: 'It files the papers that create your nonprofit corporation, and takes your legal and state mail after that. It also keeps a board member’s home address off the public record. It is what we use ourselves.',
-        others: [
+        backups: [
           {
             tool: 'state-business-office',
-            when: 'You would rather fill in the forms yourself and pay only the state’s fee.',
+            giveUp:
+              'You fill in and send the papers yourself, and a leader’s home address can end up on the public record.',
           },
         ],
         know: ['We can help you set this up. Ask us on our contact page.'],
@@ -1314,16 +1499,13 @@ export const techTypes: TechType[] = [
         need: 'Write your mission plan',
         pick: ['claude'],
         why: 'The mission plan is your charity’s business plan, and one of its core documents. It says who you help, how, what it costs and where the money comes from. Claude is our pick, and its free plan is enough for this.',
-        others: [
-          {
-            tool: 'muse',
-            when: 'You will also use a free assistant for your website, or you only have a phone.',
-          },
-        ],
         askAi:
           'Help me write a mission plan for our charity. Ask me one question at a time about the problem we solve, who we help, our programs, our leaders, what a year costs, where the money comes from and our goals for three years. Then write the plan in about five pages, and a short version I can show a donor. Mark every guess, and don’t make up any numbers.',
         askAiAnywhere: true,
-        know: ['Have your board read it and vote on it. Update it once a year.'],
+        know: [
+          'Meta Muse can do this for free too.',
+          'Have your board read it and vote on it. Update it once a year.',
+        ],
       },
       {
         need: 'Ask the IRS for 501(c)(3) status',
@@ -1360,11 +1542,11 @@ export const techTypes: TechType[] = [
         need: 'Stay in good standing with your state',
         pick: ['northwest'],
         why: 'Your state expects your nonprofit to keep a registered agent, and many states also want a yearly report. Northwest does both.',
-        others: [
+        backups: [
           {
             tool: 'state-business-office',
-            when: 'Someone in your charity has an address in the state, can take legal mail there on workdays, and will file the report.',
-            know: ['The name and address you give become public.'],
+            giveUp:
+              'Someone’s name and address become public. That person has to be there on workdays to take legal mail, and has to file the yearly report.',
           },
         ],
         know: [
@@ -1382,42 +1564,38 @@ export const techTypes: TechType[] = [
         ],
       },
       {
-        need: 'Get an address for your charity',
+        need: 'Give your charity a legal address',
         pick: ['northwest'],
-        why: 'Use it as your legal address and on your website, so nobody’s home address is public. You rent the address, not a room to meet in. It comes with the registered agent service, which scans up to 10 pieces of regular mail a year for you.',
-        others: [
+        why: 'Use Northwest’s address as your charity’s legal address, and only for legal filings. It comes with the registered agent service, and it keeps every board member’s home off the public record. Don’t have checks or packages sent there. Northwest scans mail and charges extra to send the paper on to you, and its terms say that packages are generally refused.',
+        know: [
+          'You have 50 days to ask for a piece of mail before it is shredded.',
+          'Ask donors to give through Zeffy, so there are fewer checks to mail.',
+          'It scans up to 10 pieces of regular mail a year. After that, each one costs $15.',
+          'Your website always shows your city and state, and that is enough. Never use a volunteer’s home.',
+          'If you need a street address on your website, rent one. Northwest does it in 25 states for $49 a year, or $99 with an office lease. It isn’t a room to meet in.',
+          'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address.',
+        ],
+        backups: [
           {
             tool: 'ups-store',
-            when: 'You want to pick up letters and packages yourself, close to home.',
-            know: [
-              'You get a real street address with a box number, and it takes deliveries from every carrier.',
-              'Some states won’t accept it as a legal address. Ask your state first.',
-            ],
+            giveUp:
+              'Some states won’t accept it as a legal address, so you would still need Northwest. Use it only for checks and packages.',
           },
           {
             tool: 'usps-po-box',
-            when: 'You only need letters, such as checks from donors.',
-            know: [
-              'It can’t be your legal address. States want a street address, though some let you add a PO box for mail.',
-              'UPS and FedEx can’t deliver to it, and it doesn’t go in your website’s footer.',
-            ],
+            giveUp:
+              'It can’t be your legal address, and UPS and FedEx can’t deliver to it. It is only for letters, such as checks from donors.',
           },
-        ],
-        know: [
-          'For your own suite number and more mail, Northwest has plans in 25 states. In January 2027, 15 scans cost $49 a year, and 20 scans with an office lease cost $99.',
-          'Use a rented address on Google Maps only if your charity’s own people staff it. Otherwise list the area you serve and hide the address. Google doesn’t accept a PO box or a mailbox.',
-          'Northwest’s website doesn’t say what happens to checks or packages. Ask before you tell donors to mail a check there.',
-          'Your website always shows your city and state. A street address is optional. Never use a volunteer’s home.',
         ],
       },
       {
         need: 'Get free legal help',
         pick: ['trustlaw'],
         why: 'It matches charities with law firms that work for free. It is run by the Thomson Reuters Foundation.',
-        others: [
+        backups: [
           {
             tool: 'bar-association',
-            when: 'TrustLaw can’t take you, or you want a lawyer who knows your state.',
+            giveUp: 'Some lawyers charge for a first talk. Ask TrustLaw first.',
           },
         ],
         know: [
@@ -1450,13 +1628,24 @@ export const techTypes: TechType[] = [
   {
     id: 'statistics',
     title: 'Visitor statistics',
-    intro: 'These four work together. Set them up in this order.',
+    short: 'Visitor statistics',
+    top: [
+      ['google-tag-manager'],
+      ['google-analytics'],
+      ['google-search-console'],
+      ['microsoft-clarity'],
+      ['meta-pixel'],
+    ],
+    yearly: { before: 0, after: 0 },
+    aiHelps: 'Reads your reports, tells you what they mean, and fixes the page that people leave.',
+    intro:
+      'These five work together, and each adds something the others don’t. Set them up in this order.',
     steps: true,
     needs: [
       {
         need: 'Hold all of your website’s tracking in one place',
         pick: ['google-tag-manager'],
-        why: 'You can add or change the next three without changing the website. Anyone who can publish in it can add code to your website, so keep that to one or two people.',
+        why: 'You can add or change the next four without changing the website. Anyone who can publish in it can add code to your website, so keep that to one or two people.',
         askAi: 'Add Google Tag Manager to the website. Here is our ID, which starts with GTM-.',
       },
       {
@@ -1474,20 +1663,54 @@ export const techTypes: TechType[] = [
         pick: ['microsoft-clarity'],
         why: 'It shows the button nobody finds. Add it once the first three are working, and name it in your privacy policy. Don’t use it on a website for people under 18.',
       },
+      {
+        need: 'See who comes from Facebook and Instagram',
+        pick: ['meta-pixel'],
+        why: 'It adds to the Google tools and doesn’t replace them. It shows which visits come from your Facebook and Instagram posts and ads, and it helps your ads reach people who are likely to care. It sends details about each visitor to Meta, so keep it off pages about health, pages where people ask for help, and anything made for children.',
+        askAi:
+          'Check that our privacy policy names the Meta Pixel, and that the Pixel stays off our Get help page and any page for children.',
+        know: [
+          'Name it in your privacy policy.',
+          'Meta doesn’t allow sensitive details, such as health information, to be sent through it.',
+          'If your charity gives medical care, ask a lawyer first. Federal health privacy rules limit tracking tools.',
+        ],
+      },
     ],
   },
   {
     id: 'accounting',
     title: 'Accounting',
+    short: 'Accounting',
+    top: [['google-sheets', 'excel'], ['quickbooks']],
+    yearly: {
+      before: 0,
+      after: 80,
+      note: 'The spreadsheet is free. QuickBooks comes after IRS approval.',
+    },
+    aiHelps:
+      'Sorts payments into categories, looks for mistakes, and drafts the treasurer’s report. Take out donors’ names first.',
     needs: [
       {
-        need: 'Keep your charity’s books',
+        need: 'Keep your books for free until you have QuickBooks',
+        pick: ['google-sheets', 'excel'],
+        either: true,
+        why: 'Use our spreadsheet from the first gift. Type in each payment once. It adds up your totals, and it lays out your payments the way QuickBooks Online asks for them, so you don’t type them again when you move.',
+        know: [
+          'It works in both. For Google, upload the file to your charity’s Google Drive and open it with Sheets.',
+          'Give each payment a category and a fund. A fund is money given for one purpose, such as a building.',
+          'Keep the receipts in your charity’s own folder, by year.',
+          'When you move, bring in either the journal entries or the bank file for the same months, never both. Otherwise every payment counts twice.',
+        ],
+      },
+      {
+        need: 'Move to QuickBooks once the IRS approves you',
         pick: ['quickbooks'],
         why: 'You can keep each fund’s money separate with a feature called classes, it connects to your bank, and it has a low nonprofit price.',
-        others: [
+        backups: [
           {
             tool: 'wave',
-            when: 'The IRS hasn’t approved you yet, or you are very small, can’t pay yet, and can type in each payment.',
+            giveUp:
+              'Your books would start in a system we don’t use, and you would still have to move them to QuickBooks later.',
           },
         ],
       },
@@ -1502,29 +1725,35 @@ export const techTypes: TechType[] = [
   {
     id: 'security',
     title: 'Passwords and account safety',
+    short: 'Passwords',
+    top: [['lastpass'], ['google-authenticator', 'microsoft-authenticator']],
+    yearly: { before: 102, after: 102, note: 'LastPass Teams for two people. It is free for one.' },
+    aiHelps:
+      'Writes your sign-in checklist and tells you which accounts still need a code. Never give it a password.',
     intro: 'You need all three. They protect different things.',
     needs: [
       {
         need: 'Save passwords and share them safely',
         pick: ['lastpass'],
         why: 'It works in the main browsers and on iPhone and Android, and the paid Teams plan lets a group share logins. Protect it with a long master password you use nowhere else, and with sign-in codes.',
-        others: [
+        backups: [
           {
             tool: 'google-password-manager',
-            when: 'It is just for you, and you use Chrome or an Android phone.',
+            giveUp: 'It is made for one person, not for a team that shares logins.',
           },
-          { tool: 'edge-password-manager', when: 'It is just for you, and you use Edge.' },
+          {
+            tool: 'edge-password-manager',
+            giveUp: 'It is made for one person, not for a team that shares logins.',
+          },
         ],
       },
       {
         need: 'Add a sign-in code to every account',
-        pick: ['google-authenticator'],
-        why: 'A stolen password is not enough to get in. Turn on its backup, and save the recovery codes in your password manager. Print the codes for your email and the password manager itself, and keep them somewhere safe.',
-        others: [
-          {
-            tool: 'microsoft-authenticator',
-            when: 'You sign in to Microsoft 365. Use it for that account and keep Google’s app for the rest. Its backup leaves out work accounts, so set up a new phone before you give up the old one.',
-          },
+        pick: ['google-authenticator', 'microsoft-authenticator'],
+        either: true,
+        why: 'A stolen password is not enough to get in. Use Microsoft’s app if your email is with Microsoft, and Google’s for everything else. Turn on the app’s backup, and save the recovery codes in your password manager. Print the codes for your email and the password manager itself, and keep them somewhere safe.',
+        know: [
+          'Microsoft’s backup leaves out work accounts, so set up a new phone before you give up the old one.',
         ],
       },
       {
@@ -1547,8 +1776,13 @@ export const techTypes: TechType[] = [
   {
     id: 'website',
     title: 'Your website and domain',
+    short: 'Website and domain',
+    top: [['github-pages'], ['cloudflare']],
+    yearly: { before: 0, after: 0, note: 'We pay for your .org.' },
+    aiHelps:
+      'Builds your pages, makes every change, and records on GitHub what changed, when and why.',
     intro:
-      'We set these up for the charities we support, and they work together. To change your website, ask an AI assistant.',
+      'We set these up for the charities we support, and they work together. To change your website, ask your AI agent.',
     needs: [
       {
         need: 'Run your website and its address',
@@ -1559,7 +1793,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Add a page in a second language',
         pick: ['github-pages'],
-        why: 'Your AI assistant can write it, so there is no tool to buy. Have someone who speaks the language well read it before it goes live.',
+        why: 'Your AI agent can write it, so there is no tool to buy. Have someone who speaks the language well read it before it goes live.',
         askAi:
           'Add a Spanish version of our home page, with a link to it at the top of the English one.',
       },
@@ -1576,32 +1810,67 @@ export const techTypes: TechType[] = [
         ],
       },
       {
-        need: 'Run an app, only when no tool will do',
+        need: 'If you still think you need an app, talk with us first',
         pick: ['azure', 'aws'],
         either: true,
-        why: 'You almost never need this. Look through this page first, because a ready-made tool is safer and someone else keeps it running. If you truly need an app, credits for nonprofits are the cheapest way to run one.',
+        onlyPlace: true,
+        why: 'Read the warning below before you go further. In 99 cases out of 100, a tool on this page does the job. If yours is the one that truly needs an app, these credits for nonprofits are the cheapest way to run it. The Azure credits come with Microsoft for Nonprofits.',
         know: [
-          'An app is yours to look after. You have to keep it safe, fix it when it breaks, and protect whatever people type into it.',
-          'If your AI assistant offers to build one, ask it which ready-made tool does the same job. The app is usually a shortcut.',
           'Our free hosting is for web pages, so it can’t run an app. We can link to one from your website.',
           'Set a spending alert on the first day, and put the date the credits end on your calendar.',
         ],
-        others: [
+        backups: [
           {
             tool: 'vercel',
-            when: 'The app is small, and neither set of credits fits.',
+            giveUp:
+              'We don’t recommend it. On the free plan, Vercel can shut an app down without notice, and can use what you put there to train AI.',
             know: [
-              'Its terms don’t say whether a charity counts as non-commercial. Ask Vercel before you rely on the free plan.',
-              'On the free plan, Vercel can shut an app down without notice, and can use what you put there to train AI.',
+              'Its free plan is for non-commercial use, and Vercel’s support has confirmed to us that nonprofits can use it. Its written terms don’t name nonprofits, so ask first if your app would take payments.',
             ],
           },
         ],
       },
     ],
+    warning: {
+      id: 'apps',
+      title: 'Why we don’t support apps',
+      text: [
+        'An app that people type into stores what they type, and your charity becomes responsible for it. If that information gets out, you can owe letters to every person affected, reports to your state and sometimes to the federal government, and the cost of putting it right. A small charity can lose everything that way.',
+        'The risk is highest if you work with children, or if you hold names and addresses, ID numbers, payment details or medical information. The companies behind the tools on this page have people whose whole job is to keep that information safe. You don’t.',
+      ],
+      rules: [
+        {
+          name: 'Personal information',
+          rule: 'Every state has a law on telling people when their information gets out, and many of them cover nonprofits. In Pennsylvania you tell each person without unreasonable delay. If more than 500 people there are affected, you tell the Attorney General at the same time. If Social Security, bank account or driver’s license numbers got out, you also pay for a year of credit monitoring.',
+          source: 'FTC guide to data breaches',
+          href: 'https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business',
+        },
+        {
+          name: 'Medical information',
+          rule: 'HIPAA covers most clinics and health plans, and the companies that handle records for them. They have at most 60 days to tell each person, and they report to the federal health department. Other health apps, a nonprofit’s included, can fall under the FTC’s Health Breach Notification Rule. Breaking that one can cost up to $53,088 for each violation.',
+          source: 'FTC page on the health rule',
+          href: 'https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0',
+        },
+        {
+          name: 'Children',
+          rule: 'The federal children’s privacy law, COPPA, covers websites and apps that collect information from children under 13. Most nonprofits are outside it, but the FTC asks them to protect children the same way, and your state’s laws still apply.',
+          source: 'FTC answers on COPPA',
+          href: 'https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions',
+        },
+        {
+          name: 'Payment cards',
+          rule: 'The card companies’ own security standard, PCI DSS, applies to anyone who takes card payments. It isn’t a law, but it comes with your right to take cards. Zeffy’s own checkout keeps card numbers away from you.',
+          source: 'PCI Security Standards Council',
+          href: 'https://www.pcisecuritystandards.org/',
+        },
+      ],
+      close:
+        'This is general information, not legal advice. The rules that apply depend on your state and your work, so ask a lawyer. TrustLaw, under Legal services, can find you one for free.',
+    },
     avoid: [
       {
         what: 'Building an app',
-        why: 'the risk is high, and a tool on this page almost always meets the need better. In 99 cases out of 100, you don’t need one.',
+        why: 'the legal risk is high, and a tool on this page almost always meets the need better.',
       },
       {
         what: 'A new WordPress website',
@@ -1615,6 +1884,127 @@ export const techTypes: TechType[] = [
   },
 ]
 
+/** What the picks cost in a year, all together. */
+export const yearlyTotal = techTypes.reduce(
+  (sum, { yearly }) => ({ before: sum.before + yearly.before, after: sum.after + yearly.after }),
+  { before: 0, after: 0 }
+)
+
+/**
+ * The tools that cover many types at once, for the box at the top of the page.
+ * The AI agent isn't here, because it helps with every type.
+ */
+export interface Suite {
+  name: string
+  intro: string
+  /** Every pick that comes with it. */
+  tools: ToolId[]
+  /** `helps` is for a part of the job. The pick that does the job is another tool. */
+  covers: { what: string; type: string; helps?: boolean }[]
+}
+
+export const suites: Suite[] = [
+  {
+    name: 'Zeffy',
+    intro: 'One free account for everything that brings in money and people.',
+    tools: ['zeffy'],
+    covers: [
+      { what: 'Donations', type: 'donations' },
+      { what: 'Event tickets', type: 'donations' },
+      { what: 'Dues', type: 'donations' },
+      { what: 'Small shop', type: 'donations' },
+      { what: 'Card payments by phone', type: 'donations' },
+      { what: 'Tax receipts', type: 'donations' },
+      { what: 'Donor list', type: 'donations' },
+      { what: 'Newsletters', type: 'social' },
+      { what: 'Newsletter sign-up form', type: 'forms' },
+      { what: 'Volunteer intake form', type: 'volunteers' },
+    ],
+  },
+  {
+    name: 'Google for Nonprofits',
+    intro: 'Free for a 501(c)(3). Use its email or Microsoft’s, not both.',
+    tools: [
+      'google-for-nonprofits',
+      'google-workspace',
+      'google-forms',
+      'google-esignature',
+      'google-meet',
+      'google-voice',
+      'google-calendar',
+      'google-vids',
+      'youtube',
+      'google-maps',
+      'google-tag-manager',
+      'google-analytics',
+      'google-search-console',
+      'google-sheets',
+      'google-authenticator',
+      'cloud-storage',
+    ],
+    covers: [
+      { what: 'Email at your domain', type: 'email' },
+      { what: 'Files (Drive)', type: 'email' },
+      { what: 'Video calls (Meet)', type: 'email' },
+      { what: 'Phone number (Voice, paid)', type: 'email' },
+      { what: 'Forms', type: 'forms' },
+      { what: 'Signing (paid plan)', type: 'forms' },
+      { what: 'Request for help form', type: 'intake' },
+      { what: 'Events calendar', type: 'calendar' },
+      { what: 'Booking page', type: 'calendar' },
+      { what: 'Video maker (Vids)', type: 'social' },
+      { what: 'YouTube', type: 'social' },
+      { what: 'Maps', type: 'social' },
+      { what: 'Free search ads', type: 'trust' },
+      { what: 'Core documents folder', type: 'legal', helps: true },
+      { what: 'Website statistics', type: 'statistics' },
+      { what: 'Books (Sheets)', type: 'accounting' },
+      { what: 'Sign-in codes', type: 'security' },
+      { what: 'AI helper (Gemini)', type: 'ai', helps: true },
+    ],
+  },
+  {
+    name: 'Microsoft for Nonprofits',
+    intro: 'Free for a 501(c)(3). Use its email or Google’s, not both.',
+    tools: [
+      'microsoft-nonprofits',
+      'microsoft-365',
+      'microsoft-forms',
+      'bookings',
+      'outlook-calendar',
+      'teams',
+      'clipchamp',
+      'microsoft-clarity',
+      'excel',
+      'microsoft-authenticator',
+      'azure',
+      'cloud-storage',
+    ],
+    covers: [
+      { what: 'Email at your domain', type: 'email' },
+      { what: 'Files (OneDrive)', type: 'email' },
+      { what: 'Video calls (Teams)', type: 'email' },
+      { what: 'Word and Excel on the web', type: 'email' },
+      { what: 'Forms', type: 'forms' },
+      { what: 'Request for help form', type: 'intake' },
+      { what: 'Events calendar', type: 'calendar' },
+      { what: 'Booking page', type: 'calendar' },
+      { what: 'Video maker (Clipchamp)', type: 'social' },
+      { what: '$2,000 a year in cloud credits (Azure)', type: 'website', helps: true },
+      { what: 'Up to 75% off other plans', type: 'trust' },
+      { what: 'Core documents folder', type: 'legal', helps: true },
+      { what: 'See where visitors click (Clarity)', type: 'statistics' },
+      { what: 'Books (Excel)', type: 'accounting' },
+      { what: 'Sign-in codes', type: 'security' },
+      { what: 'AI helper (Copilot Chat)', type: 'ai', helps: true },
+    ],
+  },
+]
+
+/** The picks for one type that don't come with any of the suites. */
+export const specialists = (type: TechType): ToolId[] =>
+  type.top.flat().filter((id) => !suites.some((suite) => suite.tools.includes(id)))
+
 /** A to Z, each tool with every type it appears under. */
 export const toolIndex = (Object.keys(tools) as ToolId[])
   .map((id) => ({
@@ -1622,7 +2012,7 @@ export const toolIndex = (Object.keys(tools) as ToolId[])
     name: tools[id].name,
     types: techTypes.filter((type) =>
       type.needs.some(
-        (need) => need.pick.includes(id) || need.others?.some((other) => other.tool === id)
+        (need) => need.pick.includes(id) || need.backups?.some((backup) => backup.tool === id)
       )
     ),
   }))

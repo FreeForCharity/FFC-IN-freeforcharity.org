@@ -5,14 +5,14 @@ const MailingAddress: React.FC = () => (
   <>
     <p>
       Your footer always shows your city and state. If you give a public street address on the
-      application, we add it too. Use an office, commercial mailbox or registered-agent address,
+      application, we add it too. Use an office, a commercial mailbox or a rented office address,
       never a volunteer’s home.
     </p>
     <p>
       The street address is optional: many charities have no public office, and city and state are
       all donors need to see that you are a real, local organization. You may still want an address
-      for state records, donor checks and official mail. Here are the options, from least to most
-      preferred. Only the last three belong in your footer.
+      for state records, donor checks and official mail. Most charities need one for each: a
+      registered agent for legal papers, and a mailbox for everything else.
     </p>
 
     <h2>Mailing address options</h2>
@@ -35,9 +35,9 @@ const MailingAddress: React.FC = () => (
         <strong>A real office address</strong>, if you have one.
       </li>
       <li>
-        <strong>A registered agent service.</strong> The strongest option. You rent an address, not
-        a room to meet in. Use it as your legal address and on your website, and the service scans
-        your legal and state mail and sends it to you.
+        <strong>A registered agent service.</strong> Our pick for your legal address, and only for
+        legal filings. The service scans your legal and state mail and sends the scans to you. Keep
+        it off your website, and don’t have checks or packages sent there.
       </li>
     </ul>
 
@@ -59,9 +59,9 @@ const MailingAddress: React.FC = () => (
       registered agent service is fine. In January 2027 it cost $125 a year for each state, with the
       first year included if Northwest sets up your nonprofit. Signing up also turns on its yearly
       state report filing, for $100 plus the state’s fee. You can cancel that part at any time and
-      file the report yourself. The service also scans up to 10 pieces of regular mail a year. Its
-      website doesn’t say what happens to checks or packages, so ask before you tell donors to mail
-      a check there.
+      file the report yourself. The service also scans up to 10 pieces of regular mail a year. You
+      pay extra to have the paper itself, such as a check, sent on to you. Its terms say that
+      packages are generally refused.
     </p>
     <p>
       FFC can set your charity up under our central Northwest account so renewals and mail routing

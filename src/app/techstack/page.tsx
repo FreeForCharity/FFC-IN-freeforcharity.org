@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import SmartLink from '@/components/ui/SmartLink'
+import AtAGlance from '@/app/techstack/AtAGlance'
 import { adminLinks, ffcAdminUrl } from '@/data/admin-links'
 import {
   techTypes,
@@ -14,17 +15,13 @@ import {
 export const metadata = pageMetadata({
   title: 'Tech Stack: The Tools We Recommend for Charities',
   description:
-    'The tech stack Free For Charity recommends, sorted by type: donations, grants, forms, requests for help, email, newsletters, calendars, volunteers, AI assistants, legal filings, accounting, passwords and websites, with our pick, the cost and a guide for each.',
+    'The tech stack Free For Charity recommends for running a charity, starting with an AI agent: our pick for each job, what it covers, what it costs in a year and how to set it up.',
   canonical: '/techstack/',
 })
 
 const h2 = 'font-[var(--font-faustina)] text-[30px] leading-[38px]'
 const h3 = 'font-[700] text-[20px] leading-[28px]'
 const link = 'text-[#0567B1] underline'
-
-/** Lowers the first letter, unless the sentence opens with a name such as TrustLaw. */
-const lowerFirst = (text: string) =>
-  /^\w*[a-z][A-Z]/.test(text) ? text : text.charAt(0).toLowerCase() + text.slice(1)
 
 function GuideLink({ guide, tool }: { guide: Guide; tool: string }) {
   const external = !guide.href.startsWith('/')
@@ -33,11 +30,12 @@ function GuideLink({ guide, tool }: { guide: Guide; tool: string }) {
       href={guide.href}
       className={link}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...(guide.href.startsWith('/downloads/') ? { download: '' } : {})}
     >
       {guide.label}
       <span className="sr-only">
         : {tool}
-        {external ? ' (opens FFC Admin in a new tab)' : ''}
+        {external ? ' (opens in a new tab)' : ''}
       </span>
     </SmartLink>
   )
@@ -115,58 +113,71 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         {item.askAi ? (
           <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
             <p>
-              <strong>
-                {item.askAiAnywhere ? 'Copy this request:' : 'Ask your AI assistant:'}
-              </strong>{' '}
+              <strong>{item.askAiAnywhere ? 'Copy this request:' : 'Ask your AI agent:'}</strong>{' '}
               &ldquo;{item.askAi}&rdquo;
             </p>
             <p>
               <a href="#ai" className={link}>
-                Choose an AI assistant
+                Get an AI agent
               </a>
             </p>
           </div>
         ) : null}
       </div>
 
-      {item.others ? (
-        <div className="mt-4">
-          <p className="font-[700]">When to use something else:</p>
-          <ul className="mt-2 space-y-3 text-[16px] leading-[26px]">
-            {item.others.map(({ tool, when, know }) => (
-              <li key={tool} className="border-l-4 border-gray-300 pl-4">
-                <p>
-                  <strong>{tools[tool].name}</strong> if {lowerFirst(when)}
-                </p>
-                <p className="text-gray-700">
-                  <Cost id={tool} />
-                </p>
-                {tools[tool].guides.length > 0 ? <Guides id={tool} /> : null}
-                {know ? (
-                  <>
-                    <p className="mt-2 font-[700]">Good to know:</p>
-                    <ul className="list-disc pl-6">
-                      {know.map((fact) => (
-                        <li key={fact}>{fact}</li>
-                      ))}
-                    </ul>
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
       {item.know ? (
-        <div className="mt-4">
-          <p className="font-[700]">Good to know:</p>
-          <ul className="mt-2 list-disc pl-6 space-y-2 text-[16px] leading-[26px]">
+        <details className="mt-4 rounded-lg border border-gray-300 px-4 py-3 text-[16px] leading-[26px]">
+          <summary className="cursor-pointer font-[700]">
+            Good to know before you start
+            <span className="sr-only">: {item.need}</span>
+          </summary>
+          <ul className="mt-2 list-disc pl-6 space-y-2">
+            {' '}
             {item.know.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-        </div>
+        </details>
+      ) : null}
+
+      {item.backups ? (
+        <details className="mt-4 rounded-lg border border-gray-300 px-4 py-3 text-[16px] leading-[26px]">
+          <summary className="cursor-pointer font-[700]">
+            Backups: talk with us first
+            <span className="sr-only">, for: {item.need}</span>
+          </summary>
+          <p className="mt-2">
+            Each of these gives up something that our pick does.{' '}
+            <SmartLink href="/contact-us/" className={link}>
+              Tell us why you want one
+            </SmartLink>{' '}
+            before you sign up, or if you already use it.
+          </p>
+          <ul className="mt-3 space-y-3">
+            {item.backups.map(({ tool, giveUp, know }) => (
+              <li key={tool} className="border-l-4 border-gray-300 pl-4">
+                <p>
+                  <strong>{tools[tool].name}:</strong> {giveUp}
+                </p>
+                <p className="text-gray-700">
+                  Cost: <Cost id={tool} />
+                </p>
+                {tools[tool].guides.length > 0 ? (
+                  <div>
+                    Guides: <Guides id={tool} />
+                  </div>
+                ) : null}
+                {know ? (
+                  <ul className="mt-1 list-disc pl-6">
+                    {know.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </details>
       ) : null}
 
       {item.before ? (
@@ -174,6 +185,73 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
           <strong>What we used before:</strong> {item.before}
         </p>
       ) : null}
+    </div>
+  )
+}
+
+/** What the agent does for every other type, so the overlap is plain to see. */
+function AgentAcrossTypes() {
+  return (
+    <div className="mt-8">
+      <h3 className={h3}>What an AI agent does for everything else</h3>
+      <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+        <li>
+          <strong>It builds:</strong> pages, forms, posts, letters and plans.
+        </li>
+        <li>
+          <strong>It maintains:</strong> dates, prices, names and links that go out of date.
+        </li>
+        <li>
+          <strong>It improves:</strong> it reads your results and tells you what to fix next.
+        </li>
+        <li>
+          <strong>It tracks changes:</strong> every change to your website is kept on GitHub, with
+          what changed, when and why.
+        </li>
+      </ul>
+      <dl className="mt-5 text-[16px] leading-[26px]">
+        {techTypes
+          .filter((type) => type.aiHelps)
+          .map((type) => (
+            <div key={type.id} className="border-t border-gray-300 py-2 sm:flex sm:gap-4">
+              <dt className="shrink-0 font-[700] sm:w-[200px]">
+                <a href={`#${type.id}`} className={link}>
+                  {type.short}
+                </a>
+              </dt>
+              <dd>{type.aiHelps}</dd>
+            </div>
+          ))}
+      </dl>
+    </div>
+  )
+}
+
+function Warning({ id, title, text, rules, close }: NonNullable<TechType['warning']>) {
+  return (
+    <div
+      id={id}
+      className="scroll-mt-32 mt-8 rounded-lg border-2 border-[#9B1C1C] bg-[#FDF3F3] p-4 md:p-5"
+    >
+      <h3 className={h3}>{title}</h3>
+      {text.map((paragraph) => (
+        <p key={paragraph} className="mt-3">
+          {paragraph}
+        </p>
+      ))}
+      <p className="mt-4 font-[700]">Some of the rules, and who they bind:</p>
+      <ul className="mt-2 list-disc space-y-2 pl-6 text-[16px] leading-[26px]">
+        {rules.map(({ name, rule, source, href }) => (
+          <li key={name}>
+            <strong>{name}:</strong> {rule}{' '}
+            <SmartLink href={href} className={link} target="_blank" rel="noopener noreferrer">
+              {source}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </SmartLink>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4">{close}</p>
     </div>
   )
 }
@@ -192,10 +270,18 @@ function TypeSection({ type }: { type: TechType }) {
         freeforcharity.org/techstack/{type.id}
       </p>
       {type.intro ? <p className="mt-3">{type.intro}</p> : null}
+      {type.aiHelps ? (
+        <p className="mt-3">
+          <strong>How your AI agent helps:</strong> {type.aiHelps}
+        </p>
+      ) : null}
 
       {type.needs.map((item, i) => (
         <NeedBlock key={item.need} item={item} step={type.steps ? i + 1 : undefined} />
       ))}
+
+      {type.id === 'ai' ? <AgentAcrossTypes /> : null}
+      {type.warning ? <Warning {...type.warning} /> : null}
 
       {type.avoid ? (
         <div className="mt-6">
@@ -220,58 +306,52 @@ export default function TechStack() {
         <h1 className="font-[var(--font-faustina)] text-[36px] leading-[46px] md:text-[48px] md:leading-[60px] mb-6">
           The Free For Charity tech stack
         </h1>
-        <p className="mb-4">
-          These are the tools we recommend for running a small charity, sorted by what you need to
-          do. Our pick comes first. If you already have something that works, you can keep it,
-          unless you want a free website from us. Then you agree to use our website, domain and
-          email setup, and a few other tools are required. For a 501(c)(3), one is a Zeffy donation
-          form. Our application is long for a reason, and you need to complete all of it.{' '}
-          <SmartLink href="/getting-started-checklist/" className={link}>
-            See what to get ready
-          </SmartLink>
-          .
-        </p>
-        <p className="mb-4">
-          To add one to your website, open the account with your charity&rsquo;s email address, then
-          ask{' '}
-          <a href="#ai" className={link}>
-            an AI assistant
-          </a>{' '}
-          to do the rest. You don&rsquo;t need to edit any files. GitHub and Cloudflare are
-          different: sign up there as yourself, with your own email.
-        </p>
-        <p className="mb-4">
-          The lines that say &ldquo;Ask your AI assistant&rdquo; are for websites we built. Start
-          each one with your website&rsquo;s name on GitHub, such as &ldquo;In
-          FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End it with &ldquo;Show me the change, then
-          open a pull request. Don&rsquo;t merge it.&rdquo; You read it and press Merge yourself.
-        </p>
-        <p className="mb-4">
-          No website with us yet? You can still use the tools, and we build free websites for small
-          US charities.{' '}
-          <SmartLink href="/help-for-charities/" className={link}>
-            See how to apply
-          </SmartLink>{' '}
-          before you pay for an AI assistant.
+        <p className="mb-6">
+          Our pick for each part of running a small charity, and it starts with an AI agent.
         </p>
 
-        <nav aria-label="Types of tools" className="rounded-lg border border-gray-300 p-4 md:p-5">
-          <p className="font-[700]">What do you need?</p>
-          <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6">
-            {techTypes.map((type) => (
-              <li key={type.id}>
-                <a href={`#${type.id}`} className={`${link} inline-block py-1.5`}>
-                  {type.title}
-                </a>
-              </li>
-            ))}
+        <AtAGlance />
+
+        <section aria-labelledby="how-to-use-title" className="mt-10">
+          <h2 id="how-to-use-title" className={h2}>
+            How to use this page
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
-              <a href="#a-to-z" className={`${link} inline-block py-1.5`}>
-                Every tool, A to Z
-              </a>
+              <strong>Start with the AI agent.</strong> Open each new account with your
+              charity&rsquo;s email address, then ask the agent to add it to your website. GitHub
+              and Cloudflare are different: sign up there as yourself.
+            </li>
+            <li>
+              <strong>Copy the lines that say &ldquo;Ask your AI agent&rdquo;.</strong> They are for
+              websites we built. Start with your website&rsquo;s name on GitHub, such as &ldquo;In
+              FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End with &ldquo;Show me the change, then
+              open a pull request. Don&rsquo;t merge it.&rdquo; You read it and press Merge
+              yourself.
+            </li>
+            <li>
+              <strong>Already use something else?</strong>{' '}
+              <SmartLink href="/contact-us/" className={link}>
+                Talk with us
+              </SmartLink>{' '}
+              before you change it or pay for more.
+            </li>
+            <li>
+              <strong>Want a free website from us?</strong> Then you use our website, domain and
+              email setup, and a few other tools are required. For a 501(c)(3), one is a Zeffy
+              donation form. Our application is long for a reason, and you need to complete all of
+              it.{' '}
+              <SmartLink href="/help-for-charities/" className={link}>
+                See how to apply
+              </SmartLink>{' '}
+              and{' '}
+              <SmartLink href="/getting-started-checklist/" className={link}>
+                what to get ready
+              </SmartLink>
+              .
             </li>
           </ul>
-        </nav>
+        </section>
 
         {techTypes.map((type) => (
           <TypeSection key={type.id} type={type} />
