@@ -714,10 +714,12 @@ export const techTypes: TechType[] = [
         pick: ['muse'],
         why: 'It is one of the few free assistants that can change your website. Its free plan connects to GitHub and can use a web browser.',
         know: [
-          'You sign in with a Meta account. You must be 18 to buy a paid plan.',
+          'You must be 18 or older, and you sign in with a Meta account.',
           'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
           'It can share a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings, under Connectors.',
           'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
+          'Muse’s terms say that Meta may monitor, log and review what Muse does.',
+          'Its terms also say that Muse gives no professional advice, such as legal, medical, financial or tax advice.',
         ],
       },
     ],
