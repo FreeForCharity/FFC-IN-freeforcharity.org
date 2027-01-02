@@ -753,7 +753,7 @@ export const techTypes: TechType[] = [
       note: 'Claude Pro for one person, then the nonprofit price for two. Meta Muse is free.',
     },
     intro:
-      'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words, it does the work, and you read it and approve it.',
+      'Everything starts here. For its price, no other tool on this page does as much, because an AI agent helps with all the others. You ask in plain words. It does the work, tests it and shows you, and it goes live when you say yes.',
     needs: [
       {
         need: 'Get an AI agent before anything else',
@@ -1818,7 +1818,7 @@ export const techTypes: TechType[] = [
     top: [['github-pages'], ['cloudflare']],
     yearly: { before: 0, after: 0, note: 'If we build your website, we pay for your .org.' },
     aiHelps:
-      'Builds your pages, makes every change, and records on GitHub what changed, when and why.',
+      'Builds your pages, makes and tests every change, puts it live on your yes, and records on GitHub what changed, when and why.',
     intro:
       'We set these up for the charities we support, and they work together. To change your website, ask your AI agent.',
     needs: [

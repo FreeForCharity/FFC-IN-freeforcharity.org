@@ -274,8 +274,8 @@ const Index = () => {
                 with a comment.
               </li>
               <li>
-                Your AI agent makes the change in your own copy. You read it and send it as a pull
-                request, and one of our approvers merges it.{' '}
+                Your AI agent makes the change in your own copy, tests it and shows you. When you
+                say yes, it sends us a pull request, and one of our approvers merges it.{' '}
                 <Link href="/contribute/" className="underline underline-offset-4">
                   Read the contribution guide
                 </Link>

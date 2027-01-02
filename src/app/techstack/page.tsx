@@ -328,9 +328,9 @@ export default function TechStack() {
             <li>
               <strong>Copy the lines that say &ldquo;Ask your AI agent&rdquo;.</strong> They are for
               websites we built. Start with your website&rsquo;s name on GitHub, such as &ldquo;In
-              FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End with &ldquo;Show me the change, then
-              open a pull request. Don&rsquo;t merge it.&rdquo; A pull request is a change that
-              waits for your yes. You read it on GitHub and press Merge yourself.
+              FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End with &ldquo;Test it, show me, and
+              merge it when I say yes.&rdquo; Your agent does the work, tests it and puts it live.
+              You check what it shows you and say yes. There is no button to press on GitHub.
             </li>
             <li>
               <strong>Already use something else?</strong>{' '}
