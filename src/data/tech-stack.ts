@@ -65,6 +65,12 @@ const toolList = {
     checked: 'January 2027',
     guides: [],
   },
+  'facebook-giving': {
+    name: 'Facebook giving',
+    cost: 'No monthly fee. Each gift costs 1.99% + $0.49, which donors can choose to cover.',
+    checked: 'January 2027',
+    guides: [admin('Run your charity’s Page', 'facebook-organization')],
+  },
   donorbox: {
     name: 'Donorbox',
     cost: 'No monthly fee on the Standard plan. It takes 2.95% of each gift, or 3.95% for events and memberships, on top of the card fees.',
@@ -629,6 +635,9 @@ export const techTypes: TechType[] = [
         pick: ['zeffy'],
         why: 'One free account covers them all, and the whole gift reaches your charity. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. You can open it before the IRS approves you, and nonprofits that aren’t a 501(c)(3) can use it too. Until the IRS approves you as a 501(c)(3), don’t promise donors a tax deduction.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
+        know: [
+          'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
+        ],
         others: [
           {
             tool: 'give-lively',
@@ -639,12 +648,22 @@ export const techTypes: TechType[] = [
           },
           {
             tool: 'paypal',
-            when: 'You already use it, and many of your donors give from PayPal or Venmo, which Zeffy doesn’t take.',
+            when: 'You want a second way to give, for people who use PayPal or Venmo, which Zeffy doesn’t take.',
             know: [
-              'Ask PayPal to confirm you as a charity. The lower fee isn’t automatic.',
+              'You can use it before the IRS approves you, at the higher fee. Once you are approved, ask PayPal to confirm you as a charity. The lower fee isn’t automatic.',
               'Moving to Zeffy? Zeffy can’t take over monthly gifts. Each donor has to stop the old one and start again, so keep the PayPal account open until they have.',
-              'Keep one main donate button. If you need both, name the second one “Give with PayPal or Venmo” and put it below the first.',
-              'PayPal Giving Fund is separate. It passes on gifts made on other websites and needs no button, so you can join it and use Zeffy too.',
+              'Keep Zeffy as your main donate button. Name the second one “Give with PayPal or Venmo” and put it below the first.',
+              'PayPal Giving Fund is separate. It passes on gifts made on other websites, Facebook included, and needs no button. It is free to join once you are a 501(c)(3).',
+            ],
+          },
+          {
+            tool: 'facebook-giving',
+            when: 'You are a 501(c)(3) and want people to give on your Facebook Page or raise money for you there.',
+            know: [
+              'Join PayPal Giving Fund first. Meta requires it. You need a PayPal business account, your IRS letter and a bank account in the charity’s name.',
+              'The money goes to PayPal Giving Fund, which pays you at the end of the month, within 45 days.',
+              'PayPal Giving Fund emails the donor the tax receipt, so don’t send a second one. You can still say thank you.',
+              'You learn who gave only if they choose to share it, so ask people who want to hear from you to give through Zeffy.',
             ],
           },
           {
@@ -655,7 +674,10 @@ export const techTypes: TechType[] = [
               'Monthly gifts can’t be moved to Zeffy. Each donor has to start again there, so keep the Donorbox account open until they have.',
             ],
           },
-          { tool: 'givebutter', when: 'You already use it and it works for you.' },
+          {
+            tool: 'givebutter',
+            when: 'You ever have to leave Zeffy. It is the one we would move to, and it is fine to stay if you already use it.',
+          },
           {
             tool: 'eventbrite',
             when: 'You want strangers to find your event in a public listing.',

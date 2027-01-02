@@ -83,8 +83,9 @@ export default function ZeffyDonationsGuide() {
             </li>
             <li>Payouts land in your bank account; no minimums that matter in practice.</li>
             <li>
-              Export donor data anytime (CSV) — it&rsquo;s your donor list, keep a copy with your
-              records.
+              Save a list of your donors every month. Open Contacts, select all and press Export,
+              then do the same in Payments. Keep both files in your charity&rsquo;s OneDrive or
+              Google Drive.
             </li>
           </ul>
 
