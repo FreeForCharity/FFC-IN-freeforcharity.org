@@ -829,18 +829,23 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Take an application with documents',
-        pick: ['jotform'],
-        proposed: true,
-        why: 'People can attach files without making an account, and any charity can start for free. The free plan holds 100 MB of files in all, so save them to your own storage and clear them out often.',
+                pick: ['monday'],
+        why: 'Each application becomes an item that your team can assign and follow to the end. People can attach files, and they don’t need an account to apply.',
         askAi:
-          'Add an Apply for help page that lists who qualifies and what to have ready, then opens our Jotform. Here is its link.',
+          'Add an Apply for help page that lists who qualifies and what to have ready, then opens our monday.com form. Here is its link.',
         others: [
           {
-            tool: 'monday',
-            when: 'Your team follows each application from start to finish, and the IRS has approved you.',
+                        tool: 'jotform',
+            when: 'The IRS hasn’t approved you yet, monday.com turns your group away, or you only need the form.',
+            know: [
+              'The free plan holds 100 MB of files in all, so save them to your own storage and clear them out often.',
+            ],
           },
         ],
         know: [
+          'The free seats need approval. Open an account, then send monday.com’s nonprofit form with your IRS letter. It says the answer usually takes 2 to 3 days.',
+          'It turns away some nonprofits, such as schools, hospitals, political groups and fraternal societies.',
+          'Don’t use the free seats for medical records. They aren’t covered by monday.com’s health privacy (HIPAA) agreement.',
           'We take our own applications through WHMCS. It was made for web hosting companies, so it suits us and few other charities.',
         ],
       },
@@ -924,7 +929,7 @@ export const techTypes: TechType[] = [
           },
           {
             tool: 'monday',
-            when: 'You want charts and automatic steps, and can renew your nonprofit status with it every year. It doesn’t accept every kind of group, so check first.',
+            when: 'You already use it for applications (see Mission intake), or you want charts and automatic steps. The free seats need approval, and you renew your nonprofit status with it every year.',
           },
         ],
       },
