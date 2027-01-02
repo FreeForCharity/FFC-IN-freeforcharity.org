@@ -109,15 +109,15 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
             </div>
           </div>
         ))}
-        {item.askAi ? (
-          <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
+        {item.askAi || item.askBrowser ? (
+          <div className="mt-4 space-y-3 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
+            {item.askAiAnywhere ? <Request where="in any chat" words={item.askAi} /> : null}
+            {/* Before the website, because the form or page has to exist first. */}
+            <Request where="in the browser on your computer" words={item.askBrowser} />
+            {item.askAiAnywhere ? null : <Request where="for your website" words={item.askAi} />}
             <p>
-              <strong>{item.askAiAnywhere ? 'Copy this request:' : 'Ask your AI agent:'}</strong>{' '}
-              &ldquo;{item.askAi}&rdquo;
-            </p>
-            <p>
-              <a href="#ai" className={link}>
-                Get an AI agent
+              <a href="#how-to-use-title" className={link}>
+                How to use these requests
               </a>
             </p>
           </div>
@@ -185,6 +185,16 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         </p>
       ) : null}
     </div>
+  )
+}
+
+/** Words to copy for the agent, and where it does that work. */
+function Request({ where, words }: { where: string; words?: string }) {
+  if (!words) return null
+  return (
+    <p>
+      <strong>Ask your AI agent, {where}:</strong> &ldquo;{words}&rdquo;
+    </p>
   )
 }
 
@@ -316,21 +326,36 @@ export default function TechStack() {
         <AtAGlance />
 
         <section aria-labelledby="how-to-use-title" className="mt-10">
-          <h2 id="how-to-use-title" className={h2}>
+          <h2 id="how-to-use-title" className={`scroll-mt-32 ${h2}`}>
             How to use this page
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-6">
             <li>
-              <strong>Start with the AI agent.</strong> Open each new account with your
-              charity&rsquo;s email address, then ask the agent to add it to your website. GitHub
-              and Cloudflare are different: sign up there as yourself.
+              <strong>
+                Start with the{' '}
+                <a href="#ai" className={link}>
+                  AI agent
+                </a>
+                .
+              </strong>{' '}
+              Open each new account with your charity&rsquo;s email address, then ask the agent to
+              add it to your website. GitHub and Cloudflare are different: sign up there as
+              yourself.
             </li>
             <li>
-              <strong>Copy the lines that say &ldquo;Ask your AI agent&rdquo;.</strong> They are for
-              websites we built. Start with your website&rsquo;s name on GitHub, such as &ldquo;In
+              <strong>For your website:</strong> these requests are for websites we built. Start
+              with your website&rsquo;s name on GitHub, such as &ldquo;In
               FreeForCharity/FFC-EX-yourcharity.org&rdquo;. End with &ldquo;Test it, show me, and
               merge it when I say yes.&rdquo; Your agent does the work, tests it and puts it live.
               You check what it shows you and say yes. There is no button to press on GitHub.
+            </li>
+            <li>
+              <strong>In the browser on your computer:</strong> these are for work outside GitHub,
+              such as a form, a booking page or a discount. Connect your agent to Chrome or Edge on
+              your own computer. Claude does this with its browser extension, on a paid plan. Many
+              secure sites block an agent that works from its own computer. You sign in yourself,
+              and you do anything that pays, signs or agrees to terms. Change the words in capitals
+              first.
             </li>
             <li>
               <strong>Already use something else?</strong>{' '}

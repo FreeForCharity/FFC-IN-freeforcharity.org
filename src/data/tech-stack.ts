@@ -707,8 +707,13 @@ export interface Need {
    * AI agent first: never tell people to edit website files by hand.
    */
   askAi?: string
-  /** True when `askAi` isn’t about a website, so it works as it stands. */
+  /** True when `askAi` isn’t about a website, so it works in any chat. */
   askAiAnywhere?: boolean
+  /**
+   * A request for work outside GitHub, on a site where the person signs in. The
+   * agent does it in Chrome or Edge on their own computer, and the words say so.
+   */
+  askBrowser?: string
   /** What FFC used before, and why we changed. Only from our own records. */
   before?: string
 }
@@ -838,6 +843,8 @@ export const techTypes: TechType[] = [
         pick: ['zeffy'],
         why: 'One free account covers them all, the whole gift reaches your charity, and it can email your donors their receipts. You need an EIN and a bank account in the charity’s name, and one leader has to show ID. Wait for your IRS approval before you ask for donations.',
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Zeffy and set up a donation form for OUR CAMPAIGN. Don’t open our donor list. Show me the form before you publish it.',
         know: [
           'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
           'At an event, take cards by phone with Zeffy’s free Tap to Pay app. There is no card fee and no reader to buy. You need an iPhone XS or newer, or an Android 13 phone that can take card taps.',
@@ -981,6 +988,8 @@ export const techTypes: TechType[] = [
         either: true,
         why: 'Use the one that comes with your charity’s email. Both keep every answer in one list, in an account your charity already has. Ask only for what you need.',
         askAi: 'Add a button that opens our form. Here is its link.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. In our Google Forms or Microsoft Forms, make a form that asks OUR QUESTIONS. Show me a preview, then give me its link.',
         know: [
           'Use Zeffy for volunteer applications and newsletter sign-ups, so those people stay with your other supporters.',
           'In Google Forms, people sign in to a Google account before they can attach a file. In Microsoft Forms, people outside your charity can’t attach files at all.',
@@ -1095,6 +1104,8 @@ export const techTypes: TechType[] = [
         why: 'Use the one that comes with your charity’s email. Every request stays in one list your team can see. Choose one person to check it, and say on the page when you’ll answer.',
         askAi:
           'Add a Get help page with a button that opens our form. Here is its link. Say who we help and what to have ready above the button.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. In our Google Forms or Microsoft Forms, make a request for help form. Ask only for a name, a way to reach them and what they need. Don’t open anyone’s answers. Show me a preview, then give me its link.',
         know: [],
       },
       {
@@ -1103,6 +1114,8 @@ export const techTypes: TechType[] = [
         why: 'Each application becomes an item that your team can assign and follow to the end. People can attach files, and they don’t need an account to apply.',
         askAi:
           'Add an Apply for help page that lists who qualifies and what to have ready, then opens our monday.com form. Here is its link.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open monday.com and make an application form with a place to upload OUR DOCUMENTS. Don’t open anyone’s application. Show me a preview, then give me its link.',
         backups: [
           {
             tool: 'jotform',
@@ -1126,6 +1139,8 @@ export const techTypes: TechType[] = [
         why: 'Use the one that comes with your charity’s email. People pick a free time without calling, and they don’t need an account.',
         askAi:
           'Add a “Book a time” button to our Get help page. Here is the link to our booking page.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. In Google Calendar or Microsoft Bookings, make a booking page for OUR HOURS. Show me before you turn it on, then give me its link.',
         know: ['Your two public-price seats bring a booking page too, before IRS approval.'],
       },
     ],
@@ -1176,6 +1191,8 @@ export const techTypes: TechType[] = [
         pick: ['google-business-standard', 'microsoft-business-standard'],
         either: true,
         why: 'We require two: your main contact and a backup, with the same license and the same full admin rights. If one is locked out, the other gets them back in. Buy both from the company your email is with, and keep everyone else on the free plan. Google’s seats add document signing and 2 TB of storage. Microsoft’s add Word, Excel and Outlook on your computer, and the Clipchamp video maker.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open our Google or Microsoft admin page and tell me whether NAME and NAME have the same license and the same full admin rights. Only look. Don’t change anything.',
         know: [
           'These are nonprofit prices, so wait until the IRS and then Google or Microsoft have approved you.',
           'With Google, choose “Some users” when you upgrade. If you upgrade everyone, the free plan ends.',
@@ -1296,6 +1313,8 @@ export const techTypes: TechType[] = [
         askAi:
           'Write three short posts for our charity’s Facebook and LinkedIn Pages about OUR NEWS. Ask me for any fact you need, and don’t make anything up. Keep each one under 80 words.',
         askAiAnywhere: true,
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Canva and schedule the posts I approved. Show me each one with its date and time before you schedule it.',
         know: [
           'Scheduling isn’t in Canva’s ordinary free plan. It comes with Canva for Nonprofits, which is free once the IRS approves you. Until then, post by hand, or schedule Facebook posts with Meta Business Suite, which is free.',
           'Canva can schedule to Facebook Pages, LinkedIn Pages and Instagram, among others. It can’t post to a personal Facebook profile.',
@@ -1376,6 +1395,8 @@ export const techTypes: TechType[] = [
         either: true,
         why: 'Use the one that comes with your email. Visitors don’t need an account.',
         askAi: 'Add a button that opens our booking page. Here is its link.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. In Google Calendar or Microsoft Bookings, make a booking page for OUR HOURS. Show me before you turn it on, then give me its link.',
         backups: [
           {
             tool: 'square',
@@ -1398,6 +1419,8 @@ export const techTypes: TechType[] = [
         need: 'Find new volunteers',
         pick: ['idealist'],
         why: 'It reaches people who are already looking for a cause. A 501(c)(3) needs its page there before it applies to us for a website.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Idealist and fill in a volunteer listing for OUR ROLE. Show me the listing before you post it.',
         backups: [
           {
             tool: 'taproot',
@@ -1416,6 +1439,8 @@ export const techTypes: TechType[] = [
         pick: ['signupgenius'],
         why: 'People choose their own slot from one shared list.',
         askAi: 'Add a button that opens our SignUpGenius list. Here is its link.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open SignUpGenius and make a sign-up for OUR EVENT with these shifts: OUR SHIFTS. Show me before you publish it, then give me its link.',
         backups: [
           {
             tool: 'bloomerang',
@@ -1474,11 +1499,15 @@ export const techTypes: TechType[] = [
         need: 'Get your AI agent for $8 a person',
         pick: ['goodstack'],
         why: 'Start here. Goodstack checks your nonprofit status for Claude’s $8 price, and for Google, Microsoft, Canva and Adobe. You still apply to each one.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Goodstack’s page for Claude and fill in our charity’s public details. Stop before you submit it, so I can check it and agree to the terms myself.',
       },
       {
         need: 'Claim what Google and Microsoft give nonprofits',
         pick: ['google-for-nonprofits', 'microsoft-nonprofits'],
         why: 'Join both. They are equal first choices, and each gives you something the other doesn’t. Google adds free search ads. Microsoft adds $2,000 a year in Azure cloud credits. Use only one of them for your email.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Google for Nonprofits, then Microsoft for Nonprofits, and fill in our charity’s public details. Stop before you submit each one, so I can check it and agree to the terms myself.',
         know: [
           'The search ads are free, but someone has to look after them every month to keep them.',
           'You renew the Azure credits yourself every year. What you don’t use doesn’t carry over.',
@@ -1489,6 +1518,8 @@ export const techTypes: TechType[] = [
         pick: ['candid'],
         why: 'Funders look there, and it gives you a seal for your website. You need its Gold seal before you apply to us as a 501(c)(3). A new charity with no money in or out yet can report 0.',
         askAi: 'Add our Candid seal to the footer. Here is the code from our Candid profile.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open our Candid profile and tell me what is missing for the Gold seal. Fill in what is already public on our website, and stop before you publish it.',
       },
       {
         need: 'Get QuickBooks and other software at a discount',
@@ -1706,11 +1737,15 @@ export const techTypes: TechType[] = [
         pick: ['google-tag-manager'],
         why: 'You can add or change the next four without changing the website. Anyone who can publish in it can add code to your website, so keep that to one or two people.',
         askAi: 'Add Google Tag Manager to the website. Here is our ID, which starts with GTM-.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Google Tag Manager and make an account and a container for OUR WEBSITE. Stop at the terms, so I can agree myself. Then give me our ID, which starts with GTM-.',
       },
       {
         need: 'See how many people visit and what they read',
         pick: ['google-analytics'],
         why: 'It gives you numbers to show a board or a funder. Google requires a privacy policy on your website that says you use it.',
+        askBrowser:
+          'Use the browser on my computer, where I’m signed in. Open Google Analytics and tell me how many people visited last month, which pages they read and where they came from. Only look. Don’t change anything.',
       },
       {
         need: 'See what people search for to find you',

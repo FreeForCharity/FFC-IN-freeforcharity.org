@@ -116,7 +116,25 @@ describe('Tech stack page', () => {
     const asks = techTypes.flatMap((type) => type.needs).filter((need) => need.askAi)
     expect(asks.length).toBeGreaterThan(0)
     for (const need of asks) expect(container).toHaveTextContent(need.askAi!)
-    expect(screen.getAllByRole('link', { name: 'Get an AI agent' })).toHaveLength(asks.length)
+  })
+
+  it('says where each request runs, and how to use it', () => {
+    const { container } = render(<TechStack />)
+    const needs = techTypes.flatMap((type) => type.needs)
+    const browser = needs.filter((need) => need.askBrowser)
+    expect(browser.length).toBeGreaterThan(0)
+    for (const need of browser) {
+      expect(container).toHaveTextContent(need.askBrowser!)
+      expect(need.askBrowser).toMatch(/^Use the browser on my computer/)
+      // It looks, or it stops and shows the person before anything goes out.
+      expect(need.askBrowser).toMatch(/Only look\.|Show me|Stop (before|at)|stop before/)
+    }
+    expect(screen.getAllByText('Ask your AI agent, in the browser on your computer:')).toHaveLength(
+      browser.length
+    )
+    expect(screen.getAllByRole('link', { name: 'How to use these requests' })).toHaveLength(
+      needs.filter((need) => need.askAi || need.askBrowser).length
+    )
   })
 
   it('has no axe violations', async () => {
