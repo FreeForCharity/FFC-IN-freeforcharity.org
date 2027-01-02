@@ -41,7 +41,7 @@ export default function GettingStartedChecklist() {
         </h1>
 
         <div className="prose max-w-none font-[var(--font-lato)] text-[18px] leading-[28px] print:text-[13px] print:leading-[19px]">
-          <p className="print:hidden">
+          <p className="mb-4 print:hidden">
             One page, three phases — everything a new charity gathers and does on the way to a free
             website, domain, and email (in that order). Print it (this page is print-formatted) or
             work through it on screen; each item links to the guide that explains it.
@@ -67,7 +67,7 @@ export default function GettingStartedChecklist() {
           </nav>
 
           <h2 className={h2}>Before you apply</h2>
-          <p className="print:text-[11px]">
+          <p className="mb-4 print:mb-2 print:text-[11px]">
             These are the items we require. The full list, field by field, is the application
             worksheet: <Link href="/501c3/#worksheet">501(c)(3) worksheet</Link> or{' '}
             <Link href="/pre501c3/#worksheet">pre-501(c)(3) worksheet</Link>.
@@ -121,7 +121,7 @@ export default function GettingStartedChecklist() {
           </ul>
 
           <h2 className={h2}>During onboarding</h2>
-          <p className="print:text-[11px]">
+          <p className="mb-4 print:mb-2 print:text-[11px]">
             {GATE_SENTENCE} That order exists because the nonprofit email programs (Microsoft 365 /
             Google Workspace) expect your organization to have an established web presence.
           </p>
