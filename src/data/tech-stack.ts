@@ -436,6 +436,18 @@ const toolList = {
     cost: 'Free.',
     guides: [{ label: 'Steps to 501(c)(3) status', href: '/pre501c3/help/getting-501c3/' }],
   },
+  'wells-fargo': {
+    name: 'Wells Fargo',
+    cost: 'Initiate Business Checking costs $15 a month, or nothing in a month when it never drops below $2,000. You open it with $25.',
+    checked: 'January 2027',
+    guides: [],
+  },
+  'edward-jones': {
+    name: 'Edward Jones',
+    cost: 'There is no minimum for its Select brokerage account. Buying or selling stock can cost up to 2.5% of the amount, and many funds charge up to 5.75% when you buy.',
+    checked: 'January 2027',
+    guides: [],
+  },
   'irs-1023': {
     name: 'IRS Form 1023-EZ or Form 1023',
     cost: '$275 for Form 1023-EZ, or $600 for Form 1023, paid to the IRS.',
@@ -587,6 +599,8 @@ export interface Need {
    * AI agent first: never tell people to edit website files by hand.
    */
   askAi?: string
+  /** True when `askAi` isn’t about a website, so it works as it stands. */
+  askAiAnywhere?: boolean
   /** What FFC used before, and why we changed. Only from our own records. */
   before?: string
 }
@@ -1073,7 +1087,7 @@ export const techTypes: TechType[] = [
     id: 'legal',
     title: 'Legal services and entity management',
     intro:
-      'This covers forming your charity, keeping it in good standing and giving it an address. The first three are one-time jobs. After that, put the yearly dates on your charity’s calendar.',
+      'This covers forming your charity, its bank account, its core documents, its yearly filings and its address. Put the yearly dates on your charity’s calendar.',
     needs: [
       {
         need: 'Form your nonprofit with your state',
@@ -1098,6 +1112,30 @@ export const techTypes: TechType[] = [
         ],
       },
       {
+        need: 'Open a bank account in the charity’s name',
+        pick: ['wells-fargo'],
+        why: 'Keep the charity’s money apart from your own from the first gift. Zeffy pays your donations into this account.',
+        know: [
+          'Bring your articles of incorporation, proof that you are a nonprofit, and two kinds of ID for each person on the account. Wells Fargo prefers that everyone comes together.',
+          'If you can’t keep $2,000 in it, ask about the fee before you open it. A local bank or credit union may have a free account for nonprofits.',
+        ],
+      },
+      {
+        need: 'Write your mission plan',
+        pick: ['claude'],
+        why: 'The mission plan is your charity’s business plan, and one of its core documents. It says who you help, how, what it costs and where the money comes from. Claude is our pick, and its free plan is enough for this.',
+        others: [
+          {
+            tool: 'muse',
+            when: 'You will also use a free assistant for your website, or you only have a phone.',
+          },
+        ],
+        askAi:
+          'Help me write a mission plan for our charity. Ask me one question at a time about the problem we solve, who we help, our programs, our leaders, what a year costs, where the money comes from and our goals for three years. Then write the plan in about five pages, and a short version I can show a donor. Mark every guess, and don’t make up any numbers.',
+        askAiAnywhere: true,
+        know: ['Have your board read it and vote on it. Update it once a year.'],
+      },
+      {
         need: 'Ask the IRS for 501(c)(3) status',
         pick: ['irs-1023'],
         onlyPlace: true,
@@ -1105,6 +1143,17 @@ export const techTypes: TechType[] = [
         know: [
           'You file this one yourself. We can explain the steps, but we can’t file it for you or give legal advice. Northwest’s website doesn’t offer to file it either.',
           'You can apply to us for a website while you wait.',
+        ],
+      },
+      {
+        need: 'Keep your core documents together',
+        pick: ['cloud-storage'],
+        why: 'Banks, grants and applications ask for these again and again. Keep them in one shared folder that belongs to the charity, not to one person.',
+        know: [
+          'From your state: articles of incorporation, and any registrations.',
+          'From the IRS: your EIN letter, your Form 1023 or 1023-EZ, your approval letter and every yearly filing. Once you are approved, anyone may ask to see your application, the letter and your last three years of returns.',
+          'From your board: bylaws, meeting minutes, and a conflict of interest policy. The IRS encourages the policy but doesn’t require it.',
+          'From you: the mission plan.',
         ],
       },
       {
@@ -1167,6 +1216,16 @@ export const techTypes: TechType[] = [
           'Northwest’s website doesn’t say what happens to checks or packages. Ask before you tell donors to mail a check there.',
           'If you get more mail, Northwest has plans in 25 states. In January 2027, 15 scans cost $49 a year, and 20 scans with an office lease cost $99.',
           'Your website always shows your city and state. A street address is optional. Never use a volunteer’s home.',
+        ],
+      },
+      {
+        need: 'Invest savings you won’t need soon',
+        pick: ['edward-jones'],
+        why: 'A brokerage account in the charity’s name holds long-term savings, and lets a donor give you stock. You work with an advisor at a local office.',
+        know: [
+          'Investments can lose money. Keep what you need for the next year or so in the bank.',
+          'Have your board approve a written investment policy first. We can’t give investment advice.',
+          'Its website doesn’t list what a nonprofit needs to open an account, so ask the local office.',
         ],
       },
       {

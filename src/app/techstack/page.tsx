@@ -113,7 +113,10 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         {item.askAi ? (
           <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
             <p>
-              <strong>Ask your AI assistant:</strong> &ldquo;{item.askAi}&rdquo;
+              <strong>
+                {item.askAiAnywhere ? 'Copy this request:' : 'Ask your AI assistant:'}
+              </strong>{' '}
+              &ldquo;{item.askAi}&rdquo;
             </p>
             <p>
               <a href="#ai" className={link}>

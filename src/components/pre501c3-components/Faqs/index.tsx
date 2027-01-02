@@ -7,31 +7,22 @@ const index = () => {
     <div>
       <div className="w-full bg-[#FCFCFC] pb-6">
         <div className="w-full max-w-[90%] mx-auto">
-          <AccordionItem
-            number="1"
-            title="  Charity Mission Plan “Pitch Deck” Assistance (Powered by Liveplan.com AI)"
-          >
-            Are you a charity looking to create the perfect pitch deck for your mission? Look no
-            further! At Free For Charity, we offer free one-on-one consulting sessions to help you
-            craft a Charity Mission Plan “Pitch Deck” that will leave a lasting impression. Powered
-            by Liveplan.com AI, our talented team of MBA’s will work closely with you to understand
-            your goals, values, and impact. We’ll help you create a compelling narrative,
-            captivating visuals, and persuasive language that effectively communicates your mission
-            to potential donors, partners, and stakeholders. With our expertise and the power of
-            artificial intelligence, your pitch deck will stand out from the crowd and inspire
-            support for your cause.
+          <AccordionItem number="1" title="  Charity Mission Plan “Pitch Deck” Assistance">
+            A pitch deck is the short version of your mission plan. It is a few slides that show a
+            donor or partner who you help, how, and what you need. You write it with an AI
+            assistant, from your full plan (see number 2). We offer free one-on-one sessions to help
+            you with your story.
           </AccordionItem>
 
-          <AccordionItem
-            number="2"
-            title=" Full Charity Mission Plan Assistance (Powered by Liveplan.com AI)"
-          >
-            Unlocking the full potential of your charity requires a comprehensive plan that aligns
-            with your mission and goals. With our Full Charity Mission Plan (Powered by Liveplan.com
-            AI), you gain the valuable tools and insights needed to drive impactful change.
-            Partnering with Free For Charity and Live Plan AI, your organization receives strategic
-            guidance, data-driven analysis, and innovative solutions tailored to your specific
-            needs. Together, we empower your charity to make a lasting difference in the world.
+          <AccordionItem number="2" title=" Full Charity Mission Plan Assistance">
+            Your mission plan is your charity’s business plan, and one of its core documents. It
+            says who you help, how, what it costs and where the money comes from. Claude is our pick
+            for writing it, and Meta Muse is the free assistant we recommend. Our tech stack page
+            has{' '}
+            <Link href="/techstack/#legal" className="text-[#0567B1] underline">
+              a request you can copy
+            </Link>
+            , and a list of the other core documents to keep with it.
           </AccordionItem>
 
           <AccordionItem number="3" title=" Initial Board Considerations Consultation">
@@ -61,11 +52,13 @@ const index = () => {
           </AccordionItem>
 
           <AccordionItem number="5" title=" Charity Banking Services Consultation">
-            Setting up your first nonprofit bank account is an important step towards managing your
-            organization’s finances. At Free For Charity we recommend both a Ground Bank, Wells
-            Fargo and an online brokerage account, Edward Jones. We understand the unique needs of
-            nonprofit organizations. With our expertise and dedicated support, we can help you
-            navigate through the process and ensure that your funds are secure.
+            Open a bank account in your charity’s name before you take your first gift. We recommend
+            Wells Fargo for the bank account, and Edward Jones for a brokerage account once you have
+            savings to invest. Our tech stack page shows{' '}
+            <Link href="/techstack/#legal" className="text-[#0567B1] underline">
+              what each one costs and what to bring
+            </Link>
+            . We can help you with the steps, but we can’t give investment advice.
           </AccordionItem>
 
           <AccordionItem number="6" title=" Federal 501c3 Nonprofit Establishment Support">
