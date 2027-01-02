@@ -258,6 +258,11 @@ const toolList = {
       admin('Set up your own', 'instagram'),
     ],
   },
+  'meta-business-suite': {
+    name: 'Meta Business Suite',
+    cost: 'No cost.',
+    guides: [admin('Run your charity’s Facebook Page', 'facebook-organization')],
+  },
   youtube: {
     name: 'YouTube',
     cost: 'No cost.',
@@ -637,6 +642,7 @@ export const techTypes: TechType[] = [
         askAi: 'Add our Zeffy donation form to the website. Here is its link.',
         know: [
           'Save a list of your donors every month. In Zeffy, open Contacts, select all and press Export, then do the same in Payments. Keep both files in your charity’s OneDrive or Google Drive. If you ever have to move, you still know who gave.',
+          'At an event, take cards by phone with Zeffy’s free Tap to Pay app. There is no card fee and no reader to buy. You need an iPhone XS or newer, or an Android 13 phone that can take card taps.',
         ],
         others: [
           {
@@ -1020,6 +1026,29 @@ export const techTypes: TechType[] = [
         pick: ['facebook', 'linkedin'],
         why: 'Facebook reaches your community. LinkedIn reaches skilled volunteers and businesses, and needs email at your own domain. Our website application asks for both.',
         others: [{ tool: 'instagram', when: 'Your work shows best in pictures.' }],
+      },
+      {
+        need: 'Write your posts and schedule them',
+        pick: ['muse', 'canva'],
+        why: 'Meta Muse helps you write the posts. Canva turns them into designs and posts them for you on the day and time you pick.',
+        askAi:
+          'Write three short posts for our charity’s Facebook and LinkedIn Pages about OUR NEWS. Ask me for any fact you need, and don’t make anything up. Keep each one under 80 words.',
+        askAiAnywhere: true,
+        know: [
+          'Scheduling isn’t in Canva’s ordinary free plan. It comes with Canva for Nonprofits, which is free once the IRS approves you.',
+          'Canva can schedule to Facebook Pages, LinkedIn Pages and Instagram, among others. It can’t post to a personal Facebook profile.',
+          'On your Canva team, only administrators and brand designers can schedule.',
+          'For Instagram, you need an Instagram Business account and a computer, not a phone.',
+          'Read every post yourself before you schedule it. Get a yes from anyone you name or show.',
+        ],
+        others: [
+          {
+            tool: 'meta-business-suite',
+            when: 'You are still waiting on the IRS. It schedules posts to Facebook and Instagram only, so post to LinkedIn yourself.',
+          },
+        ],
+        before:
+          'SocialPilot, for several years. It is a paid tool, and Canva is free for approved charities.',
       },
       {
         need: 'Show a video or a map on your website',
@@ -1487,6 +1516,13 @@ export const techTypes: TechType[] = [
         askAi: 'Update our phone number on every page, and show me the change before it goes live.',
       },
       {
+        need: 'Add a page in a second language',
+        pick: ['github-pages'],
+        why: 'Your AI assistant can write it, so there is no tool to buy. Have someone who speaks the language well read it before it goes live.',
+        askAi:
+          'Add a Spanish version of our home page, with a link to it at the top of the English one.',
+      },
+      {
         need: 'Move a website you already have, from Wix, Squarespace, GoDaddy or WordPress',
         pick: ['github-pages', 'cloudflare'],
         why: 'Apply first and tell us about the site on the application. We build a copy on GitHub, or a new site if you want one. You check it at a free web address while your old site stays up. Only then do we move your domain.',
@@ -1503,6 +1539,10 @@ export const techTypes: TechType[] = [
       {
         what: 'A new WordPress website',
         why: 'it needs constant updates to stay safe, so we build new sites without it.',
+      },
+      {
+        what: 'A paid accessibility widget',
+        why: 'it can’t make a website work for people with disabilities by itself. Our sites are built and tested for that. Keep yours that way: put a flyer’s words on the page as text, and turn on captions for videos.',
       },
     ],
   },
