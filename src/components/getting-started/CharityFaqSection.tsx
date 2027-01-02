@@ -52,7 +52,8 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         Your website comes first: it takes 2–6 weeks depending mostly on how complete your
         application is (the application collects your site content), and goes live on its free
         GitHub Pages address. Once it&rsquo;s validated, your domain lands the same week, and email
-        a few days after that. The full picture is in{' '}
+        follows once Microsoft (3 to 7 business days) or Google (2 to 14) approves you. The full
+        picture is in{' '}
         <Link
           href="/getting-started-checklist/#onboarding-journey"
           className="text-[#0567B1] underline"
@@ -125,8 +126,9 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         It&rsquo;s the nonprofit transparency badge funders check before giving. Earning Gold or
-        Platinum takes a few hours once and ~30 minutes a year after that — and FFC requires at
-        least a claimed profile during validation. Walkthrough:{' '}
+        Platinum takes a few hours once and ~30 minutes a year after that — and a 501(c)(3) needs at
+        least Gold before it applies to FFC. Pre-501(c)(3) groups don&rsquo;t need one yet.
+        Walkthrough:{' '}
         <Link href="/guidestar-guide/" className="text-[#0567B1] underline">
           GuideStar guide
         </Link>

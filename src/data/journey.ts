@@ -46,7 +46,7 @@ export const journeyStages: JourneyStage[] = [
     name: '1. Application & validation',
     gateNote: 'Approval here is the gate for every later stage.',
     youDo:
-      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile, charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your EIN handy: we look your organization up by EIN on the validation sites we use, so no IRS letter is needed (pre-501c3 orgs: your formation documents).',
+      'Complete every required field on the onboarding application: your legal name, EIN, Candid profile with at least the Gold seal, Zeffy donation form and Idealist page (these three are optional for pre-501(c)(3) groups), charity Facebook and LinkedIn Pages, your Chair, Secretary and Treasurer (each with a working LinkedIn profile, and all three agreeing to appear on your website), your website maintainer’s GitHub username, your domain, and your website content (template, tagline, descriptions and first program). Demand for this free service is high, so we need every required field completed to review applications fairly. Have your EIN handy: we look your organization up by EIN on the validation sites we use, so no IRS letter is needed (pre-501c3 orgs: your formation documents).',
     ffcDoes:
       'We validate your organization (IRS status, Candid profile) and confirm program fit. Every later stage requires this approval first.',
     duration: 'Typically a few days',
@@ -93,7 +93,8 @@ export const journeyStages: JourneyStage[] = [
       'Choose Microsoft 365 (Business Basic) or Google Workspace, then register with Microsoft for Nonprofits or Google for Nonprofits and tell us when the DNS verification codes appear. Both nonprofit email programs require a live website before they approve your 501(c)(3) — which is exactly why your website comes first. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
     ffcDoes:
       'We add the DNS records so your free Microsoft 365 or Google Workspace mailboxes go live, and confirm MFA is on.',
-    duration: 'Typically a few days, depending on Microsoft or Google’s validation',
+    duration:
+      'Allow 3 to 7 business days for Microsoft or 2 to 14 for Google, longer if they ask for more proof',
     links: [
       { href: '/m365-email-guide/', label: 'Guide: free Microsoft 365 email' },
       { href: '/google-for-nonprofits-guide/', label: 'Guide: free Google Workspace email' },
@@ -104,7 +105,7 @@ export const journeyStages: JourneyStage[] = [
     name: '5. Handoff & ongoing support',
     gateNote: 'No gate — ongoing once you are live.',
     youDo:
-      'Your maintainer asks an AI assistant for website changes, reads each one and publishes it. Add the trust-builders (Candid seal, donation form) when ready.',
+      'Your maintainer asks an AI assistant for website changes, reads each one and publishes it. Pre-501(c)(3) groups add a Candid seal, and a donation form if they don’t have one, after the IRS recognizes them.',
     ffcDoes:
       'We keep the domain renewed, DNS secure, and hosting healthy — and help with changes and fixes as volunteers are available.',
     duration: 'Ongoing',
@@ -183,6 +184,6 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     who: 'FFC',
     detail:
       'For 501(c)(3) charities: free Microsoft 365 (Business Basic) or Google Workspace through the nonprofit programs; we add the DNS records. Pre-501(c)(3) groups get charity email only after their 501(c)(3) is approved; until then, use a free yourcharityname@gmail.com or @outlook.com address.',
-    time: 'Typically a few days, depending on Microsoft or Google',
+    time: 'Allow 3 to 7 business days for Microsoft or 2 to 14 for Google, longer if they ask for more proof',
   },
 ]

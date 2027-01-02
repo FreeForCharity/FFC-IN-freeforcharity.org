@@ -71,7 +71,7 @@ export const APPLICATION_PREREQUISITES: ApplicationPrerequisite[] = [
   {
     key: 'candid',
     label: 'Candid (GuideStar) profile',
-    what: 'A claimed Candid profile, with its public and full profile links.',
+    what: 'A Candid profile with at least the Gold seal, and its public and full profile links.',
     section: 'candid',
     fields: ['guidestar-public', 'guidestar-full'],
     guides: ['candid-organization'],

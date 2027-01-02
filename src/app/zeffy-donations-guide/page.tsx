@@ -43,10 +43,15 @@ export default function ZeffyDonationsGuide() {
               <a href="https://www.zeffy.com/" target="_blank" rel="noopener noreferrer">
                 zeffy.com
               </a>{' '}
-              using an email address your charity controls, not one person&rsquo;s. Use one at your
-              own domain if you have it (<Link href="/m365-email-guide/">get one free</Link>).
+              using an email address your charity controls, not one person&rsquo;s. No email at your
+              own domain yet? A free address made for the charity, such as
+              yourcharityname@gmail.com, is fine.
             </li>
-            <li>Verify your nonprofit (EIN + bank details for payouts).</li>
+            <li>
+              Verify your nonprofit: your EIN, the charity&rsquo;s bank account, and one
+              leader&rsquo;s photo ID, selfie and last four Social Security digits. It usually takes
+              1 to 3 days.
+            </li>
             <li>
               Create your first form: a simple donation form with suggested amounts, monthly giving
               on, and your logo.

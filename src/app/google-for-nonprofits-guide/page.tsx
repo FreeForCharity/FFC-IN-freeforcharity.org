@@ -50,10 +50,9 @@ export default function GoogleForNonprofitsGuide() {
               Goodstack
             </a>{' '}
             (formerly Percent). Registering with Goodstack <strong>before</strong> you apply — with
-            your EIN, legal name, and IRS determination letter — makes the Google step fast, and the
-            same verification unlocks nonprofit pricing at Canva, Zoom, OpenAI and many other tools.
-            That is why FFC recommends Goodstack alongside{' '}
-            <Link href="/guidestar-guide/">Candid</Link> and TechSoup as a standard prerequisite.
+            your EIN, legal name, and IRS determination letter — shows you early what it asks for.
+            Goodstack also checks charities for Canva, Zoom, OpenAI and many other tools. It
+            isn&rsquo;t required to apply to us.
           </p>
 
           <h2 className={h2}>Step 1 — Request the account</h2>

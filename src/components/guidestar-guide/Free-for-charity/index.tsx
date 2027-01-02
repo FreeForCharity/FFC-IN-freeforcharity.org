@@ -29,7 +29,8 @@ const Index = () => {
           <strong>
             To be supported by Free For Charity, we require organizations to be at least Gold
           </strong>{' '}
-          and to upload info for your board and IRS Designation Documents.
+          if they are a 501(c)(3). You don&rsquo;t need to send us your IRS letter. Pre-501(c)(3)
+          groups can add a profile after the IRS recognizes them.
         </p>
 
         {/* Seals expire — Candid's own best-practice guidance */}
