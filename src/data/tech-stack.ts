@@ -1095,9 +1095,7 @@ export const techTypes: TechType[] = [
         why: 'Use the one that comes with your charity’s email. Every request stays in one list your team can see. Choose one person to check it, and say on the page when you’ll answer.',
         askAi:
           'Add a Get help page with a button that opens our form. Here is its link. Say who we help and what to have ready above the button.',
-        know: [
-          'If the IRS hasn’t approved you yet, use Google Forms with a free Google account made for the charity.',
-        ],
+        know: [],
       },
       {
         need: 'Take an application with documents',
@@ -1128,9 +1126,7 @@ export const techTypes: TechType[] = [
         why: 'Use the one that comes with your charity’s email. People pick a free time without calling, and they don’t need an account.',
         askAi:
           'Add a “Book a time” button to our Get help page. Here is the link to our booking page.',
-        know: [
-          'If the IRS hasn’t approved you yet, a free Google account has its own booking page.',
-        ],
+        know: ['Your two public-price seats bring a booking page too, before IRS approval.'],
       },
     ],
     avoid: [
@@ -1386,9 +1382,7 @@ export const techTypes: TechType[] = [
             giveUp: 'It takes a fee from every payment, and you would keep a second calendar.',
           },
         ],
-        know: [
-          'If the IRS hasn’t approved you yet, a free Google account has its own booking page.',
-        ],
+        know: ['Your two public-price seats bring a booking page too, before IRS approval.'],
       },
     ],
   },
