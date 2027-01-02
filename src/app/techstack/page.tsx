@@ -96,8 +96,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
         {item.askAi ? (
           <div className="mt-4 border-t border-[#2A6682] pt-3 text-[16px] leading-[26px]">
             <p>
-              <strong>Put it on your website:</strong> ask your AI assistant, &ldquo;{item.askAi}
-              &rdquo;
+              <strong>Ask your AI assistant:</strong> &ldquo;{item.askAi}&rdquo;
             </p>
             <p>
               <a href="#ai" className={link}>
@@ -135,7 +134,7 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
 
       {item.notYet ? (
         <p className="mt-4 rounded-lg bg-[#FBF3EA] p-4 text-[16px] leading-[26px]">
-          <strong>Not recommended yet:</strong> {lowerFirst(item.notYet)}
+          <strong>Not recommended yet:</strong> {item.notYet}
         </p>
       ) : null}
     </div>
@@ -234,7 +233,7 @@ export default function TechStack() {
                   <span key={type.id}>
                     {i > 0 ? ', ' : ''}
                     <a href={`#${type.id}`} className={link}>
-                      {lowerFirst(type.title)}
+                      {type.title}
                     </a>
                   </span>
                 ))}

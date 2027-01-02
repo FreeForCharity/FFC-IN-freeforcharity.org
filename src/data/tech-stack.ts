@@ -49,7 +49,7 @@ const toolList = {
   },
   givebutter: {
     name: 'Givebutter',
-    cost: 'No fees if donors can tip. With tips off, it costs 3% plus card fees of 2.9% + $0.30.',
+    cost: 'No fees if donors can tip, or 3% plus 2.9% + $0.30 with tips off. Accounts opened before September 9, 2025 pay card fees until they switch to the new pricing.',
     checked: 'January 2027',
     guides: [],
   },
@@ -160,7 +160,7 @@ const toolList = {
   },
   'google-voice': {
     name: 'Google Voice',
-    cost: 'Voice Starter is $10 a month for one person. Google says its free plan is for personal use.',
+    cost: 'There is a free number, but Google says that plan is for personal use. Voice Starter is $10 a month for one person.',
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
@@ -281,7 +281,7 @@ const toolList = {
     cost: 'Free for one person, with monthly limits. There is no nonprofit price for the paid plans.',
     guides: [
       {
-        label: 'Set up Copilot in VS Code',
+        label: 'Set up GitHub Copilot',
         href: ffcAdminUrl('/developer-environment-setup/vscode/'),
       },
     ],
@@ -335,7 +335,7 @@ const toolList = {
   },
   quickbooks: {
     name: 'QuickBooks Online',
-    cost: '$80 a year through TechSoup for the Plus plan, with up to five people.',
+    cost: '$80 a year through TechSoup for the Plus plan, with up to five people. It is for 501(c)(3) charities with a budget under $10 million.',
     checked: 'January 2027',
     guides: [
       admin('Set up your charity', 'quickbooks-online'),
@@ -350,7 +350,7 @@ const toolList = {
   },
   lastpass: {
     name: 'LastPass',
-    cost: 'Free for one person on one type of device, computer or phone. Teams is $4.25 a person each month, billed yearly.',
+    cost: 'Free for one person on one type of device, computer or phone. LastPass Teams is $4.25 a person each month, billed yearly.',
     checked: 'January 2027',
     guides: [
       admin('Share passwords with your team', 'lastpass-organization'),
@@ -512,7 +512,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer, and show the hours. Turn on the setting that takes it offline when nobody is signed in, because it stays online without it.',
+        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, because otherwise it can show you as online day and night.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
         others: [
           {
@@ -594,7 +594,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Send newsletters',
         pick: ['zeffy'],
-        why: 'It writes to your donors and supporters without copying lists between tools. Link your charity’s bank account and verify your email first.',
+        why: 'It emails your donors and supporters without copying lists between tools. Link your charity’s bank account and verify your email first.',
         askAi: 'Add our Zeffy newsletter sign-up to the website. Here is its link.',
         others: [
           {
@@ -647,7 +647,7 @@ export const techTypes: TechType[] = [
         others: [
           {
             tool: 'google-calendar',
-            when: 'Your charity’s email is with Google. It has its own booking page.',
+            when: 'Your charity’s email is with Google. It has its own booking page, which can take payments too.',
           },
           { tool: 'square', when: 'You charge for appointments.' },
         ],
@@ -707,10 +707,9 @@ export const techTypes: TechType[] = [
         others: [
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
           { tool: 'gemini', when: 'You already use Google’s AI.' },
-          { tool: 'copilot', when: 'You already use GitHub Copilot.' },
+          { tool: 'copilot', when: 'You have a GitHub account and want a free plan.' },
         ],
-        notYet:
-          'A free pick. We are still comparing what each free plan allows. That includes Meta Muse, whose terms we haven’t read yet.',
+        notYet: 'Meta Muse. It has a free plan, but we haven’t read its terms.',
       },
     ],
     avoid: [
@@ -795,7 +794,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Keep your charity’s books',
         pick: ['quickbooks'],
-        why: 'You can track each fund with its classes, it connects to your bank, and it has a low nonprofit price.',
+        why: 'You can keep each fund’s money separate with a feature called classes, it connects to your bank, and it has a low nonprofit price.',
         others: [
           {
             tool: 'wave',
