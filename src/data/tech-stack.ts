@@ -176,6 +176,16 @@ const toolList = {
     checked: 'November 2026',
     guides: [admin('Set up a public phone number', 'google-voice')],
   },
+  // Add FFC Admin's task list guide here once it is live (its pull request 2255).
+  'github-issues': {
+    name: 'GitHub Issues',
+    cost: 'Free. GitHub calls each task an issue.',
+    checked: 'January 2027',
+    guides: [
+      admin('Create a GitHub account', 'github-account'),
+      { label: 'See the tasks on our own sites', href: ffcAdminUrl('/agentic-os/board/') },
+    ],
+  },
   planner: {
     name: 'Microsoft Planner',
     cost: 'Comes with Microsoft 365 Business Basic.',
@@ -498,10 +508,8 @@ export interface Need {
   }[]
   /** What a charity must know about the need itself, whichever tool it uses. */
   know?: string[]
-  /** Something we haven't settled or tested. Shown as not recommended yet. */
-  notYet?: string
   /**
-   * What to ask an AI assistant for, when this need changes the website. FFC is
+   * What to ask an AI assistant for, when one can do the job. FFC is
    * AI agent first: never tell people to edit website files by hand.
    */
   askAi?: string
@@ -572,8 +580,6 @@ export const techTypes: TechType[] = [
             when: 'You have staff who need detailed donor records, reports and grant tracking.',
           },
         ],
-        notYet:
-          'A tool for selling online courses. Zeffy can send one file of up to 10 MB with a purchase, but we haven’t picked a tool for paid training. Ask us first.',
       },
     ],
   },
@@ -635,7 +641,7 @@ export const techTypes: TechType[] = [
       {
         need: 'Chat with visitors on your website',
         pick: ['tawk-to'],
-        why: 'One free account does it, and you can answer from your phone. Add it only if someone will answer. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
+        why: 'One free account does it, and you can answer from your phone. Set your hours in its Widget Scheduler, and turn on “Widget offline when all agents offline”. Otherwise it can show you as online when nobody is there.',
         askAi: 'Add our Tawk.to chat to the website. Here is the code from our Tawk.to account.',
         others: [
           {
@@ -664,10 +670,6 @@ export const techTypes: TechType[] = [
         what: 'An outside form service just for contact',
         why: 'it adds another account between you and the person writing.',
       },
-      {
-        what: 'A chat box nobody answers',
-        why: 'people expect a reply within minutes. An email address and a phone number serve them better.',
-      },
     ],
   },
   {
@@ -694,11 +696,24 @@ export const techTypes: TechType[] = [
       },
       {
         need: 'Share a task list',
-        pick: ['planner'],
-        proposed: true,
-        why: 'It comes with the email you already have, so there is nothing more to buy. Volunteers can join as guests. They get no email when you give them a task, so tell them yourself.',
-        know: ['Don’t put names or details of the people you serve on a list that guests can see.'],
+        pick: ['github-issues'],
+        why: 'We keep our own tasks here, and every website we build comes with a list. People and AI assistants work from the same one, so you can ask your assistant to add, sort or close a task.',
+        askAi:
+          'Look at the open issues for our website on GitHub and tell me what is waiting. Then add one: update our opening hours.',
+        know: [
+          'Most of these lists are public. Never put a name, a health or money detail, or anything else about the people you help in a task.',
+          'If you manage your website with us, you can add, sort, assign and close its tasks. Anyone with a GitHub account can add a task or a comment.',
+          'Claude, Codex and Meta Muse have all added tasks to our lists. Claude needs a paid plan for this. The Gemini app can’t do it.',
+          'No website with us? You can make a free private list on GitHub and invite your helpers.',
+        ],
         others: [
+          {
+            tool: 'planner',
+            when: 'Your tasks hold private details, or your team already works in Microsoft 365.',
+            know: [
+              'Helpers outside your charity can join as guests. They get no email when you give them a task, so tell them yourself.',
+            ],
+          },
           {
             tool: 'google-workspace',
             when: 'Your charity’s email is with Google. Keep one shared Google Sheet, or assign tasks inside a Google Doc to people with an account at your charity.',
@@ -709,7 +724,7 @@ export const techTypes: TechType[] = [
           },
           {
             tool: 'monday',
-            when: 'You have outgrown Planner and can renew your nonprofit status with it every year. It doesn’t accept every kind of group, so check first.',
+            when: 'You want charts and automatic steps, and can renew your nonprofit status with it every year. It doesn’t accept every kind of group, so check first.',
           },
         ],
       },
@@ -722,12 +737,6 @@ export const techTypes: TechType[] = [
         need: 'A public phone number',
         pick: ['google-voice'],
         why: 'It rings the phone you already carry, so you don’t have to publish your own number.',
-      },
-    ],
-    avoid: [
-      {
-        what: 'Running Microsoft and Google email together',
-        why: 'mail and files end up split between two places.',
       },
     ],
   },
@@ -830,8 +839,6 @@ export const techTypes: TechType[] = [
             when: 'You manage many volunteers and need hours, screening and scheduling together.',
           },
         ],
-        notYet:
-          'Zeffy for shifts. Its help pages describe shift sign-ups, but we haven’t tested them.',
       },
       {
         need: 'Run background checks',
@@ -865,23 +872,12 @@ export const techTypes: TechType[] = [
       {
         need: 'Write, plan and update your website with an AI assistant',
         pick: ['claude'],
-        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you can’t pay yet, use Meta Muse, below.',
+        why: 'If you have none yet, start here, because our website guides are written for it. Changing your website with it needs a paid plan. If you don’t want to pay, use Meta Muse, next.',
         know: [
-          'To change your website with any of these, you first join our GitHub organization, because we give access by group. Ask us for the invitation.',
+          'To change your website with any of these, accept our GitHub invitation to your website’s files. You don’t need to join our GitHub organization unless you also volunteer.',
+          'Keep passwords, private messages and donor details out of every AI tool.',
         ],
         others: [
-          {
-            tool: 'muse',
-            when: 'You can’t pay yet. On the free plan it connects to GitHub, so it can change your website, and it can use a web browser.',
-            know: [
-              'You sign in with a Meta account. You must be 18 to buy a paid plan.',
-              'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls. People at Meta may also read some chats.',
-              'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
-              'Never give it donor details, passwords or anything private about the people you serve.',
-              'Meta’s AI terms don’t allow using it for legal, medical or financial advice, or for political campaigning or lobbying.',
-              'You are responsible for what it does, so set it to always ask first. Read Muse’s own terms before you agree to them.',
-            ],
-          },
           { tool: 'codex', when: 'You already pay for ChatGPT.' },
           { tool: 'gemini', when: 'You already use Google’s AI.' },
           {
@@ -890,12 +886,19 @@ export const techTypes: TechType[] = [
           },
         ],
       },
+      {
+        need: 'Do the same for free',
+        pick: ['muse'],
+        why: 'It is one of the few free assistants that can change your website. Its free plan connects to GitHub and can use a web browser.',
+        know: [
+          'You sign in with a Meta account. You must be 18 to buy a paid plan.',
+          'Meta uses your chats to train its AI unless you turn that off in Settings, under Data controls.',
+          'It shares a summary of your interests with your Facebook and Instagram accounts. To stop that, disconnect the Interests Connector in Settings.',
+          'Meta says you are responsible for what it does for you. You can set it to ask before each action.',
+        ],
+      },
     ],
     avoid: [
-      {
-        what: 'Paid AI seats for the whole charity at the start',
-        why: 'start with one or two people, and check the nonprofit price first.',
-      },
       {
         what: 'Editing website files by hand',
         why: 'ask your AI assistant for the change instead. You don’t need to know any code.',
@@ -1051,10 +1054,6 @@ export const techTypes: TechType[] = [
       {
         what: 'A new WordPress website',
         why: 'it needs constant updates to stay safe, so we build new sites without it.',
-      },
-      {
-        what: 'Asking us to host an app',
-        why: 'our hosting is for web pages. Keep the app where it runs, and we can link to it.',
       },
     ],
   },

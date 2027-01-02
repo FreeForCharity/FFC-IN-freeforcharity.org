@@ -158,12 +158,6 @@ function NeedBlock({ item, step }: { item: Need; step?: number }) {
           <strong>What we used before:</strong> {item.before}
         </p>
       ) : null}
-
-      {item.notYet ? (
-        <p className="mt-4 rounded-lg bg-[#FBF3EA] p-4 text-[16px] leading-[26px]">
-          <strong>Not recommended yet:</strong> {item.notYet}
-        </p>
-      ) : null}
     </div>
   )
 }
