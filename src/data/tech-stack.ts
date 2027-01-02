@@ -371,6 +371,21 @@ const toolList = {
       { label: 'Full seal guide', href: '/guidestar-guide/' },
     ],
   },
+  'candid-premium': {
+    name: 'Candid Premium',
+    cost: 'From $1,199 a year. Small charities that earned a Gold seal in 2026 got a free year.',
+    checked: 'January 2027',
+    guides: [
+      admin('Claim your charity’s profile', 'candid-organization'),
+      { label: 'Earn the Gold seal', href: '/guidestar-guide/' },
+    ],
+  },
+  grantstation: {
+    name: 'GrantStation',
+    cost: '$199 a year through TechSoup, for one person.',
+    checked: 'January 2027',
+    guides: [admin('Join TechSoup first', 'techsoup')],
+  },
   techsoup: {
     name: 'TechSoup',
     cost: 'Free to join. Some products have a small admin fee.',
@@ -642,6 +657,38 @@ export const techTypes: TechType[] = [
             when: 'You have staff who need detailed donor records, reports and grant tracking.',
           },
         ],
+      },
+    ],
+  },
+  {
+    id: 'grants',
+    title: 'Grants',
+    intro:
+      'A grant is money from a foundation, a company or the government for a set purpose. Most foundations give only to charities the IRS has approved as a 501(c)(3).',
+    needs: [
+      {
+        need: 'Find foundations that give to groups like yours',
+        pick: ['candid-premium'],
+        why: 'It shows who funds charities like yours and what they gave. You need Candid’s Gold seal for our 501(c)(3) application anyway, and Candid has tied a free year to that seal.',
+        others: [
+          {
+            tool: 'grantstation',
+            when: 'You have someone whose job is writing grants. It lists state and federal grants too.',
+          },
+        ],
+        know: [
+          'If your charity earned its Gold seal between January 5 and December 31, 2026, and its revenue or expenses were under $1 million, Candid says it gives you the year automatically, with two logins. Sign in to Candid to check.',
+          'In January 2027, Candid hadn’t posted dates for a 2027 offer. Look at its “Go for Gold” page before you pay.',
+          'Candid’s partner locations let you use it free, in person. Its website lists them by area.',
+          'An AI assistant can write a first draft of your application. Give it the funder’s questions and your programs page, then check every fact and number yourself.',
+          'We can’t support a charity that is primarily funded by federal grants.',
+        ],
+      },
+    ],
+    avoid: [
+      {
+        what: 'Paying someone a share of the grant',
+        why: 'the Grant Professionals Association’s code of ethics doesn’t allow it. Pay a grant writer a set fee or a salary instead.',
       },
     ],
   },
@@ -1056,7 +1103,7 @@ export const techTypes: TechType[] = [
         onlyPlace: true,
         why: 'Once you are approved, donors can deduct their gifts, and you can apply for the nonprofit offers from Google and Microsoft. Many small charities can use the short form. The checklist in its instructions tells you.',
         know: [
-          'Northwest’s website doesn’t offer to file this one, so plan to file it yourself.',
+          'You file this one yourself. We can explain the steps, but we can’t file it for you or give legal advice. Northwest’s website doesn’t offer to file it either.',
           'You can apply to us for a website while you wait.',
         ],
       },

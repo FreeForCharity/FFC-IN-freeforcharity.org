@@ -14,7 +14,7 @@ import {
 export const metadata = pageMetadata({
   title: 'Tech Stack: The Tools We Recommend for Charities',
   description:
-    'The tech stack Free For Charity recommends, sorted by type: donations, forms, email, newsletters, calendars, volunteers, AI assistants, accounting, passwords and websites, with our pick, the cost and a guide for each.',
+    'The tech stack Free For Charity recommends, sorted by type: donations, grants, forms, email, newsletters, calendars, volunteers, AI assistants, legal filings, accounting, passwords and websites, with our pick, the cost and a guide for each.',
   canonical: '/techstack/',
 })
 

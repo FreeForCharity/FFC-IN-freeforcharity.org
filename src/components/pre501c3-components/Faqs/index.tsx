@@ -69,11 +69,13 @@ const index = () => {
           </AccordionItem>
 
           <AccordionItem number="6" title=" Federal 501c3 Nonprofit Establishment Support">
-            Setting up your Federal 501c3 Nonprofit Establishment is now easier than ever. At Free
-            For Charity, we provide comprehensive assistance in obtaining your IRS Direct EIN Number
-            and 501c3 Tax Exempt 1023 Application. Our team of talented professionals will guide you
-            through the entire process, ensuring a seamless and successful application. Take
-            advantage of our expertise and let us help you make a difference.
+            You file your own IRS application, Form 1023-EZ or Form 1023. We can explain the steps
+            and help you get your free EIN from the IRS, but we can’t file the application for you
+            or give legal advice. Our{' '}
+            <Link href="/pre501c3/help/getting-501c3/" className="text-[#0567B1] underline">
+              steps to 501(c)(3) status
+            </Link>{' '}
+            page shows the order, the two forms and where each one starts.
           </AccordionItem>
 
           <AccordionItem number="7" title=" Charity Donation Processing Consultation">
