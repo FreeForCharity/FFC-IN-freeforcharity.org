@@ -680,7 +680,7 @@ export const techTypes: TechType[] = [
     id: 'email',
     title: 'Email, files, tasks, meetings and phone',
     intro:
-      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org.',
+      'One question decides your email: will volunteers who aren’t on your board need their own mailbox? If so, use Google, because Microsoft charges for theirs. Your domain is your website’s address, such as yourcharity.org. You need a live website and a domain first. If we build your website, we register your .org and pay for it, so don’t buy one.',
     needs: [
       {
         need: 'Email at your own domain',

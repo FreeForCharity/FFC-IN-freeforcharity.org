@@ -68,8 +68,8 @@ export default function M365EmailGuide() {
               address, and your new domain-based contact if you have one).
             </li>
             <li>
-              Microsoft validates your nonprofit status through its verification partner — this
-              usually takes from a few hours to a few business days.
+              Microsoft validates your nonprofit status through its verification partner — allow 3
+              to 7 business days, or longer if it asks for more proof.
             </li>
             <li>
               Once approved, activate the <strong>Microsoft 365 Business Basic (Nonprofit)</strong>{' '}
@@ -134,11 +134,12 @@ export default function M365EmailGuide() {
 
           <h2 className={h2}>What this unlocks next</h2>
           <p>
-            With domain email in place you can claim{' '}
-            <Link href="/google-for-nonprofits-guide/">Google for Nonprofits</Link> (Ad Grants),
-            register for a <Link href="/guidestar-guide/">Candid Seal of Transparency</Link>, and
-            accept <Link href="/zeffy-donations-guide/">fee-free online donations</Link> — each one
-            asks for an email at your domain.
+            With email at your own domain you can apply for{' '}
+            <Link href="/google-for-nonprofits-guide/">Google for Nonprofits</Link> (Ad Grants) with
+            a charity address. You don&rsquo;t need it for a{' '}
+            <Link href="/guidestar-guide/">Candid Seal of Transparency</Link> or for{' '}
+            <Link href="/zeffy-donations-guide/">Zeffy donations</Link>. Do those before you apply
+            to us.
           </p>
 
           <p className="mt-8">

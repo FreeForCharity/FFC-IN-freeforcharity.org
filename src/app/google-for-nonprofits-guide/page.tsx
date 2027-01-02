@@ -72,10 +72,13 @@ export default function GoogleForNonprofitsGuide() {
             <li>
               Verify your nonprofit through Google&rsquo;s validation partner,{' '}
               <strong>Goodstack</strong> — if you registered there already, this is quick
-              (you&rsquo;ll need your EIN and an email at your domain —{' '}
-              <Link href="/m365-email-guide/">set that up first</Link> if you haven&rsquo;t).
+              (you&rsquo;ll need your EIN). Sign in with an address the charity controls. If you
+              want Google for your email, don&rsquo;t set up Microsoft email first.
             </li>
-            <li>Google says activation takes 3 to 5 business days.</li>
+            <li>
+              Google says most requests are reviewed in 2 to 14 business days. Turning on Ad Grants
+              afterwards is a separate request with its own wait.
+            </li>
           </ol>
 
           <h2 className={h2}>Step 2 — Activate Ad Grants</h2>
@@ -111,8 +114,8 @@ export default function GoogleForNonprofitsGuide() {
               or a volunteer sign-up.
             </li>
             <li>
-              Answer Google&rsquo;s program survey every year. It goes to the email you sign in
-              with.
+              Answer Google&rsquo;s program survey every year. Watch for it in your Ad Grants
+              account and your email.
             </li>
             <li>No single-word or overly generic keywords.</li>
             <li>Ads must land on your verified website (your FFC-hosted domain).</li>
